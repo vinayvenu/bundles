@@ -1,0 +1,36 @@
+[ {
+  "uuid" : "59973735-3ff1-4ece-ad7a-75a1bd702033",
+  "id" : 2517,
+  "name" : "Everyone",
+  "notEveryoneGroup" : false
+}, {
+  "uuid" : "1c3afcfc-ed5f-42f6-af4a-83eba21ee056",
+  "id" : 2520,
+  "name" : "Community Volunteers"
+}, {
+  "uuid" : "79a65bcf-7151-4ef9-8c66-affea2fe4a16",
+  "id" : 2521,
+  "name" : "Professionals"
+}, {
+  "uuid" : "f610a3be-89c2-488a-9ce4-798cb23f7b8d",
+  "id" : 2522,
+  "name" : "Team Lead"
+}, {
+  "uuid" : "3b86f45b-1c49-4419-8386-9c6d39b304c3",
+  "id" : 2523,
+  "name" : "Group Leads (voided~2523)",
+  "voided" : true
+}, {
+  "uuid" : "70b1c131-800f-4122-a277-8a5ef4872896",
+  "id" : 2524,
+  "name" : "District Leads"
+}, {
+  "uuid" : "f7ddc101-f244-4cb2-b351-27c526126a53",
+  "id" : 2525,
+  "name" : "Partner Lead"
+}, {
+  "uuid" : "0da63dfc-f972-4929-9814-dbff0c641526",
+  "id" : 2526,
+  "name" : "PMU (voided~2526)",
+  "voided" : true
+} ]

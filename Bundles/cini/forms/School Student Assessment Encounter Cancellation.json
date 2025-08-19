@@ -1,0 +1,7 @@
+{
+  "name" : "School Student Assessment Encounter Cancellation",
+  "uuid" : "9e697471-8ac7-4f2a-9743-e4d647953ef8",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

@@ -1,0 +1,7 @@
+{
+  "name" : "Mental Health Follow Up Encounter Cancellation",
+  "uuid" : "fd34ce7f-6679-468a-b0ee-d29a698d9b61",
+  "formType" : "ProgramEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

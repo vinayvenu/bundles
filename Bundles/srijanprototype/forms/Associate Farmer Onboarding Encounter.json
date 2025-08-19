@@ -1,0 +1,151 @@
+{
+  "name" : "Associate Farmer Onboarding Encounter",
+  "uuid" : "54b4a6cd-29eb-4ff6-8717-f8e651685bcd",
+  "formType" : "ProgramEncounter",
+  "formElementGroups" : [ {
+    "uuid" : "5329a88e-3e68-44c3-ad10-5c648c506356",
+    "name" : "Plot Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Crop Name",
+      "uuid" : "30ec49f4-7a4e-4c28-bb8f-f276f241aa82",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "crop name",
+        "uuid" : "092fcc4b-da80-44c4-adf6-257b9b5fa6dc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "C",
+          "uuid" : "ef4cbc46-5790-40a6-9da6-89057c0d7fdc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "B",
+          "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "A",
+          "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Variety name",
+      "uuid" : "76bec0db-578b-459d-9b11-1c0948f94555",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Variety Name",
+        "uuid" : "058c727d-8d5d-4409-8d89-e5899b671441",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Y",
+          "uuid" : "15a8fb44-b672-41f0-ad96-8a08a5124582",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Z",
+          "uuid" : "6418455b-ea1b-4005-bf7e-830c78a19146",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "X",
+          "uuid" : "f346cb99-c380-4b55-a724-35279c9677e4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "display" : "Plot Details",
+    "timed" : false
+  }, {
+    "uuid" : "2d2a3546-88c9-4093-a09d-3c6bf312086d",
+    "name" : "Land Preparation",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Have you adopted any improved practices for Land Preparation?",
+      "uuid" : "9b8ad75b-71b9-4099-bfef-3f9d80089a3a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Have you adopted any improved practices for Land Preparation?",
+        "uuid" : "ba300f3d-e484-49d7-a6d6-fbf02d8626a4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "no",
+          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "yes",
+          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "If yes which of the following practices have been adopted?",
+      "uuid" : "bb0f7d6e-df5e-4585-b5f3-495d80c838fa",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "If yes which of the following practices have been adopted?",
+        "uuid" : "f44a4738-b26d-4a16-aadd-d11dda87bb2f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "B",
+          "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "A",
+          "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "display" : "Land Preparation",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

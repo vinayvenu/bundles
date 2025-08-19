@@ -1,0 +1,12 @@
+[ {
+  "uuid" : "e39d7ec1-4d22-44c2-94be-cf3bbacf8b78",
+  "voided" : false,
+  "dashboardUUID" : "c4d3bc0a-027e-4a6a-87dd-85e5b7285523",
+  "groupUUID" : "59973735-3ff1-4ece-ad7a-75a1bd702033",
+  "groupName" : "Everyone",
+  "dashboardName" : "Default Dashboard",
+  "dashboardDescription" : null,
+  "groupOneOfTheDefaultGroups" : true,
+  "primaryDashboard" : true,
+  "secondaryDashboard" : false
+} ]

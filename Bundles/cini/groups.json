@@ -1,0 +1,32 @@
+[ {
+  "uuid" : "4d77a5bf-bd84-4887-b7fa-00185340b349",
+  "id" : 1929,
+  "name" : "Everyone",
+  "notEveryoneGroup" : false
+}, {
+  "uuid" : "608cf252-7666-4807-9298-ce001460b8e6",
+  "id" : 1931,
+  "name" : "Field Coordinator"
+}, {
+  "uuid" : "933909a3-f711-4075-b835-fd8aa562b90c",
+  "id" : 1932,
+  "name" : "Cluster Coordinator"
+}, {
+  "uuid" : "fe7c79c5-78a2-4217-91e6-b2ff3f739496",
+  "id" : 1933,
+  "name" : "State Coordinator"
+}, {
+  "uuid" : "9e081de9-75b2-4381-bb29-f483c8e42c8d",
+  "id" : 1934,
+  "name" : "Karnataka State Coordinator",
+  "hasAllPrivileges" : true,
+  "voided" : true
+}, {
+  "uuid" : "76ad78c8-e9b2-4c50-b70d-6cc433db779a",
+  "id" : 1935,
+  "name" : "Admin Jarkhand"
+}, {
+  "uuid" : "21291ad7-c5fb-4983-9d43-dc8af60ab7d6",
+  "id" : 1936,
+  "name" : "Admin Orissa"
+} ]

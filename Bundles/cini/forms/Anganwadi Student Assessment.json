@@ -1,0 +1,2186 @@
+{
+  "name" : "Anganwadi Student Assessment",
+  "uuid" : "2bb124e3-6c2c-462e-b288-1f0777d49d25",
+  "formType" : "Encounter",
+  "formElementGroups" : [ {
+    "uuid" : "82967f88-ffd9-469e-98f5-745235dfe373",
+    "name" : "General Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Select the date on which this form was filled",
+      "uuid" : "ccde5373-53e7-428b-80be-43560084296f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Select the date on which this form was filled",
+        "uuid" : "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                return enc.encounterType.name === \"Anganwadi Student Assessment\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Role of the person conducting the assessment",
+      "uuid" : "f25bb3dc-862b-49d7-b1d0-9d00215bc271",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Role of the person conducting the assessment",
+        "uuid" : "1aa080ea-4636-423f-96da-7b1a25514acf",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Thematic Team",
+          "uuid" : "d73d045a-b137-4854-88c4-62b5b06bb153",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "MIS Team",
+          "uuid" : "fec1c874-7fa9-4d24-8ae2-49f78c3e577a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Field Coordinator\\Learning Facilitator",
+          "uuid" : "d8db68e8-62ac-4011-99ed-7558b821c745",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Cluster Coordinator",
+          "uuid" : "70b8f792-567a-4b75-afb7-6eee3a1b8ca6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Program Team",
+          "uuid" : "8a265c4a-87f9-42a2-9401-ef44552b73ec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Subject",
+      "uuid" : "e523d367-09ba-4bac-a456-27f505ee4cee",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Science", "Hindi" ]
+      } ],
+      "concept" : {
+        "name" : "Subject",
+        "uuid" : "c14afded-b60f-4a08-882e-62ecb1a720ad",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Language",
+          "uuid" : "e8ca10bc-d519-46ea-b3e8-4b315854066b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Science",
+          "uuid" : "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Hindi",
+          "uuid" : "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Mathematics",
+          "uuid" : "ac974b06-61e4-4fbe-bd61-509789020a23",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    } ],
+    "display" : "General Details",
+    "timed" : false
+  }, {
+    "uuid" : "73d4965b-1c74-4b5c-b4be-5bfa2bfe1fc3",
+    "name" : "Language Assessment",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Question Paper",
+      "uuid" : "89d1754a-26c1-4b62-a2fb-4475d474c0ea",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 3
+      } ],
+      "concept" : {
+        "name" : "Language Question Paper",
+        "uuid" : "7ac5cc7c-fd78-432e-9658-be3657f18403",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Language Assessment",
+    "voided" : true,
+    "timed" : false
+  }, {
+    "uuid" : "0f82f3ef-1c0e-4cfa-b941-4d43e148b901",
+    "name" : "Language Assessment",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Question Paper",
+      "uuid" : "a077ca28-5de1-489b-aa91-c71a5feccd74",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 3
+      } ],
+      "concept" : {
+        "name" : "Hindi question paper",
+        "uuid" : "6313032c-2707-4def-a8a0-1fc42a6fbd4e",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Student Assessment Details",
+      "uuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Hindi assessment details",
+        "uuid" : "b0cb420a-3cec-4d21-8f5f-53c28de7052a",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Name of the child taking the assessment",
+      "uuid" : "6c60c471-072f-4665-a9f0-1b360e2d7ebe",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of the child taking the assessment",
+        "uuid" : "f8af54dc-8ec9-4ce6-ae0f-301dea5b7354",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Gender",
+      "uuid" : "6cde3fd9-d4bd-46fc-85f1-8370e975a6f1",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Male", "Female" ]
+      } ],
+      "concept" : {
+        "name" : "Gender",
+        "uuid" : "f4776dd9-dad1-438f-b186-6f2e9ee2dfcc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Girl",
+          "uuid" : "16ddbe7e-8c96-4a5c-bed2-3fd6d2d45f11",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Boy",
+          "uuid" : "5bfd1f5a-3b31-48ea-a007-d57258672147",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Female",
+          "uuid" : "b41c8092-180f-4c74-8f55-866e69fd9929",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Male",
+          "uuid" : "f78a85d1-2a87-498a-b2ac-518777207c8a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Fathers name",
+      "uuid" : "ee74eb2f-44cb-4e36-889e-b8266c09a2a2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fathers name",
+        "uuid" : "22a12e0b-d084-4d87-b3bf-04be0ae4d801",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Age",
+      "uuid" : "fb3a854e-ab90-46da-93f9-d9c686b67e81",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Age",
+        "uuid" : "c2c0f490-8fad-489c-8a81-a2f1cc2ba580",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 10.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Class",
+      "uuid" : "28078582-da15-41fc-be3f-2aaefc880a9d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Class",
+        "uuid" : "9e81e217-d409-42d0-bc0c-6529ae84533b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grade 4",
+          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Grade 6",
+          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Grade 5",
+          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Grade 7",
+          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Grade 1",
+          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grade 8",
+          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Grade 3",
+          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Grade 2",
+          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Number of Questions Asked",
+      "uuid" : "3f0ce755-6fa1-4763-b4b7-3d64de7ede9d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of questions asked",
+        "uuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 20.0,
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  if(condition11){\n    const questionGroupIndex = params.questionGroupIndex;\n\n    const currentQuestionGroup = encounter.getObservationValue('b0cb420a-3cec-4d21-8f5f-53c28de7052a')[questionGroupIndex];\n\n    const totalNumberOfQuestions = currentQuestionGroup.findObservationByConceptUUID('20978e88-ee4d-468a-a774-2ae8d9e6e5af').getReadableValue();\n    \n    if(!(typeof totalNumberOfQuestions === 'number' && totalNumberOfQuestions % 1 === 0)){\n      validationErrors.push('Entered value should be a whole number.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 1",
+      "uuid" : "5c650937-b3b5-430d-8543-c6a8b23eacac",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 1",
+        "uuid" : "3e9de795-2b7f-4122-b2ac-173f5d1900be",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "b0cb420a-3cec-4d21-8f5f-53c28de7052a"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 1
+              },
+              "operator" : "greaterThanOrEqualTo"
+            }, {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "b0cb420a-3cec-4d21-8f5f-53c28de7052a"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 20
+              },
+              "operator" : "lessThanOrEqualTo"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 2",
+      "uuid" : "85d666ab-a331-4361-9481-bc7cee295a2a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 2",
+        "uuid" : "d2a773be-b286-4006-acd8-8998893d00b4",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(2).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 3",
+      "uuid" : "482780ba-4db3-4f5e-a70d-541515968100",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks Obtained in Question 3",
+        "uuid" : "bc865b2a-0120-4cd8-a56e-b30a835850bf",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(3).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 4",
+      "uuid" : "87abd14a-04db-4fef-a874-339acc2f7a81",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks Obtained in Question 4",
+        "uuid" : "7a59b87f-9890-4c1c-95f7-fcd181f1555e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(4).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 5",
+      "uuid" : "851567a5-6586-4ab1-ba56-5764de9345b4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 5",
+        "uuid" : "29fd5892-bb84-4cbe-a9d1-7803c1b04444",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(5).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 6",
+      "uuid" : "adb05cec-fff9-4660-a509-9e7cb364a66c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 6",
+        "uuid" : "6896546c-f1a4-40c2-9333-44d81285c644",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(6).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 7",
+      "uuid" : "f64a36dd-07c2-4ac3-8700-a49ba8edad1a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 7",
+        "uuid" : "e608ef0a-fb10-4fd4-ba4e-90caf0924651",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(7).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 8",
+      "uuid" : "db9f39ab-fe13-47fe-91d2-b9132104e7d5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 8",
+        "uuid" : "b097f5a0-0d25-4ae5-a2c9-9fcd96470e46",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(8).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 9",
+      "uuid" : "8b714c50-b4aa-4e4c-af48-0da49908656c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 9",
+        "uuid" : "be3c2597-7ce3-442f-98fd-39966c76793a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(9).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 10",
+      "uuid" : "13cc25c0-a1e6-40db-ba5a-847bd0627532",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 10",
+        "uuid" : "e6bb4dda-4777-4bac-9838-666d5b208e75",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(10).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 11",
+      "uuid" : "46021aed-bb4f-4207-903f-7fe91bbc613b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 11",
+        "uuid" : "1e476827-dbb0-414f-9ff1-26573a0be74d",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(11).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 12",
+      "uuid" : "3e3c560f-8820-4dd0-a097-1495f42b475b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 12",
+        "uuid" : "c4d616c8-1ebb-4d63-816d-cc17d026a8e8",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 20.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(12).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 13",
+      "uuid" : "45392e5c-1908-4b9c-9c49-1e1ce010bd5f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 13",
+        "uuid" : "dffed0c8-8aba-4b6e-b93f-53c56396f9f3",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 21.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(13).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 14",
+      "uuid" : "1871f384-e636-4856-b0e6-2862773a0a33",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 14",
+        "uuid" : "755537ec-8c54-4235-9a7d-c1648361f703",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 22.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(14).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 15",
+      "uuid" : "707e71bf-9a2a-4046-a51a-f20400a3496a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 15",
+        "uuid" : "eea83abe-4b4a-474e-9a02-94713dae10d0",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 23.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(15).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 16",
+      "uuid" : "124e7c39-7baf-4af0-999c-f2f1baf3637a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 16",
+        "uuid" : "c7c43a74-e7f4-44ff-8370-d519153d2a86",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 24.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(16).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 17",
+      "uuid" : "f5fd2cfc-6345-40e4-8e21-8e9c81a567f0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 17",
+        "uuid" : "9e11e6a5-aaeb-4c2c-973f-f02ef6ca7775",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 25.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(17).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 18",
+      "uuid" : "c28e7c15-0786-4fc3-bf42-c100c9a1c564",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 18",
+        "uuid" : "80db7ec6-0850-4bcd-88bb-af065d087baa",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 26.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(18).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 19",
+      "uuid" : "29484e47-1bc6-440f-8787-2174bac84441",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 19",
+        "uuid" : "9b267511-abc1-419e-b259-61b359e3999a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 27.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(19).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 20",
+      "uuid" : "289a4bdb-d4d1-426a-8995-bcf484a21be1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 20",
+        "uuid" : "a3b88f20-8a07-446d-8ad5-80dba3edb331",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 28.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).equals(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "b0cb420a-3cec-4d21-8f5f-53c28de7052a"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 20
+              },
+              "operator" : "equals"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    }, {
+      "name" : "Total Marks Obtained",
+      "uuid" : "511855df-2656-46eb-bb73-bb46bb8cdbbc",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Total marks obtained",
+        "uuid" : "4fc68393-8a14-482d-b0d9-0946a5b17184",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 29.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = 0;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).defined.and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"b0cb420a-3cec-4d21-8f5f-53c28de7052a\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  if(visibility){\n    \n    const questionGroupIndex = params.questionGroupIndex;\n\n    const currentQuestionGroup = encounter.getObservationValue('b0cb420a-3cec-4d21-8f5f-53c28de7052a')[questionGroupIndex];\n\n    const totalNumberOfQuestions = currentQuestionGroup.findObservationByConceptUUID('20978e88-ee4d-468a-a774-2ae8d9e6e5af').getReadableValue();\n\n    const allQuestionsUUIDs = [\n      '3e9de795-2b7f-4122-b2ac-173f5d1900be',\n      'd2a773be-b286-4006-acd8-8998893d00b4',\n      'bc865b2a-0120-4cd8-a56e-b30a835850bf',\n      '7a59b87f-9890-4c1c-95f7-fcd181f1555e',\n      '29fd5892-bb84-4cbe-a9d1-7803c1b04444',\n      '6896546c-f1a4-40c2-9333-44d81285c644',\n      'e608ef0a-fb10-4fd4-ba4e-90caf0924651',\n      'b097f5a0-0d25-4ae5-a2c9-9fcd96470e46',\n      'be3c2597-7ce3-442f-98fd-39966c76793a',\n      'e6bb4dda-4777-4bac-9838-666d5b208e75',\n      '1e476827-dbb0-414f-9ff1-26573a0be74d',\n      'c4d616c8-1ebb-4d63-816d-cc17d026a8e8',\n      'dffed0c8-8aba-4b6e-b93f-53c56396f9f3',\n      '755537ec-8c54-4235-9a7d-c1648361f703',\n      'eea83abe-4b4a-474e-9a02-94713dae10d0',\n      'c7c43a74-e7f4-44ff-8370-d519153d2a86',\n      '9e11e6a5-aaeb-4c2c-973f-f02ef6ca7775',\n      '80db7ec6-0850-4bcd-88bb-af065d087baa',\n      '9b267511-abc1-419e-b259-61b359e3999a',\n      'a3b88f20-8a07-446d-8ad5-80dba3edb331'\n    ];\n\n    for(let ind = 0; ind < totalNumberOfQuestions; ind++){\n      const marksObtained = currentQuestionGroup.findObservationByConceptUUID(allQuestionsUUIDs[ind]);\n\n      if(marksObtained == undefined) continue;\n\n      value += marksObtained.getReadableValue();\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "846830c5-49ef-453b-995f-edd280b7e36a",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c14afded-b60f-4a08-882e-62ecb1a720ad\").containsAnswerConceptName(\"e8ca10bc-d519-46ea-b3e8-4b315854066b\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Subject",
+              "conceptUuid" : "c14afded-b60f-4a08-882e-62ecb1a720ad",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Language" ],
+              "answerConceptUuids" : [ "e8ca10bc-d519-46ea-b3e8-4b315854066b" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Language Assessment",
+    "timed" : false
+  }, {
+    "uuid" : "54c0718d-f552-456b-8f21-6d41753b018d",
+    "name" : "Mathematics Assessment",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "Question Paper",
+      "uuid" : "37562ceb-8b1f-4143-a3c8-72db597aea0b",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 3
+      } ],
+      "concept" : {
+        "name" : "Mathematics question paper",
+        "uuid" : "1bf91e95-3db2-4088-8350-f097ce7a61b6",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Student Assessment Details",
+      "uuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Mathematics assessment details",
+        "uuid" : "88a73d2a-cebc-4bdf-838b-2211730ca10d",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Name of the child taking the assessment",
+      "uuid" : "4e9d73ce-5371-4ef4-b751-333c2f740c11",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of the child taking the assessment",
+        "uuid" : "f8af54dc-8ec9-4ce6-ae0f-301dea5b7354",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Gender",
+      "uuid" : "1eeba729-132c-4d52-9382-65ef14b1f578",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Male", "Female" ]
+      } ],
+      "concept" : {
+        "name" : "Gender",
+        "uuid" : "f4776dd9-dad1-438f-b186-6f2e9ee2dfcc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Girl",
+          "uuid" : "16ddbe7e-8c96-4a5c-bed2-3fd6d2d45f11",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Boy",
+          "uuid" : "5bfd1f5a-3b31-48ea-a007-d57258672147",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Female",
+          "uuid" : "b41c8092-180f-4c74-8f55-866e69fd9929",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Male",
+          "uuid" : "f78a85d1-2a87-498a-b2ac-518777207c8a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Fathers name",
+      "uuid" : "3dc88c06-ea3e-4c43-8f81-8026d8581c28",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fathers name",
+        "uuid" : "22a12e0b-d084-4d87-b3bf-04be0ae4d801",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Age",
+      "uuid" : "eb6c4165-a199-40f3-bba9-9cf91c3d0ca7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Age",
+        "uuid" : "c2c0f490-8fad-489c-8a81-a2f1cc2ba580",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 10.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Class",
+      "uuid" : "13745128-851c-468c-a190-4e27cd3e2428",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Class",
+        "uuid" : "9e81e217-d409-42d0-bc0c-6529ae84533b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grade 4",
+          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Grade 6",
+          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Grade 5",
+          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Grade 7",
+          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Grade 1",
+          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grade 8",
+          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Grade 3",
+          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Grade 2",
+          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Number of Questions Asked",
+      "uuid" : "069e8399-3e8d-4a0a-9ddb-c61406e7e9e0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of questions asked",
+        "uuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 20.0,
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  if(condition11){\n    const questionGroupIndex = params.questionGroupIndex;\n\n    const currentQuestionGroup = encounter.getObservationValue('88a73d2a-cebc-4bdf-838b-2211730ca10d')[questionGroupIndex];\n\n    const totalNumberOfQuestions = currentQuestionGroup.findObservationByConceptUUID('20978e88-ee4d-468a-a774-2ae8d9e6e5af').getReadableValue();\n    \n    if(!(typeof totalNumberOfQuestions === 'number' && totalNumberOfQuestions % 1 === 0)){\n      validationErrors.push('Entered value should be a whole number.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 1",
+      "uuid" : "f81d8bed-3de4-4c6d-8883-3f9acb56bb99",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 1",
+        "uuid" : "3e9de795-2b7f-4122-b2ac-173f5d1900be",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "88a73d2a-cebc-4bdf-838b-2211730ca10d"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 1
+              },
+              "operator" : "greaterThanOrEqualTo"
+            }, {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "88a73d2a-cebc-4bdf-838b-2211730ca10d"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 20
+              },
+              "operator" : "lessThanOrEqualTo"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 2",
+      "uuid" : "9a096bea-b4fd-4a0e-8d28-86d3f24b47f8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 2",
+        "uuid" : "d2a773be-b286-4006-acd8-8998893d00b4",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(2).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 3",
+      "uuid" : "423996bd-2ab0-43d4-be5e-735049074fc1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks Obtained in Question 3",
+        "uuid" : "bc865b2a-0120-4cd8-a56e-b30a835850bf",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(3).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 4",
+      "uuid" : "46b4308d-87e0-4d47-a7cb-0e090213e424",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks Obtained in Question 4",
+        "uuid" : "7a59b87f-9890-4c1c-95f7-fcd181f1555e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(4).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 5",
+      "uuid" : "6bad8523-21e2-4995-8c8d-895bb9f41c47",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 5",
+        "uuid" : "29fd5892-bb84-4cbe-a9d1-7803c1b04444",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(5).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 6",
+      "uuid" : "fda8e580-3d57-47d7-a9a4-8c9e66986cf7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 6",
+        "uuid" : "6896546c-f1a4-40c2-9333-44d81285c644",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(6).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 7",
+      "uuid" : "cdddfded-3207-49d7-b9d3-8e6ce4185789",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 7",
+        "uuid" : "e608ef0a-fb10-4fd4-ba4e-90caf0924651",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(7).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 8",
+      "uuid" : "976dd6f7-3f4a-44f5-b0f4-75db1aa3fc58",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 8",
+        "uuid" : "b097f5a0-0d25-4ae5-a2c9-9fcd96470e46",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(8).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 9",
+      "uuid" : "e0b4d066-24d1-4ad9-96f0-2066910e2e23",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 9",
+        "uuid" : "be3c2597-7ce3-442f-98fd-39966c76793a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(9).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 10",
+      "uuid" : "a4bf3d65-7173-42d7-8cd9-329848a44a00",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 10",
+        "uuid" : "e6bb4dda-4777-4bac-9838-666d5b208e75",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(10).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 11",
+      "uuid" : "e0e86125-6dd6-495b-b973-4407050f1852",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 11",
+        "uuid" : "1e476827-dbb0-414f-9ff1-26573a0be74d",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(11).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 12",
+      "uuid" : "4e9d8a86-de12-4b83-98a2-e706736a4974",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 12",
+        "uuid" : "c4d616c8-1ebb-4d63-816d-cc17d026a8e8",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 20.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(12).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 13",
+      "uuid" : "aad537f2-aa26-4449-9a29-7abe4538d054",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 13",
+        "uuid" : "dffed0c8-8aba-4b6e-b93f-53c56396f9f3",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 21.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(13).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 14",
+      "uuid" : "7a31e29f-16af-437e-89bf-1acea0f00bf8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 14",
+        "uuid" : "755537ec-8c54-4235-9a7d-c1648361f703",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 22.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(14).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 15",
+      "uuid" : "f6d48190-2194-4066-9481-9f2c7633e441",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 15",
+        "uuid" : "eea83abe-4b4a-474e-9a02-94713dae10d0",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 23.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(15).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 16",
+      "uuid" : "0ec05795-0782-4bf0-bfa1-75258bd7c604",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 16",
+        "uuid" : "c7c43a74-e7f4-44ff-8370-d519153d2a86",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 24.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(16).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 17",
+      "uuid" : "9f16cfe7-e6db-4ad8-9807-12b52fc1f3c6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 17",
+        "uuid" : "9e11e6a5-aaeb-4c2c-973f-f02ef6ca7775",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 25.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(17).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 18",
+      "uuid" : "bf97235e-76a5-4592-a942-7136d5988aa5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 18",
+        "uuid" : "80db7ec6-0850-4bcd-88bb-af065d087baa",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 26.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(18).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 19",
+      "uuid" : "c9f8e35c-1e8e-407f-8cbd-92788e0d9313",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 19",
+        "uuid" : "9b267511-abc1-419e-b259-61b359e3999a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 27.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(19).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 20",
+      "uuid" : "2768be5f-f427-49f2-81d4-41c7a7e92f43",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 20",
+        "uuid" : "a3b88f20-8a07-446d-8ad5-80dba3edb331",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 28.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).equals(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    }, {
+      "name" : "Total Marks Obtained",
+      "uuid" : "373ab199-a286-4b9e-af2a-0cb9c51399a9",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Total marks obtained",
+        "uuid" : "4fc68393-8a14-482d-b0d9-0946a5b17184",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 29.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = 0;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).defined.and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"88a73d2a-cebc-4bdf-838b-2211730ca10d\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  if(visibility){\n    \n    const questionGroupIndex = params.questionGroupIndex;\n\n    const currentQuestionGroup = encounter.getObservationValue('88a73d2a-cebc-4bdf-838b-2211730ca10d')[questionGroupIndex];\n\n    const totalNumberOfQuestions = currentQuestionGroup.findObservationByConceptUUID('20978e88-ee4d-468a-a774-2ae8d9e6e5af').getReadableValue();\n\n    const allQuestionsUUIDs = [\n      '3e9de795-2b7f-4122-b2ac-173f5d1900be',\n      'd2a773be-b286-4006-acd8-8998893d00b4',\n      'bc865b2a-0120-4cd8-a56e-b30a835850bf',\n      '7a59b87f-9890-4c1c-95f7-fcd181f1555e',\n      '29fd5892-bb84-4cbe-a9d1-7803c1b04444',\n      '6896546c-f1a4-40c2-9333-44d81285c644',\n      'e608ef0a-fb10-4fd4-ba4e-90caf0924651',\n      'b097f5a0-0d25-4ae5-a2c9-9fcd96470e46',\n      'be3c2597-7ce3-442f-98fd-39966c76793a',\n      'e6bb4dda-4777-4bac-9838-666d5b208e75',\n      '1e476827-dbb0-414f-9ff1-26573a0be74d',\n      'c4d616c8-1ebb-4d63-816d-cc17d026a8e8',\n      'dffed0c8-8aba-4b6e-b93f-53c56396f9f3',\n      '755537ec-8c54-4235-9a7d-c1648361f703',\n      'eea83abe-4b4a-474e-9a02-94713dae10d0',\n      'c7c43a74-e7f4-44ff-8370-d519153d2a86',\n      '9e11e6a5-aaeb-4c2c-973f-f02ef6ca7775',\n      '80db7ec6-0850-4bcd-88bb-af065d087baa',\n      '9b267511-abc1-419e-b259-61b359e3999a',\n      'a3b88f20-8a07-446d-8ad5-80dba3edb331'\n    ];\n\n    for(let ind = 0; ind < totalNumberOfQuestions; ind++){\n      const marksObtained = currentQuestionGroup.findObservationByConceptUUID(allQuestionsUUIDs[ind]);\n\n      if(marksObtained == undefined) continue;\n\n      value += marksObtained.getReadableValue();\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "0fafa041-f79b-444c-bfb3-c7ce5c3a8de7",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c14afded-b60f-4a08-882e-62ecb1a720ad\").containsAnswerConceptName(\"ac974b06-61e4-4fbe-bd61-509789020a23\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Subject",
+              "conceptUuid" : "c14afded-b60f-4a08-882e-62ecb1a720ad",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Mathematics" ],
+              "answerConceptUuids" : [ "ac974b06-61e4-4fbe-bd61-509789020a23" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Mathematics Assessment",
+    "timed" : false
+  }, {
+    "uuid" : "596b1fde-1fbd-4c07-b873-c64f9fdcfab0",
+    "name" : "Science Assessment",
+    "displayOrder" : 5.0,
+    "formElements" : [ {
+      "name" : "Question Paper",
+      "uuid" : "f4f02ddc-434b-4b80-b2c1-13443201d163",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 3
+      } ],
+      "concept" : {
+        "name" : "Science question paper",
+        "uuid" : "cbd68e1a-3711-4618-b572-508cdd94f6eb",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Student Assessment Details",
+      "uuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Science assessment details",
+        "uuid" : "a9532e3d-605d-4b67-a51c-b32414fff1d7",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Name of the child taking the assessment",
+      "uuid" : "4e5fb92c-c6be-41d5-a59c-fcc7dd9b03bd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of the child taking the assessment",
+        "uuid" : "f8af54dc-8ec9-4ce6-ae0f-301dea5b7354",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Gender",
+      "uuid" : "cfa592fb-fe0a-480c-b559-ddbea8c31105",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Male", "Female" ]
+      } ],
+      "concept" : {
+        "name" : "Gender",
+        "uuid" : "f4776dd9-dad1-438f-b186-6f2e9ee2dfcc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Girl",
+          "uuid" : "16ddbe7e-8c96-4a5c-bed2-3fd6d2d45f11",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Boy",
+          "uuid" : "5bfd1f5a-3b31-48ea-a007-d57258672147",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Female",
+          "uuid" : "b41c8092-180f-4c74-8f55-866e69fd9929",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Male",
+          "uuid" : "f78a85d1-2a87-498a-b2ac-518777207c8a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Fathers name",
+      "uuid" : "facd9b4e-84f9-4747-a69d-ecaffeae2cb1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fathers name",
+        "uuid" : "22a12e0b-d084-4d87-b3bf-04be0ae4d801",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Class",
+      "uuid" : "a9e6074c-ab36-4dff-9d90-48357684bb94",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Class",
+        "uuid" : "9e81e217-d409-42d0-bc0c-6529ae84533b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grade 4",
+          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Grade 6",
+          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Grade 5",
+          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Grade 7",
+          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Grade 1",
+          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grade 8",
+          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Grade 3",
+          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Grade 2",
+          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Number of Questions Asked",
+      "uuid" : "39e1023d-a048-4676-beff-b61546839016",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of questions asked",
+        "uuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 20.0,
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  if(condition11){\n    const questionGroupIndex = params.questionGroupIndex;\n\n    const currentQuestionGroup = encounter.getObservationValue('a9532e3d-605d-4b67-a51c-b32414fff1d7')[questionGroupIndex];\n\n    const totalNumberOfQuestions = currentQuestionGroup.findObservationByConceptUUID('20978e88-ee4d-468a-a774-2ae8d9e6e5af').getReadableValue();\n    \n    if(!(typeof totalNumberOfQuestions === 'number' && totalNumberOfQuestions % 1 === 0)){\n      validationErrors.push('Entered value should be a whole number.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 1",
+      "uuid" : "75effef5-774c-449d-9a15-ae2dc1e724ff",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 1",
+        "uuid" : "3e9de795-2b7f-4122-b2ac-173f5d1900be",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "a9532e3d-605d-4b67-a51c-b32414fff1d7"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 1
+              },
+              "operator" : "greaterThanOrEqualTo"
+            }, {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "a9532e3d-605d-4b67-a51c-b32414fff1d7"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 20
+              },
+              "operator" : "lessThanOrEqualTo"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 2",
+      "uuid" : "a4ef5e47-fad7-4f1e-985b-37353c8db9bf",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 2",
+        "uuid" : "d2a773be-b286-4006-acd8-8998893d00b4",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(2).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 3",
+      "uuid" : "13c6ec88-f0f1-45e0-b59d-820f6599c8bf",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks Obtained in Question 3",
+        "uuid" : "bc865b2a-0120-4cd8-a56e-b30a835850bf",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(3).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 4",
+      "uuid" : "5c0c2460-d3ce-4d6b-a3d4-2e0d96a6a23e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks Obtained in Question 4",
+        "uuid" : "7a59b87f-9890-4c1c-95f7-fcd181f1555e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(4).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 5",
+      "uuid" : "55847225-e876-4126-86e3-6156a3f23fbf",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 5",
+        "uuid" : "29fd5892-bb84-4cbe-a9d1-7803c1b04444",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(5).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 6",
+      "uuid" : "e389b2d1-954b-4481-b36a-1009613f25ea",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 6",
+        "uuid" : "6896546c-f1a4-40c2-9333-44d81285c644",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(6).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 7",
+      "uuid" : "073813d9-2470-4bc5-ae35-f8bc9b9f1907",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 7",
+        "uuid" : "e608ef0a-fb10-4fd4-ba4e-90caf0924651",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(7).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 8",
+      "uuid" : "1a66c177-0437-4fe2-8f14-6b4075396307",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 8",
+        "uuid" : "b097f5a0-0d25-4ae5-a2c9-9fcd96470e46",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(8).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 9",
+      "uuid" : "bafefa09-135a-4843-b759-f07a5e3941d5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 9",
+        "uuid" : "be3c2597-7ce3-442f-98fd-39966c76793a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(9).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 10",
+      "uuid" : "82435bd2-acb4-433b-ae20-5c1f2a4e0132",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 10",
+        "uuid" : "e6bb4dda-4777-4bac-9838-666d5b208e75",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(10).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 11",
+      "uuid" : "363e63b8-8f46-4414-b52c-71ad50198016",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 11",
+        "uuid" : "1e476827-dbb0-414f-9ff1-26573a0be74d",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(11).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 12",
+      "uuid" : "01a676fd-778d-45b2-89a8-caed3f5353b9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 12",
+        "uuid" : "c4d616c8-1ebb-4d63-816d-cc17d026a8e8",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(12).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 13",
+      "uuid" : "0ccf7c70-5603-4740-9294-c4911f7294f3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 13",
+        "uuid" : "dffed0c8-8aba-4b6e-b93f-53c56396f9f3",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 20.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(13).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 14",
+      "uuid" : "45947d66-6678-47f8-afc7-56301f421478",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 14",
+        "uuid" : "755537ec-8c54-4235-9a7d-c1648361f703",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 21.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(14).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 15",
+      "uuid" : "fa191ad8-a34a-4b81-9beb-7b5ccc123001",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 15",
+        "uuid" : "eea83abe-4b4a-474e-9a02-94713dae10d0",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 22.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(15).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 16",
+      "uuid" : "7c4c5fbe-8304-4de0-a554-a6a4a673d365",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 16",
+        "uuid" : "c7c43a74-e7f4-44ff-8370-d519153d2a86",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 23.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(16).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 17",
+      "uuid" : "1453fb0a-0d04-4679-b54b-26cbc4f9e8db",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 17",
+        "uuid" : "9e11e6a5-aaeb-4c2c-973f-f02ef6ca7775",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 24.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(17).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 18",
+      "uuid" : "0bda0640-bd69-46b3-92a9-abf722662b8e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 18",
+        "uuid" : "80db7ec6-0850-4bcd-88bb-af065d087baa",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 25.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(18).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 19",
+      "uuid" : "fbea5566-0223-4a23-a8db-339275ec125f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 19",
+        "uuid" : "9b267511-abc1-419e-b259-61b359e3999a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 26.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(19).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Marks Obtained in Question 20",
+      "uuid" : "521e9232-0112-4eb7-bc6d-afd846cee080",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marks obtained in question 20",
+        "uuid" : "a3b88f20-8a07-446d-8ad5-80dba3edb331",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 27.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).equals(20).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Capture marks for the selected questions",
+                "conceptUuid" : "20978e88-ee4d-468a-a774-2ae8d9e6e5af",
+                "conceptDataType" : "Numeric",
+                "parentConceptUuid" : "a9532e3d-605d-4b67-a51c-b32414fff1d7"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 20
+              },
+              "operator" : "equals"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    }, {
+      "name" : "Total Marks Obtained",
+      "uuid" : "f70c39f3-8293-4dca-9f13-3b70e4ad5adb",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Total marks obtained",
+        "uuid" : "4fc68393-8a14-482d-b0d9-0946a5b17184",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 28.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = 0;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).defined.and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).greaterThanOrEqualTo(1).and.when.questionGroupValueInEncounter(\"20978e88-ee4d-468a-a774-2ae8d9e6e5af\", \"a9532e3d-605d-4b67-a51c-b32414fff1d7\", params.questionGroupIndex).lessThanOrEqualTo(20).matches();\n  \n  visibility = condition11 ;\n  \n  if(visibility){\n    \n    const questionGroupIndex = params.questionGroupIndex;\n\n    const currentQuestionGroup = encounter.getObservationValue('a9532e3d-605d-4b67-a51c-b32414fff1d7')[questionGroupIndex];\n\n    const totalNumberOfQuestions = currentQuestionGroup.findObservationByConceptUUID('20978e88-ee4d-468a-a774-2ae8d9e6e5af').getReadableValue();\n\n    const allQuestionsUUIDs = [\n      '3e9de795-2b7f-4122-b2ac-173f5d1900be',\n      'd2a773be-b286-4006-acd8-8998893d00b4',\n      'bc865b2a-0120-4cd8-a56e-b30a835850bf',\n      '7a59b87f-9890-4c1c-95f7-fcd181f1555e',\n      '29fd5892-bb84-4cbe-a9d1-7803c1b04444',\n      '6896546c-f1a4-40c2-9333-44d81285c644',\n      'e608ef0a-fb10-4fd4-ba4e-90caf0924651',\n      'b097f5a0-0d25-4ae5-a2c9-9fcd96470e46',\n      'be3c2597-7ce3-442f-98fd-39966c76793a',\n      'e6bb4dda-4777-4bac-9838-666d5b208e75',\n      '1e476827-dbb0-414f-9ff1-26573a0be74d',\n      'c4d616c8-1ebb-4d63-816d-cc17d026a8e8',\n      'dffed0c8-8aba-4b6e-b93f-53c56396f9f3',\n      '755537ec-8c54-4235-9a7d-c1648361f703',\n      'eea83abe-4b4a-474e-9a02-94713dae10d0',\n      'c7c43a74-e7f4-44ff-8370-d519153d2a86',\n      '9e11e6a5-aaeb-4c2c-973f-f02ef6ca7775',\n      '80db7ec6-0850-4bcd-88bb-af065d087baa',\n      '9b267511-abc1-419e-b259-61b359e3999a',\n      'a3b88f20-8a07-446d-8ad5-80dba3edb331'\n    ];\n\n    for(let ind = 0; ind < totalNumberOfQuestions; ind++){\n      const marksObtained = currentQuestionGroup.findObservationByConceptUUID(allQuestionsUUIDs[ind]);\n\n      if(marksObtained == undefined) continue;\n\n      value += marksObtained.getReadableValue();\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "369fb3f4-7df8-44fc-9936-e8ae71e1702f",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c14afded-b60f-4a08-882e-62ecb1a720ad\").containsAnswerConceptName(\"9f2abc0c-3903-48b5-8e73-15a22e6a2e19\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Subject",
+              "conceptUuid" : "c14afded-b60f-4a08-882e-62ecb1a720ad",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Science" ],
+              "answerConceptUuids" : [ "9f2abc0c-3903-48b5-8e73-15a22e6a2e19" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Science Assessment",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

@@ -1,0 +1,7 @@
+{
+  "name" : "Cards & Schemes Cancellation",
+  "uuid" : "6cc5e64f-a16b-48a5-a33f-359637ecde55",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

@@ -1,0 +1,50 @@
+UUID Standardization Report
+=========================
+
+Date: 2025-08-19
+
+## Scope
+- All Avni program implementation bundles in /Users/samanvay/Downloads/Bundles
+- Standardization of UUIDs for all concepts and programs with same names but different UUIDs
+- In-place update of all references in all JSON files (concepts, forms, rules, encounters, etc.)
+
+## Concepts
+- Standardized using mapping from unified_concept_mapping.csv
+- All concept UUIDs and references updated in-place for all bundles (except srijanprototype if mapping missing)
+
+## Programs
+- Standardized using mapping from unified_program_mapping.csv
+- All program UUIDs and references updated in-place for all bundles
+
+## Method
+- Used shell scripts (POSIX-compliant, macOS compatible) for direct in-place replacement
+- Scripts processed all JSON files in all bundle directories
+- All occurrences of old UUIDs replaced with unified UUIDs as per mapping
+
+## Mapping Tables
+
+### Concepts
+See: unified_concept_mapping.csv
+
+### Programs
+See: unified_program_mapping.csv
+
+## Reference Replacement
+- All JSON files in all bundle directories were scanned and updated
+- All references to old UUIDs (for both concepts and programs) replaced with unified UUIDs
+
+## Validation
+- Bundles are now ready for upload without UUID conflicts for concepts and programs
+- All references in forms, rules, encounters, and other configuration files are consistent with unified UUIDs
+
+## Notes
+- If additional entities with UUIDs and name-based duplication are discovered, the same process can be repeated
+- If you add new bundles or update mappings, re-run the provided scripts
+
+## Status
+- [x] Concept UUIDs standardized and references updated
+- [x] Program UUIDs standardized and references updated
+- [x] Detailed mapping and change report generated
+
+---
+If you require further customization (e.g., for additional entity types), please specify!

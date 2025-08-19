@@ -1,0 +1,37 @@
+{
+  "name" : "Volunteer Registration",
+  "uuid" : "827fdf86-6d2c-4f2d-b659-d25d7168306c",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "ebc0f729-539f-4237-8d42-707baca7e7fb",
+    "name" : "School Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "School",
+      "uuid" : "c689e934-905c-4b70-a477-eb211028e9ba",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "School",
+        "uuid" : "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+        } ]
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n    //visibility = true;\n    const schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School');\n    if(schoolSubjects.length){\n      \n      answersToShow = _.map(schoolSubjects, ({uuid}) => uuid);\n    }\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No schools were found within the selected cluster.');\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "School Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n        individual\n    });\n\n    const isDistrictTeamCapacityBuildingEncounterAlreadyPresent = individual.getEncounters().filter(enc =>\n        enc.name === 'Volunteer Monthly Report' && enc.encounterDateTime && !enc.cancelDateTime && !enc.voided\n    ).length > 0;\n\n    if (!isDistrictTeamCapacityBuildingEncounterAlreadyPresent) {\n        const firstDayOfNextMonth = moment(individual.registrationDate).add(1, 'months').startOf('month');\n        const earliestDate = firstDayOfNextMonth.toDate();\n        const maxDate = firstDayOfNextMonth.add(25, 'days').toDate();\n        scheduleBuilder.add({name: \"Volunteer Monthly Report\", encounterType: \"Volunteer Monthly Report\", earliestDate, maxDate});\n    }\n\n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

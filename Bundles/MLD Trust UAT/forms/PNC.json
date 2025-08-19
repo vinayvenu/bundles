@@ -1,0 +1,2921 @@
+{
+  "name" : "PNC",
+  "uuid" : "8ed8497c-fb87-4384-b889-b35480b47a75",
+  "formType" : "ProgramEncounter",
+  "formElementGroups" : [ {
+    "uuid" : "06704265-9c96-4e1e-86a2-206db888e908",
+    "name" : "Cancel Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Do you want to cancel this PNC?",
+      "uuid" : "4ba90705-5dde-48a6-92d4-c5a765f38cfe",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you want to cancel this PNC?",
+        "uuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "This PNC",
+          "uuid" : "37c6e4b8-33db-4bc6-b9d4-cbc442370c7f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "This PNC and all remaining PNC",
+          "uuid" : "7a2400f9-906e-4350-a3ae-e06644dd3ce3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Reason for Cancellation of this PNC?",
+      "uuid" : "ff4270dd-1873-431f-a156-79c2729e1544",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for Cancellation of this PNC?",
+        "uuid" : "c343ea9e-6c9a-4f38-b944-902b4c101a04",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Maternal Death",
+          "uuid" : "2f935ac6-d2f4-41ac-b5ec-24d215ff2396",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Mother Unavailable",
+          "uuid" : "3f145ccf-c8bd-4733-815d-f3b50b97c66a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "The visit did not happen",
+          "uuid" : "d1f6fd65-d730-437f-beff-96438f9d8b80",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you want to cancel this PNC?",
+                "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other reasons for PNC cancellation",
+      "uuid" : "e52fb307-304c-46da-a31c-859d535f6a3d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other reasons for PNC cancellation",
+        "uuid" : "a44a054e-8c99-4637-8e02-6a62f1a394c1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"c343ea9e-6c9a-4f38-b944-902b4c101a04\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Reason for Cancellation of this PNC?",
+                "conceptUuid" : "c343ea9e-6c9a-4f38-b944-902b4c101a04",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Cancel Details",
+    "voided" : true,
+    "timed" : false
+  }, {
+    "uuid" : "43f29ae5-3eb2-40dd-9fee-33e532164c4f",
+    "name" : "PNC Details",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "PNC's Completed",
+      "uuid" : "2fd74945-9092-45d4-bc71-ef82297fe998",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Completed PNC's",
+        "uuid" : "b820f594-e52e-4716-b80e-438d113c6b39",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    const encounterType = programEncounter.encounterType.name;\n    const currentEncounterDateTime = programEncounter.encounterDateTime;\n    let filledPncTypes = []\n\n    let pncEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n\n    for (let i = 0; i < pncEncounters.length; i++){\n        let enc =  pncEncounters[i];\n        let pncCancelledStatus = enc.getObservationReadableValue(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\")\n        if(enc.encounterDateTime && enc.encounterDateTime < currentEncounterDateTime && pncCancelledStatus == 'No'){\n            filledPncTypes.push(enc.getObservationReadableValue(\"6877fa7e-d224-47ff-8213-54fb982afad6\"))\n        }\n    }\n        \n    if(filledPncTypes.length) {\n        filledPncTypes.sort((a, b) => {\n            const numA = parseInt(a.match(/\\d+$/)?.[0], 10) || 0;\n            const numB = parseInt(b.match(/\\d+$/)?.[0], 10) || 0;\n            return numA - numB;\n        });\n\n        value = filledPncTypes.join(\", \");\n    }\n    else{\n        value = \"None\";\n    }\n\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "PNC Type",
+      "uuid" : "3e42e736-47e9-4034-bb53-a39fa21227c3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "PNC Type",
+        "uuid" : "6877fa7e-d224-47ff-8213-54fb982afad6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "PNC 7",
+          "uuid" : "12506b3b-0569-4bc1-97ff-db9dbb5a8879",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "PNC 5",
+          "uuid" : "f50082bf-c45c-4c92-8def-40d56240ff16",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "PNC 2",
+          "uuid" : "52f8a5f2-dfd1-45f1-9437-d538c9da33bb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "PNC 1",
+          "uuid" : "fd7a1973-cf3c-4c45-81dd-0f1508830ff3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "PNC 3",
+          "uuid" : "eb8996a4-ca34-4cd6-abfb-6d736d3b8cb6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "PNC 4",
+          "uuid" : "18e6558f-a173-4a12-b97d-6da6f229e441",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "PNC 6",
+          "uuid" : "3b778d1d-2569-4909-a632-78806a8cbd90",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n\n({ params, imports }) => {\n    const programEncounter = params.entity;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const encounterType = programEncounter.encounterType.name;\n    const currentEncounterDateTime = programEncounter.encounterDateTime;\n    let filledPncTypes = [];\n\n    const pncTypeOrder = [\n        \"fd7a1973-cf3c-4c45-81dd-0f1508830ff3\", \n        \"52f8a5f2-dfd1-45f1-9437-d538c9da33bb\", \n        \"eb8996a4-ca34-4cd6-abfb-6d736d3b8cb6\", \n        \"18e6558f-a173-4a12-b97d-6da6f229e441\", \n        \"f50082bf-c45c-4c92-8def-40d56240ff16\",\n        \"3b778d1d-2569-4909-a632-78806a8cbd90\",\n        \"12506b3b-0569-4bc1-97ff-db9dbb5a8879\"\n    ];\n\n    let pncEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n\n    for (let enc of pncEncounters) {\n        if (enc.encounterDateTime && enc.encounterDateTime < currentEncounterDateTime) {\n            const pncType = enc.getObservationValue(\"PNC Type\");\n            if (pncType) filledPncTypes.push(pncType);\n        }\n    }\n\n    const nextPncType = pncTypeOrder.find(type => !filledPncTypes.includes(type));\n    value = nextPncType || null;\n\n    answersToSkip = pncTypeOrder\n        .filter(type => type !== nextPncType) \n        .map(type => formElement.getAnswerWithConceptUuid(type))\n        .filter(Boolean);\n\n    return new imports.rulesConfig.FormElementStatus(\n        formElement.uuid,\n        visibility,\n        value,\n        answersToSkip,\n        validationErrors\n    );\n};\n",
+      "mandatory" : true
+    }, {
+      "name" : "PNC Sequence",
+      "uuid" : "1e53bdc3-a04d-4071-86fd-cd0447f82aaf",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "PNC Sequence",
+        "uuid" : "33c4108d-f125-40ff-b545-6762ddd44ce3",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    const encounterType = programEncounter.encounterType.name;\n\n    let pncEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n    if(pncEncounters.length == 0) {\n        value = 1;\n    }\n\n    const pncType = programEncounter.getObservationReadableValue(\"6877fa7e-d224-47ff-8213-54fb982afad6\");\n\n    if(pncType){\n        const match = pncType.match(/\\d+$/);\n        value = match ? parseInt(match[0], 10) : 0;\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Do you want to cancel this PNC?",
+      "uuid" : "61387bbc-ab05-48e1-99c5-02031579335b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you want to cancel this PNC?",
+        "uuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "This PNC",
+          "uuid" : "37c6e4b8-33db-4bc6-b9d4-cbc442370c7f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "This PNC and all remaining PNC",
+          "uuid" : "7a2400f9-906e-4350-a3ae-e06644dd3ce3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const hasThisQuestionAlreadyAnswered = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").defined.matches();\n    \n    if(!hasThisQuestionAlreadyAnswered){\n        value = \"No\";\n    }\n    \n    const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"c343ea9e-6c9a-4f38-b944-902b4c101a04\").containsAnswerConceptName(\"2f935ac6-d2f4-41ac-b5ec-24d215ff2396\").matches();\n    \n    if(condition11 ) {\n        _.forEach([\"81b675d6-277b-46c8-9e9d-703d940c7f69\",\"37c6e4b8-33db-4bc6-b9d4-cbc442370c7f\"], (answer) => {\n            const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n            if (answerToSkip) answersToSkip.push(answerToSkip);\n        });\n    };\n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Reason for Cancellation of this PNC?",
+      "uuid" : "9d345b6f-d644-4624-8709-db02b1c3d053",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for Cancellation of this PNC?",
+        "uuid" : "c343ea9e-6c9a-4f38-b944-902b4c101a04",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Maternal Death",
+          "uuid" : "2f935ac6-d2f4-41ac-b5ec-24d215ff2396",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Mother Unavailable",
+          "uuid" : "3f145ccf-c8bd-4733-815d-f3b50b97c66a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "The visit did not happen",
+          "uuid" : "d1f6fd65-d730-437f-beff-96438f9d8b80",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnyAnswerConceptName(\"37c6e4b8-33db-4bc6-b9d4-cbc442370c7f\",\"7a2400f9-906e-4350-a3ae-e06644dd3ce3\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you want to cancel this PNC?",
+                "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "This PNC", "This PNC and all remaining PNC" ],
+                "answerConceptUuids" : [ "37c6e4b8-33db-4bc6-b9d4-cbc442370c7f", "7a2400f9-906e-4350-a3ae-e06644dd3ce3" ]
+              },
+              "operator" : "containsAnyAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other reasons for PNC cancellation",
+      "uuid" : "2ba67b13-0661-4ef4-ae9a-2b98f94754bb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other reasons for PNC cancellation",
+        "uuid" : "a44a054e-8c99-4637-8e02-6a62f1a394c1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"c343ea9e-6c9a-4f38-b944-902b4c101a04\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Reason for Cancellation of this PNC?",
+                "conceptUuid" : "c343ea9e-6c9a-4f38-b944-902b4c101a04",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "PNC Details",
+    "timed" : false
+  }, {
+    "uuid" : "ab8d2d71-976b-4fcb-ae5b-d408fb3705fa",
+    "name" : "Bleeding Pattern",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "How many pads have you used in the last 24 hours due to bleeding?",
+      "uuid" : "a51ee8c0-59cc-4610-8230-11d02e4e569b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "How many pads have you used in the last 24 hours due to bleeding?",
+        "uuid" : "1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Colour of the bleeding",
+      "uuid" : "ef8c9f67-e959-4781-8e73-d371d71e1bb0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Colour of the bleeding",
+        "uuid" : "8c147f47-07da-456d-b369-56dd00e3d134",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Brown",
+          "uuid" : "79dd90b1-5333-4821-aa02-15a5835a8d88",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Watery",
+          "uuid" : "471873b1-06c9-46b9-97b6-85efa3ebdd3a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Blackish",
+          "uuid" : "6524c5ac-13c9-4670-91f2-8fe20cb789ab",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Red",
+          "uuid" : "b2698983-9cab-4b04-9e2e-97fb1a0b5677",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb\").equals(0).matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "hideFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "How many pads have you used in the last 24 hours due to bleeding?",
+                "conceptUuid" : "1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 0
+              },
+              "operator" : "equals"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Offensiveness of the bleeding",
+      "uuid" : "442a1fc6-06b1-48de-94a8-4f4baf702e88",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Offensiveness of the bleeding",
+        "uuid" : "505196ce-44af-4ed7-bd61-d8be06a8a120",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb\").equals(0).matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Clots",
+      "uuid" : "5916ff3e-90f9-448f-9e72-34f4154c7b3d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Clots",
+        "uuid" : "3b6f4378-6e3f-43d8-9fb0-3f57e6836478",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1b10f8ce-aa2b-41fb-a908-9fb2c20c64fb\").equals(0).matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Bleeding Pattern",
+    "timed" : false
+  }, {
+    "uuid" : "946a27df-8ac1-483b-9b53-3d34f40214d0",
+    "name" : "Breast Milk Details",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "Breast Milk Quantity",
+      "uuid" : "4581bf21-cf5d-47e3-aa23-e75fc2d94cda",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Breast Milk Quantity",
+        "uuid" : "e4200b19-e02f-4484-bef1-fa4de558127b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Adequate",
+          "uuid" : "d8e51174-d0e4-4f76-b617-edb451a4ffef",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Inadequate",
+          "uuid" : "c3bc4d24-eb38-4542-b824-659ef1571e16",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Colostrum",
+      "uuid" : "8a7b814b-9c34-44e5-b388-5a735a5378ae",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Colostrum",
+        "uuid" : "ac36e106-ea92-47f4-b357-06533aaf2fcd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Normal Breast Milk",
+      "uuid" : "ea8ca358-9711-4d41-b317-14814759c5de",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Normal Breast Milk",
+        "uuid" : "a19363ef-8fea-4fa8-befe-4083a09da7b9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Breast Milk Details",
+    "timed" : false
+  }, {
+    "uuid" : "3b11c7f4-1553-45c3-8144-e900f0c0cac3",
+    "name" : "Breast Complaints",
+    "displayOrder" : 5.0,
+    "formElements" : [ {
+      "name" : "Breast's Problems",
+      "uuid" : "269f874d-f05f-4bab-8a97-d1808a9ff1b7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Breast's Problems",
+        "uuid" : "5baae8b0-1011-450d-a465-fba9b2e0453e",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No issues",
+          "uuid" : "38ad6770-8a9a-4f86-80ef-7bf8bf51464a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Nodule",
+          "uuid" : "77bd8a4d-e145-4bda-ad4f-590875d5fcd6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Hardness",
+          "uuid" : "e656f6ad-1648-4444-91d2-83bc78e9f196",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "State of Nipple",
+      "uuid" : "30170ddc-a392-4f49-9500-4f0e499cac60",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "State of Nipple",
+        "uuid" : "31b644ca-5a09-4f81-bbd2-dffd9cb2e4ed",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Retracted",
+          "uuid" : "7a274a6c-9b5b-4a86-80ca-e859cc75993f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Problem with Nipple",
+      "uuid" : "4cefa9e6-ee6f-4d01-bc7f-92acba5bd7a3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Problem with Nipple",
+        "uuid" : "36998c05-195b-4149-a7a5-78ece4a002ca",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Cracks",
+          "uuid" : "5af22c8f-1640-4ad4-8df6-a9dcaa073203",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Bleeding",
+          "uuid" : "ce6ddc05-ffc1-47b7-a330-315ac8c5987d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Pus",
+          "uuid" : "b2b67fa0-65b7-4127-b863-23cd6a5ec2d7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "No problem",
+          "uuid" : "4ebe1dab-db1e-42f7-9ffb-e2d796965e3f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "unique" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Breast Swollen",
+      "uuid" : "bcf22609-4d56-4741-87fd-6a15b24aa333",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Breast Swollen",
+        "uuid" : "3bb805f1-6d9c-47db-b45b-072fd8b1c8f1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Breast Red",
+      "uuid" : "8ccb253a-b2f4-4729-a1c1-44d02287df02",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Breast Red",
+        "uuid" : "807e667a-605c-40e1-8b7e-f8f35f1e8236",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Breast Complaints",
+    "timed" : false
+  }, {
+    "uuid" : "f95253fb-f5f2-4215-87e8-3850050e1872",
+    "name" : "Abdomen Examination",
+    "displayOrder" : 6.0,
+    "formElements" : [ {
+      "name" : "Pain in abdomen",
+      "uuid" : "d9ff576e-abb6-4f1b-9366-7bf2d62b1471",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pain in abdomen",
+        "uuid" : "9db17326-49db-4713-8da6-220b3a955379",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Pain Intensity",
+      "uuid" : "169df39e-41cf-48c1-af6f-6185da624e6a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pain Intensity",
+        "uuid" : "e23ac66d-6f20-4f12-8b3a-737476c9bd68",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Unbearable",
+          "uuid" : "e5f0a794-c15b-4bd8-9a2d-6b669f01e821",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Bearable",
+          "uuid" : "dd0b7e1d-0401-472d-9c91-4f5e1cd1d614",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"9db17326-49db-4713-8da6-220b3a955379\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Pain in abdomen",
+                "conceptUuid" : "9db17326-49db-4713-8da6-220b3a955379",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Fundal Height",
+      "uuid" : "692b5466-cb07-4804-8681-1b9aa0caa60e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fundal Height",
+        "uuid" : "ba1696b0-3d1a-448b-b05a-4d1bf6d5cb96",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "At Xiphisternum",
+          "uuid" : "6d3b0188-d331-47a1-b815-45ff2183fd95",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Just at the pubis",
+          "uuid" : "d42ff93b-a0f8-448a-b065-7f9ab95a34a1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "At Umbilicus",
+          "uuid" : "3fe97710-7f4b-48d6-8b12-c13fafff2627",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Between Umbilicus and Xiphisternum",
+          "uuid" : "b499be69-34f5-4022-ad3b-bd1aa1d576f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Between pubic prominance and Umbilicus",
+          "uuid" : "cb8a1d07-95e3-4da3-ba56-7f274161f3d6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Abdominal hardness",
+      "uuid" : "14cc0202-d8a7-4046-979d-3448832f1480",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Abdominal hardness",
+        "uuid" : "3a844b50-0482-4f0e-9adf-ca878f1a53aa",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Cesarean Operation?",
+      "uuid" : "f172f0a1-b29d-4cc1-a420-efc5b6495cbf",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cesarean Operation?",
+        "uuid" : "fd6a7aab-c73a-4ce8-b008-10c3c9813b65",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.latestValueInAllEncounters(\"e6f80d44-abf7-48c3-9d12-cec9967417e5\").containsAnswerConceptName(\"6ce53f4c-3546-4a2f-804d-e4045f34938c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "latestInAllEncounters",
+                "conceptName" : "Type of delivery",
+                "conceptUuid" : "e6f80d44-abf7-48c3-9d12-cec9967417e5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "LSCS" ],
+                "answerConceptUuids" : [ "6ce53f4c-3546-4a2f-804d-e4045f34938c" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "LSCS Stitches",
+      "uuid" : "ff003af8-92d7-4438-8922-74c2a2d73314",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "LSCS Stitches",
+        "uuid" : "2a27746e-12df-4ce2-a97c-a95ed750eb88",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Wet",
+          "uuid" : "4251c02c-f023-479e-978d-26a70654bd8b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Dry",
+          "uuid" : "05e21345-a6c2-434e-afa9-ba87b8d5dedb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"fd6a7aab-c73a-4ce8-b008-10c3c9813b65\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  const condition12 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.latestValueInAllEncounters(\"e6f80d44-abf7-48c3-9d12-cec9967417e5\").containsAnswerConceptName(\"6ce53f4c-3546-4a2f-804d-e4045f34938c\").matches();\n  \n  visibility = condition12 && condition11;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Wound Status",
+      "uuid" : "47798729-df60-4723-ae93-4bca192f77e9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Wound Status",
+        "uuid" : "230d983e-7ebe-4b37-949f-6b3e85abd675",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Healed",
+          "uuid" : "ea3b5fe5-13f9-479c-905b-610da2919072",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Clear discharge",
+          "uuid" : "3e15a34a-5041-4189-87e4-513eae00c4ca",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Pus",
+          "uuid" : "b2b67fa0-65b7-4127-b863-23cd6a5ec2d7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"fd6a7aab-c73a-4ce8-b008-10c3c9813b65\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  const condition12 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.latestValueInAllEncounters(\"e6f80d44-abf7-48c3-9d12-cec9967417e5\").containsAnswerConceptName(\"6ce53f4c-3546-4a2f-804d-e4045f34938c\").matches();\n  \n  visibility = condition12 && condition11;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Wound Swelling",
+      "uuid" : "d5e4a373-1c59-4b23-a593-46121328503d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Wound Swelling",
+        "uuid" : "796cea48-93ae-445d-8411-f11c57289e59",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"fd6a7aab-c73a-4ce8-b008-10c3c9813b65\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  const condition12 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.latestValueInAllEncounters(\"e6f80d44-abf7-48c3-9d12-cec9967417e5\").containsAnswerConceptName(\"6ce53f4c-3546-4a2f-804d-e4045f34938c\").matches();\n  \n  visibility = condition12 && condition11;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Wound pain",
+      "uuid" : "fcd36b95-8af4-4fd9-bce7-087be1cecd42",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Wound pain",
+        "uuid" : "9cb034b8-f2f5-48af-925a-860bfa58fa03",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"fd6a7aab-c73a-4ce8-b008-10c3c9813b65\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  const condition12 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.latestValueInAllEncounters(\"e6f80d44-abf7-48c3-9d12-cec9967417e5\").containsAnswerConceptName(\"6ce53f4c-3546-4a2f-804d-e4045f34938c\").matches();\n  \n  visibility = condition12 && condition11;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Abdomen Examination",
+    "timed" : false
+  }, {
+    "uuid" : "3f636b94-cabc-4fa8-a81b-f5361f781bd1",
+    "name" : "Urine Examination",
+    "displayOrder" : 7.0,
+    "formElements" : [ {
+      "name" : "Urine Colour",
+      "uuid" : "2708bde3-472e-4d53-87a6-208bda72967a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Urine Colour",
+        "uuid" : "aee76c13-cd00-4d1d-96dd-51f236668935",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Dark",
+          "uuid" : "f4ca79db-15fe-4c33-b8cb-65008f6daa3f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "How many times urinating in a day?",
+      "uuid" : "3edf65df-e011-4780-a2c0-2d577eaca9a3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "How many times urinating in a day?",
+        "uuid" : "0e10d337-c38c-4538-8a01-760539c65e7e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"0e10d337-c38c-4538-8a01-760539c65e7e\").defined.matches();\n\n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"0e10d337-c38c-4538-8a01-760539c65e7e\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n    }\n\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Urine smell",
+      "uuid" : "de0b0ec4-47e1-468c-90f5-1902504c561a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Urine smell",
+        "uuid" : "5ca5abaf-c14e-4cc3-acd1-ebeface8fd4b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No odour",
+          "uuid" : "7c1d3da5-1467-4c56-b0e2-3749a2feaf99",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Offensive",
+          "uuid" : "57a2d3f9-a97f-44a8-9275-89305d31877f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Burning sensation while passing urine",
+      "uuid" : "10748093-9504-468a-9740-2dfa143bd840",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Burning sensation while passing urine",
+        "uuid" : "2b5d6716-ebfc-470e-80c2-b33857f6eab6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Urine Flow",
+      "uuid" : "dc21905c-1715-45dd-88c8-92281e696a64",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Urine Flow",
+        "uuid" : "05c2935a-b7b3-429e-ba5a-8f51b3ec8366",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Interrupted",
+          "uuid" : "23e4db13-9095-4990-9452-7760f3412313",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Dribbling",
+          "uuid" : "c86738be-63b5-4325-818b-3e53cc935688",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Urine Examination",
+    "timed" : false
+  }, {
+    "uuid" : "d0f05550-8b01-4988-aa82-2cb90560cbd4",
+    "name" : "Stool Details",
+    "displayOrder" : 8.0,
+    "formElements" : [ {
+      "name" : "How many times do you go for toilet in a day?",
+      "uuid" : "adb2eec8-e965-4094-ac85-744c7fe1e8e3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "How many times do you go for toilet in a day?",
+        "uuid" : "5090da1c-7b4a-47d6-8d65-c30926d804d8",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"5090da1c-7b4a-47d6-8d65-c30926d804d8\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"5090da1c-7b4a-47d6-8d65-c30926d804d8\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Stool type",
+      "uuid" : "bbe6e047-9277-4e3a-a66e-33ef181167f5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Stool type",
+        "uuid" : "5ed219de-404e-4482-aa88-d34b715da282",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Hard",
+          "uuid" : "4f99c53d-d286-4f06-a596-58b939e2306d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Loose",
+          "uuid" : "f24b2497-419a-47dd-9ed2-234899f083eb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Hunger",
+      "uuid" : "90eea199-bfca-4299-855f-98e00cad8f30",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Hunger",
+        "uuid" : "8907a6b3-6985-4d44-8f5c-8d5e28097539",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "More",
+          "uuid" : "dcaea38d-990d-4e04-b4a5-f4f70b805041",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Less",
+          "uuid" : "0b90d0a7-4ef8-4d3e-ac4b-0acef647eadb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "As Usual",
+          "uuid" : "ed8c0c47-c91c-44bb-b5c6-6145b6fc93f8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Stool Details",
+    "timed" : false
+  }, {
+    "uuid" : "bcec425e-9d93-4df9-b294-1670473dd344",
+    "name" : "Thirst Details",
+    "displayOrder" : 9.0,
+    "formElements" : [ {
+      "name" : "Level of thirst for water",
+      "uuid" : "7e401122-bc95-4b64-8064-7a9ea1c2185b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Level of thirst for water",
+        "uuid" : "38590118-8832-4a25-a9b1-b68134ac50f7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Less",
+          "uuid" : "0b90d0a7-4ef8-4d3e-ac4b-0acef647eadb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "As Usual",
+          "uuid" : "ed8c0c47-c91c-44bb-b5c6-6145b6fc93f8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "More",
+          "uuid" : "dcaea38d-990d-4e04-b4a5-f4f70b805041",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Thirst Details",
+    "timed" : false
+  }, {
+    "uuid" : "7fdc6599-8c4c-4f0f-96fd-52acdeac7863",
+    "name" : "Sleep Details",
+    "displayOrder" : 10.0,
+    "formElements" : [ {
+      "name" : "Number of hours sleep",
+      "uuid" : "4d959cda-aaa6-4e6f-a7fa-099995441276",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of hours sleep",
+        "uuid" : "a0a14f3d-e337-4f45-b261-a09f384defe1",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 24.0,
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "",
+      "mandatory" : true
+    }, {
+      "name" : "Sleep Type",
+      "uuid" : "8137c878-aa19-4ea3-aa67-034b7d826410",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sleep Type",
+        "uuid" : "1d125fdd-1ba5-4957-9e05-059dcf487627",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Wake up too many times",
+          "uuid" : "a059c7a8-5d26-431a-af85-f68ab7931b30",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Sleep Details",
+    "timed" : false
+  }, {
+    "uuid" : "a181d799-b0f6-4912-bfc3-ebd8440cf699",
+    "name" : "Health Conditions",
+    "displayOrder" : 11.0,
+    "formElements" : [ {
+      "name" : "Mental Condition",
+      "uuid" : "5471abdf-4452-4a3d-a264-439eb08b7a00",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Mental Condition",
+        "uuid" : "2b749cca-9c4d-4de7-b5bb-683070a80e91",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Bhaas",
+          "uuid" : "379666c4-568c-42e4-a18e-844dea5f55cc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Bhiti",
+          "uuid" : "45f61c53-e781-4fa3-bbc2-7861a4aa00ef",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Crying",
+          "uuid" : "aee4144b-f9fa-4a9f-aae8-61fd634f6e42",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Irritable Depressed",
+          "uuid" : "7aba0eee-1700-4e8f-85ee-13c25268aaa8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Convulsions",
+      "uuid" : "2ef41fc8-09db-42e6-93e7-6d17b34cee2e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Convulsion",
+        "uuid" : "f5525091-c55c-4a31-8cbc-6a09fd9c408a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Joint pain",
+      "uuid" : "cc8bb186-374b-494c-875e-8bb7a8676043",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Joint pain",
+        "uuid" : "c5135b4f-6a01-45ad-a757-07daffcf9381",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Swelling on feet",
+      "uuid" : "53d7263d-8751-49b8-8b55-31d1bfc98ed3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Swelling on feet",
+        "uuid" : "6b5f303c-e47e-49de-a6ab-4fadf901e100",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Skin Colour",
+      "uuid" : "93fd33ed-55b6-4155-8de5-4fdf684d4ca4",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Bluish" ]
+      } ],
+      "concept" : {
+        "name" : "Skin Colour",
+        "uuid" : "07092ebe-9e93-4de1-826d-ea7f0206c5d9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Yellowish",
+          "uuid" : "204e94a7-2464-4870-bc33-7f1335f3e288",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Bluish",
+          "uuid" : "6b0c8ed2-5c78-4341-82e4-4f953a7aa3c8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Pale",
+          "uuid" : "54fbd373-da17-4515-88ea-6795b24cdae3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Uterine Prolapse",
+      "uuid" : "51f6a5c8-fd15-4a02-a95c-f36834e49b20",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Uterine Prolapse",
+        "uuid" : "7619676b-24a5-46c6-b029-93eb1424e077",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Health Conditions",
+    "timed" : false
+  }, {
+    "uuid" : "833275bc-e3d3-4b0c-8ede-6f12c941bf94",
+    "name" : "Postnatal Care and Supplements",
+    "displayOrder" : 12.0,
+    "formElements" : [ {
+      "name" : "Taking Tablets",
+      "uuid" : "e1947627-83d8-43f3-8019-33d78fd6eb15",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking Tablets",
+        "uuid" : "cea4644f-f187-4e0b-85e7-bf4bf8629bb5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Taking Protein Powder",
+      "uuid" : "22b7b2e1-116d-4a8f-98af-657239af2174",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking Protein Powder",
+        "uuid" : "3085d8a5-6bd2-4c10-87a6-40d1d40ca0b1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Postnatal Care and Supplements",
+    "timed" : false
+  }, {
+    "uuid" : "bccf9a72-1019-4757-844a-dfdd4459c708",
+    "name" : "Vitals",
+    "displayOrder" : 13.0,
+    "formElements" : [ {
+      "name" : "Body Temperature",
+      "uuid" : "7efa8806-d7ad-43dd-aadf-3b775b55f657",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Body Temperature - PNC (voided~263867)",
+        "uuid" : "458dd021-a88f-4335-851d-2bf3bfef143b",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 90.0,
+        "highAbsolute" : 106.0,
+        "lowNormal" : 96.0,
+        "highNormal" : 99.5,
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Body Temperature",
+      "uuid" : "61d87a4a-d1ff-4b5b-9e76-bad44c13be4d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Body Temperature",
+        "uuid" : "3f9dca2f-f1f5-4cec-a46a-9fdc2b39a442",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 90.0,
+        "highAbsolute" : 110.0,
+        "lowNormal" : 97.5,
+        "highNormal" : 98.6,
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"3f9dca2f-f1f5-4cec-a46a-9fdc2b39a442\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"3f9dca2f-f1f5-4cec-a46a-9fdc2b39a442\");\n\n        if(!(num >= 90 && num <= 106)){\n            validationErrors.push(\"Please enter a number between 90 and 106.\")\n        }\n    }\n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Body Temperature",
+      "uuid" : "0f17529d-ccf0-4df8-9e11-219e85e55cf9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Body Temperature - PNC",
+        "uuid" : "ac4b66e8-644b-4426-8574-a8665d972457",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 90.0,
+        "highAbsolute" : 106.0,
+        "lowNormal" : 96.0,
+        "highNormal" : 99.5,
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Pulse Rate",
+      "uuid" : "093342f8-b0da-4573-80ab-df6b8d2bda64",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pulse Rate - PNC (voided~263868)",
+        "uuid" : "c72b6428-5e6a-4bfa-9d87-8e27ba99d7fa",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 40.0,
+        "highAbsolute" : 140.0,
+        "lowNormal" : 60.0,
+        "highNormal" : 80.0,
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Pulse Rate",
+      "uuid" : "2fe047a4-6294-495c-b477-8e6f73676255",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pulse Rate",
+        "uuid" : "242e8cf0-c7be-49a2-97f4-756e3da90c35",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 40.0,
+        "highAbsolute" : 140.0,
+        "lowNormal" : 60.0,
+        "highNormal" : 90.0,
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"242e8cf0-c7be-49a2-97f4-756e3da90c35\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"242e8cf0-c7be-49a2-97f4-756e3da90c35\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n        else if(!(num >= 40 && num <= 140)){\n            validationErrors.push(\"Please enter a number between 40 and 140.\")\n        }\n    }  \n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Pulse Rate",
+      "uuid" : "c386c7e7-1383-4099-8d46-bd22f56fe0a9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pulse Rate - PNC",
+        "uuid" : "0d128d9f-7d1b-467d-b44b-1d0fc902ea4a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 40.0,
+        "highAbsolute" : 140.0,
+        "lowNormal" : 55.0,
+        "highNormal" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"0d128d9f-7d1b-467d-b44b-1d0fc902ea4a\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"0d128d9f-7d1b-467d-b44b-1d0fc902ea4a\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n        else if(!(num >= 0 && num <= 140)){\n            validationErrors.push(\"Should be 140 or less than 140\")\n        }\n    }  \n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Respiratory Rate",
+      "uuid" : "5c6f3511-97da-456a-a367-373ccb81b369",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Respiratory Rate - PNC (voided~263869)",
+        "uuid" : "84f474ac-61b7-4df0-af9b-2b205fb3ad66",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 60.0,
+        "lowNormal" : 10.0,
+        "highNormal" : 22.0,
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Respiratory Rate",
+      "uuid" : "fc6fe8ab-252d-48b5-9652-d180bebff327",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Respiratory Rate",
+        "uuid" : "7236af4e-e95b-4969-bde6-ab5a2540862a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "lowNormal" : 15.0,
+        "highNormal" : 24.0,
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"7236af4e-e95b-4969-bde6-ab5a2540862a\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"7236af4e-e95b-4969-bde6-ab5a2540862a\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n        else if(!(num >= 0 && num <= 100)){\n            validationErrors.push(\"Please enter a number between 0 and 100.\")\n        }\n    }  \n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Respiratory Rate",
+      "uuid" : "fa18c8c7-dffa-4537-b5f9-43a813d1821f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Respiratory Rate - PNC",
+        "uuid" : "074e6665-da08-4642-9529-cd2f5ad2d740",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "lowNormal" : 10.0,
+        "highNormal" : 22.0,
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isNumberDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"074e6665-da08-4642-9529-cd2f5ad2d740\").defined.matches();\n    \n    if(isNumberDefined){\n        let num = programEncounter.getObservationValue(\"074e6665-da08-4642-9529-cd2f5ad2d740\");\n\n        if (!Number.isInteger(num)) {\n            validationErrors.push(\"Please provide a valid whole number.\")\n        }\n        else if(!(num >= 0 && num <= 100)){\n            validationErrors.push(\"Please enter a number between 0 and 100.\")\n        }\n    }  \n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Blood Pressure: Systolic",
+      "uuid" : "f2381228-e315-431b-8f10-a2ea048b2f6c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Blood Pressure: Systolic - PNC (voided~263870)",
+        "uuid" : "a52ea116-0899-4ce7-95a6-1e88b7f49c4b",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 80.0,
+        "highAbsolute" : 220.0,
+        "lowNormal" : 100.0,
+        "highNormal" : 139.0,
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Blood Pressure: Systolic",
+      "uuid" : "30916080-6db7-4e12-be46-250a2a516d05",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Blood Pressure: Systolic",
+        "uuid" : "caf794ca-bf06-4b64-ace5-ae2fe8b02ccc",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 80.0,
+        "highAbsolute" : 220.0,
+        "lowNormal" : 100.0,
+        "highNormal" : 139.0,
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "",
+      "mandatory" : true
+    }, {
+      "name" : "Blood Pressure: Diastolic",
+      "uuid" : "a0d85907-f7dc-4e3a-925f-a8409e5b1b06",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Blood Pressure: Diastolic - PNC (voided~263871)",
+        "uuid" : "1612e1c6-e799-4317-88e1-131397d816f6",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 40.0,
+        "highAbsolute" : 120.0,
+        "lowNormal" : 60.0,
+        "highNormal" : 89.0,
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Blood Pressure: Diastolic",
+      "uuid" : "6797c002-9209-44ed-a588-73c872e6302b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Blood Pressure: Diastolic",
+        "uuid" : "55b9c8ba-24e2-47df-9fd4-829da1b35467",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 40.0,
+        "highAbsolute" : 120.0,
+        "lowNormal" : 60.0,
+        "highNormal" : 90.0,
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "",
+      "mandatory" : true
+    }, {
+      "name" : "Hb",
+      "uuid" : "2c6a1ebb-de71-4c43-8ced-45b3e717cfca",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Hb",
+        "uuid" : "e1bf33df-4930-4bb1-a04c-464cf8525072",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 2.0,
+        "highAbsolute" : 16.0,
+        "lowNormal" : 11.0,
+        "highNormal" : 16.0,
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const isPncTypeTwoOrAbove = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6877fa7e-d224-47ff-8213-54fb982afad6\").defined.and.when.valueInEncounter(\"6877fa7e-d224-47ff-8213-54fb982afad6\").containsAnswerConceptNameOtherThan(\"fd7a1973-cf3c-4c45-81dd-0f1508830ff3\").matches();\n    const hasHbBeenFilled = programEncounter.programEnrolment.getEncountersOfType('PNC').some((pnc) => programEncounter.uuid != pnc.uuid && pnc.getObservationValue(\"e1bf33df-4930-4bb1-a04c-464cf8525072\"));\n\n    visibility = isPncTypeTwoOrAbove && !hasHbBeenFilled;\n      \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Weight",
+      "uuid" : "52e14498-d9eb-48f2-a6fc-7c985f4bfa6c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Weight for women",
+        "uuid" : "3d695144-d04e-44ee-8003-6ee5bdb8146e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 300.0,
+        "lowNormal" : 45.0,
+        "highNormal" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n const weightOnce = programEncounter.programEnrolment\n  .getEncountersOfType(\"PNC\", true)\n  .some((enc) => {\n    const obs = enc.getObservationValue(\"3d695144-d04e-44ee-8003-6ee5bdb8146e\");\n\n    return (\n      enc.uuid !== programEncounter.uuid &&\n      enc.encounterDateTime &&\n      obs\n    );\n  });\n    visibility = !weightOnce ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Vitals",
+    "timed" : false
+  }, {
+    "uuid" : "ebfe2dca-4663-4918-86cd-8171580c3b95",
+    "name" : "Per vaginal examination findings",
+    "displayOrder" : 14.0,
+    "formElements" : [ {
+      "name" : "Per vagina",
+      "uuid" : "da2d64c8-3f64-482a-b573-94826a6df3a3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Per vagina",
+        "uuid" : "73d429d4-f1ec-4085-a85e-901faf402eb5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Uterine Prolapse",
+          "uuid" : "7619676b-24a5-46c6-b029-93eb1424e077",
+          "dataType" : "Coded",
+          "answers" : [ {
+            "name" : "Yes",
+            "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 0.0,
+            "active" : true
+          }, {
+            "name" : "No",
+            "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 1.0,
+            "active" : true
+          } ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Swollen",
+          "uuid" : "39024106-8d3c-48a5-a584-978b269617be",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Per Vagina: Inspection of Stitches",
+      "uuid" : "229c550d-8011-4db8-b158-0df530e1484e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Per Vagina: Inspection of Stitches",
+        "uuid" : "4c69d866-3d77-44ff-ba13-f32bfd80c63c",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Healed",
+          "uuid" : "ea3b5fe5-13f9-479c-905b-610da2919072",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Nothing Significant",
+          "uuid" : "5664917d-3393-43ef-9766-776d4a04aceb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Pus",
+          "uuid" : "b2b67fa0-65b7-4127-b863-23cd6a5ec2d7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Discharge",
+          "uuid" : "bf5974f0-7046-4c78-bb09-d16fc7f8d985",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"bfc0a835-f5e9-42b3-8208-41d5e4df5761\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this PNC?",
+              "conceptUuid" : "bfc0a835-f5e9-42b3-8208-41d5e4df5761",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Per vaginal examination findings",
+    "timed" : false
+  } ],
+  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    const highRiskList = [];\n    const referToDoctorList = [];\n    const referToHospitalList = [];\n    const adviceList = [];\n    \n    let pncs = programEncounter.programEnrolment.getEncountersOfType('PNC');\n    \n    let pncType = programEncounter.getObservationReadableValue('6877fa7e-d224-47ff-8213-54fb982afad6');\n    \n    let seq = pncType.split(\" \")[1];\n\n    const addDecision = (field, message, condition, ...lists) => {\n        const value = programEncounter.getObservationReadableValue(field);\n        if (value && condition(value)) {\n            lists.forEach(list => list.push(message));\n        }\n    };\n\n    const decisionRules = [\n        { field: \"Body Temperature - PNC\", message: \"Temperature >100\", condition: v => v > 100, lists: [highRiskList, referToDoctorList] },\n        { field: \"Pulse Rate - PNC\", message: \"Pulse >100\", condition: v => v > 100, lists: [highRiskList, referToDoctorList] },\n        { field: \"Blood Pressure: Systolic\", message: \"BP Systolic (<=90 or >=140)\", condition: v => v <= 90 || v >= 140, lists: [highRiskList, referToDoctorList] },\n        { field: \"Blood Pressure: Diastolic\", message: \"BP Diastolic >/= 90\", condition: v => v >= 90, lists: [highRiskList, referToDoctorList] },\n        { field: \"Respiratory Rate - PNC\", message: \"Respiratory Rate >25\", condition: v => v > 25, lists: [highRiskList, referToDoctorList] },\n        { field: \"Hb\", message: \"Hb <11\", condition: v => v < 11, lists: [highRiskList] },\n        { field: \"Offensiveness of the bleeding\", message: \"Offensive bleeding\", condition: v => v === 'Yes', lists: [highRiskList, referToDoctorList] },\n        { field: \"How many pads have you used in the last 24 hours due to bleeding?\", message: \"Pads used in the last 24 hours due to bleeding is > 15 pads/day\", condition: v => v > 15, lists: [highRiskList, referToDoctorList] },\n        { field: \"How many pads have you used in the last 24 hours due to bleeding?\", message: \"More than 15 pads used due to bleeding\", condition: v => v > 15, lists: [referToHospitalList] },\n        { field: \"Breast Swollen\", message: \"Breast Swollen\", condition: v => v === 'Yes', lists: [highRiskList, referToDoctorList] },\n        { field: \"Breast Red\", message: \"Breast Red\", condition: v => v === 'Yes', lists: [highRiskList, referToDoctorList] },\n        { field: \"Pain Intensity\", message: \"Unbearable abdominal pain intensity\", condition: v => v === 'Unbearable', lists: [highRiskList, referToDoctorList] },\n        { field: \"Problem with Nipple\", message: \"Pus from Nipples\", condition: v => v.includes(\"Pus\"), lists: [highRiskList, referToDoctorList] },\n        { field: \"Burning sensation while passing urine\", message: \"Burning sensation while passing urine\", condition: v => v === 'Yes', lists: [highRiskList, referToDoctorList] },\n        { field: \"Urine Flow\", message: \"Dribbling/Interrupted urine flow\", condition: v => v === 'Dribbling' || v === 'Interrupted', lists: [highRiskList, referToDoctorList] },\n        { field: \"Urine smell\", message: \"Urine Smell is Offensive\", condition: v => v === 'Offensive', lists: [highRiskList, referToDoctorList] },\n        { field: \"Convulsion\", message: \"Convulsions\", condition: v => v === 'Yes', lists: [highRiskList, referToDoctorList] },\n        { field: \"Per Vagina: Inspection of Stitches\", message: \"Per vaginal stitches: Pus\", condition: v => v.includes('Pus'), lists: [highRiskList, referToDoctorList] },\n        { field: \"Wound Status\", message: \"Wound Status: Pus\", condition: v => v === 'Pus', lists: [highRiskList, referToDoctorList] },\n        { field: \"Mental Condition\", message: \"Persistance of mental state except Normal\", condition: v => !v.includes('Normal'), lists: [highRiskList, referToDoctorList] },\n        { field: \"Hb\", message: \"Give double dose of Iron supplement and recheck after 2 weeks\", condition: v => v < 11, lists: [adviceList] },\n        { field: \"Hb\", message: \"If anemia persists  a. Verify if Iron supplements are taken regularly b. Educate and orient the woman and her family c. Refer to doctor\", condition: v => v < 11, lists: [adviceList] },\n    ];\n\n    decisionRules.forEach(({ field, message, condition, lists }) => {\n        addDecision(field, message, condition, ...lists);\n    });\n\n    encounterDecisions.push({ name: \"Sequence\", value: seq });\n    encounterDecisions.push({ name: \"PNC: High Risk Conditions\", value: highRiskList });\n    encounterDecisions.push({ name: \"Refer to Doctor\", value: referToDoctorList });\n    encounterDecisions.push({ name: \"Refer to Hospital\", value: referToHospitalList });\n    encounterDecisions.push({ name: \"Advice\", value: adviceList });\n      \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n       \n    return decisions;\n};",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ {
+    "name" : "Refer to Hospital",
+    "uuid" : "9272f83e-c88a-4ca2-afb8-cfabbf008e2f",
+    "dataType" : "Coded",
+    "answers" : [ {
+      "name" : "NA",
+      "uuid" : "9f736852-35df-46ee-8c2c-bbb5e910b3a9",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 1.0,
+      "active" : true
+    }, {
+      "name" : "More than 15 pads used due to bleeding",
+      "uuid" : "4b728b5d-f1d3-42d7-be10-2c9b0d6f0163",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 0.0,
+      "active" : true
+    } ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Advice",
+    "uuid" : "328ed03f-60db-4538-a237-1311fd56c563",
+    "dataType" : "Coded",
+    "answers" : [ {
+      "name" : "Give double dose of Iron supplement and recheck after 2 weeks",
+      "uuid" : "1ad80c92-c2ac-45fc-ade5-5720f80a595b",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 0.0,
+      "active" : true
+    }, {
+      "name" : "If anemia persists  a. Verify if Iron supplements are taken regularly b. Educate and orient the woman and her family c. Refer to doctor",
+      "uuid" : "b739af23-f562-4f0c-8f3f-5cb25a408404",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 1.0,
+      "active" : true
+    } ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "PNC: High Risk Conditions",
+    "uuid" : "cef32768-7388-4588-820d-82b65af1a0b8",
+    "dataType" : "Coded",
+    "answers" : [ {
+      "name" : "Per vaginal stitches: Pus",
+      "uuid" : "9650db22-229c-45c7-ac50-7b6a61a7df44",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 16.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Pulse >100",
+      "uuid" : "59f36106-5a2b-4108-ab70-c553cf74827a",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 1.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Burning sensation while passing urine",
+      "uuid" : "2b5d6716-ebfc-470e-80c2-b33857f6eab6",
+      "dataType" : "Coded",
+      "answers" : [ {
+        "name" : "Yes",
+        "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 0.0,
+        "active" : true
+      }, {
+        "name" : "No",
+        "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 1.0,
+        "active" : true
+      } ],
+      "order" : 12.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Unbearable abdominal pain intensity",
+      "uuid" : "c628203d-7385-4bd4-a0e0-7ace308fabd7",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 10.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Temperature >100",
+      "uuid" : "0290d7b9-98fe-449e-8f0c-bfd248a67c47",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 0.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Persistance of mental state except Normal",
+      "uuid" : "46ee6715-1fc6-4783-bc08-d343a46bd24b",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 18.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Offensive bleeding",
+      "uuid" : "8fee62ef-60fc-4aeb-a77e-fbca631e6992",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 6.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Hb <11",
+      "uuid" : "c3930b68-601d-4612-8033-a0de6c6247f7",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 5.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "BP Systolic (<=90 or >=140)",
+      "uuid" : "f01855ac-8aca-4f05-a687-e0f4d6ed9245",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 2.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Pus from Nipples",
+      "uuid" : "a6c5e68c-52dd-48a5-b8e6-b80607b5857f",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 11.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Breast Swollen",
+      "uuid" : "3bb805f1-6d9c-47db-b45b-072fd8b1c8f1",
+      "dataType" : "Coded",
+      "answers" : [ {
+        "name" : "No",
+        "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 1.0,
+        "active" : true
+      }, {
+        "name" : "Yes",
+        "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 0.0,
+        "active" : true
+      } ],
+      "order" : 8.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Pads used in the last 24 hours due to bleeding is > 15 pads/day",
+      "uuid" : "fbc99692-05a5-40f9-80b4-119b30bd92cc",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 7.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Dribbling/Interrupted urine flow",
+      "uuid" : "c292eacc-bd18-4c68-b3b9-d3ad76ae17da",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 13.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Convulsions",
+      "uuid" : "56cc811f-319c-42b8-a53e-7a0fc8e8ce7a",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 15.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "BP Diastolic >/= 90",
+      "uuid" : "b1fa8cf8-b091-4521-b3e8-6d6ced7c24ae",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 3.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Respiratory Rate >25",
+      "uuid" : "250bb168-6e8e-4678-bc0e-caaaa5dc7e7f",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 4.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Urine Smell is Offensive",
+      "uuid" : "77d43fe4-a0d5-4859-8ec5-99156613b8f0",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 14.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Wound Status: Pus",
+      "uuid" : "3e8394c8-3c3a-4d8a-8a30-8a09945096e9",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 17.0,
+      "abnormal" : true,
+      "active" : true
+    }, {
+      "name" : "Breast Red",
+      "uuid" : "807e667a-605c-40e1-8b7e-f8f35f1e8236",
+      "dataType" : "Coded",
+      "answers" : [ {
+        "name" : "Yes",
+        "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 0.0,
+        "active" : true
+      }, {
+        "name" : "No",
+        "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 1.0,
+        "active" : true
+      } ],
+      "order" : 9.0,
+      "abnormal" : true,
+      "active" : true
+    } ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Refer to Doctor",
+    "uuid" : "7a6b219e-3c9b-4c6e-891d-e879eb468390",
+    "dataType" : "Coded",
+    "answers" : [ {
+      "name" : "Unbearable abdominal pain intensity",
+      "uuid" : "c628203d-7385-4bd4-a0e0-7ace308fabd7",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 10.0,
+      "active" : true
+    }, {
+      "name" : "Breast Red",
+      "uuid" : "807e667a-605c-40e1-8b7e-f8f35f1e8236",
+      "dataType" : "Coded",
+      "answers" : [ {
+        "name" : "Yes",
+        "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 0.0,
+        "active" : true
+      }, {
+        "name" : "No",
+        "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 1.0,
+        "active" : true
+      } ],
+      "order" : 9.0,
+      "active" : true
+    }, {
+      "name" : "Offensive bleeding",
+      "uuid" : "8fee62ef-60fc-4aeb-a77e-fbca631e6992",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 6.0,
+      "active" : true
+    }, {
+      "name" : "Urine Smell is Offensive",
+      "uuid" : "77d43fe4-a0d5-4859-8ec5-99156613b8f0",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 14.0,
+      "active" : true
+    }, {
+      "name" : "BP Systolic (<=90 or >=140)",
+      "uuid" : "f01855ac-8aca-4f05-a687-e0f4d6ed9245",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 2.0,
+      "active" : true
+    }, {
+      "name" : "Pads used in the last 24 hours due to bleeding is > 15 pads/day",
+      "uuid" : "fbc99692-05a5-40f9-80b4-119b30bd92cc",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 7.0,
+      "active" : true
+    }, {
+      "name" : "Breast Swollen",
+      "uuid" : "3bb805f1-6d9c-47db-b45b-072fd8b1c8f1",
+      "dataType" : "Coded",
+      "answers" : [ {
+        "name" : "No",
+        "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 1.0,
+        "active" : true
+      }, {
+        "name" : "Yes",
+        "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 0.0,
+        "active" : true
+      } ],
+      "order" : 8.0,
+      "active" : true
+    }, {
+      "name" : "Wound Status: Pus",
+      "uuid" : "3e8394c8-3c3a-4d8a-8a30-8a09945096e9",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 17.0,
+      "active" : true
+    }, {
+      "name" : "Temperature >100",
+      "uuid" : "0290d7b9-98fe-449e-8f0c-bfd248a67c47",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 0.0,
+      "active" : true
+    }, {
+      "name" : "Per vaginal stitches: Pus",
+      "uuid" : "9650db22-229c-45c7-ac50-7b6a61a7df44",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 16.0,
+      "active" : true
+    }, {
+      "name" : "Respiratory Rate >25",
+      "uuid" : "250bb168-6e8e-4678-bc0e-caaaa5dc7e7f",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 4.0,
+      "active" : true
+    }, {
+      "name" : "Dribbling/Interrupted urine flow",
+      "uuid" : "c292eacc-bd18-4c68-b3b9-d3ad76ae17da",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 13.0,
+      "active" : true
+    }, {
+      "name" : "Persistance of mental state except Normal",
+      "uuid" : "46ee6715-1fc6-4783-bc08-d343a46bd24b",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 18.0,
+      "active" : true
+    }, {
+      "name" : "Burning sensation while passing urine",
+      "uuid" : "2b5d6716-ebfc-470e-80c2-b33857f6eab6",
+      "dataType" : "Coded",
+      "answers" : [ {
+        "name" : "Yes",
+        "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 0.0,
+        "active" : true
+      }, {
+        "name" : "No",
+        "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+        "dataType" : "NA",
+        "answers" : [ ],
+        "order" : 1.0,
+        "active" : true
+      } ],
+      "order" : 12.0,
+      "active" : true
+    }, {
+      "name" : "Pulse >100",
+      "uuid" : "59f36106-5a2b-4108-ab70-c553cf74827a",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 1.0,
+      "active" : true
+    }, {
+      "name" : "Hb <11",
+      "uuid" : "c3930b68-601d-4612-8033-a0de6c6247f7",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 5.0,
+      "active" : true
+    }, {
+      "name" : "Pus from Nipples",
+      "uuid" : "a6c5e68c-52dd-48a5-b8e6-b80607b5857f",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 11.0,
+      "active" : true
+    }, {
+      "name" : "BP Diastolic >/= 90",
+      "uuid" : "b1fa8cf8-b091-4521-b3e8-6d6ced7c24ae",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 3.0,
+      "active" : true
+    }, {
+      "name" : "Convulsions",
+      "uuid" : "56cc811f-319c-42b8-a53e-7a0fc8e8ce7a",
+      "dataType" : "NA",
+      "answers" : [ ],
+      "order" : 15.0,
+      "active" : true
+    } ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Sequence",
+    "uuid" : "5ee51584-6d54-496c-8a5f-bb7958662bb5",
+    "dataType" : "Numeric",
+    "answers" : [ ],
+    "active" : true
+  } ]
+}

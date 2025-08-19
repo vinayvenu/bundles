@@ -1,0 +1,2944 @@
+{
+  "name" : "Malnutrition Enrolment",
+  "uuid" : "ca6e8e3e-0add-42f1-b3c9-8c19a54f2182",
+  "formType" : "ProgramEnrolment",
+  "formElementGroups" : [ {
+    "uuid" : "fbb3a763-85f3-4f45-820d-e07b665bf52a",
+    "name" : "Birth History",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Type of case",
+      "uuid" : "394225a2-4661-46f8-9124-1999d3c250e6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Type of cases",
+        "uuid" : "b8cd98e9-7cf6-4c6c-8aca-d6041d6b73e9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Red",
+          "uuid" : "04cb8455-9506-457a-becd-5c5973952e2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Normal Height",
+          "uuid" : "03e0a311-80a6-4dc2-bd76-4ec5d5c76b8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Malnourished",
+          "uuid" : "cb8ec180-8aeb-4c92-9e0d-9a6f89cb1512",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "MAM",
+          "uuid" : "5a1d5c49-8f13-456e-84ad-c89a7d3d397e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Overweight",
+          "uuid" : "ad0c17e8-66ca-4070-8525-87f840a509fc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "SAM",
+          "uuid" : "270d7db4-9b62-48f0-83f1-8afa72baacee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Yellow",
+          "uuid" : "23b06d4e-eb02-46c4-9f10-eea53f7510c4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Stunted",
+          "uuid" : "9ea627b0-e396-4ccf-86d9-5d1a7de45ab9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Severely stunted",
+          "uuid" : "9a98830a-0861-4a28-82ba-29f9f0bb69f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Green",
+          "uuid" : "1d46cd18-9455-4783-a119-e875184cb302",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Gestation Term",
+      "uuid" : "0a65cad8-acce-4808-acd3-aaba8f17195c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Gestation Term",
+        "uuid" : "69d1bba3-64a5-478c-a08d-d5a908a1e09a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Preterm",
+          "uuid" : "285161e6-79ca-42f5-92a7-ed7086b56057",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Full term",
+          "uuid" : "1f1d0ff5-44c4-4723-8948-24be21ca9668",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Type of Delivery",
+      "uuid" : "98593e27-a1a8-4c0c-a1b2-48f2c8a68f01",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Type of Delivery",
+        "uuid" : "268de334-20d1-4d9a-92a1-624bb30c1bbe",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Vaccum",
+          "uuid" : "19617134-232b-439a-9632-3b3c8fc138b5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "LSCS",
+          "uuid" : "70a046cd-827a-4d17-9b99-522e8539be20",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Forceps",
+          "uuid" : "3019c80a-e975-4581-b46a-afecc044ddd6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Birth cry",
+      "uuid" : "4dfddb64-1201-49e9-a952-d1065cf007e1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Birth cry",
+        "uuid" : "e10174a5-f783-41b0-8bea-f70298e093ce",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Delayed",
+          "uuid" : "ef619c61-655b-43a0-91cc-f447f914a10d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Immediately",
+          "uuid" : "5ae824a1-0e61-4b0f-91ec-9482499cc77a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Birth Weight",
+      "uuid" : "8a12b416-f86f-4c84-9089-06e01410a219",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Birth Weight",
+        "uuid" : "b1d4cd26-ab33-4149-b154-857d9062bf78",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "display" : "Birth History",
+    "timed" : false
+  }, {
+    "uuid" : "bb9b561e-c66e-4b6a-b08d-039dc421dc78",
+    "name" : "Medical history",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Kept in NICU?",
+      "uuid" : "3e9f0270-d077-437f-b4af-c745a89436b6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Kept in NICU",
+        "uuid" : "8eb06090-a00a-410c-9b0c-945411c2edef",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Reason for NICU",
+      "uuid" : "7e815588-dd3a-4982-bb87-f7528d917792",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Birth asphyxia during labour" ]
+      } ],
+      "concept" : {
+        "name" : "Reason for NICU",
+        "uuid" : "94d06eb4-44bb-4c76-b85d-26dd67f39ce3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Epilepsy",
+          "uuid" : "cc1b9dd2-c777-4303-b29b-c64aca17d55f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Hypothermia",
+          "uuid" : "909f316b-e819-495c-b287-46c08531ef1f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Low birth weight",
+          "uuid" : "f3a74550-f311-4fd2-94fa-496ce65cf17a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Hyperthermia",
+          "uuid" : "efcad833-951a-4d4d-a502-9021b5a0c10d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Dehydration of child",
+          "uuid" : "57d10545-2047-4e7e-84cd-d5b5a5336a8d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Developmental delay of the Respiratory system",
+          "uuid" : "f3ab7f16-0739-4cf1-b562-09bbfbd2546e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 19.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Low blood sugar level in child",
+          "uuid" : "cd2038c9-ab10-4a6d-baff-1de2e351989a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Birth asphyxia during labour",
+          "uuid" : "63fc09d1-a354-45b3-8428-7268e99b15ff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 20.0,
+          "active" : true
+        }, {
+          "name" : "Birth asphyxia",
+          "uuid" : "9d21790c-319f-40d2-8f19-7e71c5ced1eb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Intestinal obstruction",
+          "uuid" : "fd81c201-6fb1-42db-8d18-9f85316314f1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Newborn heart defects",
+          "uuid" : "36f9a3f3-df6b-4c2a-955e-5d1ccf479a6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other birth defects",
+          "uuid" : "09b93d5c-ad39-496c-a954-ffa6e3b79fdb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Meconium stained in the uterus",
+          "uuid" : "e0e212a1-9997-4f0b-8581-8c1fe9795822",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Jaundice",
+          "uuid" : "07d3b23b-0a05-4649-99a9-40750f4ba67e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Delayed crying aft",
+          "uuid" : "0e3ba7ac-5994-43eb-990a-235fc3270de6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Pneumonia",
+          "uuid" : "5ca21a84-6b30-410c-b143-afc92483d22f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 18.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Pre-term delivery",
+          "uuid" : "b97c8bfe-f8d7-469b-a8c0-912fbe60caec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Respiratory system defect",
+          "uuid" : "10ae3cec-4005-4e17-8642-c3f90d662033",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Trouble breastfeeding",
+          "uuid" : "63ea0916-0162-42e6-97f1-6cb339c59a4d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Infection",
+          "uuid" : "551db876-1748-4c5f-9c87-8629eae1579e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"8eb06090-a00a-410c-9b0c-945411c2edef\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Kept in NICU",
+                "conceptUuid" : "8eb06090-a00a-410c-9b0c-945411c2edef",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Other reason for NICU, please specify",
+      "uuid" : "74919b44-c018-41df-8287-f472f4e7331a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other reason for NICU, please specify",
+        "uuid" : "da27b850-1844-4561-aaea-40625a2264f0",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"94d06eb4-44bb-4c76-b85d-26dd67f39ce3\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Reason for NICU",
+                "conceptUuid" : "94d06eb4-44bb-4c76-b85d-26dd67f39ce3",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Duration in NICU",
+      "uuid" : "0d0b134d-7e71-4c33-a618-cf7ec909a4ae",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration in NICU",
+        "uuid" : "1d488fea-38ae-4278-8818-b84b3a17f236",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"8eb06090-a00a-410c-9b0c-945411c2edef\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Kept in NICU",
+                "conceptUuid" : "8eb06090-a00a-410c-9b0c-945411c2edef",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Any congenital malformations",
+      "uuid" : "e3b9b8a0-5c47-4e9a-8112-6e2df9ce9b41",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any congenital malformations",
+        "uuid" : "2b570009-a2c6-4e9c-848d-f57f5ac062d3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Spina bifida",
+          "uuid" : "bf5268cf-3abb-431a-9bff-54415be6dc7d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Microcephaly",
+          "uuid" : "ecd73727-7c9b-4cca-9866-635bd9028c53",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Limb malformations",
+          "uuid" : "8e3f25dd-5e46-4716-89c7-3871e10c5546",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Imperforate anus",
+          "uuid" : "6c68d778-2a64-4695-98a3-7f9c632f189d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Meningocele",
+          "uuid" : "b501931a-89f5-4e56-9e7e-4b1a16610f30",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Cleft palate",
+          "uuid" : "033f616a-8c88-4fe1-8863-b51df27ca2d8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Trachea- oesophageal malformation",
+          "uuid" : "d30d2975-df43-4011-bdf8-7c53c9c3fb0d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Kidney malformations",
+          "uuid" : "b03cfb64-c5e8-4adb-ae3a-58ba9b29f060",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Congenital heart disease",
+          "uuid" : "c329b6f1-19a5-4ec8-bce8-689ac0d5bfe8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Club foot",
+          "uuid" : "d64b47d1-ff02-47a0-bade-e708c7be51ba",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Spinal malformations",
+          "uuid" : "cb35ce56-5d40-4128-9200-c7b13285f75c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Hydrocephalus",
+          "uuid" : "35517fe7-af46-4915-a2a5-e5f27b015e14",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Harelip",
+          "uuid" : "8fe449a1-29fd-4f9b-9dac-f84f29f3f2d1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "MultiSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Other congenital malformations, please specify",
+      "uuid" : "042fdefb-0ef8-493e-b740-49fe840c610a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other congenital malformations, please specify",
+        "uuid" : "e7390b62-6d07-43f0-aaa1-2c3064bccbe4",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"2b570009-a2c6-4e9c-848d-f57f5ac062d3\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Any congenital malformations",
+                "conceptUuid" : "2b570009-a2c6-4e9c-848d-f57f5ac062d3",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Any maternal illness during pregnancy",
+      "uuid" : "fe2d2921-0349-4411-86be-cffc2fdda780",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any maternal illness during pregnancy",
+        "uuid" : "28cca850-1010-426d-a7e1-5e8935d48c33",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Hyperthyroidism",
+          "uuid" : "436040e7-6650-4be3-b953-b6772c6a3db7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 18.0,
+          "active" : true
+        }, {
+          "name" : "Type 1 Diabetes",
+          "uuid" : "942ac9f6-d4a3-49cd-b46d-d3b58bd9d0e8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Autoimmune disease",
+          "uuid" : "8997869c-f714-46a6-b21b-f5640cf21300",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 29.0,
+          "active" : true
+        }, {
+          "name" : "HIV+ve",
+          "uuid" : "4347bd9d-efec-4d40-b192-a47f956dcab3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 22.0,
+          "active" : true
+        }, {
+          "name" : "Defect in uterus",
+          "uuid" : "83283aaf-0b49-4d8f-82aa-22008801ff65",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Physical disability",
+          "uuid" : "14880522-03a4-48c1-8346-7c77620c024f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 26.0,
+          "active" : true
+        }, {
+          "name" : "Low immunity",
+          "uuid" : "930c0152-a0cb-4d3d-a763-ad72c9f0f261",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 28.0,
+          "active" : true
+        }, {
+          "name" : "Jaundice",
+          "uuid" : "07d3b23b-0a05-4649-99a9-40750f4ba67e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 20.0,
+          "active" : true
+        }, {
+          "name" : "Cardiomyopathy",
+          "uuid" : "12463d69-b56b-4ec0-ae2b-c4f5b23c8d86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Liver disease",
+          "uuid" : "1974ae1d-e054-4958-b8de-52bf3839160e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 31.0,
+          "active" : true
+        }, {
+          "name" : "Epilepsy",
+          "uuid" : "cc1b9dd2-c777-4303-b29b-c64aca17d55f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "TORCH",
+          "uuid" : "6c4712bb-9f05-45c1-83fc-02ec5e9d91cd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 21.0,
+          "active" : true
+        }, {
+          "name" : "Congenital heart malformations",
+          "uuid" : "93a481e3-b52c-4eac-b381-f34d27b19359",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Tuberculosis (TB)",
+          "uuid" : "5c2f2229-4f76-41e9-a001-baa27319ae2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Hypothyroidism",
+          "uuid" : "e5cb5bf0-dfa7-42e0-b747-e9fca7e2580e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "active" : true
+        }, {
+          "name" : "Deaf & Mute",
+          "uuid" : "d93906ba-ed44-4116-8b33-15d5e730c0b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Thalassemia",
+          "uuid" : "68ecd7fb-87a3-466d-a5cc-48e8c659758c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 32.0,
+          "active" : true
+        }, {
+          "name" : "High blood pressure",
+          "uuid" : "9b8ae61f-d1f1-4191-883e-087abc9718bd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Muscular disease",
+          "uuid" : "b4cb3da5-413d-43d0-bfe7-3bafa6afe6e8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 30.0,
+          "active" : true
+        }, {
+          "name" : "Handicap",
+          "uuid" : "8bd2c3c9-df01-4e30-b7ef-4eddead0d16f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 23.0,
+          "active" : true
+        }, {
+          "name" : "Other blood disease",
+          "uuid" : "ae875590-7389-438c-a3fa-9453bfddbf1f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 33.0,
+          "active" : true
+        }, {
+          "name" : "Mentally retarted",
+          "uuid" : "4e03a1e3-208d-4594-b097-1a388c4b3cce",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        }, {
+          "name" : "Cancer",
+          "uuid" : "f87c7e3d-9b8f-42cb-8de1-cd2b29bdda56",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Asthama",
+          "uuid" : "ad0ded19-9be9-41d4-bdb7-36d3c1100b56",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Nephrotic syndrome",
+          "uuid" : "d4fdda48-d123-4e8f-9d89-86bd1e6c1933",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Valvular heart disease",
+          "uuid" : "268407d1-df86-44da-bb19-610d28401e7b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Sickle-cell Disease",
+          "uuid" : "9098cb0a-06fc-41ec-be47-a5da1548a0ce",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Ventricular septal defect (VSD)",
+          "uuid" : "66d8a56e-58e0-4096-88d3-6ec1a9cf4be5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Anaemia",
+          "uuid" : "eba4304b-7856-4ffd-8125-fb18a25e51c2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 24.0,
+          "active" : true
+        }, {
+          "name" : "Blindness",
+          "uuid" : "2b8aa2d9-b25e-4bf5-a681-648a1cba9994",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 25.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 35.0,
+          "active" : true
+        }, {
+          "name" : "Malnutrition",
+          "uuid" : "300a3eaf-ed73-4945-8ead-e9a72eb257fc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 34.0,
+          "active" : true
+        }, {
+          "name" : "Mental illness",
+          "uuid" : "e80f060c-c7c5-45fa-b16a-9d6b9c10ce3d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Syndromic disease",
+          "uuid" : "76e18eca-f730-4ada-a5bb-58e501d3edd5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 27.0,
+          "active" : true
+        }, {
+          "name" : "Allergies",
+          "uuid" : "468280d5-1958-45e0-93b8-92b819b0c44e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 19.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "MultiSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Other maternal illness during pregnancy,please specify",
+      "uuid" : "4872ec33-70fb-4707-8951-1519de6fa4c5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other maternal illness during pregnancy, please specify",
+        "uuid" : "28cbfa4f-7bf1-4248-ae24-5b4546bc7414",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"28cca850-1010-426d-a7e1-5e8935d48c33\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Any maternal illness during pregnancy",
+                "conceptUuid" : "28cca850-1010-426d-a7e1-5e8935d48c33",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Any hepatitis immunoglobulin injection at birth",
+      "uuid" : "ec9e08b4-a75d-4308-8bb6-bdbcb181313c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any hepatitis immunoglobulin injection at birth",
+        "uuid" : "d78d8946-6f66-4d38-9fdc-034c3e84d6bd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Any ARV injection at birth",
+      "uuid" : "e8c04a3a-008c-4703-8e77-dbfa3edea5e1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any ARV injection at birth",
+        "uuid" : "98d1e248-7d9e-4954-aa5d-56973a593cc8",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Any blood transfusions",
+      "uuid" : "41f18829-d2ab-4f75-83d3-5c260196bf28",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any blood transfusions",
+        "uuid" : "c097a93a-8a76-49af-8f66-a9230e215bc4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Cause of Blood Transfusion",
+      "uuid" : "f8afb612-519b-4ed5-81c8-89d7bc29fa34",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cause of Blood Transfusion",
+        "uuid" : "d6a9f515-18fb-4005-9060-efe6bf089c9d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Blood Loss",
+          "uuid" : "db172361-b8d1-4af7-a6ba-ceb64050093b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Thallasaemia",
+          "uuid" : "1e87abb9-9327-4a31-ae73-8d0af7f9df96",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Severe Anaemia",
+          "uuid" : "6a225953-bff9-4665-8bb1-22c048d6ed4e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Sickle Cell Disease",
+          "uuid" : "8f485312-60b6-4338-92e2-4744ebbf2665",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"c097a93a-8a76-49af-8f66-a9230e215bc4\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Any blood transfusions",
+                "conceptUuid" : "c097a93a-8a76-49af-8f66-a9230e215bc4",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Other cause of blood transfusion",
+      "uuid" : "7ec6ba88-8b9d-432e-adaa-ef134a6ac04c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other cause of blood transfusion",
+        "uuid" : "b4dc3c6e-18b5-466f-9aa6-7f400ccd12e1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"d6a9f515-18fb-4005-9060-efe6bf089c9d\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Cause of Blood Transfusion",
+                "conceptUuid" : "d6a9f515-18fb-4005-9060-efe6bf089c9d",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other maternal illness during pregnancy,please specify",
+      "uuid" : "14dd1706-c424-4970-b39b-75cdfc9db6ad",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other maternal illness during pregnancy,please specify",
+        "uuid" : "83972a79-2af8-42a5-a249-930ec6af7d3f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    } ],
+    "display" : "Medical history",
+    "timed" : false
+  }, {
+    "uuid" : "b1f56c09-9ea2-45d2-ad03-594fb6510cba",
+    "name" : "Nutritional status",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Weight",
+      "uuid" : "ab7bbf62-9f14-4131-9325-619aab2445d2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Weight",
+        "uuid" : "79a70c9a-9f38-40fe-ae67-f118d131a4ed",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 300.0,
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Height",
+      "uuid" : "230fd8bd-c575-4e26-a95b-d2de891f28d5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Height",
+        "uuid" : "61f122c0-5283-43e7-b324-f53d680398e1",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 250.0,
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Weight for age",
+      "uuid" : "18ea8024-4817-4c77-9df3-8751fade3f5b",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight for age",
+        "uuid" : "c90f0afe-edb3-42ed-892b-d2067dc78d61",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Green",
+          "uuid" : "1d46cd18-9455-4783-a119-e875184cb302",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Yellow",
+          "uuid" : "23b06d4e-eb02-46c4-9f10-eea53f7510c4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Red",
+          "uuid" : "04cb8455-9506-457a-becd-5c5973952e2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  \n  const height = programEnrolment.getObservationValue(\"61f122c0-5283-43e7-b324-f53d680398e1\");\n  const weight = programEnrolment.getObservationValue(\"79a70c9a-9f38-40fe-ae67-f118d131a4ed\");\n  const asOnDate = programEnrolment.enrolmentDateTime;\n  const individual = programEnrolment.individual;\n  const age = programEnrolment.individual.getAgeInMonths();\n  \n  const getGradeforZscore = (zScore) => {\n      let grade;\n      if (zScore <= -3) {\n          grade = 3;\n      } else if (zScore > -3 && zScore < -2) {\n          grade = 2;\n      } else if (zScore >= -2) {\n          grade = 1;\n      }\n      return grade;\n  };\n  \n  const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n  const zScoreGradeStatusMappingWeightForAge = {\n    '1': 'Green',\n    '2': 'Yellow',\n    '3': 'Red'\n  };\n  \n  const wfaGrade = getGradeforZscore(zScoresForChild.wfa);\n  const wfaStatus = zScoreGradeStatusMappingWeightForAge[wfaGrade];\n  const wfaZScore= zScoresForChild.wfa;\n  \n  value = wfaStatus;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Height for age",
+      "uuid" : "89623175-ba13-4438-8e44-601dbea5493d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Height for age",
+        "uuid" : "5de1b1d2-3955-43cf-925f-95a024f07121",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Severely Stunted",
+          "uuid" : "f3b5cc74-5d42-44c0-8bae-c43445ac2ca9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stunted",
+          "uuid" : "9ea627b0-e396-4ccf-86d9-5d1a7de45ab9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Normal Height",
+          "uuid" : "03e0a311-80a6-4dc2-bd76-4ec5d5c76b8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  \n  const height = programEnrolment.getObservationValue(\"61f122c0-5283-43e7-b324-f53d680398e1\");\n  const weight = programEnrolment.getObservationValue(\"79a70c9a-9f38-40fe-ae67-f118d131a4ed\");\n  const asOnDate = programEnrolment.enrolmentDateTime;\n  const individual = programEnrolment.individual;\n  const age = programEnrolment.individual.getAgeInMonths();\n  \n  const getGradeforZscore = (zScore) => {\n      let grade;\n      if (zScore <= -3) {\n          grade = 3;\n      } else if (zScore > -3 && zScore < -2) {\n          grade = 2;\n      } else if (zScore >= -2) {\n          grade = 1;\n      }\n      return grade;\n  };\n  \n  const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n  const zScoreGradeStatusMappingHeightForAge = {\n    '1': 'Normal Height',\n    '2': 'Stunted',\n    '3': 'Severely Stunted'\n  };\n  \n  const hfaGrade = getGradeforZscore(zScoresForChild.hfa);\n  const hfaZScore = zScoresForChild.hfa;\n  const hfaStatus = zScoreGradeStatusMappingHeightForAge[hfaGrade];\n  \n  value = hfaStatus;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Weight for height",
+      "uuid" : "9bb93c33-553c-4eee-bb91-f59c21679c2e",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight for height",
+        "uuid" : "9e14344c-e51c-44fc-b666-b74c79b7389e",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "MAM",
+          "uuid" : "5a1d5c49-8f13-456e-84ad-c89a7d3d397e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "SAM",
+          "uuid" : "270d7db4-9b62-48f0-83f1-8afa72baacee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  \n  const height = programEnrolment.getObservationValue(\"61f122c0-5283-43e7-b324-f53d680398e1\");\n  const weight = programEnrolment.getObservationValue(\"79a70c9a-9f38-40fe-ae67-f118d131a4ed\");\n  const asOnDate = programEnrolment.enrolmentDateTime;\n  const individual = programEnrolment.individual;\n  const age = programEnrolment.individual.getAgeInMonths();\n  \n  const getGradeforZscore = (zScore) => {\n      let grade;\n      if (zScore <= -3) {\n          grade = 3;\n      } else if (zScore > -3 && zScore < -2) {\n          grade = 2;\n      } else if (zScore >= -2) {\n          grade = 1;\n      }\n      return grade;\n  };\n  \n  const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n  const zScoreGradeStatusMappingWeightForHeight = [\n    [\"SAM\", -3],\n    [\"MAM\", -2],\n    [\"Normal\", 1],\n    [\"Normal\", 2],\n    [\"Normal\", 3],\n    [\"Normal\", Infinity],\n  ];\n  \n  const weightForHeightStatus = function (zScore) {\n      let found = _.find(zScoreGradeStatusMappingWeightForHeight, function (currentStatus) {\n        return zScore <= currentStatus[1];\n      });\n      return found && found[0];\n  };\n\n  const wfhStatus = weightForHeightStatus(zScoresForChild.wfh);\n  const wfhGrade = getGradeforZscore(zScoresForChild.wfh);\n  \n  value = wfhStatus;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Weight for age",
+      "uuid" : "42b62979-c7da-4b93-9677-8be576df2b4b",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight for age (voided~279150)",
+        "uuid" : "f233fe7e-1f12-4e51-b9c2-584d459bc71c",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  \n  const height = programEnrolment.getObservationValue(\"61f122c0-5283-43e7-b324-f53d680398e1\");\n  const weight = programEnrolment.getObservationValue(\"79a70c9a-9f38-40fe-ae67-f118d131a4ed\");\n  const asOnDate = programEnrolment.enrolmentDateTime;\n  const individual = programEnrolment.individual;\n  const age = programEnrolment.individual.getAgeInMonths();\n  \n  const getGradeforZscore = (zScore) => {\n      let grade;\n      if (zScore <= -3) {\n          grade = 3;\n      } else if (zScore > -3 && zScore < -2) {\n          grade = 2;\n      } else if (zScore >= -2) {\n          grade = 1;\n      }\n      return grade;\n  };\n  \n  const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n  const zScoreGradeStatusMappingWeightForAge = {\n    '1': 'Green',\n    '2': 'Yellow',\n    '3': 'Red'\n  };\n  \n  const wfaGrade = getGradeforZscore(zScoresForChild.wfa);\n  const wfaStatus = zScoreGradeStatusMappingWeightForAge[wfaGrade];\n  const wfaZScore= zScoresForChild.wfa;\n  \n  value = wfaStatus;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Height for age",
+      "uuid" : "531c724a-bcef-4e89-bc2a-8d360d0940fc",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Height for age (voided~279162)",
+        "uuid" : "3238c6b1-11eb-4f6b-ba16-365f1c0adb2d",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  \n  const height = programEnrolment.getObservationValue(\"61f122c0-5283-43e7-b324-f53d680398e1\");\n  const weight = programEnrolment.getObservationValue(\"79a70c9a-9f38-40fe-ae67-f118d131a4ed\");\n  const asOnDate = programEnrolment.enrolmentDateTime;\n  const individual = programEnrolment.individual;\n  const age = programEnrolment.individual.getAgeInMonths();\n  \n  const getGradeforZscore = (zScore) => {\n      let grade;\n      if (zScore <= -3) {\n          grade = 3;\n      } else if (zScore > -3 && zScore < -2) {\n          grade = 2;\n      } else if (zScore >= -2) {\n          grade = 1;\n      }\n      return grade;\n  };\n  \n  const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n  const zScoreGradeStatusMappingHeightForAge = {\n    '1': 'Normal height',\n    '2': 'Stunted',\n    '3': 'Severely stunted'\n  };\n  \n  const hfaGrade = getGradeforZscore(zScoresForChild.hfa);\n  const hfaZScore = zScoresForChild.hfa;\n  const hfaStatus = zScoreGradeStatusMappingHeightForAge[hfaGrade];\n  \n  value = hfaStatus;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Weight for height",
+      "uuid" : "5e4afaa8-e357-4114-bff9-fd18819143e1",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight for height (voided~279163)",
+        "uuid" : "8601bca1-e248-424e-ad06-e62a4eebd169",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  \n  const height = programEnrolment.getObservationValue(\"61f122c0-5283-43e7-b324-f53d680398e1\");\n  const weight = programEnrolment.getObservationValue(\"79a70c9a-9f38-40fe-ae67-f118d131a4ed\");\n  const asOnDate = programEnrolment.enrolmentDateTime;\n  const individual = programEnrolment.individual;\n  const age = programEnrolment.individual.getAgeInMonths();\n  \n  const getGradeforZscore = (zScore) => {\n      let grade;\n      if (zScore <= -3) {\n          grade = 3;\n      } else if (zScore > -3 && zScore < -2) {\n          grade = 2;\n      } else if (zScore >= -2) {\n          grade = 1;\n      }\n      return grade;\n  };\n  \n  const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n  const zScoreGradeStatusMappingWeightForHeight = [\n    [\"SAM\", -3],\n    [\"MAM\", -2],\n    [\"Normal\", 1],\n    [\"Normal\", 2],\n    [\"Normal\", 3],\n    [\"Normal\", Infinity],\n  ];\n  \n  const weightForHeightStatus = function (zScore) {\n      let found = _.find(zScoreGradeStatusMappingWeightForHeight, function (currentStatus) {\n        return zScore <= currentStatus[1];\n      });\n      return found && found[0];\n  };\n\n  const wfhStatus = weightForHeightStatus(zScoresForChild.wfh);\n  const wfhGrade = getGradeforZscore(zScoresForChild.wfh);\n  \n  value = wfhStatus;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Do have any Major illness",
+      "uuid" : "fb878c8f-75ff-467a-bd24-2b130ccda7d1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do have any Major illness",
+        "uuid" : "a81ba32a-c9ab-473e-91ef-57dcb17eed33",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Major illness",
+      "uuid" : "3f22cf5c-0f6b-474e-9cc8-bd8c227d116a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Major illness",
+        "uuid" : "970d869f-16be-4331-931b-a40b5c7492f3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Muscular disease",
+          "uuid" : "b4cb3da5-413d-43d0-bfe7-3bafa6afe6e8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 23.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Autoimmune disease",
+          "uuid" : "8997869c-f714-46a6-b21b-f5640cf21300",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 22.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "PEM",
+          "uuid" : "bf3f5fe7-792f-43a5-a42b-b8f66832d28e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 36.0,
+          "active" : true
+        }, {
+          "name" : "Low immunity",
+          "uuid" : "930c0152-a0cb-4d3d-a763-ad72c9f0f261",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 21.0,
+          "active" : true
+        }, {
+          "name" : "Hypothyroidism",
+          "uuid" : "e5cb5bf0-dfa7-42e0-b747-e9fca7e2580e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Malnutrition",
+          "uuid" : "300a3eaf-ed73-4945-8ead-e9a72eb257fc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 27.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Asthama",
+          "uuid" : "ad0ded19-9be9-41d4-bdb7-36d3c1100b56",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 37.0,
+          "active" : true
+        }, {
+          "name" : "Blindness",
+          "uuid" : "2b8aa2d9-b25e-4bf5-a681-648a1cba9994",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 18.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Valvular heart disease",
+          "uuid" : "268407d1-df86-44da-bb19-610d28401e7b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Type 1 Diabetes",
+          "uuid" : "942ac9f6-d4a3-49cd-b46d-d3b58bd9d0e8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Hyperthyroidism",
+          "uuid" : "436040e7-6650-4be3-b953-b6772c6a3db7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Sickle-cell Disease",
+          "uuid" : "9098cb0a-06fc-41ec-be47-a5da1548a0ce",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Congenital heart malformations",
+          "uuid" : "93a481e3-b52c-4eac-b381-f34d27b19359",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other kidney diseases",
+          "uuid" : "d266d373-92c1-4dc2-965e-5784f65928e6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 31.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "HIV+ve",
+          "uuid" : "4347bd9d-efec-4d40-b192-a47f956dcab3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Hormonal Indeficiency",
+          "uuid" : "a72a6084-405f-4219-984c-c9b3d14b2c84",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 35.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Leprosy",
+          "uuid" : "6870f229-cf95-4ad7-9ddc-06de90288467",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 28.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Mentally retarted",
+          "uuid" : "4e03a1e3-208d-4594-b097-1a388c4b3cce",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Tuberculosis (TB)",
+          "uuid" : "5c2f2229-4f76-41e9-a001-baa27319ae2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Cancer",
+          "uuid" : "f87c7e3d-9b8f-42cb-8de1-cd2b29bdda56",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Sickle cell Trait",
+          "uuid" : "88cc5ece-07db-47b8-92f2-248153cefc0f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 29.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Thalassemia",
+          "uuid" : "68ecd7fb-87a3-466d-a5cc-48e8c659758c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 25.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other blood disease",
+          "uuid" : "ae875590-7389-438c-a3fa-9453bfddbf1f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 26.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Cardiomyopathy",
+          "uuid" : "12463d69-b56b-4ec0-ae2b-c4f5b23c8d86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Liver disease",
+          "uuid" : "1974ae1d-e054-4958-b8de-52bf3839160e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 24.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Allergies",
+          "uuid" : "468280d5-1958-45e0-93b8-92b819b0c44e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Sex Development Disorder",
+          "uuid" : "712b5f22-f80a-4a6d-9757-60e035036c6e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 34.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Immunodeficiency disorder",
+          "uuid" : "560061d4-9574-4660-abd5-cab8ac7ec3e0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 20.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Physical disability",
+          "uuid" : "14880522-03a4-48c1-8346-7c77620c024f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 19.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Deaf & Mute",
+          "uuid" : "d93906ba-ed44-4116-8b33-15d5e730c0b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Epilepsy",
+          "uuid" : "cc1b9dd2-c777-4303-b29b-c64aca17d55f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Generalised Development Disorder",
+          "uuid" : "bd178457-33f2-49e4-8c51-c38e628ee84f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 33.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Anaemia",
+          "uuid" : "eba4304b-7856-4ffd-8125-fb18a25e51c2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Syndromic illness",
+          "uuid" : "286026b1-750d-4e56-a8dc-7e8ea56b5dd5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 30.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Nephrotic syndrome",
+          "uuid" : "d4fdda48-d123-4e8f-9d89-86bd1e6c1933",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Rheumatic Heart disease",
+          "uuid" : "9a5995a0-31cc-4a64-9bf0-e99db48820b0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 32.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"a81ba32a-c9ab-473e-91ef-57dcb17eed33\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Do have any Major illness",
+                "conceptUuid" : "a81ba32a-c9ab-473e-91ef-57dcb17eed33",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other Major Illness, please specify",
+      "uuid" : "c04454c0-3b20-4f3b-aa77-a9db9aad233f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Major Illness, please specify",
+        "uuid" : "c5a7a576-9fdf-460b-84ad-93e0b6b9ad9a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"970d869f-16be-4331-931b-a40b5c7492f3\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Major illness",
+                "conceptUuid" : "970d869f-16be-4331-931b-a40b5c7492f3",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Nutritional status",
+    "timed" : false
+  }, {
+    "uuid" : "ec7037d7-6c2b-41bf-9154-817467e7e678",
+    "name" : "Kangaroo Mother Care (KMC)",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "KMC started?",
+      "uuid" : "1c697f0d-9747-4686-9981-71432922ba15",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "KMC started?",
+        "uuid" : "fdfe96f6-70a1-4318-a0a1-184ae0177e90",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Regularly",
+          "uuid" : "3ef5b58f-80db-45b6-9929-9ab720342f66",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Irregularly",
+          "uuid" : "6e355a9d-2acc-4276-a996-309c26536096",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Stopped",
+          "uuid" : "9740df7a-7eec-4118-a075-84dc5c85822c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.ageInMonths.lessThanOrEqualTo(6).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "ageInMonths"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 6
+              },
+              "operator" : "lessThanOrEqualTo"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Are you giving KMC at present?",
+      "uuid" : "bc8b50c1-5182-4824-92c6-23b260869144",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Are you giving KMC at present?",
+        "uuid" : "02851219-0f9a-4d25-aa2e-9ff15f93befd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Irregularly",
+          "uuid" : "6e355a9d-2acc-4276-a996-309c26536096",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Regularly",
+          "uuid" : "3ef5b58f-80db-45b6-9929-9ab720342f66",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Stopped",
+          "uuid" : "9740df7a-7eec-4118-a075-84dc5c85822c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"fdfe96f6-70a1-4318-a0a1-184ae0177e90\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "KMC started?",
+                "conceptUuid" : "fdfe96f6-70a1-4318-a0a1-184ae0177e90",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "KMC hours per day",
+      "uuid" : "346de223-8e15-4b0b-a170-d483f38b5112",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "KMC hours per day",
+        "uuid" : "6baaf949-d730-4e29-9537-eb512bdca2e0",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 24.0,
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"fdfe96f6-70a1-4318-a0a1-184ae0177e90\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "KMC started?",
+                "conceptUuid" : "fdfe96f6-70a1-4318-a0a1-184ae0177e90",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Who gives KMC",
+      "uuid" : "aeb6f6ef-b63f-483d-bdb5-dbddccb1c4e6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Who gives KMC",
+        "uuid" : "2d728765-a5d2-4deb-810a-ec4472b7b944",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grandmother",
+          "uuid" : "7bca05b1-60ea-47ba-af02-c420aba316af",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Father",
+          "uuid" : "e2eea196-c9cd-4915-a62c-9cd27b9b992f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Grandfather",
+          "uuid" : "1d10118f-492a-4c49-87c7-032adffca5f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Mother",
+          "uuid" : "0c3eaab3-ca41-4146-87ca-d0865542e3b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"fdfe96f6-70a1-4318-a0a1-184ae0177e90\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "KMC started?",
+                "conceptUuid" : "fdfe96f6-70a1-4318-a0a1-184ae0177e90",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other giving KMC, please specify",
+      "uuid" : "15c2300f-170e-4f74-afba-45aed4c92b55",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other giving KMC, please specify",
+        "uuid" : "84626b90-3b81-4650-9c4d-34dfcf00ea78",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"2d728765-a5d2-4deb-810a-ec4472b7b944\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Who gives KMC",
+                "conceptUuid" : "2d728765-a5d2-4deb-810a-ec4472b7b944",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Duration of KMC in days",
+      "uuid" : "304876c7-e645-407c-9ae2-057100d867d2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration of KMC in days",
+        "uuid" : "51a226c3-cbb2-4b77-8f07-b58081abe668",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"02851219-0f9a-4d25-aa2e-9ff15f93befd\").containsAnswerConceptName(\"9740df7a-7eec-4118-a075-84dc5c85822c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Are you giving KMC at present?",
+                "conceptUuid" : "02851219-0f9a-4d25-aa2e-9ff15f93befd",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Stopped" ],
+                "answerConceptUuids" : [ "9740df7a-7eec-4118-a075-84dc5c85822c" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEnrolment = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.ageInMonths.lessThan(6).matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "ageInMonths"
+            },
+            "rhs" : {
+              "type" : "value",
+              "value" : 6
+            },
+            "operator" : "lessThan"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Kangaroo Mother Care (KMC)",
+    "timed" : false
+  }, {
+    "uuid" : "a05504d5-7808-4c73-9515-6c44778f05f3",
+    "name" : "Development",
+    "displayOrder" : 5.0,
+    "formElements" : [ {
+      "name" : "Smiles",
+      "uuid" : "a820ec72-99af-4f1e-ba47-7965330942c6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Smiles",
+        "uuid" : "1a7f8c4b-0487-4618-8785-0e0809e4de94",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Nephew",
+          "uuid" : "3810f90e-1521-421d-946b-4448bfd7c649",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Recognises mother",
+      "uuid" : "df704494-8ad5-40cf-9d62-2c0c75e6d4b4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Recognises mother",
+        "uuid" : "1223b859-5180-4a7b-bc06-92544aa3a2ee",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Tries to roll over",
+      "uuid" : "c4930e1e-bc99-4245-a7db-8aff1703b6ea",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Tries to roll over",
+        "uuid" : "c39d6be8-37a8-4ed7-8b20-0effaa0d1eb6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Rolls over",
+      "uuid" : "8834d549-080f-428f-a245-f3ec49b13010",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Rolls over",
+        "uuid" : "9999f9e9-3c88-4d93-a4bd-6d2593038677",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Neck holding",
+      "uuid" : "e7af1c5f-06b6-4cfb-804c-7059f756df94",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Neck holding",
+        "uuid" : "92632985-2f71-4d7c-988e-dd707a156fa5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Turns towards sound",
+      "uuid" : "50afb115-5ea3-4839-a00f-9b6cf415a5cb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Turns towards sound",
+        "uuid" : "a9fa7b74-e298-421f-851c-013e827f6153",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Tries to catch objects",
+      "uuid" : "f2956861-08dc-4276-b1da-8352200806d0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Tries to catch objects",
+        "uuid" : "2616cc92-d2e0-4c77-8345-cb1f3998fe7b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Transfers objects from one hand to another",
+      "uuid" : "03c74767-6b32-4ede-8ce7-616cbb3322b0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Transfers objects from one hand to another",
+        "uuid" : "8871c170-0560-4740-bfda-398267ba794c",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Tries to crawl forward",
+      "uuid" : "4474541c-7027-4c3a-9293-2c5ca9406285",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Tries to crawl forward",
+        "uuid" : "6ec5158f-e5cb-4df1-bc85-bd2bbe464ce1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Sits with support",
+      "uuid" : "68168b7d-6e1e-4ce1-a637-cdef319b6657",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sits with support",
+        "uuid" : "f31afcc9-dc87-4f33-90d6-ef9421179fb6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Sits without support",
+      "uuid" : "ff744c0a-97eb-4436-a5fa-ac4501464260",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sits without support",
+        "uuid" : "44109ddc-fa53-40ca-bea0-7d64dca02e77",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Crawls",
+      "uuid" : "25df33be-91be-414d-a519-09a9dafe46c2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Crawls",
+        "uuid" : "f56a83b8-b4a4-4d66-9ca6-c514e8180c76",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Stands with support",
+      "uuid" : "a701050f-16b2-4568-992a-2ffd947617ad",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Stands with support",
+        "uuid" : "49147043-a018-4e68-9102-e33a740eb3ec",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Fears strangers",
+      "uuid" : "bddee3d2-c164-487e-87b4-869c9d6afadb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fears strangers",
+        "uuid" : "45aba7ff-498c-4033-92e3-a713f7737fa3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Stands without support",
+      "uuid" : "7ee1fc63-d5b7-484a-973a-27211cae4a72",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Stands without support",
+        "uuid" : "dae5bbb9-ed90-4710-b2d5-ecf27c2df49d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Walks with support",
+      "uuid" : "09eaca79-ca2e-4212-87b0-919f41d06f29",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Walks with support",
+        "uuid" : "09fd48a2-62fb-4e8e-b744-844fa19f5dbd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Speaks monosyllables",
+      "uuid" : "862686be-8746-4c58-b330-3cd72a0dd1b9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speaks monosyllables",
+        "uuid" : "1ff87c0a-1f5f-4aea-960b-957a69173c3d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Walks without support",
+      "uuid" : "e5f8552d-a36b-46fc-b77f-624fd9978b1c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Walks without support",
+        "uuid" : "39fdfb60-dbec-44d3-9d76-65e0aba80cb7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Speaks two monosyllables",
+      "uuid" : "37724ac3-de8f-46a6-ad3c-732467791e74",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speaks two monosyllables",
+        "uuid" : "8c6fbd06-649f-4589-a2ae-afb2c0fa7595",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Climbs stairs",
+      "uuid" : "775862ed-cfdd-4097-b6c9-183b4fb8b0fc",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Climbs stairs",
+        "uuid" : "0e1ff9f4-ab96-4149-a6c8-154528357a1f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 20.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Toilet train",
+      "uuid" : "36549bf2-d200-485e-b446-e8b8afbaae17",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Toilet train",
+        "uuid" : "1b0912e4-d126-4658-8f81-a81e4ae6eb48",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 21.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Speaks two to three words",
+      "uuid" : "5a59f298-4797-4c0b-8dde-ab9ac42a7d3a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speaks two to three words",
+        "uuid" : "54796c32-f39e-4e08-abfc-d6266b943033",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 22.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Asks for personal needs in few words",
+      "uuid" : "4b4c58e6-be7a-4b06-a5d8-82b1aee36215",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Asks for personal needs in few words",
+        "uuid" : "e9d61f03-af17-404c-aecc-bd1e7a9cdbd0",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 23.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Shows dolls body parts",
+      "uuid" : "925f527f-5c9c-4ddd-b651-8639bb4d9dd1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Shows dolls body parts",
+        "uuid" : "d00eb57f-7701-40d0-a5c7-f21302c8b643",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 24.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Ask small questions",
+      "uuid" : "719bd7f4-a2f1-4ec6-9a2b-2916016edd4b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Ask small questions",
+        "uuid" : "971f5bc8-d946-4d53-9669-9213c8bbc4c4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 25.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "display" : "Development",
+    "timed" : false
+  }, {
+    "uuid" : "8c7b24fd-5741-4ac7-bdd1-c3d688bf15f7",
+    "name" : "Next follow up",
+    "displayOrder" : 6.0,
+    "formElements" : [ {
+      "name" : "Next home visit date",
+      "uuid" : "2a0dd169-ad74-49c2-9d8c-1bfa476aa1fd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next home visit date",
+        "uuid" : "fbf6eee4-ed36-4570-a305-e97eacd50136",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let enrlDateTime = programEnrolment.enrolmentDateTime;\n  \n  const malnutritionFollowups = programEnrolment.getEncountersOfType('Malnutrition Followup');\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"970d869f-16be-4331-931b-a40b5c7492f3\").containsAnswerConceptName(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  if(condition11){\n    value = moment(enrlDateTime).add(1, 'Month').format(\"YYYY-MM-DD\");\n  } else {\n    value = moment(enrlDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n  }\n  \n  const weightForAge = programEnrolment.getObservationReadableValue(\"c90f0afe-edb3-42ed-892b-d2067dc78d61\");\n  const weightForHeight = programEnrolment.getObservationReadableValue(\"9e14344c-e51c-44fc-b666-b74c79b7389e\");\n  \n  if(weightForAge === 'Red' || weightForHeight === 'SAM'){\n    value = moment(enrlDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n  } else {\n    value = moment(enrlDateTime).add(1, 'Month').format(\"YYYY-MM-DD\");\n  }\n  \n  let oldSelectedDate = programEnrolment.getObservationReadableValue(\"04662a5b-ee63-411c-ab8e-982637291a87\");\n  if (oldSelectedDate) {\n      oldSelectedDate = moment(oldSelectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n\n  let selectedDate = programEnrolment.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  if (selectedDate) {\n      selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n  \n  if(malnutritionFollowups.length > 1){\n    if (oldSelectedDate && selectedDate && oldSelectedDate !== selectedDate) {\n      validationErrors.push('Cannot modify next home visit date in the enrolment, as followup encounter is already done');\n    }\n  } else {\n    if(!selectedDate) {\n      return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n    }\n    const currentDate = moment().startOf('day');\n    selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).startOf('day');\n  \n    if (selectedDate.isValid()) {\n      if (selectedDate.isBefore(currentDate)) {\n        validationErrors.push(\"Invalid date: Past dates are not allowed for the next home visit date.\");\n      } else if (selectedDate.isSame(currentDate)) {\n        validationErrors.push(\"Invalid date: Today's date is not allowed for the next home visit date.\");\n      }\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "Next follow up",
+    "timed" : false
+  } ],
+  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const decisions = params.decisions;\n  const enrolmentDecisions = [];\n  const encounterDecisions = [];\n  const registrationDecisions = [];\n  \n\n  const weightForAge = programEnrolment.getObservationReadableValue(\"Weight for age\");\n  if(weightForAge){\n    enrolmentDecisions.push({name: \"Weight for age\", value: weightForAge});  \n  }\n  \n  const heightForAge = programEnrolment.getObservationReadableValue(\"Height for age\");\n  if(heightForAge){\n    enrolmentDecisions.push({name: \"Height for age\", value: heightForAge});  \n  }\n  \n  const weightForHeight = programEnrolment.getObservationReadableValue(\"Weight for height\");\n  if(weightForHeight){\n    enrolmentDecisions.push({name: \"Weight for height\", value: weightForHeight});  \n  }\n  \n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.valueInEnrolment(\"fbf6eee4-ed36-4570-a305-e97eacd50136\").defined.matches();\n  const nextHomeVisitDate = programEnrolment.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  if(condition11 ){\n    enrolmentDecisions.push({name: \"Malnutrition Next Followup Date\", value: nextHomeVisitDate});  \n  }\n\n\n  decisions.enrolmentDecisions.push(...enrolmentDecisions);\n  decisions.encounterDecisions.push(...encounterDecisions);\n  decisions.registrationDecisions.push(...registrationDecisions);\n  return decisions;\n};",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEnrolment});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.ageInYears.lessThanOrEqualTo(6).matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEnrolment.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(0, 'days').startOf('day').toDate();\n    const maxDate = moment(programEnrolment.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(30, 'days').endOf('day').toDate();\n    scheduleBuilder.add({name: \"Malnutrition Followup\", encounterType: \"Malnutrition Followup\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

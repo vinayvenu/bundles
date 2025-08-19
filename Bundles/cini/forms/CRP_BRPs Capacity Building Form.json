@@ -1,0 +1,378 @@
+{
+  "name" : "CRP/BRPs Capacity Building Form",
+  "uuid" : "1cdb268d-2bc3-435d-b256-77f58e7a3e01",
+  "formType" : "Encounter",
+  "formElementGroups" : [ {
+    "uuid" : "eddee34b-caef-486b-9110-143ed3f5baad",
+    "name" : "General Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Did CRP/BRPs Capacity Building happened?",
+      "uuid" : "e977039b-16cb-4769-ad1f-cff57ae05c0c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did CRP BRPs Capacity Building happened",
+        "uuid" : "473fb027-b3fd-44b1-a1db-540a637e3a9f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  //let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n  //if(isOverdue ){\n    //validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n  //}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "General Details",
+    "timed" : false
+  }, {
+    "uuid" : "417174d7-db9b-4a60-8f70-3a37806d806d",
+    "name" : "Capacity Building Details",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Name of CRPs/BRPs/RPs/RTs/BPO/BEEO/ARCs/AW Supervisors",
+      "uuid" : "56b73798-a710-4432-91e3-ea41ca360cb4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of CRPs BRPs RPs RTs BPO BEEO ARCs AW Supervisors",
+        "uuid" : "d25933e3-78f7-4c44-a678-37d23d75e792",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "5e66ae95-c7b1-4adf-a13d-8f2416d17b95"
+        } ]
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "rule" : "",
+      "mandatory" : true
+    }, {
+      "name" : "Dist/BRC/CRC Level",
+      "uuid" : "bad4088f-0280-4deb-8df1-15bbb9946495",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Dist BRC CRC Level",
+        "uuid" : "b8c96cc0-cc6e-44c2-b012-c796172d1d5d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "CRC Level",
+          "uuid" : "93ac5486-104d-4a56-b89a-2b76c41d4700",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "BRC Level",
+          "uuid" : "44d415a8-539a-43f6-a2c9-4ec47fcd4712",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Dist level",
+          "uuid" : "00474099-5d61-416d-87ed-8a0311f57880",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Training hours",
+      "uuid" : "f355f536-8bad-4437-b030-74704b82c789",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Training hours",
+        "uuid" : "491ae4b7-1ddd-4bfb-a1b8-23740928d99c",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "4 hours",
+          "uuid" : "dce579b3-afbc-40e6-9e67-b9db7c3aaec1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "2 hours",
+          "uuid" : "251fd930-ad38-4b01-a13f-8b45e3d50d4e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Above 4 hours",
+          "uuid" : "aa314d5e-e8ab-449e-a1f2-1bc9f09bc8d5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "No. of days",
+      "uuid" : "ebaa2d64-f72b-49d5-af85-2a3a65757eb0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "No. of days",
+        "uuid" : "8544ba18-3245-486e-b1e3-dc7499052085",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "1 day",
+          "uuid" : "63e26b7c-baed-4bd3-8a09-6fa947a4a856",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "3 days",
+          "uuid" : "b3841ebd-1f26-474d-9574-58d7bb4c9f6f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "4 days",
+          "uuid" : "975af8e3-dfc2-40b7-bb5d-099640cc3ec8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "2 days",
+          "uuid" : "8ce7b1cd-95ab-468b-a446-f3ff8c5a722f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "5 days and above",
+          "uuid" : "d8af94b4-1773-4b57-bb23-b50e23755fd2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Topics of capacity building",
+      "uuid" : "fc334247-836b-4889-b5fd-5cc92acd26ca",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Topics of capacity building",
+        "uuid" : "2c824ddf-bc85-4471-8b26-5f53f30027b8",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Evidence of Capacity Building  ( Minutes, Report, Letter)",
+      "uuid" : "2c1be594-0865-4874-b020-fc8121734c63",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 10
+      } ],
+      "concept" : {
+        "name" : "Evidence of Capacity Building  ( Minutes, Report, Letter)",
+        "uuid" : "e391230b-183e-488a-877a-5d7802ddf0b6",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Evidence of Capacity Building - Photo",
+      "uuid" : "639fc309-372e-4921-a897-bf3cd5b3d39c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Evidence of Capacity Building Photo",
+        "uuid" : "ff66811d-4236-4563-95ae-dd30d945a1ad",
+        "dataType" : "Image",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "No. of Joint visit (Select 0 if no visit happened)",
+      "uuid" : "a6a2a205-418e-479d-8977-082a1198d2de",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "No. of Joint visit Select 0 if no visit happened",
+        "uuid" : "729955f0-b167-476d-8a75-9a7a0b896808",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "2",
+          "uuid" : "b9eeebf4-2664-4b64-b3d2-28e6b08304d1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "4",
+          "uuid" : "33d6a5d2-1b53-4999-ba43-fa26e2a1993b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "3",
+          "uuid" : "23c178b9-136f-459d-9fc9-403af79c4673",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "5",
+          "uuid" : "64bde900-dda0-4b6f-ba39-897b5c17204b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "0",
+          "uuid" : "34e3cb50-7ae5-4a84-9af8-813d390f76b9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "1",
+          "uuid" : "9139d435-2178-46d9-aea9-429597e533b2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "With whom was the join visit at block level done?",
+      "uuid" : "e938758f-5149-4a1a-af3a-9c8c88a4f3ec",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "With whom was the join visit at block level done?",
+        "uuid" : "10f1e8a3-8212-477c-aa2a-cff28320520f",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "5e66ae95-c7b1-4adf-a13d-8f2416d17b95"
+        } ]
+      },
+      "displayOrder" : 9.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n  \n  const isVisitHappened = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"729955f0-b167-476d-8a75-9a7a0b896808\").defined.and.when.valueInEncounter(\"729955f0-b167-476d-8a75-9a7a0b896808\").containsAnswerConceptNameOtherThan(\"34e3cb50-7ae5-4a84-9af8-813d390f76b9\").matches();\n  \n  visibility = isVisitHappened ;\n    \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Purpose of joint visit",
+      "uuid" : "79822549-09d1-43b4-bf08-ca32f3d766f5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Purpose of joint visit",
+        "uuid" : "b661d355-4b1c-4055-aa13-d76ce427629a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"729955f0-b167-476d-8a75-9a7a0b896808\").containsAnswerConceptName(\"34e3cb50-7ae5-4a84-9af8-813d390f76b9\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "hideFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "No. of Joint visit Select 0 if no visit happened",
+                "conceptUuid" : "729955f0-b167-476d-8a75-9a7a0b896808",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "0" ],
+                "answerConceptUuids" : [ "34e3cb50-7ae5-4a84-9af8-813d390f76b9" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"473fb027-b3fd-44b1-a1db-540a637e3a9f\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Did CRP BRPs Capacity Building happened",
+              "conceptUuid" : "473fb027-b3fd-44b1-a1db-540a637e3a9f",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ],
+          "conjunction" : "and"
+        }
+      } ]
+    } ],
+    "display" : "Capacity Building Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n\n    const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();\n      const data = encounter.individual.encounters.filter((enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).month() == nextDateMonth\n      );\n      return data;\n    };\n\n    const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n    const nextDate = moment(visitDate).add(1, 'M').startOf('month').toDate();\n    const condition11 = scheduledOrCompletedEncountersOfType(\"CRP/BRPs Capacity Building\", nextDate).length > 0;\n\n    if (!condition11) {\n        const earliestDate = nextDate;\n        const maxDate = moment(earliestDate).add(25, 'days').toDate();\n        scheduleBuilder.add({\n            name: \"CRP/BRPs Capacity Building\", encounterType: \"CRP/BRPs Capacity Building\", earliestDate, maxDate\n        });\n    }\n\n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

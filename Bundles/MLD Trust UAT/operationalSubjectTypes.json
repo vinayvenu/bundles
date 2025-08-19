@@ -1,0 +1,11 @@
+{
+  "operationalSubjectTypes" : [ {
+    "uuid" : "0809cf32-f54f-4e40-9f7d-904c8f283e8e",
+    "subjectType" : {
+      "uuid" : "48f55a0c-eb1e-48b9-8b54-166ec43921d0",
+      "voided" : false
+    },
+    "name" : "Individual",
+    "voided" : false
+  } ]
+}

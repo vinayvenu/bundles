@@ -1,0 +1,18 @@
+{
+  "name" : "District Registration",
+  "uuid" : "44f086e1-cc29-4b97-b83e-0985ab10a137",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "7f4e91be-f2bd-41a3-84a4-0e41f85c9aca",
+    "name" : "lol",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "display" : "lol",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n        individual\n    });\n\n    const isDistrictTeamCapacityBuildingEncounterAlreadyPresent = individual.getEncounters().filter(enc =>\n        enc.name === 'District Team Capacity Building' && enc.encounterDateTime && !enc.cancelDateTime && !enc.voided\n    ).length > 0;\n\n    if (!isDistrictTeamCapacityBuildingEncounterAlreadyPresent) {\n        const firstDayOfNextMonth = moment(individual.registrationDate).add(1, 'months').startOf('month');\n        const earliestDate = firstDayOfNextMonth.toDate();\n        const maxDate = firstDayOfNextMonth.add(26, 'days').toDate();\n        scheduleBuilder.add({name: \"District Team Capacity Building\", encounterType: \"District Team Capacity Building\", earliestDate, maxDate});\n    }\n    \n    const isDistrictMonthlyRecordDone = individual.encounters.filter((enc)=> enc.encounterType.name === 'District Monthly Record' && enc.voided == false).length > 0;\n  \n  if(!isDistrictMonthlyRecordDone){\n    const earliestDate = moment(individual.registrationDate).add(1, 'months').startOf('month').toDate();\n    const maxDate = moment(earliestDate).add(26, 'days').toDate();\n    scheduleBuilder.add({name: \"District Monthly Record\", encounterType: \"District Monthly Record\", earliestDate, maxDate});\n  }\n  \n  const isTeacherCapacityBuildingDone = individual.encounters.filter((enc)=> enc.encounterType.name === 'Teachers Capacity Building' && enc.voided == false).length > 0;\n  \nif(!isTeacherCapacityBuildingDone){\n  const earliestDate = moment(individual.registrationDate).add(1, 'months').startOf('month').toDate();\n  const maxDate = moment(earliestDate).add(26, 'days').toDate();\n  scheduleBuilder.add({name: \"Teachers Capacity Building\", encounterType: \"Teachers Capacity Building\", earliestDate, maxDate});\n}\n    \n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

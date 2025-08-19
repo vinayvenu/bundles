@@ -1,0 +1,38 @@
+[ {
+  "uuid" : "36ee05a6-b33d-4030-b4b9-952c86300aac",
+  "id" : 2436,
+  "name" : "State",
+  "level" : 5.0
+}, {
+  "uuid" : "da6c65c5-fa5d-4bf4-8e64-01b8da19cfb7",
+  "id" : 2437,
+  "name" : "District",
+  "level" : 4.0,
+  "parent" : {
+    "uuid" : "36ee05a6-b33d-4030-b4b9-952c86300aac"
+  }
+}, {
+  "uuid" : "d888066e-64d5-4aea-8180-bce212bdbc0f",
+  "id" : 2438,
+  "name" : "Block",
+  "level" : 3.0,
+  "parent" : {
+    "uuid" : "da6c65c5-fa5d-4bf4-8e64-01b8da19cfb7"
+  }
+}, {
+  "uuid" : "9b515929-7247-41f6-90ab-d8fb0239db08",
+  "id" : 2439,
+  "name" : "Village",
+  "level" : 2.0,
+  "parent" : {
+    "uuid" : "d888066e-64d5-4aea-8180-bce212bdbc0f"
+  }
+}, {
+  "uuid" : "9b6c8d60-20be-4fbc-8c6d-59eceeb36f62",
+  "id" : 2440,
+  "name" : "Pada/Hamlets",
+  "level" : 1.0,
+  "parent" : {
+    "uuid" : "9b515929-7247-41f6-90ab-d8fb0239db08"
+  }
+} ]

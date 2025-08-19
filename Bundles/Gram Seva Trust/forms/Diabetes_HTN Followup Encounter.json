@@ -1,0 +1,3975 @@
+{
+  "name" : "Diabetes/HTN Followup Encounter",
+  "uuid" : "7d9720b2-7799-4941-b95b-812effdc5f37",
+  "formType" : "ProgramEncounter",
+  "formElementGroups" : [ {
+    "uuid" : "7b23f111-f7e2-491a-985c-bf47aa41b12d",
+    "name" : "Visit Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Do you want to cancel this visit?",
+      "uuid" : "bcc2dddc-8928-4524-8b15-5fc8519153ad",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you want to cancel this visit",
+        "uuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const hasValueAlreadyDefined = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").defined.matches();\n\n  if(!hasValueAlreadyDefined) {\n      value = \"No\";  \n  }\n\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Reason for Cancellation",
+      "uuid" : "99178dd5-b44b-4e84-96ef-75e9a588b670",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for Cancellation Diabetes",
+        "uuid" : "aaed9a98-e549-41b3-ae53-f650a779b975",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Visit Did Not Happen",
+          "uuid" : "b0ea4251-3593-4390-8492-26e8a2920075",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Patient not available",
+          "uuid" : "1d53d4ae-9c05-4c49-9b60-81db44bb3724",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Person Not Available",
+          "uuid" : "9ec8b64c-644e-4088-9301-20f46b904b84",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you want to cancel this visit",
+                "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Reason for Cancellation",
+      "uuid" : "c33c1a89-066a-48f6-a7eb-a5f90faac69a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for Cancellation",
+        "uuid" : "cacfcfe3-f309-439b-8211-64220e78e050",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Patient not available",
+          "uuid" : "1d53d4ae-9c05-4c49-9b60-81db44bb3724",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "The visit did not happened",
+          "uuid" : "5ac77f39-5831-49f2-9433-038f25c1a488",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Child not available",
+          "uuid" : "81d621f4-e47f-464a-9ce9-85e5f97131f4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you want to cancel this visit",
+                "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other reason for cancellation, please specify",
+      "uuid" : "0acb6e2d-7248-4ad3-b6a6-92bc451825f0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other reason for cancellation, please specify",
+        "uuid" : "8f583935-884e-4b5e-9c3d-a10f0320422b",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"aaed9a98-e549-41b3-ae53-f650a779b975\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Reason for Cancellation Diabetes",
+                "conceptUuid" : "aaed9a98-e549-41b3-ae53-f650a779b975",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Visit Details",
+    "timed" : false
+  }, {
+    "uuid" : "14cd3bd9-5b50-41d6-93ed-a1ec100a700d",
+    "name" : "Home visit check up",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Type of visit",
+      "uuid" : "c70c13ee-cefb-49d7-91ee-978d05dc7dcd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Type of visit",
+        "uuid" : "5199533a-f990-4ee8-b310-17e574178c28",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Emergency",
+          "uuid" : "c20456b7-148f-4a5a-9427-f67129e73544",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "First visit",
+          "uuid" : "1a20c7da-8c30-4cfc-93c8-79058e5de477",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Follow up after hospital discharge",
+          "uuid" : "2eec8989-8650-4b93-9dcb-bb3045ac3065",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Home visit",
+          "uuid" : "fc9d093d-73db-44e5-9e29-75ccf4864322",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "\n'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  /*const encounterType = programEncounter.encounterType.name;\n                    \n  let allFollowup = programEncounter.programEnrolment.getEncountersOfType(encounterType)\n                   .filter(enc=>enc.encounterDateTime && moment(programEncounter.encounterDateTime).isAfter( moment(enc.encounterDateTime) ));\n                   \n  console.log('length:---',allFollowup.length);\n  \n  if(allFollowup.length === 0 ) {\n    _.forEach([\"2eec8989-8650-4b93-9dcb-bb3045ac3065\",\"fc9d093d-73db-44e5-9e29-75ccf4864322\",\"c20456b7-148f-4a5a-9427-f67129e73544\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n  } else {\n    _.forEach([\"1a20c7da-8c30-4cfc-93c8-79058e5de477\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n  }*/\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Did you visit the refered centre?",
+      "uuid" : "299ddee9-ccd4-416a-95a6-22f6fdad833c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you visit the refered centre?",
+        "uuid" : "f6639313-f95e-490c-bba1-aefc7a19fe17",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement})\n    .when\n    .valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\")\n    .containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\")\n    .matches();\n\n  if (condition11) {\n    const encounterType = programEncounter.encounterType.name;\n    let allEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n\n    const filteredEncounters = allEncounters.filter(enc =>\n      (enc.filledBy !== null || enc.filledByUUID !== null)\n    );\n\n    const isCurrentIncluded = filteredEncounters.some(enc => enc.uuid === programEncounter.uuid);\n\n    const validLength = isCurrentIncluded ? filteredEncounters.length : filteredEncounters.length + 1;\n\n    if (validLength > 1) {\n      const filledFollowups = filteredEncounters\n        .filter(e => e.encounterType.name === 'Diabetes/HTN Followup' && e.encounterDateTime)\n        .sort((a, b) => moment(b.encounterDateTime).diff(moment(a.encounterDateTime)));\n\n      const previousEncounters = filledFollowups.filter(e => e.uuid !== programEncounter.uuid);\n\n      // Find the most recent previous encounter where condition type is NOT the excluded concept\n      const relevantPrevious = previousEncounters.find(enc => {\n        const conditionTypeVal = enc.getObservationValue(\"a3ef5831-4073-463e-9cef-2403167f7d8d\");\n        return conditionTypeVal !== \"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\";\n      });\n\n      if (relevantPrevious) {\n        const referredVal = relevantPrevious.getObservationReadableValue(\"d095fb68-bd8f-4624-9bed-6b37348e73a5\");\n        console.log('referredVal-->',referredVal);\n        visibility = referredVal === 'Yes';\n      }\n    }\n  }\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Place referred to?",
+      "uuid" : "f01f0a5d-fa80-463a-a2e3-4b43570c424f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Place referred to",
+        "uuid" : "882ec28b-64e5-4a07-a53b-b0fff68b1303",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Private",
+          "uuid" : "4c3478cf-7804-420e-a905-1024add200aa",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "PHC",
+          "uuid" : "0061633a-8e99-4a0e-961a-1ac41f4e3531",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Satellite centre",
+          "uuid" : "ce9e56db-f2f1-49a3-a20b-5beae88a59ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Trust hospital",
+          "uuid" : "20dc1970-1fe4-4245-98ac-8905b72079d2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "CHC",
+          "uuid" : "44a88437-1693-497b-86b5-f9b8fda77c6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Govt.hospital",
+          "uuid" : "1abff254-acd8-4669-a931-999601399d10",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"f6639313-f95e-490c-bba1-aefc7a19fe17\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Did you visit the refered centre?",
+                "conceptUuid" : "f6639313-f95e-490c-bba1-aefc7a19fe17",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other Place referred to, please specify",
+      "uuid" : "a60af0af-bcfb-4baa-8f5d-8cbd18405b71",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other place referred to",
+        "uuid" : "4cfd631e-2f57-4634-bb3d-51d0e2ac6172",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"e1a7728d-fdf2-4c17-8a6f-31ac46a52713\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Place referred to?",
+                "conceptUuid" : "e1a7728d-fdf2-4c17-8a6f-31ac46a52713",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Random Blood Sugar (RBS)",
+      "uuid" : "bcb604e8-1361-4f81-bed3-2d9c0c008320",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Random Blood Sugar (RBS)",
+        "uuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 500.0,
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Random Blood Sugar (RBS) High?",
+      "uuid" : "56dc2e8a-7aa9-42e6-96ff-a52ef02758f5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Random Blood Sugar (RBS) High?",
+        "uuid" : "098e0df9-5507-4dbc-86d1-9332064152c0",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "High",
+          "uuid" : "bb512fbf-dbb8-437f-bbfe-0866e6d1690b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThanOrEqualTo(200).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Random Blood Sugar (RBS)",
+                "conceptUuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Fasting Blood Sugar (FBS)",
+      "uuid" : "8f8c1f3c-1674-44a2-b96d-52e1f3644c33",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fasting Blood Sugar (FBS)",
+        "uuid" : "ea5663a1-8ef2-4006-a0f6-258bbf0cbea7",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 1000.0,
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThanOrEqualTo(200).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Random Blood Sugar (RBS)",
+                "conceptUuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Fasting Blood Sugar (FBS) High?",
+      "uuid" : "8064b6cc-6b7f-4fe2-8780-39bab940a3f2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Fasting Blood Sugar (FBS) High?",
+        "uuid" : "8283ffc6-a554-4282-aebf-348268b0d738",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "High",
+          "uuid" : "bb512fbf-dbb8-437f-bbfe-0866e6d1690b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea5663a1-8ef2-4006-a0f6-258bbf0cbea7\").greaterThanOrEqualTo(200).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Fasting Blood Sugar (FBS)",
+                "conceptUuid" : "ea5663a1-8ef2-4006-a0f6-258bbf0cbea7",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Post Prandial Blood Sugar (PPBS)",
+      "uuid" : "160ce04b-075b-4057-b166-7b3cb95b959d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Post Prandial Blood Sugar (PPBS)",
+        "uuid" : "abc11ade-28a2-4c23-a1ec-3169d5d1109c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 1000.0,
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThanOrEqualTo(200).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Random Blood Sugar (RBS)",
+                "conceptUuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Post Prandial Blood Sugar (PPBS) High?",
+      "uuid" : "7578d18a-9d1b-4d28-b1fd-d086deac9d48",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Post Prandial Blood Sugar (PPBS) High?",
+        "uuid" : "ee4a5b3c-6125-4d35-8d4f-11ff198c83e7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "High",
+          "uuid" : "bb512fbf-dbb8-437f-bbfe-0866e6d1690b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"abc11ade-28a2-4c23-a1ec-3169d5d1109c\").greaterThanOrEqualTo(200).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Post Prandial Blood Sugar (PPBS)",
+                "conceptUuid" : "abc11ade-28a2-4c23-a1ec-3169d5d1109c",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Systolic Blood Pressure",
+      "uuid" : "d1b926b9-6a4d-48da-a91d-12563022f789",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Systolic Blood Pressure",
+        "uuid" : "ea23b660-a68f-4d6f-a192-21008a730263",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 250.0,
+        "highNormal" : 140.0,
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Diastolic Blood Pressure",
+      "uuid" : "e8dd0776-fa44-4ff1-9209-1ca9ddee64b2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Diastolic Blood Pressure",
+        "uuid" : "216f3c3a-b414-4eab-abbd-a43af4e562ef",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 250.0,
+        "highNormal" : 90.0,
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Pulse",
+      "uuid" : "9151cdfc-290c-494a-8547-ff48dc67163a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pulse",
+        "uuid" : "6a32d7e3-b45b-4ee4-9a21-322523d0d4c9",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Weight",
+      "uuid" : "61397313-dca5-41ad-b050-f07191d6216c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Weight",
+        "uuid" : "79a70c9a-9f38-40fe-ae67-f118d131a4ed",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 300.0,
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Any High Risk complains?",
+      "uuid" : "97fb9f87-a3d8-460e-9ad5-cd1a599788cd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any High Risk complains",
+        "uuid" : "34da1505-a9f4-46a2-8046-d6a27116f0c6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "High Risk complaints",
+      "uuid" : "d61c68fe-235f-457b-9ffd-428d0374a724",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "High Risk complaints",
+        "uuid" : "ac454f74-f2e9-4398-a676-c90c2df24ae2",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Severe Headache",
+          "uuid" : "12152870-58d5-461d-876a-8ea02acdcf75",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "GST mobile clinic",
+          "uuid" : "886c5be5-1af9-4d1a-a94f-4004b5d62e8b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Dysphagia",
+          "uuid" : "fb8741d0-65b0-4ae3-b605-fbf257eb6d76",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Shortness of breath at rest",
+          "uuid" : "873d3428-a24b-4e8f-baff-102056c644a3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Orthopnoea",
+          "uuid" : "9ceeb2ac-10bb-4a1a-b482-1f538bc61844",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Weakness in limbs Pedal oedema",
+          "uuid" : "2a9b4b54-4976-4825-ae52-4f6b256d9846",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Excruciating chest pain",
+          "uuid" : "8a698b79-f3c8-4b89-9e4c-94a08858206b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Shortness of breath on exertion",
+          "uuid" : "59d359ed-1b19-413c-9ae4-6d81f6f81c59",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Haemoptysis",
+          "uuid" : "c7817f75-7d5e-4573-8903-ac56b835ac44",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Persistent cough",
+          "uuid" : "9470dadb-caa8-40ac-a037-1c05e1e86501",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Chest pain radiating to the back, neck, shoulder or limb",
+          "uuid" : "2b481318-9c41-494d-803e-e4d8859f4490",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Difficulty in speech",
+          "uuid" : "39b89cc9-5d0e-494b-b6f3-74ef02e5ed2f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Decreased urinary output",
+          "uuid" : "6b3086f6-ab97-47b3-a119-60530809b68f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Vision defects severe eye pain",
+          "uuid" : "9697a242-0351-4547-9cd9-5a562bba7e7d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"34da1505-a9f4-46a2-8046-d6a27116f0c6\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Any High Risk complains",
+                "conceptUuid" : "34da1505-a9f4-46a2-8046-d6a27116f0c6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other High Risk complain, please specify",
+      "uuid" : "12fa8607-3f3b-491a-ba5f-0632eea3a165",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other High Risk complain, please specify",
+        "uuid" : "c144163f-92e6-4547-8029-8cd25596859c",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ac454f74-f2e9-4398-a676-c90c2df24ae2\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "High Risk complaints",
+                "conceptUuid" : "ac454f74-f2e9-4398-a676-c90c2df24ae2",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Random Blood Sugar (RBS)",
+      "uuid" : "b62f60d5-7cd6-4d9a-87e8-d357a4d408bf",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Random Blood Sugar (voided~276782)",
+        "uuid" : "dd681de0-29bf-4117-8590-ed71b8750ded",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 1000.0,
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "hideFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Home visit check up",
+    "timed" : false
+  }, {
+    "uuid" : "5612da1c-b0dd-400a-9595-d5d054e5f3b9",
+    "name" : "Present Complaints",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Present Complaints",
+      "uuid" : "29e0bb81-4a24-47fa-b2bc-400de75b899c",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Present Complaints (voided~276857)",
+        "uuid" : "d2cf61b8-cd83-4160-aab4-0b9372389cfa",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Present Complaints",
+      "uuid" : "4d17ea0d-c64a-4d80-a02e-1822b9f5d196",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Present Complaints",
+        "uuid" : "1b615f36-8848-4cb9-8ad3-a1a7cfcd9e0d",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Present Complaints",
+      "uuid" : "18fc2e77-9607-491a-b71a-67b303371f7e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Present Complaint",
+        "uuid" : "fabea316-fcb2-4523-a789-88d7b7037977",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Respiratory infection",
+          "uuid" : "3e0f6715-ff16-49ff-9315-3c093364a494",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Difficulty getting up",
+          "uuid" : "f194d4fc-a820-47cc-bbc1-30ebfce5bdff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Joint pains",
+          "uuid" : "756a6910-a4c6-4238-b7f8-6f0202465895",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Tiredness",
+          "uuid" : "3d80a7e4-5c1e-45c1-aed9-4ff69ee1eabe",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "GIT infections",
+          "uuid" : "02573de8-f86e-4d68-b12c-25e0c1e4fda7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        }, {
+          "name" : "Tingling and Numbness",
+          "uuid" : "709ec02d-7092-4262-b41b-9a4aa694ec9c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Bodyache",
+          "uuid" : "ea5f1f6e-9650-4439-86b3-49a5fcec5588",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Increase frequency of urination",
+          "uuid" : "70174f2f-b095-47c0-995c-3feeb3f527ec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Diarrhoea",
+          "uuid" : "56e23ac3-61a8-455b-8c8d-65a277623588",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "active" : true
+        }, {
+          "name" : "Cough",
+          "uuid" : "c173abe0-9ed2-41bd-91c8-b46251c117e4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Weakness",
+          "uuid" : "6a964441-e993-497d-abe6-518a42d1d7ef",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Giddiness",
+          "uuid" : "7fd0747d-d868-47c6-a203-2166a375d384",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Loss of appetite",
+          "uuid" : "ad72c299-06ba-477a-a726-c7bd69d8edd9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Urinary problems",
+          "uuid" : "94a0cbdb-ea90-4881-adf7-b8c0df887c34",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Headache",
+          "uuid" : "d43cd6f3-3b7e-46cf-9b1a-6ff6793824d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Fever",
+          "uuid" : "bbaf8b23-eb8d-45e9-a787-a7fd886fce43",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "4d17ea0d-c64a-4d80-a02e-1822b9f5d196",
+      "mandatory" : true
+    }, {
+      "name" : "Other Complain",
+      "uuid" : "c2d7c767-4c48-44eb-a74d-baff46f9ddd2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Complain",
+        "uuid" : "e1327aac-4271-4c27-824b-83f37d699761",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.questionGroupValueInEncounter(\"fabea316-fcb2-4523-a789-88d7b7037977\", \"1b615f36-8848-4cb9-8ad3-a1a7cfcd9e0d\", params.questionGroupIndex).containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Present Complaint",
+                "conceptUuid" : "fabea316-fcb2-4523-a789-88d7b7037977",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "1b615f36-8848-4cb9-8ad3-a1a7cfcd9e0d"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "4d17ea0d-c64a-4d80-a02e-1822b9f5d196",
+      "mandatory" : true
+    }, {
+      "name" : "Duration: No.of days",
+      "uuid" : "af8c26e4-8270-401d-9357-bbf651878489",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration: No.of days",
+        "uuid" : "1b0e0351-0270-4941-8e8e-8c35dfeba72c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 1000.0,
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.questionGroupValueInEncounter(\"fabea316-fcb2-4523-a789-88d7b7037977\", \"1b615f36-8848-4cb9-8ad3-a1a7cfcd9e0d\", params.questionGroupIndex).containsAnswerConceptNameOtherThan(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Present Complaint",
+                "conceptUuid" : "fabea316-fcb2-4523-a789-88d7b7037977",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "1b615f36-8848-4cb9-8ad3-a1a7cfcd9e0d"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "None" ],
+                "answerConceptUuids" : [ "82a42f48-df66-423e-8d5b-b9b33604896a" ]
+              },
+              "operator" : "containsAnswerConceptNameOtherThan"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "4d17ea0d-c64a-4d80-a02e-1822b9f5d196",
+      "mandatory" : true
+    }, {
+      "name" : "Duration: No.of months",
+      "uuid" : "57c46092-deb5-464b-82d5-853001ffdb9b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration: No.of months",
+        "uuid" : "566d973e-0f8f-4a72-8988-ae8bd1cfcf5c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 12.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isNotDecimal(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  let noOfMonths = programEncounter.findGroupedObservation('1b615f36-8848-4cb9-8ad3-a1a7cfcd9e0d')[params.questionGroupIndex].findObservationByConceptUUID('566d973e-0f8f-4a72-8988-ae8bd1cfcf5c').getReadableValue();\n  \n  if (typeof noOfMonths === 'undefined' || noOfMonths === null) {\n    \n  } else {\n    if (!isNotDecimal(noOfMonths)) {\n      validationErrors.push('Number of months cannot be a decimal value.');\n    }\n  }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "4d17ea0d-c64a-4d80-a02e-1822b9f5d196",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Present Complaints",
+      "uuid" : "682314bb-caf5-49b7-a0d2-7f0d53345d61",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Present Complaint (voided~276869)",
+        "uuid" : "2d91b69e-9c5e-4466-a783-9719fb9db514",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Weakness",
+          "uuid" : "6a964441-e993-497d-abe6-518a42d1d7ef",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Cough",
+          "uuid" : "c173abe0-9ed2-41bd-91c8-b46251c117e4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Bodyache",
+          "uuid" : "ea5f1f6e-9650-4439-86b3-49a5fcec5588",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "GIT infections",
+          "uuid" : "02573de8-f86e-4d68-b12c-25e0c1e4fda7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "active" : true
+        }, {
+          "name" : "Urinary problems",
+          "uuid" : "94a0cbdb-ea90-4881-adf7-b8c0df887c34",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Difficulty getting up",
+          "uuid" : "f194d4fc-a820-47cc-bbc1-30ebfce5bdff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Diarrhoea",
+          "uuid" : "56e23ac3-61a8-455b-8c8d-65a277623588",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Joint pains",
+          "uuid" : "756a6910-a4c6-4238-b7f8-6f0202465895",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Increase frequency of urination",
+          "uuid" : "70174f2f-b095-47c0-995c-3feeb3f527ec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Tiredness",
+          "uuid" : "3d80a7e4-5c1e-45c1-aed9-4ff69ee1eabe",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Loss of appetite",
+          "uuid" : "ad72c299-06ba-477a-a726-c7bd69d8edd9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Fever",
+          "uuid" : "bbaf8b23-eb8d-45e9-a787-a7fd886fce43",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Tingling and Numbness",
+          "uuid" : "709ec02d-7092-4262-b41b-9a4aa694ec9c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Headache",
+          "uuid" : "d43cd6f3-3b7e-46cf-9b1a-6ff6793824d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Respiratory infection",
+          "uuid" : "3e0f6715-ff16-49ff-9315-3c093364a494",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Giddiness",
+          "uuid" : "7fd0747d-d868-47c6-a203-2166a375d384",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "29e0bb81-4a24-47fa-b2bc-400de75b899c",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other Complain",
+      "uuid" : "0ddaa46a-2468-4f77-b1c2-031a7f0e4c8a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Complain",
+        "uuid" : "e1327aac-4271-4c27-824b-83f37d699761",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.questionGroupValueInEncounter(\"d2cf61b8-cd83-4160-aab4-0b9372389cfa\", \"d2cf61b8-cd83-4160-aab4-0b9372389cfa\", params.questionGroupIndex).equals(\"Other\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Present Complaints",
+                "conceptUuid" : "d2cf61b8-cd83-4160-aab4-0b9372389cfa",
+                "conceptDataType" : "QuestionGroup",
+                "parentConceptUuid" : "d2cf61b8-cd83-4160-aab4-0b9372389cfa"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : "Other"
+              },
+              "operator" : "equals"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "29e0bb81-4a24-47fa-b2bc-400de75b899c",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Duration: No.of days",
+      "uuid" : "bd872b24-7e74-47f0-ba00-3bf2f3b35e27",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration: No.of days",
+        "uuid" : "1b0e0351-0270-4941-8e8e-8c35dfeba72c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 1000.0,
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "29e0bb81-4a24-47fa-b2bc-400de75b899c",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Duration: No.of months",
+      "uuid" : "7c7df5fa-48f3-441d-b29c-e63c288a7698",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration: No.of months",
+        "uuid" : "566d973e-0f8f-4a72-8988-ae8bd1cfcf5c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 12.0,
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "29e0bb81-4a24-47fa-b2bc-400de75b899c",
+      "voided" : true,
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "hideFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Present Complaints",
+    "timed" : false
+  }, {
+    "uuid" : "5e17bb4b-6b57-4f1e-8aab-19e663bbbae8",
+    "name" : "General Condition",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "Present general condition",
+      "uuid" : "42206630-267d-46bd-9685-3f85c3c7c85a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Present general condition",
+        "uuid" : "ce6a3250-b9d4-499c-8c6b-df16fcea1b05",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Healthy",
+          "uuid" : "b77368bf-864e-4767-9fd8-f24681f48360",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Active",
+          "uuid" : "15ee4cc1-5ebd-4999-995c-1cd792b65243",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Mobile",
+          "uuid" : "5ef5c491-9372-49a2-8860-3b5fa63527ea",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Bedridden",
+          "uuid" : "24e6dd2f-d6dc-462f-8189-f66e717d291b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Cachexic",
+          "uuid" : "dbea6350-9788-4af7-b947-8df1faccdf7d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Weak",
+          "uuid" : "42359d05-1e99-41eb-b14e-c867c35b74e6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Oriented",
+          "uuid" : "a47adee2-dd1b-4fc9-b72f-e2edded4ba35",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unconscious",
+          "uuid" : "0001e141-5a16-4c30-8e07-d903e3a7f624",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Conscious",
+          "uuid" : "0471726f-26de-4fd4-8907-16719ead3c93",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Disoriented",
+          "uuid" : "11811344-2572-4f5c-b593-5f53b111a56a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stable",
+          "uuid" : "76d17fb0-d579-4560-9280-1b9bcd8bb4b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Speech",
+      "uuid" : "add6d154-b29d-42c4-ae1c-959af819ee74",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speech",
+        "uuid" : "be59677f-ad6b-484f-ad92-657498cbe74d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Oriented speech",
+          "uuid" : "cd833720-d256-44b3-8de1-9baa80b3ec08",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Disoriented speech",
+          "uuid" : "1e5e41be-f35f-4b58-9bda-323def30dde5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stuttering and stammering",
+          "uuid" : "cb859f67-379c-4af2-99bb-75613bbb9cca",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unable to speak",
+          "uuid" : "545c5751-a8a3-4e51-a13f-633bb84a6288",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Speach, please specify",
+      "uuid" : "e6e986fd-63a6-41d0-b8a4-0dc589397187",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Speach, please specify",
+        "uuid" : "7f8b22d9-95be-441e-9e23-faf6f4dec92e",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"be59677f-ad6b-484f-ad92-657498cbe74d\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Speech",
+                "conceptUuid" : "be59677f-ad6b-484f-ad92-657498cbe74d",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Breathlessness",
+      "uuid" : "554475e4-51c6-4454-ba13-be62fddb3bec",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Breathlessness",
+        "uuid" : "c241fa48-e011-4a32-8e57-03d350c80f37",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Breathlessness without exertion",
+          "uuid" : "9b982757-cd47-4ed2-af4b-114dee59e973",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Breathlessness on exertion",
+          "uuid" : "583be3d0-d96e-4436-8f21-c8f0f74ff0f8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other issue with Breathlessness, please specify",
+      "uuid" : "b45b4df3-1447-464b-9993-57f6c03fda0e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other issue with Breathlessness, please specify",
+        "uuid" : "238ba97c-a57f-4b41-9eae-b85bc9d67e9b",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"c241fa48-e011-4a32-8e57-03d350c80f37\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Breathlessness",
+                "conceptUuid" : "c241fa48-e011-4a32-8e57-03d350c80f37",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Vision",
+      "uuid" : "9f089338-9d97-4879-a509-0d4f9b5701b5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Vision",
+        "uuid" : "65245949-7979-4042-98c6-c88a436701d1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Not clear",
+          "uuid" : "2850ebec-7262-410e-805e-05558e57d1b6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other issue with Vision, please specify",
+      "uuid" : "ab158a02-656a-49f6-bc05-b673c2c30a6f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other issue with Vision, please specify",
+        "uuid" : "e7c0de33-0f94-4b6b-8b87-9859385e36dd",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"65245949-7979-4042-98c6-c88a436701d1\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Vision",
+                "conceptUuid" : "65245949-7979-4042-98c6-c88a436701d1",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Pedal Oedema",
+      "uuid" : "b12d7ba9-f393-4f31-9cfa-3d2af0f1e2d4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pedal Oedema",
+        "uuid" : "f2041c48-3b65-4c04-bd1a-53f06129644d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Ulcers on feet",
+      "uuid" : "22889947-ba37-48ad-ade3-5e1c22c739c4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Ulcers on feet",
+        "uuid" : "d4cbfa64-4597-4c0e-a82e-04aa869babcd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Urination",
+      "uuid" : "f9b54a51-af16-4fbb-8c1f-7670bb005508",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Urination",
+        "uuid" : "a56a5fc6-4956-4d07-8a76-5f96b0a1bd82",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Decreased frequency",
+          "uuid" : "f9ae03af-99d0-40d7-8893-582be8255712",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal frequency",
+          "uuid" : "49dcef7c-f7eb-4654-9ef2-4fc3af3cd212",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "White",
+          "uuid" : "4be28be7-6117-4c14-b268-6f7ee8f5cbd4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Dark yellow",
+          "uuid" : "141df11e-7371-43cf-881c-db950c643902",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Good flow",
+          "uuid" : "b78ec800-2739-448f-860a-389dd449f0e5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Intermittent flow",
+          "uuid" : "0ef999f0-54c1-40b5-bc16-79c7b7fa8396",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Red",
+          "uuid" : "04cb8455-9506-457a-becd-5c5973952e2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Hazy",
+          "uuid" : "0d3eb92a-458c-43f1-920e-9081b22318a5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Increased frequency",
+          "uuid" : "d53a99c1-8c06-4757-95b0-99c442e4134a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other issue with Urination, please specify",
+      "uuid" : "f4c11217-ab78-4395-b320-055f41866215",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other issue with Urination, please specify",
+        "uuid" : "7ed60110-e63f-43b4-bb92-0f557ede7caa",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a56a5fc6-4956-4d07-8a76-5f96b0a1bd82\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Urination",
+                "conceptUuid" : "a56a5fc6-4956-4d07-8a76-5f96b0a1bd82",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Frequency of food intake",
+      "uuid" : "de987e4f-e647-43eb-af9f-06c609d81f4e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Frequency of food intake",
+        "uuid" : "4a30a747-d2f5-4033-b4c1-1e19d2bf5c65",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "1 to 2 times",
+          "uuid" : "9120fcc5-a1bd-4bbe-a13b-4902ee40821b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : ">6",
+          "uuid" : "488099fc-10c4-4ba4-8b28-8a6e9521f3f0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "3 to 4 times",
+          "uuid" : "8f1a24d3-6d19-44a6-acd3-1b07bd67dd8f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "5 to 6 times",
+          "uuid" : "1ef997f8-7a8b-4a6f-a711-8184527ee3be",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Decrease food with high glycaemic index",
+      "uuid" : "2b7bf791-d3ca-47aa-8668-d2e16b0cac44",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Decrease food with high glycaemic index",
+        "uuid" : "57e530f7-fab3-4008-8d2c-46f55a9b7da6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Walking exercise",
+      "uuid" : "6e53f0d3-08d6-425c-9aea-a1f6112fee9c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Walking exercise",
+        "uuid" : "3e56fdd7-e573-427d-a9fa-d9d68b16ebe1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "50 to 100min",
+          "uuid" : "2ee6cdd6-3617-4f31-8cce-c9f12535061e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : ">=150 min",
+          "uuid" : "89847ccb-cdf9-4831-9770-81d6f0b72c56",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "100 to 150 min",
+          "uuid" : "efea995d-e733-41df-a25b-21a2fc81f311",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "<50 min",
+          "uuid" : "06688d4e-4ba3-44b0-98d3-2725d45cc086",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Breathing exercises/day",
+      "uuid" : "98f106f0-3d91-4839-96e2-d747f79f5c00",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Breathing exercises/day",
+        "uuid" : "ae5f7f43-a569-4eec-b200-93981859758f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "10 to 20 min",
+          "uuid" : "a24e5a0d-af84-4049-b9b9-db58a7566170",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "<10min",
+          "uuid" : "28289664-6a11-4552-964c-19f6e3c5ed98",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : ">20 min",
+          "uuid" : "f81fefb9-7a0c-440e-a5fe-771e075d9f64",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Pallor",
+      "uuid" : "fe38ba9b-846d-408a-8d18-ad1dcd5d8816",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pallor",
+        "uuid" : "5f24ab15-3058-43ab-b15b-4199b75fe70f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Severely pale",
+          "uuid" : "34206771-512c-4f99-8d09-a6e611046607",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Pale",
+          "uuid" : "43e92896-7c04-418e-bdd4-4088d25a2cc0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "hideFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "General Condition",
+    "timed" : false
+  }, {
+    "uuid" : "8798f8be-3c87-4dfa-8ec4-fc3dda02f8de",
+    "name" : "Medicines",
+    "displayOrder" : 5.0,
+    "formElements" : [ {
+      "name" : "Taking medicines",
+      "uuid" : "1d576153-ea89-40fd-b598-6fd1265cfbc6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking medicines",
+        "uuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Doctor has stopped medicines",
+          "uuid" : "5fa5dcab-22c2-4378-9bb2-a32d87d26360",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Any change in medicines",
+      "uuid" : "037aedd0-272f-45b8-97b7-b7df6de416d9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any change in medicines",
+        "uuid" : "26796c25-68b2-4bee-a5a6-81bbeb091b15",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Referred to any medical facility?",
+      "uuid" : "e184badb-33d9-441a-924c-00b8fef41b81",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Referred to any medical facility?",
+        "uuid" : "d095fb68-bd8f-4624-9bed-6b37348e73a5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"34da1505-a9f4-46a2-8046-d6a27116f0c6\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  if(condition11 ){\n    value = \"Yes\";  \n  } else {\n    value = \"\";\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Place referred to?",
+      "uuid" : "8bb4a500-0ef1-438d-ac7e-42cd77888075",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Place referred to?",
+        "uuid" : "e1a7728d-fdf2-4c17-8a6f-31ac46a52713",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "CHC",
+          "uuid" : "44a88437-1693-497b-86b5-f9b8fda77c6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Private",
+          "uuid" : "4c3478cf-7804-420e-a905-1024add200aa",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Govt. Hospital",
+          "uuid" : "eab2414c-cea8-4340-be5b-2f97c88082a4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Trust hospital",
+          "uuid" : "20dc1970-1fe4-4245-98ac-8905b72079d2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Satellite centre",
+          "uuid" : "ce9e56db-f2f1-49a3-a20b-5beae88a59ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "PHC",
+          "uuid" : "0061633a-8e99-4a0e-961a-1ac41f4e3531",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d095fb68-bd8f-4624-9bed-6b37348e73a5\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Referred to any medical facility?",
+                "conceptUuid" : "d095fb68-bd8f-4624-9bed-6b37348e73a5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other Place referred to, please specify",
+      "uuid" : "c4973034-8a36-4020-9d55-b603e5080a16",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Place referred to for checkup",
+        "uuid" : "81f0b728-7c70-4a45-a0d3-c4bb46743412",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"e1a7728d-fdf2-4c17-8a6f-31ac46a52713\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Place referred to?",
+                "conceptUuid" : "e1a7728d-fdf2-4c17-8a6f-31ac46a52713",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Reason of referral",
+      "uuid" : "d570d2f3-3a85-4f1b-81da-bb345c957542",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason of referral",
+        "uuid" : "58787692-c80f-42f5-b159-7ebe94793dd0",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "High sugar level",
+          "uuid" : "250179ac-8c88-4e4c-b0c9-05974cda5af3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "High Risk complaints",
+          "uuid" : "ac454f74-f2e9-4398-a676-c90c2df24ae2",
+          "dataType" : "Coded",
+          "answers" : [ {
+            "name" : "Severe Headache",
+            "uuid" : "12152870-58d5-461d-876a-8ea02acdcf75",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 2.0,
+            "active" : true
+          }, {
+            "name" : "GST mobile clinic",
+            "uuid" : "886c5be5-1af9-4d1a-a94f-4004b5d62e8b",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 14.0,
+            "active" : true
+          }, {
+            "name" : "Kharel Hospital",
+            "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 13.0,
+            "active" : true
+          }, {
+            "name" : "Dysphagia",
+            "uuid" : "fb8741d0-65b0-4ae3-b605-fbf257eb6d76",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 8.0,
+            "active" : true
+          }, {
+            "name" : "Shortness of breath at rest",
+            "uuid" : "873d3428-a24b-4e8f-baff-102056c644a3",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 5.0,
+            "active" : true
+          }, {
+            "name" : "Orthopnoea",
+            "uuid" : "9ceeb2ac-10bb-4a1a-b482-1f538bc61844",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 3.0,
+            "active" : true
+          }, {
+            "name" : "Weakness in limbs Pedal oedema",
+            "uuid" : "2a9b4b54-4976-4825-ae52-4f6b256d9846",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 10.0,
+            "active" : true
+          }, {
+            "name" : "Other",
+            "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 15.0,
+            "active" : true
+          }, {
+            "name" : "Excruciating chest pain",
+            "uuid" : "8a698b79-f3c8-4b89-9e4c-94a08858206b",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 0.0,
+            "active" : true
+          }, {
+            "name" : "Shortness of breath on exertion",
+            "uuid" : "59d359ed-1b19-413c-9ae4-6d81f6f81c59",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 4.0,
+            "active" : true
+          }, {
+            "name" : "Haemoptysis",
+            "uuid" : "c7817f75-7d5e-4573-8903-ac56b835ac44",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 7.0,
+            "active" : true
+          }, {
+            "name" : "Persistent cough",
+            "uuid" : "9470dadb-caa8-40ac-a037-1c05e1e86501",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 6.0,
+            "active" : true
+          }, {
+            "name" : "Chest pain radiating to the back, neck, shoulder or limb",
+            "uuid" : "2b481318-9c41-494d-803e-e4d8859f4490",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 1.0,
+            "active" : true
+          }, {
+            "name" : "Difficulty in speech",
+            "uuid" : "39b89cc9-5d0e-494b-b6f3-74ef02e5ed2f",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 9.0,
+            "active" : true
+          }, {
+            "name" : "Decreased urinary output",
+            "uuid" : "6b3086f6-ab97-47b3-a119-60530809b68f",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 11.0,
+            "active" : true
+          }, {
+            "name" : "Vision defects severe eye pain",
+            "uuid" : "9697a242-0351-4547-9cd9-5a562bba7e7d",
+            "dataType" : "NA",
+            "answers" : [ ],
+            "order" : 12.0,
+            "active" : true
+          } ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "High BP",
+          "uuid" : "353837e5-bd51-4ff6-a87d-1e235f9abb2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d095fb68-bd8f-4624-9bed-6b37348e73a5\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Referred to any medical facility?",
+                "conceptUuid" : "d095fb68-bd8f-4624-9bed-6b37348e73a5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Other reason of referral, please specify",
+      "uuid" : "7ee6f17f-9b70-4cca-9313-4b32a8e28999",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other reason of referral, please specify",
+        "uuid" : "1d9fe4ad-0924-485c-aa37-eeff30f3d3f8",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"58787692-c80f-42f5-b159-7ebe94793dd0\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Reason of referral",
+                "conceptUuid" : "58787692-c80f-42f5-b159-7ebe94793dd0",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Next checkup",
+      "uuid" : "632e24cc-c551-41bb-aeb6-bef0e78d8991",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next checkup (voided~276855)",
+        "uuid" : "fca35cd1-eea6-4c55-b0cd-e358e54e0b7f",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Next Home visit",
+      "uuid" : "d72eb723-47ae-4284-b089-dfaf71ebeedd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next Home visit (voided~276856)",
+        "uuid" : "d9bd0e0a-248f-4a4f-acc6-18e8b1808c3a",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "hideFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Medicines",
+    "timed" : false
+  }, {
+    "uuid" : "422dadf2-5089-4866-aba8-80c14b552236",
+    "name" : "Routine Check Up",
+    "displayOrder" : 6.0,
+    "formElements" : [ {
+      "name" : "Did you go for your routine check-up?",
+      "uuid" : "144c8b6c-8f13-49fe-b21b-eef755ceb565",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you go for your routine check-up?",
+        "uuid" : "d6cb7b49-b25e-4c84-8c53-3c5f31addd5f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Did you buy the medicines?",
+      "uuid" : "16691aa3-a332-490d-ba5a-45d8c34d757f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you buy the medicines?",
+        "uuid" : "aea2286d-7f57-4553-bb62-219b915dba5d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d6cb7b49-b25e-4c84-8c53-3c5f31addd5f\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Next check up",
+      "uuid" : "3893bd62-a75c-4c0c-b753-7addab47bc1d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next check up",
+        "uuid" : "ad2ba2fb-01d3-478f-9d85-7e01dc862a66",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Routine Check Up",
+    "timed" : false
+  }, {
+    "uuid" : "e0327f51-7624-4c11-896e-4a6ab83756a9",
+    "name" : "Next follow up",
+    "displayOrder" : 7.0,
+    "formElements" : [ {
+      "name" : "Next home visit date",
+      "uuid" : "f2aad8ef-8919-4c28-a8b6-0e741e8148fa",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next home visit date",
+        "uuid" : "fbf6eee4-ed36-4570-a305-e97eacd50136",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({ params, imports }) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    let encDateTime = programEncounter.encounterDateTime;\n    \n    const condition11 = new imports.rulesConfig.RuleCondition({ programEncounter, formElement })\n        .when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\")\n        .containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\")\n        .matches();\n\n    if (condition11) {\n      return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, moment(encDateTime).add(7, 'days').format(\"YYYY-MM-DD\"), answersToSkip, validationErrors);\n    }\n\n    const rbsValue = parseFloat(programEncounter.getObservationReadableValue(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\")) || 0;\n    const systolicBP = parseFloat(programEncounter.getObservationReadableValue(\"ea23b660-a68f-4d6f-a192-21008a730263\")) || 0;\n    const diastolicBP = parseFloat(programEncounter.getObservationReadableValue(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\")) || 0;\n    const referredMedicalFacility = programEncounter.getObservationReadableValue(\"d095fb68-bd8f-4624-9bed-6b37348e73a5\");\n\n    if (referredMedicalFacility === \"Yes\") {\n      value = moment(encDateTime).add(1, 'days').format(\"YYYY-MM-DD\");\n    } else {\n      value = moment(encDateTime).add(1, 'month').format(\"YYYY-MM-DD\");\n      if (rbsValue > 200 || systolicBP > 140 || diastolicBP > 90) {\n        value = moment(encDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n      }\n    }\n    \n    let oldSelectedDate = programEncounter.getObservationReadableValue(\"717128d8-fa2b-4943-95aa-e3d1f3ef2cd1\");\n    if (oldSelectedDate) {\n        oldSelectedDate = moment(oldSelectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n    }\n  \n    let selectedDate = programEncounter.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n    if (selectedDate) {\n        selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n    }\n  \n    const allEncounters = programEncounter.programEnrolment.encounters;\n    const diabetesFollowups = allEncounters\n        .filter(e => e.encounterType.name === 'Diabetes/HTN Followup')\n        .sort((a, b) => moment(b.encounterDateTime).diff(moment(a.encounterDateTime)));\n  \n    const lastFollowup = diabetesFollowups[0];\n    const isLatestEncounter = programEncounter.uuid === lastFollowup.uuid;\n  \n    if (!isLatestEncounter) {\n      if (oldSelectedDate && selectedDate && oldSelectedDate !== selectedDate) {\n        validationErrors.push('Cannot modify next home visit date for previous encounters. Only the latest encounter can be modified.');\n      }\n    } else {\n      if(selectedDate) {\n        const currentDate = moment().startOf('day');\n        let selectedMoment = moment(selectedDate, \"YYYY-MM-DD\", true).startOf('day');\n\n        if (selectedMoment.isValid()) {\n          if (selectedMoment.isBefore(currentDate)) {\n              validationErrors.push(\"Invalid date: Past dates are not allowed for the next home visit date.\");\n          } else if (selectedMoment.isSame(currentDate)) {\n              validationErrors.push(\"Invalid date: Today's date is not allowed for the next home visit date.\");\n          }\n        }\n      }\n    }\n\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "Next follow up",
+    "timed" : false
+  }, {
+    "uuid" : "9e4da88a-173b-430b-ba06-2515312c35be",
+    "name" : "Advice for Blood Sugar Monitoring and Management",
+    "displayOrder" : 8.0,
+    "formElements" : [ {
+      "name" : "Check FBS and PPBS the next day.",
+      "uuid" : "adcab5c2-65b3-42b1-81d0-1aeadd6f1f44",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "bsm_advice1",
+        "uuid" : "4235ae4a-49a8-4a93-9bff-243c01efea98",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Check FBS and PPBS the next day",
+          "uuid" : "7ad1518a-e064-4276-8cb3-56f829772d92",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThan(200).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"ac4459e4-67f6-4ba6-be05-8c931bd87416\").matches();\n  \n  visibility = condition11 && condition21 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Random Blood Sugar (RBS)",
+                "conceptUuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThan"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking medicines",
+                "conceptUuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Regular" ],
+                "answerConceptUuids" : [ "ac4459e4-67f6-4ba6-be05-8c931bd87416" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Advise patient and family on the importance of regular medication.",
+      "uuid" : "2c430d2b-612f-4ae0-87d0-23ec8fbdc031",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice2",
+        "uuid" : "c37bb332-c952-4563-ab6f-94ef4f10fedd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThanOrEqualTo(200).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"df8c05e7-e3d4-4cc8-861c-86ec52076cc1\").matches();\n  \n  visibility = condition11 && condition21 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Random Blood Sugar (RBS)",
+                "conceptUuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking medicines",
+                "conceptUuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Irregular" ],
+                "answerConceptUuids" : [ "df8c05e7-e3d4-4cc8-861c-86ec52076cc1" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Explain possible complications of uncontrolled diabetes",
+      "uuid" : "1cf60e3f-561a-463c-af54-48d19d503b8d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice3",
+        "uuid" : "1f9c2613-427b-4cf6-a4a7-3fd6ba15190f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThanOrEqualTo(200).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"df8c05e7-e3d4-4cc8-861c-86ec52076cc1\").matches();\n  \n  visibility = condition11 && condition21 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Inform supervisor.",
+      "uuid" : "ee853b0e-29d0-4873-b162-02db29ca87d7",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice4",
+        "uuid" : "6278a8b3-7d41-487e-bc44-e74af7779df8",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").greaterThanOrEqualTo(200).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"df8c05e7-e3d4-4cc8-861c-86ec52076cc1\").matches();\n  \n  visibility = condition11 && condition21 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Continue regular medication",
+      "uuid" : "536e322a-55ce-4b14-9f14-72f6aecb49b2",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice5",
+        "uuid" : "701fbc7d-f0ae-4db9-8c8a-6666b03609d8",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea5663a1-8ef2-4006-a0f6-258bbf0cbea7\").lessThan(126).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"abc11ade-28a2-4c23-a1ec-3169d5d1109c\").lessThan(200).matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"ac4459e4-67f6-4ba6-be05-8c931bd87416\").matches();\n  \n  visibility = condition11 && condition21 && condition31 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Fasting Blood Sugar (FBS)",
+                "conceptUuid" : "ea5663a1-8ef2-4006-a0f6-258bbf0cbea7",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 126
+              },
+              "operator" : "lessThan"
+            } ]
+          }
+        }, {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Post Prandial Blood Sugar (PPBS)",
+                "conceptUuid" : "abc11ade-28a2-4c23-a1ec-3169d5d1109c",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "lessThan"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking medicines",
+                "conceptUuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Regular" ],
+                "answerConceptUuids" : [ "ac4459e4-67f6-4ba6-be05-8c931bd87416" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Emphasize diet control and regular physical activity.",
+      "uuid" : "2ec207ce-7a58-4393-accf-7c199f924b72",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice6",
+        "uuid" : "0dd55933-763e-4b98-918d-bc726c1dcdc8",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea5663a1-8ef2-4006-a0f6-258bbf0cbea7\").lessThan(126).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"abc11ade-28a2-4c23-a1ec-3169d5d1109c\").lessThan(200).matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"ac4459e4-67f6-4ba6-be05-8c931bd87416\").matches();\n  \n  visibility = condition11 && condition21 && condition31 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Refer to a higher centre",
+      "uuid" : "cedf802f-21e5-442a-b9d0-13fddd41e609",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      }, {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "bsm_advice7",
+        "uuid" : "f8fb6655-839b-4844-835d-c474b8d7fef6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea5663a1-8ef2-4006-a0f6-258bbf0cbea7\").greaterThanOrEqualTo(126).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"abc11ade-28a2-4c23-a1ec-3169d5d1109c\").greaterThanOrEqualTo(200).matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"ac4459e4-67f6-4ba6-be05-8c931bd87416\").matches();\n  \n  visibility = condition11 && condition21 && condition31 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Fasting Blood Sugar (FBS)",
+                "conceptUuid" : "ea5663a1-8ef2-4006-a0f6-258bbf0cbea7",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 126
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        }, {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Post Prandial Blood Sugar (PPBS)",
+                "conceptUuid" : "abc11ade-28a2-4c23-a1ec-3169d5d1109c",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 200
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking medicines",
+                "conceptUuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Regular" ],
+                "answerConceptUuids" : [ "ac4459e4-67f6-4ba6-be05-8c931bd87416" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Inform supervisor.",
+      "uuid" : "492bd67c-b740-4323-a949-d5efa81ff92d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "Inform supervisor.",
+        "uuid" : "dc1dfe6a-ee03-48c4-8699-0db8cb4a88e2",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea5663a1-8ef2-4006-a0f6-258bbf0cbea7\").greaterThanOrEqualTo(126).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"abc11ade-28a2-4c23-a1ec-3169d5d1109c\").greaterThanOrEqualTo(200).matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"ac4459e4-67f6-4ba6-be05-8c931bd87416\").matches();\n  \n  visibility = condition11 && condition21 && condition31 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Give 15g of sugar, jaggery, or honey (2–3 teaspoons)",
+      "uuid" : "20cb71c7-ff83-4eb0-b50f-d504fb6f4812",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice8",
+        "uuid" : "93a6d6ee-284e-4dbc-90a3-29f0cac8f101",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").lessThan(70).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Random Blood Sugar (RBS)",
+                "conceptUuid" : "6f8bb653-3ca5-4968-a46f-7cbfa432e065",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 70
+              },
+              "operator" : "lessThan"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Follow up with food like roti at frequent intervals",
+      "uuid" : "4da0e492-9b77-4e73-afc5-57ae4f9504fd",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice9",
+        "uuid" : "948914a0-1e3c-48f7-ba6d-8246fd15f615",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").lessThan(70).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Stop antidiabetic medicines temporarily",
+      "uuid" : "16df61dc-439f-4ad4-b42f-04acd3b66eda",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice10",
+        "uuid" : "eef627f8-4c76-4514-ad6f-f8af41d3a43e",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").lessThan(70).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Monitor RBS for 3 consecutive days until levels stabilize",
+      "uuid" : "094bf8c3-2f49-4251-b683-4afd17ac18ae",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bsm_advice11",
+        "uuid" : "3cd65566-36d9-4e92-bc69-8fcc66959f47",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").lessThan(70).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Refer to a higher centre for further management",
+      "uuid" : "b3c74c70-13f5-43f1-9787-922191f86638",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "bsm_advice12",
+        "uuid" : "8c97ff1d-4ac6-4285-a160-5e5e1844fea1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"6f8bb653-3ca5-4968-a46f-7cbfa432e065\").lessThan(70).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    } ],
+    "display" : "Advice for Blood Sugar Monitoring and Management",
+    "timed" : false
+  }, {
+    "uuid" : "cb1a4297-0109-4514-a924-a1441a82736f",
+    "name" : "Advice for Blood Pressure Monitoring and Management",
+    "displayOrder" : 9.0,
+    "formElements" : [ {
+      "name" : "Advise patient and family about regular medication.",
+      "uuid" : "1ad0a745-ab3b-4004-a986-dfd29bc17cd0",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bpm_1",
+        "uuid" : "f821b4c9-9f95-4f43-8892-4b86823ff854",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea23b660-a68f-4d6f-a192-21008a730263\").greaterThanOrEqualTo(140).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\").greaterThanOrEqualTo(90).matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"df8c05e7-e3d4-4cc8-861c-86ec52076cc1\").matches();\n  \n  visibility = condition11 && condition21 && condition31 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Systolic Blood Pressure",
+                "conceptUuid" : "ea23b660-a68f-4d6f-a192-21008a730263",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 140
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        }, {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Diastolic Blood Pressure",
+                "conceptUuid" : "216f3c3a-b414-4eab-abbd-a43af4e562ef",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 90
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking medicines",
+                "conceptUuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Irregular" ],
+                "answerConceptUuids" : [ "df8c05e7-e3d4-4cc8-861c-86ec52076cc1" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Inform Supervisor",
+      "uuid" : "881e7b5d-91b4-4ad8-ab50-feb9dd2623fe",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bpm_12",
+        "uuid" : "2ed41f4e-b441-4e65-8e27-56c2a871d36a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ea23b660-a68f-4d6f-a192-21008a730263\").greaterThanOrEqualTo(140).matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\").greaterThanOrEqualTo(90).matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ab2f3b85-202d-4518-a113-039e96c60ff6\").containsAnswerConceptName(\"df8c05e7-e3d4-4cc8-861c-86ec52076cc1\").matches();\n  \n  visibility = condition11 && condition21 && condition31 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Continue medication",
+      "uuid" : "468af89e-8971-42d8-8c19-6372c6aff74c",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bpm_13",
+        "uuid" : "d131dce2-0b55-45c0-92c0-e7f97b9f7710",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const systolicBP = programEncounter.getObservationReadableValue(\"ea23b660-a68f-4d6f-a192-21008a730263\");\n  const diastolicBP = programEncounter.getObservationReadableValue(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\");\n\n  const regularUUID = \"ac4459e4-67f6-4ba6-be05-8c931bd87416\";\n  const takingMedicine = programEncounter.getObservationValue(\"ab2f3b85-202d-4518-a113-039e96c60ff6\") == regularUUID;\n\n  visibility = (\n    ((systolicBP >= 140 && systolicBP <= 179) ||\n    (diastolicBP >= 90 && diastolicBP <= 100)) &&\n    takingMedicine\n  );\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};\n",
+      "mandatory" : false
+    }, {
+      "name" : "Recommend salt-restricted diet",
+      "uuid" : "f8ac15bb-4dee-4561-898d-1fdb0a2f30f1",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bpm_14",
+        "uuid" : "23aed49d-15a6-48fc-9a42-e3ee9e511c08",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const systolicBP = programEncounter.getObservationReadableValue(\"ea23b660-a68f-4d6f-a192-21008a730263\");\n  const diastolicBP = programEncounter.getObservationReadableValue(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\");\n\n  const regularUUID = \"ac4459e4-67f6-4ba6-be05-8c931bd87416\";\n  const takingMedicine = programEncounter.getObservationValue(\"ab2f3b85-202d-4518-a113-039e96c60ff6\") == regularUUID;\n\n  visibility = (\n    ((systolicBP >= 140 && systolicBP <= 179) ||\n    (diastolicBP >= 90 && diastolicBP <= 100)) &&\n    takingMedicine\n  );\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};\n",
+      "mandatory" : false
+    }, {
+      "name" : "Encourage breathing exercises and lifestyle modifications",
+      "uuid" : "2d20339b-ae2f-4342-aa93-7813070bd6c9",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bpm_15",
+        "uuid" : "5393cd01-f7d8-4488-bc91-285226a4ce46",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const systolicBP = programEncounter.getObservationReadableValue(\"ea23b660-a68f-4d6f-a192-21008a730263\");\n  const diastolicBP = programEncounter.getObservationReadableValue(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\");\n\n  const regularUUID = \"ac4459e4-67f6-4ba6-be05-8c931bd87416\";\n  const takingMedicine = programEncounter.getObservationValue(\"ab2f3b85-202d-4518-a113-039e96c60ff6\") == regularUUID;\n\n  visibility = (\n    ((systolicBP >= 140 && systolicBP <= 179) ||\n    (diastolicBP >= 90 && diastolicBP <= 100)) &&\n    takingMedicine\n  );\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};\n",
+      "mandatory" : false
+    }, {
+      "name" : "Refer to a higher centre immediately.",
+      "uuid" : "ea003f21-9b03-4d78-8591-3ddf9a012848",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "bpm_16",
+        "uuid" : "c3a11693-f117-40d4-b699-a2d60fb6e8ab",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const systolicBP = programEncounter.getObservationReadableValue(\"ea23b660-a68f-4d6f-a192-21008a730263\");\n  const diastolicBP = programEncounter.getObservationReadableValue(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\");\n\n  visibility = (\n    (systolicBP >= 180) || \n    (diastolicBP >= 100)\n  );\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};\n",
+      "mandatory" : false
+    }, {
+      "name" : "Inform Supervisor",
+      "uuid" : "2640fc40-f5f6-42a7-91fe-fbabde52bc6b",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "bpm_17",
+        "uuid" : "100f549e-057f-4908-af6b-c38a5f8fed72",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const systolicBP = programEncounter.getObservationReadableValue(\"ea23b660-a68f-4d6f-a192-21008a730263\");\n  const diastolicBP = programEncounter.getObservationReadableValue(\"216f3c3a-b414-4eab-abbd-a43af4e562ef\");\n\n  visibility = (\n    (systolicBP >= 180) || \n    (diastolicBP >= 100)\n  );\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};\n",
+      "mandatory" : false
+    } ],
+    "display" : "Advice for Blood Pressure Monitoring and Management",
+    "timed" : false
+  }, {
+    "uuid" : "7d1f68f3-7519-4344-8a78-4d2043a5e124",
+    "name" : "Advice for High-Risk Conditions",
+    "displayOrder" : 10.0,
+    "formElements" : [ {
+      "name" : "Refer patient to a higher centre immediately",
+      "uuid" : "0cda7273-28b8-41db-b244-30c2ab29d67b",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "hrc_1",
+        "uuid" : "5e41a7fb-5ff3-41b0-b464-fd2d2f1bedfe",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"34da1505-a9f4-46a2-8046-d6a27116f0c6\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ac454f74-f2e9-4398-a676-c90c2df24ae2\").defined.matches();\n  \n  visibility = condition11 && condition21 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "and",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Any High Risk complains",
+                "conceptUuid" : "34da1505-a9f4-46a2-8046-d6a27116f0c6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "High Risk complaints",
+                "conceptUuid" : "ac454f74-f2e9-4398-a676-c90c2df24ae2",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : { },
+              "operator" : "defined"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Counsel patient and family on the importance of lifestyle changes tailored to their condition",
+      "uuid" : "f4afa945-529a-44c8-8546-71740340e580",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      }, {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "hrc_2",
+        "uuid" : "7eb00189-4ed9-404d-a34a-6f619da91fae",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"57e530f7-fab3-4008-8d2c-46f55a9b7da6\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"3e56fdd7-e573-427d-a9fa-d9d68b16ebe1\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n  const condition31 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ae5f7f43-a569-4eec-b200-93981859758f\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n  const condition41 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"4a30a747-d2f5-4033-b4c1-1e19d2bf5c65\").containsAnyAnswerConceptName(\"9120fcc5-a1bd-4bbe-a13b-4902ee40821b\",\"8f1a24d3-6d19-44a6-acd3-1b07bd67dd8f\").matches();\n  \n  visibility = condition11 || condition21 || condition31 || condition41 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "conjunction" : "or",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Decrease food with high glycaemic index",
+                "conceptUuid" : "57e530f7-fab3-4008-8d2c-46f55a9b7da6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "No" ],
+                "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        }, {
+          "conjunction" : "or",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Walking exercise",
+                "conceptUuid" : "3e56fdd7-e573-427d-a9fa-d9d68b16ebe1",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "No" ],
+                "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        }, {
+          "conjunction" : "or",
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Breathing exercises/day",
+                "conceptUuid" : "ae5f7f43-a569-4eec-b200-93981859758f",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "No" ],
+                "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        }, {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Frequency of food intake",
+                "conceptUuid" : "4a30a747-d2f5-4033-b4c1-1e19d2bf5c65",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "1 to 2 times", "3 to 4 times" ],
+                "answerConceptUuids" : [ "9120fcc5-a1bd-4bbe-a13b-4902ee40821b", "8f1a24d3-6d19-44a6-acd3-1b07bd67dd8f" ]
+              },
+              "operator" : "containsAnyAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    } ],
+    "display" : "Advice for High-Risk Conditions",
+    "timed" : false
+  } ],
+  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"fbf6eee4-ed36-4570-a305-e97eacd50136\").defined.matches();\n  \n    const nextHomeVisitDate = programEncounter.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  \n    if(condition11 ){\n    encounterDecisions.push({name: \"Diabetes/HTN Next Followup Date\", value: nextHomeVisitDate});  \n}\n  \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n    return decisions;\n};",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEncounter});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter}).when.ageInYears.greaterThanOrEqualTo(14).matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEncounter.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(0, 'days').startOf('day').toDate();\n    const maxDate = moment(programEncounter.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(30, 'days').endOf('day').toDate();\n    scheduleBuilder.add({name: \"Diabetes/HTN Followup\", encounterType: \"Diabetes/HTN Followup\", earliestDate, maxDate});  \n  }\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  let oldSelectedDate = programEncounter.getObservationReadableValue(\"717128d8-fa2b-4943-95aa-e3d1f3ef2cd1\");\n  if (oldSelectedDate) {\n      oldSelectedDate = moment(oldSelectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n\n  let selectedDate = programEncounter.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  if (selectedDate) {\n      selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n  \n  console.log('oldSelectedDate--->',oldSelectedDate);\n  console.log('selectedDate---->',selectedDate);\n  \n  return validationResults;\n};",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

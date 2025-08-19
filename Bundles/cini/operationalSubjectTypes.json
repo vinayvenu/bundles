@@ -1,0 +1,99 @@
+{
+  "operationalSubjectTypes" : [ {
+    "uuid" : "c9f06664-1b33-41f8-b143-d3d10bd96299",
+    "subjectType" : {
+      "uuid" : "a4bacf39-bf0b-4fbf-a440-c019254dc94d",
+      "voided" : false
+    },
+    "name" : "School Teacher",
+    "voided" : false
+  }, {
+    "uuid" : "4844cd25-67fe-4ee3-9255-f7f454fd9f12",
+    "subjectType" : {
+      "uuid" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016",
+      "voided" : false
+    },
+    "name" : "Anganwadi Teacher",
+    "voided" : false
+  }, {
+    "uuid" : "e9f9d996-78a9-407b-81c7-d9a1f8f5d0d3",
+    "subjectType" : {
+      "uuid" : "8c0d3de4-f138-4161-98d6-5c470c4d7611",
+      "voided" : false
+    },
+    "name" : "School",
+    "voided" : false
+  }, {
+    "uuid" : "5065aa86-605c-463c-9e59-2751e2964e94",
+    "subjectType" : {
+      "uuid" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32",
+      "voided" : false
+    },
+    "name" : "Anganwadi",
+    "voided" : false
+  }, {
+    "uuid" : "8178b79e-9b85-4b0c-8cfd-f569d35524d6",
+    "subjectType" : {
+      "uuid" : "52e6b8d7-dd12-4f4a-b86d-f2356ed758ec",
+      "voided" : false
+    },
+    "name" : "Volunteer",
+    "voided" : false
+  }, {
+    "uuid" : "ee9c132a-c5cc-4dbb-8c07-32018e2b085a",
+    "subjectType" : {
+      "uuid" : "6f1c4969-c893-47be-ac8a-56fda9ffd613",
+      "voided" : false
+    },
+    "name" : "Block",
+    "voided" : false
+  }, {
+    "uuid" : "5e2bdc81-236c-4f7e-b352-07e53d8be84f",
+    "subjectType" : {
+      "uuid" : "1d89e7ee-1c88-4151-a0fd-9fd5f2d2cf3d",
+      "voided" : false
+    },
+    "name" : "District",
+    "voided" : false
+  }, {
+    "uuid" : "68879924-11fe-448c-9d03-53ca0927ea24",
+    "subjectType" : {
+      "uuid" : "89e1d418-805a-4417-bc1a-bf49b5a51f9f",
+      "voided" : false
+    },
+    "name" : "Field Coordinator",
+    "voided" : false
+  }, {
+    "uuid" : "11fe4862-8ef6-4109-af57-ae0ac73251d0",
+    "subjectType" : {
+      "uuid" : "2e6c8c1e-3ab9-4051-8f48-9dbef3f5ab30",
+      "voided" : false
+    },
+    "name" : "Activity",
+    "voided" : false
+  }, {
+    "uuid" : "1a87989d-d971-487a-968d-d59b7fd6b245",
+    "subjectType" : {
+      "uuid" : "9f151877-4553-42dc-9de1-60cda1bfd5a5",
+      "voided" : false
+    },
+    "name" : "State",
+    "voided" : false
+  }, {
+    "uuid" : "7ef8f754-5bf8-45bf-93d3-e5d12204b70c",
+    "subjectType" : {
+      "uuid" : "583c1231-8a43-4023-b3cc-658b2d42c132",
+      "voided" : false
+    },
+    "name" : "Action Item",
+    "voided" : false
+  }, {
+    "uuid" : "420c1931-2853-43a7-9f28-2e21452fb29e",
+    "subjectType" : {
+      "uuid" : "5e66ae95-c7b1-4adf-a13d-8f2416d17b95",
+      "voided" : false
+    },
+    "name" : "CRP/BRP",
+    "voided" : false
+  } ]
+}

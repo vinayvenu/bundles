@@ -1,0 +1,328 @@
+{
+  "name" : "Lead Farmer Monitoring",
+  "uuid" : "2e13cbb8-977a-44a3-8d9f-4c670aed3bd1",
+  "formType" : "ProgramEncounter",
+  "formElementGroups" : [ {
+    "uuid" : "1ef59ed1-7462-4458-9574-9a889cbbe7bd",
+    "name" : "Basic",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Date of Visit",
+      "uuid" : "4b4bfde3-effd-4083-9e3e-c4ac70cbcfee",
+      "keyValues" : [ {
+        "key" : "durationOptions",
+        "value" : [ "days", "years", "months" ]
+      } ],
+      "concept" : {
+        "name" : "Date of Visit",
+        "uuid" : "7ba30eb7-e2e9-4660-a42d-95a54cfcdcbf",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "What Practices have been adopted",
+      "uuid" : "df19978d-4025-4b69-9de6-a15ec528eb42",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "What Practices have been adopted",
+        "uuid" : "d6c8cb93-35c8-438a-b742-d538dee8ce92",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Nutrition Management",
+          "uuid" : "a93449cb-0d93-4bdb-8f94-ad72398a2cbc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Integrated Pest Management",
+          "uuid" : "dba85ab5-d1de-489c-b15e-840eaee5df1a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Irrigation",
+          "uuid" : "8ad802a4-07db-407b-afa4-c83334a41cfc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    } ],
+    "display" : "Basic",
+    "timed" : false
+  }, {
+    "uuid" : "8e6c48c5-9ca0-4242-926d-166b0fd9c67a",
+    "name" : "Nutrition Management",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Nutrition management Practices",
+      "uuid" : "2bba2d67-1a0d-4da0-8da0-5def0ca9ecf8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Nutrition management Practices",
+        "uuid" : "45c2f40f-333e-4756-9e2b-d3ba7acf6721",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "B",
+          "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "C",
+          "uuid" : "ef4cbc46-5790-40a6-9da6-89057c0d7fdc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "A",
+          "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Which of the following practices have been adopted? ( NM )",
+      "uuid" : "462ef4f2-58bb-4f61-843e-39f02abd0c20",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Which of the following practices have been adopted?",
+        "uuid" : "02e1a8e8-8188-4412-aace-fc0530c7ac6d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "B",
+          "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "C",
+          "uuid" : "ef4cbc46-5790-40a6-9da6-89057c0d7fdc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "A",
+          "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "MultiSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Cost of Nutrition Management",
+      "uuid" : "07005b9c-4438-442c-ba55-654b96c0a205",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cost of Nutrition Management",
+        "uuid" : "71897492-5ffc-4542-bbca-ac8f0e53a170",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d6c8cb93-35c8-438a-b742-d538dee8ce92\").containsAnswerConceptName(\"a93449cb-0d93-4bdb-8f94-ad72398a2cbc\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "What Practices have been adopted",
+              "conceptUuid" : "d6c8cb93-35c8-438a-b742-d538dee8ce92",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Nutrition Management" ],
+              "answerConceptUuids" : [ "a93449cb-0d93-4bdb-8f94-ad72398a2cbc" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Nutrition Management",
+    "timed" : false
+  }, {
+    "uuid" : "443d4a97-5dbe-4f78-8e66-c3f26d30d9dd",
+    "name" : "Integrated Pest Management (IPM)",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Which of the following practices have been adopted? ( IPM )",
+      "uuid" : "524bd94c-7334-4010-b898-41512ed87bfd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Which of the following practices have been adopted? (IPM)",
+        "uuid" : "d7efada9-2cc4-45a0-babe-340342389a04",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "B",
+          "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "A",
+          "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "C",
+          "uuid" : "ef4cbc46-5790-40a6-9da6-89057c0d7fdc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Cost of Integrated Pest Management (IPM)",
+      "uuid" : "6b269745-75e0-46d7-b6bd-345d78a8495d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cost of Integrated Pest Management (IPM)",
+        "uuid" : "4f68d7f4-4717-4523-9d2f-1dcf57dbd733",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d6c8cb93-35c8-438a-b742-d538dee8ce92\").containsAnswerConceptName(\"dba85ab5-d1de-489c-b15e-840eaee5df1a\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "What Practices have been adopted",
+              "conceptUuid" : "d6c8cb93-35c8-438a-b742-d538dee8ce92",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Integrated Pest Management" ],
+              "answerConceptUuids" : [ "dba85ab5-d1de-489c-b15e-840eaee5df1a" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Integrated Pest Management (IPM)",
+    "timed" : false
+  }, {
+    "uuid" : "3d2d8ba4-3589-42e0-b339-add535d91d6f",
+    "name" : "Irrigation",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "Which of the following practices have been adopted? ( irrigation )",
+      "uuid" : "770f0a11-561a-412c-a65d-ec33ba6aa352",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "which of the following practices have been adopted?",
+        "uuid" : "ade9d79b-298b-4ecb-9ac1-0176f04955e6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "B",
+          "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "A",
+          "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d6c8cb93-35c8-438a-b742-d538dee8ce92\").containsAnswerConceptName(\"8ad802a4-07db-407b-afa4-c83334a41cfc\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "What Practices have been adopted",
+              "conceptUuid" : "d6c8cb93-35c8-438a-b742-d538dee8ce92",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Irrigation" ],
+              "answerConceptUuids" : [ "8ad802a4-07db-407b-afa4-c83334a41cfc" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Irrigation",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

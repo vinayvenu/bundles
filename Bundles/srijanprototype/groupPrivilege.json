@@ -1,0 +1,9 @@
+[ {
+  "uuid" : "33402cf1-332a-42ad-af93-a27de38a72ed",
+  "groupUUID" : "59973735-3ff1-4ece-ad7a-75a1bd702033",
+  "privilegeUUID" : "a5899d5a-7a9b-4cba-88dd-20167411787c",
+  "allow" : true,
+  "privilegeType" : "ViewEditEntitiesOnDataEntryApp",
+  "notEveryoneGroup" : false,
+  "voided" : false
+} ]

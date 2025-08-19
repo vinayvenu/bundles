@@ -1,0 +1,112 @@
+[ {
+  "uuid" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "id" : 499,
+  "name" : "Dashboard",
+  "description" : "",
+  "sections" : [ {
+    "uuid" : "b0457aea-f65e-4e71-ab90-8cd6b4916b83",
+    "id" : 812,
+    "name" : "Last 24 hours statistics",
+    "description" : "",
+    "viewType" : "Tile",
+    "displayOrder" : 2.0,
+    "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+    "dashboardSectionCardMappings" : [ {
+      "uuid" : "3207e673-2f52-4962-91e7-a843b6422492",
+      "displayOrder" : 2.0,
+      "dashboardSectionUUID" : "b0457aea-f65e-4e71-ab90-8cd6b4916b83",
+      "reportCardUUID" : "be5bf53e-f12a-4146-bc29-97afd9adbcc6",
+      "voided" : false
+    }, {
+      "uuid" : "a1a69c7f-3b68-4ebf-8e88-af2657e8e2f2",
+      "displayOrder" : 1.0,
+      "dashboardSectionUUID" : "b0457aea-f65e-4e71-ab90-8cd6b4916b83",
+      "reportCardUUID" : "4aa29460-8132-46b3-afa5-881cc67e74c3",
+      "voided" : false
+    } ],
+    "voided" : false
+  }, {
+    "uuid" : "85e53e56-196e-4b9a-86dd-68823e00152e",
+    "id" : 813,
+    "name" : "Overview",
+    "description" : "",
+    "viewType" : "Tile",
+    "displayOrder" : 1.0,
+    "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+    "dashboardSectionCardMappings" : [ {
+      "uuid" : "21ecb526-7706-4a59-9cf0-a24e65e96dce",
+      "displayOrder" : 2.0,
+      "dashboardSectionUUID" : "85e53e56-196e-4b9a-86dd-68823e00152e",
+      "reportCardUUID" : "94a80e83-0ed4-4f6a-9c76-b338d7900ce5",
+      "voided" : false
+    }, {
+      "uuid" : "b49e3ed2-7579-4c30-8a25-ec2397412d7d",
+      "displayOrder" : 1.0,
+      "dashboardSectionUUID" : "85e53e56-196e-4b9a-86dd-68823e00152e",
+      "reportCardUUID" : "ccf5e5fd-bf97-43e5-81fe-6f52e99c647d",
+      "voided" : false
+    }, {
+      "uuid" : "ec9a63ce-a50a-4646-859d-47f7d1adb9b8",
+      "displayOrder" : 3.0,
+      "dashboardSectionUUID" : "85e53e56-196e-4b9a-86dd-68823e00152e",
+      "reportCardUUID" : "be5bf53e-f12a-4146-bc29-97afd9adbcc6",
+      "voided" : true
+    }, {
+      "uuid" : "b911d17b-2af0-462e-be72-0e867a36edc7",
+      "displayOrder" : 3.0,
+      "dashboardSectionUUID" : "85e53e56-196e-4b9a-86dd-68823e00152e",
+      "reportCardUUID" : "f8ca2083-092b-4a2d-99c2-138278880df7",
+      "voided" : false
+    }, {
+      "uuid" : "07e04fcd-891f-40df-a046-6946d2f0c6f1",
+      "displayOrder" : 4.0,
+      "dashboardSectionUUID" : "85e53e56-196e-4b9a-86dd-68823e00152e",
+      "reportCardUUID" : "9e824300-b258-458d-871c-6a946a09552a",
+      "voided" : false
+    } ],
+    "voided" : false
+  } ],
+  "filters" : [ {
+    "uuid" : "ef706e9b-8d61-4998-8357-badf438042f1",
+    "id" : 384,
+    "name" : "Registration Date",
+    "filterConfig" : {
+      "type" : "RegistrationDate",
+      "subjectTypeUUID" : null,
+      "widget" : "Range",
+      "groupSubjectTypeFilter" : null,
+      "observationBasedFilter" : null
+    },
+    "voided" : true
+  }, {
+    "uuid" : "76996ba4-67fa-4dc7-83de-4c88428f0e6b",
+    "id" : 382,
+    "name" : "Date",
+    "filterConfig" : {
+      "type" : "EncounterDate",
+      "subjectTypeUUID" : null,
+      "widget" : "Range",
+      "groupSubjectTypeFilter" : null,
+      "observationBasedFilter" : null
+    },
+    "voided" : true
+  }, {
+    "uuid" : "ec399bf9-a293-46a1-81ee-69dab97ee949",
+    "id" : 383,
+    "name" : "School Type",
+    "filterConfig" : {
+      "type" : "Concept",
+      "subjectTypeUUID" : null,
+      "widget" : null,
+      "groupSubjectTypeFilter" : null,
+      "observationBasedFilter" : {
+        "scope" : "registration",
+        "programUUIDs" : [ ],
+        "encounterTypeUUIDs" : [ ],
+        "conceptUUID" : "6d082cc1-c03a-4deb-b2dc-dbac8d885f2d"
+      }
+    },
+    "voided" : true
+  } ],
+  "voided" : false
+} ]

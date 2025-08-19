@@ -1,0 +1,3937 @@
+{
+  "name" : "Mental Health  Enrolment",
+  "uuid" : "380a099d-e999-46c3-b671-aba3c232626e",
+  "formType" : "ProgramEnrolment",
+  "formElementGroups" : [ {
+    "uuid" : "9c68569b-0cf3-47b4-a1cc-001387685d82",
+    "name" : "Medical History",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Type of case",
+      "uuid" : "41296bd6-3ca4-49d6-9272-1e721456fe4a",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "Old & regular" ]
+      } ],
+      "concept" : {
+        "name" : "Type of mental heath cases",
+        "uuid" : "016cbf30-5690-4e6d-ab13-e80747751c29",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Old but defaulter",
+          "uuid" : "abc6850a-1835-4c19-b4d9-d7ec3d435737",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "New but taking medicines regularly",
+          "uuid" : "ffa42186-51ac-42bb-8605-09a7739a53f4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Old and rehabilitated",
+          "uuid" : "2e460c02-6a9b-44f0-baeb-f25e0ad1a1e1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Old and regular",
+          "uuid" : "1f11fc39-e701-4d6a-8e81-142d1884ff45",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Old but relapse",
+          "uuid" : "97f2f7cb-77db-4a9d-8279-7a59a08a5b2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "New but relapse",
+          "uuid" : "e777b846-3bcb-4202-8962-9da82a97d4af",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "New first time detected",
+          "uuid" : "44951ce2-3485-463e-869a-3972b333ab23",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Old & regular",
+          "uuid" : "2cfe128b-af11-4730-9928-0a21ef636012",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "New but defaulter",
+          "uuid" : "94409b6a-8538-4831-8404-6300e1868039",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other type of case, please specify",
+      "uuid" : "b7a3d6c3-b731-42be-950b-0b6e634fef44",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other type of case",
+        "uuid" : "afd1a08a-dc2d-4e3c-9491-65b1df71af28",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"016cbf30-5690-4e6d-ab13-e80747751c29\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Type of mental heath cases",
+                "conceptUuid" : "016cbf30-5690-4e6d-ab13-e80747751c29",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Type of mental health problem",
+      "uuid" : "28c1b1d6-a2a7-46d2-83d9-7ff3fb1c182f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Type of mental health problem",
+        "uuid" : "c174d9a0-5379-479c-b4d3-83ff45b4f0ee",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Post-Alcoholic Disorder",
+          "uuid" : "0d38c79e-b9f4-4578-a5b7-2cd94bd85289",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Personality Disorder",
+          "uuid" : "d8b278a2-bc02-448a-bda7-66c01fe73889",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Agitation Issues",
+          "uuid" : "bb3c7797-cd1f-4d96-b42e-8c5680daffee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Psychosis",
+          "uuid" : "e0b23ca0-efda-44d4-9bc7-9eed100a52b7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Eating Disorder",
+          "uuid" : "61955cc6-848b-4359-a1f6-5c633224cbe4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Panic Disorder",
+          "uuid" : "53216052-e49b-46e2-b665-ce5e69fc3154",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Mania",
+          "uuid" : "281631ad-cd06-4935-9929-621737a83f3f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Bipolar Disorder",
+          "uuid" : "ac4fa040-715b-480d-b9b9-793e06209ae2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Dementia",
+          "uuid" : "45a4eff5-ac72-456c-953a-f0aa030e1371",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Post-Traumatic Stress Disorder",
+          "uuid" : "44358f8b-7025-488b-bfe0-48af8b94f82f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Major Depressive Disorder",
+          "uuid" : "8b073bf7-eba5-4024-9a76-33f48f79378f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Schizophrenia",
+          "uuid" : "c3e74223-bfff-48f3-b921-02fd0d169090",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Obsessive-Compulsive Disorder",
+          "uuid" : "614af58c-eb19-4095-865d-b1dd49285bdc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        }, {
+          "name" : "Psychosomatic Disorder",
+          "uuid" : "8ef97352-bd4c-42e7-a4ff-0e0d161ff723",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Anxiety",
+          "uuid" : "08d97922-746e-43b4-bdee-87af8098079a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Type of mental health problem, please specify",
+      "uuid" : "4ceb9ce6-79c5-4576-a271-e6092c8c90b1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other type of mental health problem",
+        "uuid" : "a1901bb0-7aa9-4e42-9f7e-03ba68d74ce3",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"c174d9a0-5379-479c-b4d3-83ff45b4f0ee\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Type of mental health problem",
+                "conceptUuid" : "c174d9a0-5379-479c-b4d3-83ff45b4f0ee",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "History of past mental health problems?",
+      "uuid" : "fc640133-34a2-4246-8b8f-0deb3133abf9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "History of past mental health problems",
+        "uuid" : "32c4584e-0285-4e6f-9858-7708c7bd23d4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Duration in years",
+      "uuid" : "0314861a-e4b4-44ad-bcfa-110f15944834",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration in years",
+        "uuid" : "44e4f608-a43e-4fa3-b933-3a1386fd65fd",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"32c4584e-0285-4e6f-9858-7708c7bd23d4\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "History of past mental health problems",
+                "conceptUuid" : "32c4584e-0285-4e6f-9858-7708c7bd23d4",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Taking Treatment",
+      "uuid" : "3587c425-7848-4633-a2a5-28b082cad723",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking Treatment",
+        "uuid" : "c0f73882-66fe-4cd9-9380-ff3045dcb9d9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by doctor",
+          "uuid" : "484a7212-30c1-4e42-a55d-b20085343c00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"32c4584e-0285-4e6f-9858-7708c7bd23d4\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "History of past mental health problems",
+                "conceptUuid" : "32c4584e-0285-4e6f-9858-7708c7bd23d4",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Place of Medical Treatment",
+      "uuid" : "d1dba26d-34db-4591-89f7-76c731447faa",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Place of Medical Treatment",
+        "uuid" : "49dfc5e1-f964-476b-af65-e02760d00ecc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Traditional healers",
+          "uuid" : "b2cb49aa-bf13-4430-ab3a-ef656ab7f096",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Private Medical Practitioners",
+          "uuid" : "52362142-ade6-4f92-89a0-21da41aac6b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "CHC",
+          "uuid" : "44a88437-1693-497b-86b5-f9b8fda77c6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Civil Hospital",
+          "uuid" : "66c63f18-45e9-429f-a122-9a9f52dca68e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"c0f73882-66fe-4cd9-9380-ff3045dcb9d9\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Taking Treatment",
+                "conceptUuid" : "c0f73882-66fe-4cd9-9380-ff3045dcb9d9",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other place of treatment, please specify",
+      "uuid" : "24146075-aba5-41e5-a8e0-a4b545c56ea0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other place of treatment",
+        "uuid" : "97b3ad4e-34c5-4385-b6f0-eb76e33244aa",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49dfc5e1-f964-476b-af65-e02760d00ecc\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Place of Medical Treatment",
+                "conceptUuid" : "49dfc5e1-f964-476b-af65-e02760d00ecc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Compliant",
+      "uuid" : "6af78a1f-cacd-49c6-b1e8-1530db99a75b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Compliant",
+        "uuid" : "9e999f88-abe5-4bd3-82ca-02712a7d1ba7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"c0f73882-66fe-4cd9-9380-ff3045dcb9d9\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Taking Treatment",
+                "conceptUuid" : "c0f73882-66fe-4cd9-9380-ff3045dcb9d9",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Medical History",
+    "timed" : false
+  }, {
+    "uuid" : "11c3a937-aebf-4e98-afb9-7466d86e4625",
+    "name" : "Caretaker Details",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Care taker's name",
+      "uuid" : "afb7d02d-8826-4f62-8c85-57e33124990c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Caretaker name",
+        "uuid" : "49d2058a-8576-4898-bc64-50f0d54cce8d",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Care taker's relation",
+      "uuid" : "833cdd72-9198-4dc7-980f-6cf94746f6ae",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Caretaker relation",
+        "uuid" : "f4ac3d1a-0a1f-4ba6-9f2a-a07323455767",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Daughter",
+          "uuid" : "e0efe4e1-fd12-44a4-80c9-e9ed0ecb685f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Son",
+          "uuid" : "eded3f3c-bcaa-418a-8272-a549d7e2adea",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Father",
+          "uuid" : "e2eea196-c9cd-4915-a62c-9cd27b9b992f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Brother",
+          "uuid" : "0a194b1d-af77-4751-bbb6-44836c608bd9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Sister",
+          "uuid" : "987a0eff-357d-433f-93a3-587093d955df",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Husband",
+          "uuid" : "a0a6accf-5c20-4342-937d-3e751f0d68cc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Mother",
+          "uuid" : "0c3eaab3-ca41-4146-87ca-d0865542e3b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "WIfe",
+          "uuid" : "a12ba74c-932d-4754-adc4-c7f224e53212",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other relations, please specify",
+      "uuid" : "16fe38d4-ce43-4166-840c-9485d5b2fe4b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other relations caretaker",
+        "uuid" : "04999401-8ddf-4fae-8dda-fcf8c598dc62",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"f4ac3d1a-0a1f-4ba6-9f2a-a07323455767\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Caretaker relation",
+                "conceptUuid" : "f4ac3d1a-0a1f-4ba6-9f2a-a07323455767",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other relation, please specify",
+      "uuid" : "c55c271a-3727-4690-8557-40e6493f7490",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "other relation with caretaker",
+        "uuid" : "6588bc52-8596-47c6-9e5d-d2545c4783ae",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"f4ac3d1a-0a1f-4ba6-9f2a-a07323455767\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Caretaker relation",
+                "conceptUuid" : "f4ac3d1a-0a1f-4ba6-9f2a-a07323455767",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Caretaker Details",
+    "timed" : false
+  }, {
+    "uuid" : "054b8273-d732-4b7c-808b-8cff91796952",
+    "name" : "Present Condition",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Appearance",
+      "uuid" : "b6ab6971-fe65-47d4-91b1-e2496ba8836a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Appearance",
+        "uuid" : "e9d8ab59-32b4-4f3d-9607-d55f60a9538b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Clean and tidy",
+          "uuid" : "d2d3a47d-df97-488d-a987-c7b8fb339867",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Unkempt",
+          "uuid" : "722c57f0-3a5f-42bd-85c5-85654bbe2f8e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other appearance type, please specify",
+      "uuid" : "7c5778b4-ba08-4bba-8b6e-84edd8ae42f1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other appearance type,",
+        "uuid" : "62541d3c-bd18-478e-88cf-6becedf1b602",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"e9d8ab59-32b4-4f3d-9607-d55f60a9538b\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Appearance",
+                "conceptUuid" : "e9d8ab59-32b4-4f3d-9607-d55f60a9538b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Clothes",
+      "uuid" : "ce0af180-e5d9-46a3-9154-eb9b6c88bd9a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Clothes",
+        "uuid" : "2ba585ad-f5a0-4fa7-9797-587146358150",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Clean and tidy",
+          "uuid" : "d2d3a47d-df97-488d-a987-c7b8fb339867",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Unkempt",
+          "uuid" : "722c57f0-3a5f-42bd-85c5-85654bbe2f8e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other clothes, please specify",
+      "uuid" : "0bef4a17-7c01-45ba-967e-2907e9cc7039",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other clothes",
+        "uuid" : "d8528b9d-b727-4ae5-8923-b07cd79abb9b",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"2ba585ad-f5a0-4fa7-9797-587146358150\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Clothes",
+                "conceptUuid" : "2ba585ad-f5a0-4fa7-9797-587146358150",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Speech",
+      "uuid" : "06e81593-7253-46d8-a09a-5e2de469ca5b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speech",
+        "uuid" : "be59677f-ad6b-484f-ad92-657498cbe74d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Oriented speech",
+          "uuid" : "cd833720-d256-44b3-8de1-9baa80b3ec08",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Disoriented speech",
+          "uuid" : "1e5e41be-f35f-4b58-9bda-323def30dde5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stuttering and stammering",
+          "uuid" : "cb859f67-379c-4af2-99bb-75613bbb9cca",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unable to speak",
+          "uuid" : "545c5751-a8a3-4e51-a13f-633bb84a6288",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other speech, please specify",
+      "uuid" : "312f0e4e-1372-46d8-89ec-ba4014ab7757",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Speech, please specify",
+        "uuid" : "4db449e3-d1b0-42c5-afe8-08ff0b3fb95f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"be59677f-ad6b-484f-ad92-657498cbe74d\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Speech",
+                "conceptUuid" : "be59677f-ad6b-484f-ad92-657498cbe74d",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Talking speed",
+      "uuid" : "1a53809e-b88b-4bec-ac0d-f784ced8a1e9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Talking speed",
+        "uuid" : "6e199baf-c2e6-4c87-8669-d70413d0ed59",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Slow",
+          "uuid" : "113bae44-d116-4ca7-9839-eaea22f12f35",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Fast",
+          "uuid" : "897690fa-5c03-4ccf-8c86-080e8d6c9b93",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Stuttering",
+          "uuid" : "2e7a1637-3fc5-410e-8832-66bb04420cb1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other talking speed, please specify",
+      "uuid" : "f8542d31-8372-43d6-b00c-2630b132e27a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other talking speed",
+        "uuid" : "ed7257bd-e4e0-4dca-b1b5-67ac9a3d8cd0",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"6e199baf-c2e6-4c87-8669-d70413d0ed59\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Talking speed",
+                "conceptUuid" : "6e199baf-c2e6-4c87-8669-d70413d0ed59",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Tone of talking",
+      "uuid" : "96d01071-724e-4f9e-a5e7-0e5c98e0b761",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Tone of talking",
+        "uuid" : "d4bd1ba5-4ff8-47f6-8fb2-086a1692c83b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Mumbles",
+          "uuid" : "0cde8212-515e-4975-9df7-8d1a7d3a0218",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "High pitch",
+          "uuid" : "bc1d4aa6-06b2-4f9e-a1bd-94c6f1c52860",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Low pitch",
+          "uuid" : "4e4e0a2a-4f3e-499b-95a7-5bb058ae5beb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other tone of talking, please specify",
+      "uuid" : "0d9ed669-ceb7-4817-a23a-858927e46d09",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other tone of talking",
+        "uuid" : "99caef42-74b4-4a9e-99d1-77524fce0838",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"d4bd1ba5-4ff8-47f6-8fb2-086a1692c83b\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Tone of talking",
+                "conceptUuid" : "d4bd1ba5-4ff8-47f6-8fb2-086a1692c83b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Behaviour",
+      "uuid" : "4d2c3237-82b1-4655-8e7b-93baf0e86c25",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Behaviour mental health",
+        "uuid" : "f5d14e90-1120-4fe2-a796-106f77a69cae",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Staring gaze",
+          "uuid" : "974abe50-c11c-4d7a-ad1b-07930d7f1bcf",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Not doing any activity",
+          "uuid" : "aa4ff0f8-8014-4f44-a5cf-cd8a1667a827",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stands or sits for a long in one position",
+          "uuid" : "df0d155d-8878-450b-8b09-69393e269fa0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "No eye contact",
+          "uuid" : "c0e5d295-b756-4189-8d83-af79e631a3fc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Look elsewhere on talking or listening",
+          "uuid" : "fd3674bd-9615-4937-8cd7-45bd7861fbcc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Eye contact on talking",
+          "uuid" : "22cb906e-0f84-4553-9883-4865093596d2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Fidgety",
+          "uuid" : "ec970f3a-de92-4930-9919-85b0ccdbbd7b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Behaviour, please specify",
+      "uuid" : "df898c79-c7f4-45f5-a3e0-f8b36b406cbc",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Behaviour",
+        "uuid" : "bbeb8d6f-36a9-48e9-ae0d-f8ad5890b061",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"f5d14e90-1120-4fe2-a796-106f77a69cae\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Behaviour mental health",
+                "conceptUuid" : "f5d14e90-1120-4fe2-a796-106f77a69cae",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Cooperative",
+      "uuid" : "40e27660-0ef8-476d-9524-7599dfc16bc8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cooperative mental health",
+        "uuid" : "26a03abe-c981-44c4-ad2a-293cc224f932",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Cooperative",
+          "uuid" : "b4a0b309-781a-47ca-82e6-a1d5b4759f3b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Avoids speaking",
+          "uuid" : "b9e470b8-f506-40d6-b31b-1b70cc2c1bcf",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Opposing attitude",
+          "uuid" : "d9a397cd-4973-485c-8b2d-4379263c7cf8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Cooperative, please specify",
+      "uuid" : "b9497af6-830b-4461-90ab-aa5dbd1cfbc1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Cooperative type",
+        "uuid" : "8355fa96-56d7-473d-b897-56d038841e4a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"26a03abe-c981-44c4-ad2a-293cc224f932\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Cooperative mental health",
+                "conceptUuid" : "26a03abe-c981-44c4-ad2a-293cc224f932",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Cognitive behaviour",
+      "uuid" : "65c54f21-f26d-41ec-8120-ad25f015f9f5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cognitive behaviour",
+        "uuid" : "b3095cec-599d-4559-a356-99711bcf525a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Irrelevant speech",
+          "uuid" : "76d49d2b-1f3c-4083-8299-086ccc4d564b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Speaks logically",
+          "uuid" : "9f0165a1-5d9f-4cd2-afa9-52660cdb627d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Talks about work only",
+          "uuid" : "10acbcee-54dc-4fad-8c9c-7938a47dffca",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Frequent change in the subject of conversation",
+          "uuid" : "1347c042-3e95-4ce5-bec3-45103fb2a67d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Cognitive behaviour, please specify",
+      "uuid" : "20bf79e4-e9a1-4f4a-ac51-c8e60c8049c6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Cognitive behaviour",
+        "uuid" : "6555fbe4-35ce-414c-aae9-555306a21463",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"b3095cec-599d-4559-a356-99711bcf525a\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Cognitive behaviour",
+                "conceptUuid" : "b3095cec-599d-4559-a356-99711bcf525a",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Thought process",
+      "uuid" : "42de2760-6a65-48a5-9049-a4731ffcc0a8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Thought process",
+        "uuid" : "359939a2-3014-475f-81ab-c5274854dae6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Homicidal Thoughts",
+          "uuid" : "69093982-ee0e-442a-989a-d6a6d4410de5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Suicidal Thoughts",
+          "uuid" : "4e19eed8-9d29-4475-8dd2-c7a32162e848",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Thinking one thought over and over",
+          "uuid" : "21c96bb2-d29d-4a78-841c-4fc571fd0640",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Thought process, please specify",
+      "uuid" : "745de50f-761a-477f-832d-bfaabef23dee",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Thought process",
+        "uuid" : "589fe0c3-13a5-46b5-95f4-ff0e28ff56b2",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"359939a2-3014-475f-81ab-c5274854dae6\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Thought process",
+                "conceptUuid" : "359939a2-3014-475f-81ab-c5274854dae6",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Illusion",
+      "uuid" : "09a488ec-e308-4079-9bf0-e6db7381738a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Illusion",
+        "uuid" : "de14b04f-f085-48e2-be86-7c67a8ec13d0",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Auditory",
+          "uuid" : "6dce46dd-acc5-4976-9584-0e60323dff16",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Tactile",
+          "uuid" : "7b1684af-34cc-4e47-bd8a-d4ae650d43ea",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Olfactory",
+          "uuid" : "d1fbe8c1-b88c-4e23-b8eb-f0c8f2ad58a1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "No illusions",
+          "uuid" : "6478e79a-ffbe-402e-9476-bfcf84446e00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Visual",
+          "uuid" : "768cabea-b04a-43cf-b49a-f19f0a208f33",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Illusion, please specify",
+      "uuid" : "4405a809-7645-449d-9aec-5066960ddc9a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Illusion",
+        "uuid" : "43e37048-9602-411d-a24b-691519f1563f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 20.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"de14b04f-f085-48e2-be86-7c67a8ec13d0\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Illusion",
+                "conceptUuid" : "de14b04f-f085-48e2-be86-7c67a8ec13d0",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Belief",
+      "uuid" : "d3f95f3c-f997-4407-b09f-d0ebeff1d340",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Belief",
+        "uuid" : "a75ab635-fe03-413c-b384-e5e6b5ee9c10",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Negative Misconception",
+          "uuid" : "ce5988cd-d5dd-4158-aa96-450eab548bee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grandiosity",
+          "uuid" : "b11a35c7-026a-4acf-a420-d1ac35f8a9e2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 21.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Belief, please specify",
+      "uuid" : "aa86fd5f-5ff6-45e3-a007-d5852f39b973",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Belief",
+        "uuid" : "4bceac99-1b8c-468d-921a-87b438f3abb8",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 22.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"a75ab635-fe03-413c-b384-e5e6b5ee9c10\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Belief",
+                "conceptUuid" : "a75ab635-fe03-413c-b384-e5e6b5ee9c10",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Mood",
+      "uuid" : "4ee8da86-7312-4273-a67f-aefb62cdf5b6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Mood",
+        "uuid" : "af966901-0bd2-4a45-a884-a850c1696831",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Not at all happy",
+          "uuid" : "a5e6cd48-facb-413f-923e-dcfb751bb94e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Little Happy",
+          "uuid" : "2e10de5d-007b-45c9-9997-c574b67f0367",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Very Happy and elated",
+          "uuid" : "c68f73ce-4cf6-41c9-bb1b-61126cd2cf02",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Angry",
+          "uuid" : "be7b5439-8c82-4098-9f3d-92d4808816c8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 23.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Mood, please specify",
+      "uuid" : "17502bb6-fab5-4296-980b-09e1ece5bd0a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Mood",
+        "uuid" : "b5474c74-fff5-4d63-8f7a-3fd0c158206f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 24.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"af966901-0bd2-4a45-a884-a850c1696831\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Mood",
+                "conceptUuid" : "af966901-0bd2-4a45-a884-a850c1696831",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Depression",
+      "uuid" : "e52002a1-4ed2-49af-9a70-b49cdf20d087",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Depression",
+        "uuid" : "0316f4dc-78ca-42b5-b762-97a677ee8175",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Little gloomy",
+          "uuid" : "5160da18-6535-4bcf-b015-f538e02bbeac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Very gloomy",
+          "uuid" : "da5f6aec-09be-402d-b877-34e6b1ec53ad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 25.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Depression, please specify",
+      "uuid" : "96be5d27-be80-4620-844b-1a93124272ea",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Depression",
+        "uuid" : "2a3aea3c-25c2-48ca-bf8c-d37241301926",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 26.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"0316f4dc-78ca-42b5-b762-97a677ee8175\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Depression",
+                "conceptUuid" : "0316f4dc-78ca-42b5-b762-97a677ee8175",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Anxiety",
+      "uuid" : "42ee7834-0067-4e3d-b8ff-af2daf2c58be",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Anxiety Mental Health",
+        "uuid" : "e7b70f04-cacc-49f0-974c-5d12f6ab0b48",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Very anxious",
+          "uuid" : "f38d12f6-31a2-4526-8cad-04036df0bd8e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Little anxious",
+          "uuid" : "245e203a-da7a-46ac-bf40-219ad70fc3b7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 27.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Anxiety please specify",
+      "uuid" : "902d87fe-5353-48d7-a333-0b1b54e027e1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Anxiety",
+        "uuid" : "edd0e54a-6b63-4d0a-a3f1-7afabf73e520",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 28.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"e7b70f04-cacc-49f0-974c-5d12f6ab0b48\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Anxiety Mental Health",
+                "conceptUuid" : "e7b70f04-cacc-49f0-974c-5d12f6ab0b48",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Relevant mood",
+      "uuid" : "1b211b44-dd42-4d7f-a56c-601fee5cee6e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Relevant mood",
+        "uuid" : "299fc91a-084f-4910-b48f-01fb2b5d44ee",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal and relevant to the situation",
+          "uuid" : "d83cf2a3-b169-40da-826c-83e12292c777",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Anxious",
+          "uuid" : "73bdfcf0-9075-40c0-8d37-c0c55350cd68",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Gloomy sad",
+          "uuid" : "551f9121-6e45-40bc-93bd-368e0377486b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Angry",
+          "uuid" : "be7b5439-8c82-4098-9f3d-92d4808816c8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 29.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Relevant mood, please specify",
+      "uuid" : "a64ef0b7-2b23-4b34-89bf-7af1f3bc97fc",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Relevant mood",
+        "uuid" : "7907a533-7b9e-4887-b75e-e96f3b3a3514",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 30.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"299fc91a-084f-4910-b48f-01fb2b5d44ee\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Relevant mood",
+                "conceptUuid" : "299fc91a-084f-4910-b48f-01fb2b5d44ee",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Memory",
+      "uuid" : "3c5e99e3-5cef-4230-bcb4-221083d3b941",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Memory",
+        "uuid" : "bbfd82bb-e8d9-4f1d-a254-49b462919d50",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Can speak three unrelated given words after 5 min",
+          "uuid" : "040e139a-7543-4c95-81ab-35528879b581",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Can speak three unrelated given words after 3 min",
+          "uuid" : "cea7d350-b7c0-474c-a920-a4072e459d95",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 31.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Memory, please specify",
+      "uuid" : "a32f0ce4-8461-4643-ad6c-d7dc0760cf63",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Memory",
+        "uuid" : "e1a16a4d-1679-4525-bfe1-9734451d9334",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 32.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"bbfd82bb-e8d9-4f1d-a254-49b462919d50\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Memory",
+                "conceptUuid" : "bbfd82bb-e8d9-4f1d-a254-49b462919d50",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Knowledge of",
+      "uuid" : "30d3afe1-37ae-433f-a64f-a250f245abba",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Knowledge of",
+        "uuid" : "0a601689-bd8d-4df0-96d6-4eac9b839064",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Count",
+          "uuid" : "253ff280-41e8-413a-ac3a-6dd67d48e24b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Place",
+          "uuid" : "4dc7b373-6120-4697-bb14-c7087005a0e0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Time",
+          "uuid" : "62c1e59f-8ae3-41fd-baec-ea995761a81d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Person",
+          "uuid" : "0a01f3e5-0af9-4015-8adf-1a300c083372",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 33.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Knowledge of",
+      "uuid" : "ad76b148-e376-493c-a88b-2e59806caabd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Knowledge of",
+        "uuid" : "0a601689-bd8d-4df0-96d6-4eac9b839064",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Count",
+          "uuid" : "253ff280-41e8-413a-ac3a-6dd67d48e24b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Place",
+          "uuid" : "4dc7b373-6120-4697-bb14-c7087005a0e0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Time",
+          "uuid" : "62c1e59f-8ae3-41fd-baec-ea995761a81d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Person",
+          "uuid" : "0a01f3e5-0af9-4015-8adf-1a300c083372",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 34.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other Knowledge, please specify",
+      "uuid" : "4d2769d3-9bc3-4539-97a7-f5ae906f3253",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Knowledge",
+        "uuid" : "d7824c58-556c-4af6-8508-76dfa02b2968",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 35.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"0a601689-bd8d-4df0-96d6-4eac9b839064\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Knowledge of",
+                "conceptUuid" : "0a601689-bd8d-4df0-96d6-4eac9b839064",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Understanding about their situation",
+      "uuid" : "99b8987b-ba10-4cc5-8670-8e9c978a4026",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Understanding about their situation",
+        "uuid" : "d058d8a1-e412-45f5-8d05-90f6c89112fa",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Good",
+          "uuid" : "17fa7d3c-1e02-48ec-b7f6-d6fd23b81ee2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Limited",
+          "uuid" : "e595318b-394b-40ee-9717-c6c5932e1101",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "No understanding",
+          "uuid" : "ebe3f5c8-c54d-42eb-bc3d-5782f90e9baf",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Very little",
+          "uuid" : "8052803e-c883-4df1-9913-6ac5b216c7b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 36.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other understanding about their situation , please specify",
+      "uuid" : "048fea47-5843-4876-9a96-a1d10113dcf7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other understanding about their situation",
+        "uuid" : "201c0e45-82df-453a-b108-efd7c9271301",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 37.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"d058d8a1-e412-45f5-8d05-90f6c89112fa\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Understanding about their situation",
+                "conceptUuid" : "d058d8a1-e412-45f5-8d05-90f6c89112fa",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Speaks with other people with understanding",
+      "uuid" : "abb9f6ab-f4ef-4492-aa91-8399e9ec5e86",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speaks with other people with understanding",
+        "uuid" : "6b8e7976-cc00-4535-a4f1-5dc2c4bc5571",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 38.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other speaks with other people with understanding , please specify",
+      "uuid" : "0af6899e-281f-4c7b-b394-84aadbc43ab5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other speaks with other people with understanding , please specify",
+        "uuid" : "5c0ea9ca-080e-4d8e-b442-b8b65fa39be8",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 39.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"6b8e7976-cc00-4535-a4f1-5dc2c4bc5571\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Speaks with other people with understanding",
+                "conceptUuid" : "6b8e7976-cc00-4535-a4f1-5dc2c4bc5571",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Likes to go out",
+      "uuid" : "3fe966e5-cc62-47dc-8a42-34fab50c2510",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Likes to go out",
+        "uuid" : "2f6e232a-74cc-4e37-8231-bffe10aefbd3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 40.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other likes to go out , please specify",
+      "uuid" : "4f0d6c2c-5682-433c-89d3-68db4cbcee75",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other likes to go out",
+        "uuid" : "3c66d599-ef14-4e5c-9579-5b214a93342d",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 41.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"2f6e232a-74cc-4e37-8231-bffe10aefbd3\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Likes to go out",
+                "conceptUuid" : "2f6e232a-74cc-4e37-8231-bffe10aefbd3",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Social programs attended",
+      "uuid" : "e9edf6eb-7528-46a8-8707-6eb9a7cb208e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Social programs attended",
+        "uuid" : "536f318a-77dd-475d-8580-426273bead7a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 42.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other social programs attended, please specify",
+      "uuid" : "b81ebb55-09ca-4b33-9dc6-36d395bfbb41",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other social programs attended",
+        "uuid" : "821e1472-ab98-4c14-adc0-924f35303c54",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 43.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"536f318a-77dd-475d-8580-426273bead7a\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Social programs attended",
+                "conceptUuid" : "536f318a-77dd-475d-8580-426273bead7a",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Works for livelihood",
+      "uuid" : "824c7ba6-2424-491b-92ae-76302f3a0343",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Works for livelihood",
+        "uuid" : "c46253f4-bae3-44a9-9a5b-cf210d62fed5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 44.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Works for livelihood, please specify",
+      "uuid" : "b0a3658c-1101-4418-b33b-fc2affd2aa60",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Works for livelihood",
+        "uuid" : "599b7866-c019-407b-aa5d-398da94a585b",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 45.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"c46253f4-bae3-44a9-9a5b-cf210d62fed5\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Works for livelihood",
+                "conceptUuid" : "c46253f4-bae3-44a9-9a5b-cf210d62fed5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other Works for livelihood, please specify",
+      "uuid" : "1fd58450-bd7c-4406-997e-edfc4ad19891",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Works for livelihood",
+        "uuid" : "599b7866-c019-407b-aa5d-398da94a585b",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 46.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"c46253f4-bae3-44a9-9a5b-cf210d62fed5\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Works for livelihood",
+                "conceptUuid" : "c46253f4-bae3-44a9-9a5b-cf210d62fed5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Overall Improvement",
+      "uuid" : "eb3e885b-b2a7-4040-a6ef-f24f09065126",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Overall Improvement",
+        "uuid" : "73ccece0-356b-46ab-a71f-c2ce9f3eaf89",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Good improvement",
+          "uuid" : "21afaa25-f361-4818-b432-fce3be3e4235",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No improvement",
+          "uuid" : "0084aa9a-0d73-4bd0-a416-23441d7b7429",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Deteriorated",
+          "uuid" : "abd01eec-92c5-4ee4-8b06-5469acb5a8dc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Mild improvement",
+          "uuid" : "76312d01-223f-4fcc-af5d-e40d004ca57b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 47.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Overall Improvement , please specify",
+      "uuid" : "002ec3ed-f5d6-411e-b526-a3b944b2c9ae",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Overall Improvement",
+        "uuid" : "1bc05a86-5140-47de-a43b-5002b0143e19",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 48.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"73ccece0-356b-46ab-a71f-c2ce9f3eaf89\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Overall Improvement",
+                "conceptUuid" : "73ccece0-356b-46ab-a71f-c2ce9f3eaf89",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other Memory, please specify",
+      "uuid" : "e34e18f0-e873-4b20-bd76-8c939e532e51",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Memory",
+        "uuid" : "e1a16a4d-1679-4525-bfe1-9734451d9334",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 49.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"bbfd82bb-e8d9-4f1d-a254-49b462919d50\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Memory",
+                "conceptUuid" : "bbfd82bb-e8d9-4f1d-a254-49b462919d50",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Present Condition",
+    "timed" : false
+  }, {
+    "uuid" : "f55216d1-0260-491a-a5e7-04b36c07d505",
+    "name" : "Present management",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "Place of regular checkup",
+      "uuid" : "b722360c-8bab-4c33-a31e-b3615ab25ac8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Place of regular checkup for mental health",
+        "uuid" : "74cf7069-488f-48e3-88f8-2309b6183528",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "CHC",
+          "uuid" : "44a88437-1693-497b-86b5-f9b8fda77c6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Civil Hospital",
+          "uuid" : "66c63f18-45e9-429f-a122-9a9f52dca68e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Private Medical Practitioners",
+          "uuid" : "52362142-ade6-4f92-89a0-21da41aac6b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Traditional healers",
+          "uuid" : "b2cb49aa-bf13-4430-ab3a-ef656ab7f096",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other place of regular checkup, please specify",
+      "uuid" : "897f7cef-f623-4025-b6e3-7e31936d9ba1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other place of regular checkup, please specify",
+        "uuid" : "92572b7c-98a0-4d3e-a2b8-427723971181",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"74cf7069-488f-48e3-88f8-2309b6183528\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Place of regular checkup for mental health",
+                "conceptUuid" : "74cf7069-488f-48e3-88f8-2309b6183528",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Present management",
+    "timed" : false
+  }, {
+    "uuid" : "12a8fa2f-ea42-4727-b2dc-135fdab14c20",
+    "name" : "Medicine Details",
+    "displayOrder" : 5.0,
+    "formElements" : [ {
+      "name" : "Medicine Details",
+      "uuid" : "387c5ab0-6ef6-49ea-80f3-6c3bb4afaa04",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Medicine (voided~304286)",
+        "uuid" : "59158063-ba0f-49ff-bd27-d799e77058e5",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Medicine Details",
+      "uuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Medicine",
+        "uuid" : "66bffa22-6d3a-4b80-81db-aae50a5aa06c",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Medicine Name",
+      "uuid" : "1aa902ef-87fc-4d35-a32d-d561c1aa3381",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Medicine Name",
+        "uuid" : "d5b33546-c97d-4325-96f1-a56b2895ecfe",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Amlodipine",
+          "uuid" : "88e0b54d-d89f-4d0e-8ec4-2167a25c2284",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Enalapril",
+          "uuid" : "e84ca80d-55c4-4b93-b382-525bc6a76aec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Losartan",
+          "uuid" : "bf0ac438-cadf-416c-b7bc-34b3af4b9866",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Aten",
+          "uuid" : "53f78166-30b6-41a6-a484-68a8817625d9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Glipizide",
+          "uuid" : "7ddf6565-4bda-4676-b433-4cd13d873664",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Telmisartan",
+          "uuid" : "fce758e8-1582-40c0-8b93-aa43284bdf9a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Glimeperide",
+          "uuid" : "0b5f8f3b-b074-4bd3-81c6-e63bceb82029",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Metformin",
+          "uuid" : "f8634e48-322d-4f91-b1a9-9788c1cf0e53",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Glibenclamide",
+          "uuid" : "ba385b0d-cc41-40c5-bb21-341ea7a6078e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Insulin injections",
+          "uuid" : "e14d8be0-4615-4eab-ab7b-4b3fe2c3b548",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Medicine Name",
+      "uuid" : "19ea22f8-760f-4262-87f9-a7fbb197b180",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Medicine Name for Mental Health",
+        "uuid" : "08d080f2-082f-47ef-8466-81cba5f6cac2",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Escitalopram",
+          "uuid" : "ab6dcc5b-ad9e-4a50-bcdc-e34da61af2d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Sodium valproate",
+          "uuid" : "f1e603ca-134b-4daf-9d2f-43d43c3669d9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "active" : true
+        }, {
+          "name" : "Trihexyphenidyl",
+          "uuid" : "1bd3e6ac-9369-4981-86fa-14465acb14ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Clonazepam",
+          "uuid" : "fb6dfeb9-0345-44ac-b345-3abcf67b3ad6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Olanzapine",
+          "uuid" : "ec3b03b8-1424-4ec4-a316-9171ff53d396",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Duloxetine",
+          "uuid" : "99b20e0a-183f-4854-b2d4-e0bc9fee2f82",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Amitriptyline",
+          "uuid" : "65bce70f-62a2-465a-97f6-fd108778ebbe",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Desvenlafaxine",
+          "uuid" : "1ae62142-f7af-4774-8a47-017ec2526d03",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Etizolapram",
+          "uuid" : "5b52f4b2-ce27-4876-8624-883efeafbaf4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Lorazepam",
+          "uuid" : "fc859170-8aa9-42a8-bc42-7ac5e16db9dd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Mirtazapine",
+          "uuid" : "c1065760-3c7a-4d1d-ac4e-19aefeeffacc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Amisulpride",
+          "uuid" : "ef49303b-f9ec-44ad-8e39-63154380285c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Sertraline",
+          "uuid" : "dfb38885-d062-41c8-9029-48efbd847e0c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Paroxetine",
+          "uuid" : "a69bd6ae-5266-4743-8fe5-3abeb65c949b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Resperidone",
+          "uuid" : "81b1c52f-477d-4e97-bd62-a722cef20021",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Topiramate",
+          "uuid" : "79606fd7-37f5-458f-9b40-e43ee059c1ed",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "mandatory" : true
+    }, {
+      "name" : "Other Medicine, please specify",
+      "uuid" : "026a55c8-91cf-4110-bc47-aba098bd8a93",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other medicine, please specify",
+        "uuid" : "f1658409-ad82-4d2a-9bf7-9630e9c098e1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.questionGroupValueInEnrolment(\"08d080f2-082f-47ef-8466-81cba5f6cac2\", \"66bffa22-6d3a-4b80-81db-aae50a5aa06c\", params.questionGroupIndex).containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEnrolment",
+                "conceptName" : "Medicine Name for Mental Health",
+                "conceptUuid" : "08d080f2-082f-47ef-8466-81cba5f6cac2",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "66bffa22-6d3a-4b80-81db-aae50a5aa06c"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "mandatory" : true
+    }, {
+      "name" : "Strength",
+      "uuid" : "d29a8f91-ee8f-45c2-92ba-c94d5ec0530e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Strength",
+        "uuid" : "2661173c-3ddc-48b3-9129-9410a7a62c1c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.questionGroupValueInEnrolment(\"08d080f2-082f-47ef-8466-81cba5f6cac2\", \"66bffa22-6d3a-4b80-81db-aae50a5aa06c\", params.questionGroupIndex).containsAnswerConceptName(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "hideFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEnrolment",
+                "conceptName" : "Medicine Name for Mental Health",
+                "conceptUuid" : "08d080f2-082f-47ef-8466-81cba5f6cac2",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "66bffa22-6d3a-4b80-81db-aae50a5aa06c"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "None" ],
+                "answerConceptUuids" : [ "82a42f48-df66-423e-8d5b-b9b33604896a" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "mandatory" : true
+    }, {
+      "name" : "Frequency",
+      "uuid" : "9837f5a4-0541-4193-879c-a61a4580679b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Frequency",
+        "uuid" : "63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Twice a day",
+          "uuid" : "168364de-49e2-45ff-adac-25dd63f25008",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Once a day",
+          "uuid" : "aaadc120-583b-4d10-8d70-1539eb672135",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Thrice a day",
+          "uuid" : "040b8f21-b3a2-4233-a0d7-5a6df3637b61",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.questionGroupValueInEnrolment(\"08d080f2-082f-47ef-8466-81cba5f6cac2\", \"66bffa22-6d3a-4b80-81db-aae50a5aa06c\", params.questionGroupIndex).containsAnswerConceptName(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "hideFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEnrolment",
+                "conceptName" : "Medicine Name for Mental Health",
+                "conceptUuid" : "08d080f2-082f-47ef-8466-81cba5f6cac2",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "66bffa22-6d3a-4b80-81db-aae50a5aa06c"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "None" ],
+                "answerConceptUuids" : [ "82a42f48-df66-423e-8d5b-b9b33604896a" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "mandatory" : true
+    }, {
+      "name" : "Other Frequency, please specify",
+      "uuid" : "0e930dc6-93e1-418e-9d5e-ccbf8fb2f649",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Frequency, please specify",
+        "uuid" : "6b3c15f5-9d78-4243-bb07-d0840bc38fea",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.questionGroupValueInEnrolment(\"63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886\", \"66bffa22-6d3a-4b80-81db-aae50a5aa06c\", params.questionGroupIndex).containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEnrolment",
+                "conceptName" : "Frequency",
+                "conceptUuid" : "63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "66bffa22-6d3a-4b80-81db-aae50a5aa06c"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "5754b736-67fc-40a0-b8e4-7ce75b13a117",
+      "mandatory" : true
+    }, {
+      "name" : "Other Medicine, please specify",
+      "uuid" : "79548fda-d74d-4b35-9c2c-6b2926c1ccba",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other medicine, please specify",
+        "uuid" : "f1658409-ad82-4d2a-9bf7-9630e9c098e1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"d5b33546-c97d-4325-96f1-a56b2895ecfe\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Medicine Name",
+                "conceptUuid" : "d5b33546-c97d-4325-96f1-a56b2895ecfe",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Medicine Name",
+      "uuid" : "9c09da1d-7f93-42c8-a791-f0ea39ee6603",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Mental Health Medicine Name",
+        "uuid" : "b5fe7c9c-b40a-4062-9851-c583627c63df",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Olanzapine",
+          "uuid" : "ec3b03b8-1424-4ec4-a316-9171ff53d396",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Amisulpride",
+          "uuid" : "ef49303b-f9ec-44ad-8e39-63154380285c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Paroxetine",
+          "uuid" : "a69bd6ae-5266-4743-8fe5-3abeb65c949b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Topiramate",
+          "uuid" : "79606fd7-37f5-458f-9b40-e43ee059c1ed",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        }, {
+          "name" : "Sertraline",
+          "uuid" : "dfb38885-d062-41c8-9029-48efbd847e0c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Lorazepam",
+          "uuid" : "fc859170-8aa9-42a8-bc42-7ac5e16db9dd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Clonazepam",
+          "uuid" : "fb6dfeb9-0345-44ac-b345-3abcf67b3ad6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Etizolapram",
+          "uuid" : "5b52f4b2-ce27-4876-8624-883efeafbaf4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Trihexyphenidyl",
+          "uuid" : "1bd3e6ac-9369-4981-86fa-14465acb14ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Sodium valproate",
+          "uuid" : "f1e603ca-134b-4daf-9d2f-43d43c3669d9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Amitriptyline",
+          "uuid" : "65bce70f-62a2-465a-97f6-fd108778ebbe",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 17.0,
+          "active" : true
+        }, {
+          "name" : "Desvenlafaxine",
+          "uuid" : "1ae62142-f7af-4774-8a47-017ec2526d03",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Mirtazapine",
+          "uuid" : "c1065760-3c7a-4d1d-ac4e-19aefeeffacc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Duloxetine",
+          "uuid" : "99b20e0a-183f-4854-b2d4-e0bc9fee2f82",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Resperidone",
+          "uuid" : "81b1c52f-477d-4e97-bd62-a722cef20021",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Escitalopram",
+          "uuid" : "ab6dcc5b-ad9e-4a50-bcdc-e34da61af2d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "387c5ab0-6ef6-49ea-80f3-6c3bb4afaa04",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other Medicine, please specify",
+      "uuid" : "e47429d8-8fb1-46c2-8c3a-5a4801b7a448",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other medicine, please specify",
+        "uuid" : "f1658409-ad82-4d2a-9bf7-9630e9c098e1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"b5fe7c9c-b40a-4062-9851-c583627c63df\", \"59158063-ba0f-49ff-bd27-d799e77058e5\", params.questionGroupIndex).containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Mental Health Medicine Name",
+                "conceptUuid" : "b5fe7c9c-b40a-4062-9851-c583627c63df",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "59158063-ba0f-49ff-bd27-d799e77058e5"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "387c5ab0-6ef6-49ea-80f3-6c3bb4afaa04",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Strength",
+      "uuid" : "91257dd3-fc54-49eb-b79f-61fe23c1c8b0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Strength",
+        "uuid" : "2661173c-3ddc-48b3-9129-9410a7a62c1c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"b5fe7c9c-b40a-4062-9851-c583627c63df\", \"59158063-ba0f-49ff-bd27-d799e77058e5\", params.questionGroupIndex).containsAnswerConceptName(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "hideFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Mental Health Medicine Name",
+                "conceptUuid" : "b5fe7c9c-b40a-4062-9851-c583627c63df",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "59158063-ba0f-49ff-bd27-d799e77058e5"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "None" ],
+                "answerConceptUuids" : [ "82a42f48-df66-423e-8d5b-b9b33604896a" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "387c5ab0-6ef6-49ea-80f3-6c3bb4afaa04",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Frequency",
+      "uuid" : "f586b00d-df2b-470c-ad1b-7bb1e210a8d3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Frequency",
+        "uuid" : "63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Twice a day",
+          "uuid" : "168364de-49e2-45ff-adac-25dd63f25008",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Once a day",
+          "uuid" : "aaadc120-583b-4d10-8d70-1539eb672135",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Thrice a day",
+          "uuid" : "040b8f21-b3a2-4233-a0d7-5a6df3637b61",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"b5fe7c9c-b40a-4062-9851-c583627c63df\", \"59158063-ba0f-49ff-bd27-d799e77058e5\", params.questionGroupIndex).containsAnswerConceptName(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "hideFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Mental Health Medicine Name",
+                "conceptUuid" : "b5fe7c9c-b40a-4062-9851-c583627c63df",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "59158063-ba0f-49ff-bd27-d799e77058e5"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "None" ],
+                "answerConceptUuids" : [ "82a42f48-df66-423e-8d5b-b9b33604896a" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "387c5ab0-6ef6-49ea-80f3-6c3bb4afaa04",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other frequency, please specify",
+      "uuid" : "54544ec2-d669-481d-a62a-32c972cf21db",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Frequency, please specify",
+        "uuid" : "6b3c15f5-9d78-4243-bb07-d0840bc38fea",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886\", \"59158063-ba0f-49ff-bd27-d799e77058e5\", params.questionGroupIndex).containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Frequency",
+                "conceptUuid" : "63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "59158063-ba0f-49ff-bd27-d799e77058e5"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "387c5ab0-6ef6-49ea-80f3-6c3bb4afaa04",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Medicine Details",
+    "timed" : false
+  }, {
+    "uuid" : "fcbc9140-5ce4-471d-b5f4-fd5eec4251e7",
+    "name" : "Next follow up",
+    "displayOrder" : 6.0,
+    "formElements" : [ {
+      "name" : "Next home visit date",
+      "uuid" : "d9a2981b-b116-4c4f-b427-a93228f99c66",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next home visit date",
+        "uuid" : "fbf6eee4-ed36-4570-a305-e97eacd50136",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  let enrlDateTime = programEnrolment.enrolmentDateTime;\n  \n  console.log('enrlDateTime-->',enrlDateTime);\n    \n  const allEncounters = programEnrolment.encounters;\n  const mentalHealthFollowups = allEncounters\n      .filter(e => e.encounterType.name === 'Mental Health Follow Up')\n      .sort((a, b) => moment(b.encounterDateTime).diff(moment(a.encounterDateTime)));\n      \n  const lastFollowup = mentalHealthFollowups[0];\n  \n  console.log('lastFollowup--->',lastFollowup);\n  \n  value = moment(enrlDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n  \n  let oldSelectedDate = programEnrolment.getObservationReadableValue(\"ba893ab8-bf8c-4251-8705-9e9f3094bc92\");\n  if (oldSelectedDate) {\n      oldSelectedDate = moment(oldSelectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n  console.log('oldSelectedDate-->',oldSelectedDate);\n\n  let selectedDate = programEnrolment.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  if (selectedDate) {\n      selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n  console.log('selectedDate--->',selectedDate);\n  \n  if(lastFollowup && lastFollowup.encounterDateTime != null){\n    if (oldSelectedDate && selectedDate && oldSelectedDate !== selectedDate) {\n      validationErrors.push('Cannot modify next home visit date in the enrolment, as followup encounter is already done');\n    } \n  } else {\n    if (!selectedDate) {\n      return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n    }\n    const currentDate = moment().startOf('day');\n    selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).startOf('day');\n  \n    if (selectedDate.isValid()) {\n      if (selectedDate.isBefore(currentDate)) {\n        validationErrors.push(\"Invalid date: Past dates are not allowed for the next home visit date.\");\n      } else if (selectedDate.isSame(currentDate)) {\n        validationErrors.push(\"Invalid date: Today's date is not allowed for the next home visit date.\");\n      }\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "Next follow up",
+    "timed" : false
+  } ],
+  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEnrolment = params.entity;\n    const moment = imports.moment;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    \n    const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.valueInEnrolment(\"fbf6eee4-ed36-4570-a305-e97eacd50136\").defined.matches();\n  \n    const nextHomeVisitDate = programEnrolment.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  \n    if(condition11 ){\n        enrolmentDecisions.push({name: \"Mental Health Next followup Due date\", value: nextHomeVisitDate});  \n    }\n  \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n    return decisions;\n};",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEnrolment});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.ageInYears.greaterThanOrEqualTo(6).matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEnrolment.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(0, 'days').toDate();\n    const maxDate = moment(programEnrolment.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(30, 'days').toDate();\n    scheduleBuilder.add({name: \"Mental Health Follow Up\", encounterType: \"Mental Health Follow Up\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ],
+  "visitScheduleDeclarativeRule" : [ {
+    "actions" : [ {
+      "details" : {
+        "dateField" : "Next home visit date",
+        "dateFieldUuid" : "fbf6eee4-ed36-4570-a305-e97eacd50136",
+        "daysToOverdue" : "30",
+        "encounterName" : "Mental Health Follow Up",
+        "encounterType" : "Mental Health Follow Up",
+        "daysToSchedule" : "0"
+      },
+      "actionType" : "scheduleVisit"
+    }, { } ],
+    "conditions" : [ {
+      "compoundRule" : {
+        "rules" : [ {
+          "lhs" : {
+            "type" : "ageInYears"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : 6
+          },
+          "operator" : "greaterThanOrEqualTo"
+        } ]
+      }
+    } ]
+  } ]
+}

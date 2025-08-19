@@ -1,0 +1,50 @@
+{
+  "name" : "Block Registration",
+  "uuid" : "ad96ff37-4c43-499e-a92b-f00932908e58",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "849dc54f-6d4d-42ab-92fc-ce72fbc0f30b",
+    "name" : "abc",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "No use",
+      "uuid" : "24ff0996-b624-4cfc-a033-6a5e96bdc475",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "No use",
+        "uuid" : "5e25e95e-dd09-4bfa-a360-678afe647969",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.lowestAddressLevel.defined.matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "hideFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "lowestAddressLevel"
+            },
+            "rhs" : { },
+            "operator" : "defined"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "abc",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({individual});\n\n  const isCRPCapacityBuildingEncounterAlreadyPresent = individual.getEncounters().filter(enc =>\n    enc.encounterType.name === 'CRP/BRPs Capacity Building' && !enc.voided).length > 0;\n\n  if (!isCRPCapacityBuildingEncounterAlreadyPresent) {\n    const firstDayOfNextMonth = moment(individual.registrationDate).add(1, 'months').startOf('month');\n    const earliestDate = firstDayOfNextMonth.toDate();\n    const maxDate = firstDayOfNextMonth.add(25, 'days').toDate();\n    scheduleBuilder.add({name: \"CRP/BRPs Capacity Building\", encounterType: \"CRP/BRPs Capacity Building\", earliestDate, maxDate});\n  }\n\n  const scheduledOrCompletedEncountersOfType = (type) => {\n    const data = individual.encounters.filter((enc) => enc.encounterType.name === type && enc.voided == false && enc.cancelDateTime == null);\n    return data;\n  }\n\n  const condition21 = scheduledOrCompletedEncountersOfType(\"Block Monthly Record\").length > 0;\n\n  if (!condition21) {\n    const earliestDate = moment(individual.registrationDate).add(1,'M').startOf('month').toDate();\n    const maxDate = moment(earliestDate).add(26,'d').toDate();\n    scheduleBuilder.add({name: \"Block Monthly Record\", encounterType: \"Block Monthly Record\", earliestDate, maxDate});\n  }\n\n\n  return scheduleBuilder.getAll();\n};\n",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

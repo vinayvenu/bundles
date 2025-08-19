@@ -1,0 +1,7 @@
+{
+  "name" : "Anganwadi Student Assessment Encounter Cancellation",
+  "uuid" : "67fc5d03-27bc-45e9-bfb5-c6752b669d8b",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

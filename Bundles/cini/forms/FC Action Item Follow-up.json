@@ -1,0 +1,547 @@
+{
+  "name" : "FC Action Item Follow-up",
+  "uuid" : "83eaa901-2c33-43e4-96a7-a96246fe2fcb",
+  "formType" : "Encounter",
+  "formElementGroups" : [ {
+    "uuid" : "c3653182-9a53-47aa-81e6-d8e1eae6bdb4",
+    "name" : "Action Items Registration Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "School Name",
+      "uuid" : "5bda02ce-4899-4d7d-88f6-c36e3c267cde",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "School name",
+        "uuid" : "4970118f-f6f2-443a-a134-122849122692",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  const formElement = params.formElement;\n  let value = null;\n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"4ec6c14f-6614-4a2f-a958-7a31e4ac1806\").defined.matches();\n  const schoolUUID = encounter.individual.getObservationReadableValue('4ec6c14f-6614-4a2f-a958-7a31e4ac1806');  \n  if(condition11 ){\n    value = individualService.getSubjectByUUID(schoolUUID).name;  \n  }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, true, value, [], []);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Issue Category",
+      "uuid" : "fff66a5b-ddb9-40f1-bc66-92ab8aa51f37",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Issue Category",
+        "uuid" : "2691666f-9e02-45a8-a411-212c65987381",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Teacher",
+          "uuid" : "74c565cd-63f3-487d-98db-01bd4d1d212a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Infrastructure/Facility",
+          "uuid" : "30e02701-77da-440c-a823-3a992b17282f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Child Rights",
+          "uuid" : "3593ee34-166e-4464-a24f-04f359ee8172",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Special Needs",
+          "uuid" : "b9d4dbe4-0101-4037-b8f2-4e3853306a7f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "No Action Item Observed",
+          "uuid" : "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Other Issues",
+          "uuid" : "77b8eada-7580-485e-911d-ef088b831591",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Health & Nutrition",
+          "uuid" : "5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Learning",
+          "uuid" : "5bf19bc8-ea73-45e7-bab7-6ca64beb9857",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").defined.matches();\n  \n  if(condition11 ){\n    value = encounter.individual.getObservationReadableValue(\"2691666f-9e02-45a8-a411-212c65987381\");  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Type Of Issue",
+      "uuid" : "b55b2908-3a3e-4536-b6a8-a8fe6218b1e9",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Type Of Issue",
+        "uuid" : "5d53cda0-eb80-4bb8-811b-00eb4dafadb9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+          "uuid" : "7a921b65-db61-4837-addc-3f930ee34b6e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Discrimination In School",
+          "uuid" : "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Lack Of Trained Staff",
+          "uuid" : "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Information Technology related Learning",
+          "uuid" : "69d914c0-acc9-4257-b629-1526beddc6e7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Hygiene Affecting Student Health",
+          "uuid" : "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Limited Extracurricular Activity",
+          "uuid" : "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Inadequate Facilities",
+          "uuid" : "f4abc3a0-27dc-4657-9ce2-3db89f3f2430",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Shortage Of Textbook Or Learning Materials",
+          "uuid" : "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "First Aid/Emergency Medicine Related",
+          "uuid" : "73890421-050a-4433-a9af-ce38d4fe11ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Mid-Day-Meal & Its Quality",
+          "uuid" : "a6107f8d-92c2-4808-a963-82f03e0bae60",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Denial Of Admission",
+          "uuid" : "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "New Requirement (Building/classroom/toilet/playground)",
+          "uuid" : "da3db326-aaae-464a-856f-5bb02e6193b2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Maintenance (Building/classroom/toilet/playground)",
+          "uuid" : "dead877c-df73-4207-a5bb-0960b443ef1f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Others, Please Specify",
+          "uuid" : "daa2ce96-1a99-4356-a212-dca517664d81",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Library Development",
+          "uuid" : "57af6745-d736-4188-8eba-65580ced1b2f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Child Abuse or Harassment",
+          "uuid" : "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"5d53cda0-eb80-4bb8-811b-00eb4dafadb9\").defined.matches();\n  \n  if(condition11 ){\n    value = encounter.individual.getObservationReadableValue(\"5d53cda0-eb80-4bb8-811b-00eb4dafadb9\");\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Action Item Description",
+      "uuid" : "a284254c-bb42-4877-8839-dfbfb2260a3b",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Action Item Description",
+        "uuid" : "3501e62f-2c96-437b-b870-3311357bd90f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"3501e62f-2c96-437b-b870-3311357bd90f\").defined.matches();\n  \n  if(condition11 ){\n    value = encounter.individual.getObservationReadableValue(\"3501e62f-2c96-437b-b870-3311357bd90f\");\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Action Item managed by",
+      "uuid" : "c9788ba1-1a87-409f-884c-7fe5189b427c",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Action Item managed by",
+        "uuid" : "7ea54c7a-c857-4c7b-b403-e81bfaa762e1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "SMC",
+          "uuid" : "68b83744-9928-4025-b8f5-5830c65847e4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "SMC CG",
+          "uuid" : "2f5aa711-c0ec-479b-a870-1a7e0b9882f6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"7ea54c7a-c857-4c7b-b403-e81bfaa762e1\").defined.matches();\n  \n  if(condition11 ){\n    value = encounter.individual.getObservationReadableValue(\"7ea54c7a-c857-4c7b-b403-e81bfaa762e1\");\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Owner Name",
+      "uuid" : "17e2f4dd-4d47-4c0c-a488-46ea81d17d6d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Owner Name",
+        "uuid" : "0f4e4364-bda5-4e3f-b958-5c970a27209c",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"0f4e4364-bda5-4e3f-b958-5c970a27209c\").defined.matches();\n  visibility = condition11;\n  if(condition11 ){\n    value = encounter.individual.getObservationReadableValue(\"0f4e4364-bda5-4e3f-b958-5c970a27209c\");\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Owner Designation",
+      "uuid" : "7486f923-7fd7-469c-839a-6fdefada0d0a",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Owner Designation",
+        "uuid" : "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Teacher",
+          "uuid" : "74c565cd-63f3-487d-98db-01bd4d1d212a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "SMC Changemakers Group",
+          "uuid" : "160c15d6-cca5-416b-8435-8fd7881d4524",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Any Other, please specify",
+          "uuid" : "09c33d10-3603-44a7-be76-0aaf57b8bdd6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Students/Balsansad",
+          "uuid" : "430450dc-5460-4eb3-ae5c-958ccb2519bd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "SMC Members",
+          "uuid" : "a8c7febe-f609-4418-b88c-0c7f03ea7dda",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Department, please specify",
+          "uuid" : "bdc2c513-16af-472c-92c6-a0b073d89208",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Head Master (HM)",
+          "uuid" : "1f3e11fb-8415-4832-a77c-61d791addfde",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").defined.matches();\n  \n  if(condition11 ){\n    value = encounter.individual.getObservationReadableValue(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\");\n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Department - please specify",
+      "uuid" : "747b54e1-5431-4036-96a1-6c835d66ada8",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Department - please specify",
+        "uuid" : "492b3ec6-a925-47cd-9690-d4bac9e8a67d",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName(\"bdc2c513-16af-472c-92c6-a0b073d89208\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"492b3ec6-a925-47cd-9690-d4bac9e8a67d\").defined.matches();\n  \n  visibility = condition11 ;\n  \n  if(visibility && condition12 ){\n    value = encounter.individual.getObservationReadableValue(\"492b3ec6-a925-47cd-9690-d4bac9e8a67d\");;  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Any Other please specify",
+      "uuid" : "dd12cd37-958b-45cd-b076-12fcb96fbf12",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Any Other please specify",
+        "uuid" : "d683d686-d91b-44fc-a197-41cad913c930",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName(\"09c33d10-3603-44a7-be76-0aaf57b8bdd6\").matches();\n  \n  visibility = condition11 ;\n  \n  const condition21 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInRegistration(\"d683d686-d91b-44fc-a197-41cad913c930\").defined.matches();\n  \n  if(visibility && condition21){\n    value = encounter.individual.getObservationReadableValue(\"d683d686-d91b-44fc-a197-41cad913c930\");\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    } ],
+    "rule" : "",
+    "display" : "Action Items Registration Details",
+    "timed" : false
+  }, {
+    "uuid" : "a6b2a528-25fa-482b-9bb3-114338241cbd",
+    "name" : "Status",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Activity Status",
+      "uuid" : "37ec9d36-877e-404a-ae27-8e31221487b5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Activity Status",
+        "uuid" : "53e78f15-4b39-4b82-b17a-927f130b1bd3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Assigned",
+          "uuid" : "b5158491-49a3-4d9d-b60b-a51c2eccaae5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Regular Follow-Up",
+          "uuid" : "908bb076-2d9d-4369-b36c-39aab79ef033",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Initial Follow-Up",
+          "uuid" : "652cc54b-7c06-4714-8792-b9c784ed7d98",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Final Follow-Up",
+          "uuid" : "63347e5d-b011-41af-a4e4-054e9aa6d67a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Preparation",
+          "uuid" : "0a59cf44-da3d-4966-bebd-0557373824af",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Submitted",
+          "uuid" : "d3526890-6e38-4b7a-861c-e5c265383165",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Escalation Follow-Up",
+          "uuid" : "4252a325-1cdc-404f-9302-81121432ced3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "",
+      "mandatory" : true
+    }, {
+      "name" : "Resolution Status",
+      "uuid" : "6134f054-bc3d-44ae-9bf2-425c335541d9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Resolution Status",
+        "uuid" : "38e272c6-6f29-4b95-9110-748c365b72f2",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "In-Progress",
+          "uuid" : "271c342e-1f51-4452-9974-7797561885a6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Resolved",
+          "uuid" : "8fb8f79d-40e0-4156-b009-6e63b2227fd4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Unresolved",
+          "uuid" : "28083607-84bf-4b3e-a428-1011d66376d3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Dropped",
+          "uuid" : "aee95a6b-f6ea-4aae-9a10-c2abe0954fbe",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Long Pending",
+          "uuid" : "a3dc5e5b-4800-4734-9a15-660f24980e66",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Remarks",
+      "uuid" : "c2df6998-c6c9-4ba6-b1ea-431657942a2a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Remarks",
+        "uuid" : "8ef6a068-d992-418c-b4b7-41248dad01c5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "",
+    "display" : "Status",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name" : "Cards & Schemes-1 Encounter Cancellation (voided~10690)",
+  "uuid" : "fe3f6aee-93fa-453a-98e0-aa0dba8f6302",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ],
+  "voided" : true
+}

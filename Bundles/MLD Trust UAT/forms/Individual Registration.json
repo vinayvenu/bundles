@@ -1,0 +1,670 @@
+{
+  "name" : "Individual Registration",
+  "uuid" : "ecd3a5ef-5925-4460-8489-1c04aa8a2e69",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "821f298e-1a40-4a93-8f53-ff7ee370c280",
+    "name" : "Family Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Father/Husband's name",
+      "uuid" : "10da058f-7215-4464-96dc-56d9c1d345bb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Father/Husband's name",
+        "uuid" : "7f112409-d3e3-42b9-8cdb-7887b97ad34a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Mother Registered",
+      "uuid" : "d08229a3-0e35-427f-8c3a-af62ca71e652",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Mother Registered",
+        "uuid" : "3194b052-d1ed-46bd-a91b-31bc28662501",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.ageInYears.lessThanOrEqualTo(5).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "ageInYears"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 5
+              },
+              "operator" : "lessThanOrEqualTo"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Mother",
+      "uuid" : "6a2c9c30-0b35-4a84-8ff3-667cc3cdb0a1",
+      "keyValues" : [ {
+        "key" : "searchOptions",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Mother's Name",
+        "uuid" : "670f4d67-851d-4c6e-acd4-7c537715c908",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "48f55a0c-eb1e-48b9-8b54-166ec43921d0"
+        } ]
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  let answersToShow = [];\n  const individualService = params.services.individualService;\n  \n  const isMotherRegistered = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"3194b052-d1ed-46bd-a91b-31bc28662501\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = isMotherRegistered ;\n  \n  if(visibility){\n    const motherSubjectsUUIDs = individualService.getSubjectsInLocation(individual.lowestAddressLevel, 'Individual')\n      .filter((ind) => ind.getAgeInYears() >= 12 && ind.isFemale())\n      .map((ind) => ind.uuid);\n  \n    if(motherSubjectsUUIDs && motherSubjectsUUIDs.length > 0){\n     answersToShow.push(...motherSubjectsUUIDs);\n    }\n    else{\n      validationErrors.push(\"There are no mothers registered in this selected location with age greater than 12.\");\n    }\n    \n    const selectedMother = individual.getObservationValue(\"670f4d67-851d-4c6e-acd4-7c537715c908\");\n    \n    if(selectedMother && answersToShow.length > 0 && (!answersToShow.includes(selectedMother))) {\n      validationErrors.push(\"The selected mother has a different address than the chosen individual address. Please select a mother associated with the selected address.\");\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Mother's Name",
+      "uuid" : "d4b86bb5-fae3-45fe-9a70-f8c8f4e6bdd8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of Mother",
+        "uuid" : "314aa736-2663-4303-b309-6ee7f7cc5801",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"3194b052-d1ed-46bd-a91b-31bc28662501\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Mother Registered",
+                "conceptUuid" : "3194b052-d1ed-46bd-a91b-31bc28662501",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "No" ],
+                "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ],
+            "conjunction" : "and"
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Mother's Name",
+      "uuid" : "61d4be11-22a6-4f4e-a826-4259e59f3af3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Mother's Name Text",
+        "uuid" : "d36225b2-e546-4ee2-b2a0-184fe80722f5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "ss",
+          "value" : "ss"
+        } ]
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Contact Number",
+      "uuid" : "0bf37e68-946f-461d-969a-42412200d73c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Contact Number",
+        "uuid" : "133e4341-29fb-4e0b-b6a5-50673b92a4f1",
+        "dataType" : "PhoneNumber",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "verifyPhoneNumber",
+          "value" : false
+        } ]
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Education of Woman/Mother",
+      "uuid" : "1c9b0bb3-37c7-4acf-97e9-e976bc98c443",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Education of Woman/Mother",
+        "uuid" : "2ad22710-62c9-4ed5-9aec-3e959f7d8336",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "10th",
+          "uuid" : "b4784764-9b03-4245-83b4-d1110adf3b0d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "9th",
+          "uuid" : "a8414661-ea74-4686-b6c4-3afd0c84b9bb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Till 4th",
+          "uuid" : "ba76465a-5c18-4f19-a693-4203820c87cc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "12th",
+          "uuid" : "e36fde0e-17cc-4d8f-98cb-088707f02453",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Graduation",
+          "uuid" : "00ac4587-d85d-46e8-8a81-448b95e868b0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Uneducated",
+          "uuid" : "8440817b-e40a-4cc8-91dc-871f75c31994",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "7th",
+          "uuid" : "418f0800-bbf6-48ac-81be-04fa62f7d1c5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "8th",
+          "uuid" : "5c3a8175-6a35-4bf1-937e-a1e07b3efc61",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Others",
+          "uuid" : "2da93781-2f8a-448b-8a6f-d99f4a783572",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Post Graduation",
+          "uuid" : "fbe2fbe6-463f-473a-8333-ba285fd1f0e0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Nursing",
+          "uuid" : "7c107fa1-3dfc-4d17-ba0d-414c0e7a8ee8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify, the other education of woman/mother",
+      "uuid" : "bcfa20de-3a9b-4063-a915-8a671583c18c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify, the other education of woman/mother",
+        "uuid" : "cd05032f-1997-44ce-86bc-9a3357c5d7eb",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2ad22710-62c9-4ed5-9aec-3e959f7d8336\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Education of Woman/Mother",
+                "conceptUuid" : "2ad22710-62c9-4ed5-9aec-3e959f7d8336",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Education of Husband/Father",
+      "uuid" : "cbe9d42a-8584-4bb3-b087-b5910c1e652e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Education of Husband/Father",
+        "uuid" : "fe1a0dd3-6716-4888-b5ae-8a61f59ea3be",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Post Graduation",
+          "uuid" : "fbe2fbe6-463f-473a-8333-ba285fd1f0e0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Graduation",
+          "uuid" : "00ac4587-d85d-46e8-8a81-448b95e868b0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Others",
+          "uuid" : "2da93781-2f8a-448b-8a6f-d99f4a783572",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "9th",
+          "uuid" : "a8414661-ea74-4686-b6c4-3afd0c84b9bb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "10th",
+          "uuid" : "b4784764-9b03-4245-83b4-d1110adf3b0d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Till 4th",
+          "uuid" : "ba76465a-5c18-4f19-a693-4203820c87cc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "7th",
+          "uuid" : "418f0800-bbf6-48ac-81be-04fa62f7d1c5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Nursing",
+          "uuid" : "7c107fa1-3dfc-4d17-ba0d-414c0e7a8ee8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Till 8th",
+          "uuid" : "79b621bd-9e90-497c-97be-64c3652997d5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Primary Education",
+          "uuid" : "09b58d5c-9d26-45cd-85f2-c8927fc3ebe9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Uneducated",
+          "uuid" : "8440817b-e40a-4cc8-91dc-871f75c31994",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "12th",
+          "uuid" : "e36fde0e-17cc-4d8f-98cb-088707f02453",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "8th",
+          "uuid" : "5c3a8175-6a35-4bf1-937e-a1e07b3efc61",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify, the other education of husband/father",
+      "uuid" : "8e1c62e7-5a7e-4b35-b304-f89a4cb2921c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify, the other education of husband/father",
+        "uuid" : "a6558380-9e5a-4264-917d-c057c8d49b12",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"fe1a0dd3-6716-4888-b5ae-8a61f59ea3be\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Education of Husband/Father",
+                "conceptUuid" : "fe1a0dd3-6716-4888-b5ae-8a61f59ea3be",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Caste",
+      "uuid" : "a82b5e80-f300-478a-aea1-83030a63f0d8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Caste",
+        "uuid" : "7f861005-a0ae-404b-a48f-5334ff214fa4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Kokana",
+          "uuid" : "a2cdf2e6-5c25-4c01-ab98-0aa642074922",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Mahadev Koli",
+          "uuid" : "df056bfb-10f8-47f6-9bdc-ad02191df8c4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Warli",
+          "uuid" : "505341c2-1ba1-44c6-af9d-84127cef9474",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Malhar Koli",
+          "uuid" : "909d5bf6-c330-4d84-a9ab-1f461caa6238",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Don't know",
+          "uuid" : "e2ce4116-db7a-40a3-ade5-e6d67ab3a211",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Kunabi",
+          "uuid" : "bae4ba9c-ac2e-4c29-bb23-8a459433cb76",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Katkari",
+          "uuid" : "6c0873c6-8a68-4cf8-b5a9-9121f9155350",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify, other caste",
+      "uuid" : "d9ac0ce4-e23f-4f4c-b9b8-c0d676e2c6cd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify, other caste",
+        "uuid" : "9a125b85-800a-4289-afb8-af26180f684f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"7f861005-a0ae-404b-a48f-5334ff214fa4\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Caste",
+                "conceptUuid" : "7f861005-a0ae-404b-a48f-5334ff214fa4",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Family Income",
+      "uuid" : "d5d4bd5a-1de1-4ce8-94df-c0825fe5a6e1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Family Income",
+        "uuid" : "a0c814c4-0a9c-4b42-96a4-b7ffdf57981a",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "display" : "Family Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual}).when.ageInYears.lessThanOrEqualTo(5).and.when.gender.equals(\"Other\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({individual}).when.ageInYears.greaterThan(5).matches();\n  \n  const condition22 = new imports.rulesConfig.RuleCondition({individual}).when.gender.equals(\"Male\").or.when.gender.equals(\"Other\").matches();\n  \n  if(condition11 ){\n    validationResults.push(imports.common.createValidationError(\"Gender Should Be Male or Female\"));  \n}\n    if(condition12 && condition22 ){\n    validationResults.push(imports.common.createValidationError(\"For Age Greater than 5 Individual Must Be Female\"));  \n}\n  \n  return validationResults;\n};",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ],
+  "validationDeclarativeRule" : [ {
+    "actions" : [ {
+      "details" : {
+        "validationError" : "Gender Should Be Male or Female"
+      },
+      "actionType" : "formValidationError"
+    }, { } ],
+    "conditions" : [ {
+      "compoundRule" : {
+        "rules" : [ {
+          "lhs" : {
+            "type" : "ageInYears"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : 5
+          },
+          "operator" : "lessThanOrEqualTo"
+        }, {
+          "lhs" : {
+            "type" : "gender"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : "Other"
+          },
+          "operator" : "equals"
+        } ],
+        "conjunction" : "and"
+      }
+    } ]
+  }, {
+    "actions" : [ {
+      "details" : {
+        "validationError" : "For Age Greater than 5 Individual Must Be Female"
+      },
+      "actionType" : "formValidationError"
+    } ],
+    "conditions" : [ {
+      "conjunction" : "and",
+      "compoundRule" : {
+        "rules" : [ {
+          "lhs" : {
+            "type" : "ageInYears"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : 5
+          },
+          "operator" : "greaterThan"
+        } ],
+        "conjunction" : "and"
+      }
+    }, {
+      "compoundRule" : {
+        "rules" : [ {
+          "lhs" : {
+            "type" : "gender"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : "Male"
+          },
+          "operator" : "equals"
+        }, {
+          "lhs" : {
+            "type" : "gender"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : "Other"
+          },
+          "operator" : "equals"
+        } ],
+        "conjunction" : "or"
+      }
+    } ]
+  } ]
+}

@@ -1,0 +1,986 @@
+{
+  "name" : "Teachers Capacity Building",
+  "uuid" : "09b44652-f745-4720-aac3-77be95eb70d4",
+  "formType" : "Encounter",
+  "formElementGroups" : [ {
+    "uuid" : "fb0bc787-04d9-4aa6-bb62-c18a27983039",
+    "name" : "Basic Information",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Did Teachers Capacity Building happened?",
+      "uuid" : "ac8706f7-bfec-4d4a-b59a-89f7a1ff8a99",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did Teachers Capacity Building happened?",
+        "uuid" : "36085835-402a-4f64-9991-6afb2c281f48",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  //let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n  //if(isOverdue ){\n   // validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n  //}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "Basic Information",
+    "timed" : false
+  }, {
+    "uuid" : "313ea75b-e066-4fbc-bcae-e6ccb470bd35",
+    "name" : "General Details",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Teacher Name",
+      "uuid" : "8afde377-d5ee-444a-b5b9-fae15da737e7",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Teacher's Name",
+        "uuid" : "35a8603e-a401-4ffa-8616-0eb3d1a6d112",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const individual = encounter.individual;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  value = `${individual.firstName} ${individual.lastName}`;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Teachers Capacity Building happened for whom?",
+      "uuid" : "02fb6d21-e80e-4202-8eda-2d1252746abd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teachers Capacity Building happened for whom?",
+        "uuid" : "f921b5a7-f371-47fc-aa93-83553f35d8cf",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "School Teacher",
+          "uuid" : "a67a1821-1f7c-40fc-bfb8-e85279ed309c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "School",
+          "uuid" : "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
+          "dataType" : "Subject",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true,
+          "keyValues" : [ {
+            "key" : "subjectTypeUUID",
+            "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+          } ]
+        }, {
+          "name" : "Anganwadi Teacher",
+          "uuid" : "03b4d8d5-4e86-4499-8f1d-60d738a664e2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "school",
+          "uuid" : "1c2077cc-72b2-4d01-aa90-1f043265fd97",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Anganwadi",
+          "uuid" : "950484a1-805d-4b57-b877-834a7a2ce935",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "School Names",
+      "uuid" : "256f559d-2573-4ecc-bb50-b92c3c5efddb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "School Names",
+        "uuid" : "7a33d195-540c-406e-b807-1cea06148468",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+        } ]
+      },
+      "displayOrder" : 3.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"f921b5a7-f371-47fc-aa93-83553f35d8cf\").containsAnswerConceptName(\"1c2077cc-72b2-4d01-aa90-1f043265fd97\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers Capacity Building happened for whom?",
+                "conceptUuid" : "f921b5a7-f371-47fc-aa93-83553f35d8cf",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "school" ],
+                "answerConceptUuids" : [ "1c2077cc-72b2-4d01-aa90-1f043265fd97" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Anganwadi Name",
+      "uuid" : "ae1d62ad-bfa8-4da2-9499-146ffdf539bd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Anganwadi Name",
+        "uuid" : "2a491381-b8aa-4a8b-9a60-900afad1f91a",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32"
+        } ]
+      },
+      "displayOrder" : 4.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"f921b5a7-f371-47fc-aa93-83553f35d8cf\").containsAnswerConceptName(\"950484a1-805d-4b57-b877-834a7a2ce935\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers Capacity Building happened for whom?",
+                "conceptUuid" : "f921b5a7-f371-47fc-aa93-83553f35d8cf",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Anganwadi" ],
+                "answerConceptUuids" : [ "950484a1-805d-4b57-b877-834a7a2ce935" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Anganwadi Teacher Name",
+      "uuid" : "5cb3a54e-b46b-482a-b12f-250888e737b1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Anganwadi Teacher Name",
+        "uuid" : "044b0155-7351-4798-af9c-373d38134ac0",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016"
+        } ]
+      },
+      "displayOrder" : 5.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"f921b5a7-f371-47fc-aa93-83553f35d8cf\").containsAnswerConceptName(\"03b4d8d5-4e86-4499-8f1d-60d738a664e2\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers Capacity Building happened for whom?",
+                "conceptUuid" : "f921b5a7-f371-47fc-aa93-83553f35d8cf",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Anganwadi Teacher" ],
+                "answerConceptUuids" : [ "03b4d8d5-4e86-4499-8f1d-60d738a664e2" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Teacher Name",
+      "uuid" : "e6c3f948-584b-46b1-9817-7c460bc8345e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teacher name",
+        "uuid" : "7fea6c42-bbc9-41e4-8add-879d26932052",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "a4bacf39-bf0b-4fbf-a440-c019254dc94d"
+        } ]
+      },
+      "displayOrder" : 6.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"f921b5a7-f371-47fc-aa93-83553f35d8cf\").containsAnswerConceptName(\"a67a1821-1f7c-40fc-bfb8-e85279ed309c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers Capacity Building happened for whom?",
+                "conceptUuid" : "f921b5a7-f371-47fc-aa93-83553f35d8cf",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "School Teacher" ],
+                "answerConceptUuids" : [ "a67a1821-1f7c-40fc-bfb8-e85279ed309c" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Designation",
+      "uuid" : "0aabbcd1-10bb-4723-9ccf-f542f7912c9e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Designation",
+        "uuid" : "30a90cd5-428f-4866-941b-33ec3f011ab3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Assistant Teacher",
+          "uuid" : "7ddbe8e3-a361-4f78-9ecb-1a31d9058399",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Para Teacher",
+          "uuid" : "d07c8be6-4a51-4a5e-9ed6-26e3d5de0159",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Head Master",
+          "uuid" : "916c05e7-a68e-46b6-b779-6b4887a43758",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Other, please specify (voided~217386)",
+          "uuid" : "ee1e1f15-d27e-42de-bf7a-72c741e3dc9e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true,
+          "voided" : true
+        }, {
+          "name" : "Gana Sikhyaka",
+          "uuid" : "ed5da408-c5f0-450f-aabd-6e1ea41e8827",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Teacher",
+          "uuid" : "74c565cd-63f3-487d-98db-01bd4d1d212a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Headmaster In-charge",
+          "uuid" : "148266d1-2c14-43f1-85ec-03f271ce738d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Junior Teacher",
+          "uuid" : "8fb7c696-c5c8-4d68-bdb3-f4d32d636b7e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Government Teacher",
+          "uuid" : "2df03d98-dd03-49c9-a7a0-32b9dbf09fad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Headmaster",
+          "uuid" : "91b7b4a8-2d6e-48d3-900c-b78b40b237b2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other, please specify",
+      "uuid" : "7712a44f-5aae-46e3-b9f3-b3fa231b8ec0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teacher Designation-other",
+        "uuid" : "67b6f78c-28f4-4e4b-9473-c0ec0e4d6c4f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"30a90cd5-428f-4866-941b-33ec3f011ab3\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Designation",
+                "conceptUuid" : "30a90cd5-428f-4866-941b-33ec3f011ab3",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "f70d3be4-1f20-4982-8a59-dd1d564da163" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"36085835-402a-4f64-9991-6afb2c281f48\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Did Teachers Capacity Building happened?",
+              "conceptUuid" : "36085835-402a-4f64-9991-6afb2c281f48",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "General Details",
+    "timed" : false
+  }, {
+    "uuid" : "00bba4ed-da35-42ef-97e5-275165896874",
+    "name" : "Teacher Training Details",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+      "uuid" : "faf86924-3a4d-4962-829b-292f791f1515",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+        "uuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "At which Level?",
+      "uuid" : "111364d1-86d6-4fdc-b668-afdecda23091",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "At which Level?",
+        "uuid" : "82062c0d-cd45-4d80-aebc-bfd2e667e2c9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "BRC Level",
+          "uuid" : "44d415a8-539a-43f6-a2c9-4ec47fcd4712",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "None of the above",
+          "uuid" : "9f999a1a-72de-43de-b8b5-c429015c6663",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "CRC Level",
+          "uuid" : "93ac5486-104d-4a56-b89a-2b76c41d4700",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "District Level",
+          "uuid" : "d28f2895-181b-46ba-ab98-fe5deb093e58",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Training Hours",
+      "uuid" : "cc13110a-3de2-47de-a52f-e594e81ec9cc",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Training Hours",
+        "uuid" : "28549e6d-8470-42c0-913c-9988009e1853",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "4 hours",
+          "uuid" : "dce579b3-afbc-40e6-9e67-b9db7c3aaec1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "2 hours",
+          "uuid" : "251fd930-ad38-4b01-a13f-8b45e3d50d4e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "1 hour",
+          "uuid" : "97fec5cf-466f-4aee-b7a0-f501b2cca798",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Above 4 hours",
+          "uuid" : "aa314d5e-e8ab-449e-a1f2-1bc9f09bc8d5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "No. of Days",
+      "uuid" : "7bc5f3f6-1ba9-405f-badb-27cd0eff2883",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "No. of Days",
+        "uuid" : "d1c0b5e3-dec4-4ebb-b492-1ab9872c881c",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "5 days and above",
+          "uuid" : "d8af94b4-1773-4b57-bb23-b50e23755fd2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "3 days",
+          "uuid" : "b3841ebd-1f26-474d-9574-58d7bb4c9f6f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "1 day",
+          "uuid" : "63e26b7c-baed-4bd3-8a09-6fa947a4a856",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "2 days",
+          "uuid" : "8ce7b1cd-95ab-468b-a446-f3ff8c5a722f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "4 days",
+          "uuid" : "975af8e3-dfc2-40b7-bb5d-099640cc3ec8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Topics of Capacity Building",
+      "uuid" : "b9c85eed-93f4-43a7-bc67-769f09c16a98",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Topics of Capacity Building",
+        "uuid" : "9ea16729-b67b-4208-8edb-4be7c6cabfcd",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Evidence of Teacher Capacity Building",
+      "uuid" : "225310c6-4982-4c4d-aedf-c3892ca46db0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Evidence of Teacher Capacity Building",
+        "uuid" : "caa373fb-790c-41a3-b34e-7e8a95ed6772",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Report",
+          "uuid" : "9ec49824-f90c-45ce-9f7b-2faf134e1638",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Minutes of Meeting",
+          "uuid" : "b1ef6c76-4391-4d63-a5bc-1004d72a04df",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Letter of Permission",
+          "uuid" : "14f07d60-cb4d-46c6-8c27-b7435604525b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Photgraph of the Training",
+          "uuid" : "add0adb7-803b-4ed3-b7cd-4822b25a03c9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Not Available",
+          "uuid" : "3e4933ac-4a4f-49af-8526-bc4d618d86ea",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "No. of teachers/HMs undergoing Professional Development Training/Course",
+      "uuid" : "9f6167f0-dca6-4567-a6e8-7afe0541d595",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "No. of teachers/HMs undergoing Professional Development Training/Course",
+        "uuid" : "0cf9845b-9e5d-49c4-affc-e2356a4c5f8f",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 1000.0,
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  let total = 0;\n  let anganwadiTeacher = encounter.getObservationReadableValue(\"Anganwadi Teacher Name\");\n  let schoolTeacher = encounter.getObservationReadableValue(\"Teacher name\");\n  \n  if(anganwadiTeacher){\n    total += anganwadiTeacher.length;\n  }\n  \n  if(schoolTeacher){\n    total += schoolTeacher.length;\n  }\n  \n  if(visibility){\n    value = total;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "List of teachers undergoing professional development trainings",
+      "uuid" : "cc77b2e7-75cf-497f-a333-83f8fde9a44e",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 1
+      } ],
+      "concept" : {
+        "name" : "List of teachers undergoing professional development trainings",
+        "uuid" : "5b8438c2-ea06-4012-802d-24ea178e012a",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs) Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "List of Teachers/AWW undergoing professional development trainings",
+      "uuid" : "37271caa-460d-4567-9248-ff0a2a6ef4da",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 1
+      } ],
+      "concept" : {
+        "name" : "List of Teachers/AWW undergoing professional development trainings",
+        "uuid" : "754fad82-bcb3-4beb-b34e-b42de1e3d067",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "List of Schools /Aganwadi Workers from where teachers undergoing professional development",
+      "uuid" : "d261af26-6fab-4a8a-81d8-a9f583b7c945",
+      "keyValues" : [ {
+        "key" : "allowedMaxSize",
+        "value" : 1
+      } ],
+      "concept" : {
+        "name" : "List of Schools /Aganwadi Workers from where teachers undergoing professional development",
+        "uuid" : "2a9f2cef-2023-4829-a9f0-ab61e5f09095",
+        "dataType" : "File",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"36085835-402a-4f64-9991-6afb2c281f48\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Did Teachers Capacity Building happened?",
+              "conceptUuid" : "36085835-402a-4f64-9991-6afb2c281f48",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Teacher Training Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n  \n  // Check if there is already a scheduled encounter of \"Teachers Capacity Building\" excluding the current one\n    const isAlreadyScheduledEncounter = encounter.individual.scheduledEncountersOfType('Teachers Capacity Building') ? encounter.individual.scheduledEncountersOfType('Teachers Capacity Building').filter(enc => !_.isEqual(enc.uuid, encounter.uuid)) : [] ;\n\n    // Proceed only if no similar encounter is already scheduled\n    if (isAlreadyScheduledEncounter.length === 0) {\n\n  //add new visit schedule object to scheduleBuilder\n    const scheduledOrCompletedEncountersOfType = (type,nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();          \n      const data = encounter.individual.encounters.filter((enc)=> enc.encounterType.name === type && enc.voided == false && enc.cancelDateTime == null && moment(enc.earliestVisitDateTime).year()==nextDateYear  && moment(enc.earliestVisitDateTime).month()==nextDateMonth )\n      return data;\n  }\n  \n  const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n  const earliestDate = moment(visitDate).add(6,'H').add(1,'M').startOf('month').add(6,'H').toDate();\n  const condition11 = scheduledOrCompletedEncountersOfType(\"Teachers Capacity Building\",earliestDate).length > 0;\n  \n  if(!condition11){\n    const maxDate = moment(earliestDate).add(26,'d').toDate();\n    scheduleBuilder.add({name: \"Teachers Capacity Building\", encounterType: \"Teachers Capacity Building\", earliestDate, maxDate});  \n  }\n}\n  \n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

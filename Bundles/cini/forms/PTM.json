@@ -1,0 +1,350 @@
+{
+  "name" : "PTM",
+  "uuid" : "d8a91519-9752-4df6-a572-0da6f41bd1df",
+  "formType" : "Encounter",
+  "formElementGroups" : [ {
+    "uuid" : "df484c08-4da7-47ba-a045-3c54b3abd706",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Was PTM Conducted?",
+      "uuid" : "fb5bb38d-4b00-4594-9523-90fe90b8608b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Was PTM Conducted?",
+        "uuid" : "510566f1-8efb-4e19-8225-34e02e98664b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "",
+      "mandatory" : true
+    }, {
+      "name" : "Select the date on which this form was filled",
+      "uuid" : "e06ccaa3-b9e1-4dbc-b9c4-28358aaeaea5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Select the date on which this form was filled",
+        "uuid" : "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const wasPTMConducted = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"510566f1-8efb-4e19-8225-34e02e98664b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n    \n    \n  visibility = wasPTMConducted;\n  \n  const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                const wasEncounterFilled = enc.getObservationReadableValue(\"510566f1-8efb-4e19-8225-34e02e98664b\") === 'Yes';\n                return enc.encounterType.name === \"PTM\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && wasEncounterFilled && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "No. of members present in PTM",
+      "uuid" : "1181a91e-638e-42ca-b213-145c1679ac15",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "No. of members present in PTM",
+        "uuid" : "a00e5c13-fcf7-48ec-b8b5-f56475d0dc4f",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"510566f1-8efb-4e19-8225-34e02e98664b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a00e5c13-fcf7-48ec-b8b5-f56475d0dc4f\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a00e5c13-fcf7-48ec-b8b5-f56475d0dc4f\").greaterThan(1000).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"﻿Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 1000\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Was PTM Conducted?",
+                "conceptUuid" : "510566f1-8efb-4e19-8225-34e02e98664b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      }, {
+        "actions" : [ {
+          "details" : {
+            "validationError" : "﻿Number cannot be Negative"
+          },
+          "actionType" : "validationError"
+        } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "No. of members present in PTM",
+                "conceptUuid" : "a00e5c13-fcf7-48ec-b8b5-f56475d0dc4f",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 0
+              },
+              "operator" : "lessThan"
+            } ]
+          }
+        } ]
+      }, {
+        "actions" : [ {
+          "details" : {
+            "validationError" : "Number can not exceed 1000"
+          },
+          "actionType" : "validationError"
+        } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "No. of members present in PTM",
+                "conceptUuid" : "a00e5c13-fcf7-48ec-b8b5-f56475d0dc4f",
+                "conceptDataType" : "Numeric"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 1000
+              },
+              "operator" : "greaterThan"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "PTM Report/Minutes Available?",
+      "uuid" : "07da9003-d999-4b66-8975-408a7ea8b655",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "PTM Report/Minutes Available?",
+        "uuid" : "318c3ff8-fbdb-4944-be5f-6563f6da34d9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"510566f1-8efb-4e19-8225-34e02e98664b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Was PTM Conducted?",
+                "conceptUuid" : "510566f1-8efb-4e19-8225-34e02e98664b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Action items from the PTM captured?",
+      "uuid" : "9fe55b67-dd62-447d-aa7c-365f5641be89",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Action items from the PTM captured?",
+        "uuid" : "e84e4998-e383-430c-aac6-b5766ab863bd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"510566f1-8efb-4e19-8225-34e02e98664b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Was PTM Conducted?",
+                "conceptUuid" : "510566f1-8efb-4e19-8225-34e02e98664b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Was Students performance shared and discussed with the Parents?",
+      "uuid" : "9c417a46-b176-4ef7-a055-985e6680ba96",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Was Students performance shared and discussed with the Parents?",
+        "uuid" : "0408c3af-31d7-4cf7-b855-b8f242c9947e",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"510566f1-8efb-4e19-8225-34e02e98664b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Was PTM Conducted?",
+                "conceptUuid" : "510566f1-8efb-4e19-8225-34e02e98664b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Agenda of the meeting",
+      "uuid" : "9b92dfc3-6991-43f2-9592-0e2cd6a292ea",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Agenda of the meeting",
+        "uuid" : "e66cf526-7134-45a6-9a4b-d85619c1b6d5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"510566f1-8efb-4e19-8225-34e02e98664b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Was PTM Conducted?",
+                "conceptUuid" : "510566f1-8efb-4e19-8225-34e02e98664b",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  let currentEncDate = moment(encounter.encounterDateTime); // Ensure it's a moment object\n  let currentEncUUID = encounter.uuid;\n  \n  let encounterAlreadyFilled = encounter.individual.getEncounters(true).some(enc => {\n    if (!enc || !enc.encounterDateTime) return false;  // Skip undefined encounters or encounters without a date\n    \n    let isPTMConducted = enc.getObservationReadableValue(\"510566f1-8efb-4e19-8225-34e02e98664b\");\n\n    \n    if (isPTMConducted === 'Yes') {\n        let encDate = moment(enc.encounterDateTime);  // Convert encounter date to a moment object\n\n        // Check for PTM encounter of the same month with different UUID\n        return enc.encounterType.name === \"PTM\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && encDate.isSame(currentEncDate, 'month');\n    }\n  });\n\n  \n  if (encounterAlreadyFilled) {\n    validationResults.push(imports.common.createValidationError(\"This form is already filled for this month\"));\n  }\n  \n  return validationResults;\n};\n",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

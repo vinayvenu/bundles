@@ -1,0 +1,30 @@
+[ {
+  "uuid" : "b071e6a2-0872-46ca-8e49-b408aacb2d16",
+  "id" : 1737,
+  "name" : "State",
+  "level" : 4.0
+}, {
+  "uuid" : "726cee75-02c4-4d58-8a71-cbbbb0d2d050",
+  "id" : 1738,
+  "name" : "District",
+  "level" : 3.0,
+  "parent" : {
+    "uuid" : "b071e6a2-0872-46ca-8e49-b408aacb2d16"
+  }
+}, {
+  "uuid" : "56c63b2e-b5f9-4e59-b131-1be2758464cd",
+  "id" : 1739,
+  "name" : "Block",
+  "level" : 2.0,
+  "parent" : {
+    "uuid" : "726cee75-02c4-4d58-8a71-cbbbb0d2d050"
+  }
+}, {
+  "uuid" : "596730a7-0682-4830-bc5f-c1ec6177edc4",
+  "id" : 1740,
+  "name" : "Cluster",
+  "level" : 1.0,
+  "parent" : {
+    "uuid" : "56c63b2e-b5f9-4e59-b131-1be2758464cd"
+  }
+} ]

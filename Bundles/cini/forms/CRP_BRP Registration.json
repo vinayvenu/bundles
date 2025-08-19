@@ -1,0 +1,141 @@
+{
+  "name" : "CRP/BRP Registration",
+  "uuid" : "413474c4-3b9c-4d89-8f8d-c28cd9407d5b",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "8d94fc18-86bd-414f-aeeb-4e1d4eab9a52",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Designation",
+      "uuid" : "0d7ca8c0-0047-47ef-8a73-54e6b0515614",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Designation CRP BRP",
+        "uuid" : "55936553-992c-4d24-83bf-f0f38a4a3c2f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "ARCs",
+          "uuid" : "797f6c70-120b-48ef-bb48-cf26e5a42846",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "RP",
+          "uuid" : "6c458ffa-13ab-429a-83ba-276f375948d1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "CRCC",
+          "uuid" : "922863ca-ae20-45d0-a37d-88209ce430dc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Others, Please Specify",
+          "uuid" : "daa2ce96-1a99-4356-a212-dca517664d81",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "BEEO",
+          "uuid" : "b7a4bc4f-e7e8-47cd-a978-47a7ca5ec858",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "RT",
+          "uuid" : "ad56e214-d078-42cf-a772-5f997193dad7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "AW Supervisor",
+          "uuid" : "6f49f075-4018-4927-9ff2-6ce960e2aeeb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "BRP",
+          "uuid" : "e1029af6-c797-472a-9fdf-c72dffe6d844",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "CRP",
+          "uuid" : "676af0bd-f6ec-4021-88e1-19e726cf8fae",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "BPO",
+          "uuid" : "a07e54e5-8b3d-404a-9363-bf665e6fee64",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Others, please specify",
+      "uuid" : "b16d7654-9973-4c9f-a85a-f12844bab6b2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Specify other designation",
+        "uuid" : "70549469-b48b-4fc4-95a5-90bc30fb6410",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"55936553-992c-4d24-83bf-f0f38a4a3c2f\").containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Designation CRP BRP",
+                "conceptUuid" : "55936553-992c-4d24-83bf-f0f38a4a3c2f",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Others, Please Specify" ],
+                "answerConceptUuids" : [ "daa2ce96-1a99-4356-a212-dca517664d81" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

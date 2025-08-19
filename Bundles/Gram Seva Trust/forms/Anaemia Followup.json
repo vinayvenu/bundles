@@ -1,0 +1,3533 @@
+{
+  "name" : "Anaemia Followup",
+  "uuid" : "f2a71a10-795f-4204-a56a-5b593ab87b18",
+  "formType" : "ProgramEncounter",
+  "formElementGroups" : [ {
+    "uuid" : "83c49539-1c71-46cd-b125-cd73416f0c17",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Do you want to cancel this visit?",
+      "uuid" : "18e00f88-0807-42d7-896b-5d70378a2299",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you want to cancel this visit?",
+        "uuid" : "637fab68-abba-4ec9-83cd-a82e10acd478",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const hasValueAlreadyDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"637fab68-abba-4ec9-83cd-a82e10acd478\").defined.matches();\n    \n    if(!hasValueAlreadyDefined) {\n        value = \"No\";  \n    }\n        \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Do you want to cancel this visit?",
+      "uuid" : "40d93785-2ed6-4a50-ae74-71dff9260c3b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you want to cancel this visit",
+        "uuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const hasValueAlreadyDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").defined.matches();\n    \n    if(!hasValueAlreadyDefined) {\n        value = \"No\";  \n    }\n        \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Reason for Cancellation",
+      "uuid" : "2cff4539-bb26-48d8-b221-6392699faef8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for Cancellation",
+        "uuid" : "cacfcfe3-f309-439b-8211-64220e78e050",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Patient not available",
+          "uuid" : "1d53d4ae-9c05-4c49-9b60-81db44bb3724",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "The visit did not happened",
+          "uuid" : "5ac77f39-5831-49f2-9433-038f25c1a488",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Child not available",
+          "uuid" : "81d621f4-e47f-464a-9ce9-85e5f97131f4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you want to cancel this visit",
+                "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other reason for cancellation, please specify",
+      "uuid" : "2597b28f-3f99-4a99-9605-a9e567560782",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other reason for cancellation, please specify",
+        "uuid" : "8f583935-884e-4b5e-9c3d-a10f0320422b",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"cacfcfe3-f309-439b-8211-64220e78e050\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Reason for Cancellation",
+                "conceptUuid" : "cacfcfe3-f309-439b-8211-64220e78e050",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Type of visit",
+      "uuid" : "e4c9c83d-b2fb-40e8-bf14-4e4817b33f38",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Type of visit - Anemia",
+        "uuid" : "783c6e20-d4ef-4b6b-ac77-b707aeb33b17",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Post-discharge visit",
+          "uuid" : "e2517ea7-eab6-4497-8a9a-080dda951f00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Emergency visit",
+          "uuid" : "07fdf713-17b5-46e1-a8cb-35c4236e674d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Home visit",
+          "uuid" : "fc9d093d-73db-44e5-9e29-75ccf4864322",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other type of visit, please specify",
+      "uuid" : "3ecffe82-6b6c-428f-bba7-be81a815a828",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other type of visit, please specify",
+        "uuid" : "8d05d4d7-63e3-42ad-995e-da9b9fa0ff59",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"783c6e20-d4ef-4b6b-ac77-b707aeb33b17\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Type of visit - Anemia",
+                "conceptUuid" : "783c6e20-d4ef-4b6b-ac77-b707aeb33b17",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Did you visit the refered centre?",
+      "uuid" : "30dfecca-388b-4a76-9b45-9fb62915921f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you visit the refered centre?",
+        "uuid" : "f6639313-f95e-490c-bba1-aefc7a19fe17",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"637fab68-abba-4ec9-83cd-a82e10acd478\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n  \n  if(condition11){\n    const encounterType = programEncounter.encounterType.name;\n      \n    let allEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n                        \n    if(allEncounters.length > 0){\n      let lastEncounter = allEncounters[0];\n      let lastValue = lastEncounter.getObservationReadableValue(\"Referred Patient to medical centre?\");\n  \n        visibility = lastValue === 'Yes';\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Place of referral",
+      "uuid" : "a475ccb5-0d0a-4088-8e74-7e6dcdee329a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Place of referral for Anaemia Followup",
+        "uuid" : "ae1cd546-d8ec-4f5a-bd45-d3961b0870d7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Private Hospital",
+          "uuid" : "ff0951f1-9638-4433-8334-61d0aa500599",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "CHC",
+          "uuid" : "44a88437-1693-497b-86b5-f9b8fda77c6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "PHC",
+          "uuid" : "0061633a-8e99-4a0e-961a-1ac41f4e3531",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Civil hospital",
+          "uuid" : "8097f590-da23-4d52-8b9c-3ddee86b1094",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Van arogya kendra",
+          "uuid" : "84c3ffa4-9a41-4787-aa35-996a97d0c3ff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"637fab68-abba-4ec9-83cd-a82e10acd478\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n  \n  if(condition11){\n    const encounterType = programEncounter.encounterType.name;\n      \n    let allEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n                        \n    if(allEncounters.length > 0){\n      let lastEncounter = allEncounters[0];\n      let lastValue = lastEncounter.getObservationReadableValue(\"Referred Patient to medical centre?\");\n  \n        visibility = lastValue === 'Yes';\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other place of referral, please specify",
+      "uuid" : "6d059e03-ed88-4ff6-931a-33da48e931ad",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other place of referral, please specify",
+        "uuid" : "ba9274c2-685c-41ca-9159-cb230fbc93d5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ae1cd546-d8ec-4f5a-bd45-d3961b0870d7\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Place of referral for Anemia Followup",
+                "conceptUuid" : "ae1cd546-d8ec-4f5a-bd45-d3961b0870d7",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "What advice?",
+      "uuid" : "3f6dda40-fa3e-402e-a404-92692a9c70c3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "What advice? for Anemia Followup",
+        "uuid" : "cb12aeb7-6032-488d-a40c-ecc48bbcf939",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Regular Follow up with consultant",
+          "uuid" : "159c29ad-6bc5-4b58-903d-61c8102355e3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "s",
+          "uuid" : "4281f351-8b53-4d00-ac9b-12fcf96e124a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Needs Blood Transfusion",
+          "uuid" : "c8126943-5402-421e-91e9-729c91e157c6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Needs investigations",
+          "uuid" : "61f966c4-804e-474c-a88c-107b1ee1fa17",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "No follow up with consultant required",
+          "uuid" : "bd0947b2-a6ed-4c2e-9885-22dd08e6a8f4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Continue the same medicines",
+          "uuid" : "e1ea8c48-16f6-4f94-adf9-d2beb7657a86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Others",
+          "uuid" : "64561d3c-689c-4345-ac0e-16a30a5a86ce",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"637fab68-abba-4ec9-83cd-a82e10acd478\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n  \n  if(condition11){\n    const encounterType = programEncounter.encounterType.name;\n      \n    let allEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n                        \n    if(allEncounters.length > 0){\n      let lastEncounter = allEncounters[0];\n      let lastValue = lastEncounter.getObservationReadableValue(\"Referred Patient to medical centre?\");\n  \n        visibility = lastValue === 'Yes';\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other advice, please specify",
+      "uuid" : "415c556d-813b-48e6-8d1d-9f4eb5f40f0f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other advice, please specify",
+        "uuid" : "b4b18e69-3b57-4c71-ac34-39e4ac1f8c91",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"cb12aeb7-6032-488d-a40c-ecc48bbcf939\").containsAnswerConceptName(\"64561d3c-689c-4345-ac0e-16a30a5a86ce\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "What advice? for Anemia Followup",
+                "conceptUuid" : "cb12aeb7-6032-488d-a40c-ecc48bbcf939",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Others" ],
+                "answerConceptUuids" : [ "64561d3c-689c-4345-ac0e-16a30a5a86ce" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Details",
+    "timed" : false
+  }, {
+    "uuid" : "cf38064b-d725-48f1-afc6-f9c16529af60",
+    "name" : "Visit Details",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Type of visit",
+      "uuid" : "a37171b1-1dd4-477a-aea0-627ae025bd16",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Type of visit - Anemia",
+        "uuid" : "783c6e20-d4ef-4b6b-ac77-b707aeb33b17",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Post-discharge visit",
+          "uuid" : "e2517ea7-eab6-4497-8a9a-080dda951f00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Emergency visit",
+          "uuid" : "07fdf713-17b5-46e1-a8cb-35c4236e674d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Home visit",
+          "uuid" : "fc9d093d-73db-44e5-9e29-75ccf4864322",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other type of visit, please specify",
+      "uuid" : "c78b6ba3-2f0e-46f8-a560-bab43800a672",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other type of visit, please specify",
+        "uuid" : "8d05d4d7-63e3-42ad-995e-da9b9fa0ff59",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"783c6e20-d4ef-4b6b-ac77-b707aeb33b17\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Type of visit - Anemia",
+                "conceptUuid" : "783c6e20-d4ef-4b6b-ac77-b707aeb33b17",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Did you visit the refered centre?",
+      "uuid" : "3c950357-fd1a-4120-80c6-1a809b2f70f7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you visit the refered centre?",
+        "uuid" : "f6639313-f95e-490c-bba1-aefc7a19fe17",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement})\n    .when\n    .valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\")\n    .containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\")\n    .matches();\n\n  if (condition11) {\n    const encounterType = programEncounter.encounterType.name;\n    let allEncounters = programEncounter.programEnrolment.getEncountersOfType(encounterType, true);\n\n    const filteredEncounters = allEncounters.filter(enc =>\n      (enc.filledBy !== null || enc.filledByUUID !== null)\n    );\n\n    const isCurrentIncluded = filteredEncounters.some(enc => enc.uuid === programEncounter.uuid);\n\n    const validLength = isCurrentIncluded ? filteredEncounters.length : filteredEncounters.length + 1;\n\n    if (validLength > 1) {\n      const filledFollowups = filteredEncounters\n        .filter(e => e.encounterType.name === 'Anaemia Followup' && e.encounterDateTime)\n        .sort((a, b) => moment(b.encounterDateTime).diff(moment(a.encounterDateTime)));\n\n      const previousEncounters = filledFollowups.filter(e => e.uuid !== programEncounter.uuid);\n\n      // Find the most recent previous encounter where condition type is NOT the excluded concept\n      const relevantPrevious = previousEncounters.find(enc => {\n        const conditionTypeVal = enc.getObservationValue(\"a3ef5831-4073-463e-9cef-2403167f7d8d\");\n        return conditionTypeVal !== \"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\";\n      });\n\n      if (relevantPrevious) {\n        const referredVal = relevantPrevious.getObservationReadableValue(\"90c6d5c4-c7cf-43a1-8489-260a4bccefac\");\n        console.log('referredVal-->',referredVal);\n        visibility = referredVal === 'Yes';\n      }\n    }\n  }\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Place of referral",
+      "uuid" : "74d10869-f44b-423f-8f84-ea1711100403",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Place of referral for Anaemia Followup",
+        "uuid" : "ae1cd546-d8ec-4f5a-bd45-d3961b0870d7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Private Hospital",
+          "uuid" : "ff0951f1-9638-4433-8334-61d0aa500599",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "CHC",
+          "uuid" : "44a88437-1693-497b-86b5-f9b8fda77c6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "PHC",
+          "uuid" : "0061633a-8e99-4a0e-961a-1ac41f4e3531",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Civil hospital",
+          "uuid" : "8097f590-da23-4d52-8b9c-3ddee86b1094",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Van arogya kendra",
+          "uuid" : "84c3ffa4-9a41-4787-aa35-996a97d0c3ff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Kharel Hospital",
+          "uuid" : "235dbcb9-b05a-46ef-b9ec-fe63f1193fd3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"f6639313-f95e-490c-bba1-aefc7a19fe17\").defined.matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Did you visit the refered centre?",
+                "conceptUuid" : "f6639313-f95e-490c-bba1-aefc7a19fe17",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : { },
+              "operator" : "defined"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other place of referral, please specify",
+      "uuid" : "bf99afd6-2db1-4af8-884e-a27374856ce7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other place of referral, please specify",
+        "uuid" : "ba9274c2-685c-41ca-9159-cb230fbc93d5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"ae1cd546-d8ec-4f5a-bd45-d3961b0870d7\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Place of referral for Anemia Followup",
+                "conceptUuid" : "ae1cd546-d8ec-4f5a-bd45-d3961b0870d7",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "What advice?",
+      "uuid" : "407b9ad7-eebe-42f8-a04a-e3ccfa6e3fdc",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "What advice? for Anemia Followup",
+        "uuid" : "cb12aeb7-6032-488d-a40c-ecc48bbcf939",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Regular Follow up with consultant",
+          "uuid" : "159c29ad-6bc5-4b58-903d-61c8102355e3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "s",
+          "uuid" : "4281f351-8b53-4d00-ac9b-12fcf96e124a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Needs Blood Transfusion",
+          "uuid" : "c8126943-5402-421e-91e9-729c91e157c6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Needs investigations",
+          "uuid" : "61f966c4-804e-474c-a88c-107b1ee1fa17",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "No follow up with consultant required",
+          "uuid" : "bd0947b2-a6ed-4c2e-9885-22dd08e6a8f4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Continue the same medicines",
+          "uuid" : "e1ea8c48-16f6-4f94-adf9-d2beb7657a86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Others",
+          "uuid" : "64561d3c-689c-4345-ac0e-16a30a5a86ce",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"f6639313-f95e-490c-bba1-aefc7a19fe17\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Did you visit the refered centre?",
+                "conceptUuid" : "f6639313-f95e-490c-bba1-aefc7a19fe17",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Other advice, please specify",
+      "uuid" : "3baee85f-3760-495f-9d4f-66953177e236",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other advice, please specify",
+        "uuid" : "b4b18e69-3b57-4c71-ac34-39e4ac1f8c91",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"cb12aeb7-6032-488d-a40c-ecc48bbcf939\").containsAnswerConceptName(\"64561d3c-689c-4345-ac0e-16a30a5a86ce\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "What advice? for Anemia Followup",
+                "conceptUuid" : "cb12aeb7-6032-488d-a40c-ecc48bbcf939",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Others" ],
+                "answerConceptUuids" : [ "64561d3c-689c-4345-ac0e-16a30a5a86ce" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Visit Details",
+    "timed" : false
+  }, {
+    "uuid" : "6f3ff295-5301-45fd-9b97-b7e64de900b1",
+    "name" : "Present complaint and Duration",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Do you have any Present complaint?",
+      "uuid" : "5e13ed8c-b167-4a56-bd6e-edf2fbd711cb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you have any Present complaint?",
+        "uuid" : "4d9214a0-b24c-4cea-8897-a982016a6b05",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Present complaint and Duration",
+      "uuid" : "5d07dfba-8515-45cf-be67-c93a223b1b06",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Present complaint and Duration",
+        "uuid" : "36d7684e-5ea7-4200-94a5-fd2ac798b5c9",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"4d9214a0-b24c-4cea-8897-a982016a6b05\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you have any Present complaint?",
+                "conceptUuid" : "4d9214a0-b24c-4cea-8897-a982016a6b05",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : false
+    }, {
+      "name" : "Present complaint",
+      "uuid" : "9cdfdd58-f3c7-4dbd-9618-43cffbca23bf",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "None" ]
+      } ],
+      "concept" : {
+        "name" : "Present complaint Anemia Followup",
+        "uuid" : "acea9186-9d18-4e34-aa8d-bb85655e66bd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Weakness",
+          "uuid" : "6a964441-e993-497d-abe6-518a42d1d7ef",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Tiredness",
+          "uuid" : "3d80a7e4-5c1e-45c1-aed9-4ff69ee1eabe",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Difficulty getting up",
+          "uuid" : "f194d4fc-a820-47cc-bbc1-30ebfce5bdff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 12.0,
+          "active" : true
+        }, {
+          "name" : "Tingling and Numbness",
+          "uuid" : "709ec02d-7092-4262-b41b-9a4aa694ec9c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 11.0,
+          "active" : true
+        }, {
+          "name" : "Joint pains",
+          "uuid" : "756a6910-a4c6-4238-b7f8-6f0202465895",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Diarrhoea",
+          "uuid" : "56e23ac3-61a8-455b-8c8d-65a277623588",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 14.0,
+          "active" : true
+        }, {
+          "name" : "Respiratory infection",
+          "uuid" : "3e0f6715-ff16-49ff-9315-3c093364a494",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 13.0,
+          "active" : true
+        }, {
+          "name" : "Increase frequency of urination",
+          "uuid" : "70174f2f-b095-47c0-995c-3feeb3f527ec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "GIT infections",
+          "uuid" : "02573de8-f86e-4d68-b12c-25e0c1e4fda7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 15.0,
+          "active" : true
+        }, {
+          "name" : "Loss of appetite",
+          "uuid" : "ad72c299-06ba-477a-a726-c7bd69d8edd9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Fever",
+          "uuid" : "bbaf8b23-eb8d-45e9-a787-a7fd886fce43",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Giddiness",
+          "uuid" : "7fd0747d-d868-47c6-a203-2166a375d384",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Headache",
+          "uuid" : "d43cd6f3-3b7e-46cf-9b1a-6ff6793824d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 16.0,
+          "active" : true
+        }, {
+          "name" : "Bodyache",
+          "uuid" : "ea5f1f6e-9650-4439-86b3-49a5fcec5588",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Urinary problems",
+          "uuid" : "94a0cbdb-ea90-4881-adf7-b8c0df887c34",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "5d07dfba-8515-45cf-be67-c93a223b1b06",
+      "mandatory" : true
+    }, {
+      "name" : "Other Complaint",
+      "uuid" : "fcc38b1a-93df-4ea3-956d-679dfdb8c7e1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Complaint",
+        "uuid" : "47384b07-afaf-4525-b9f4-a71e92b87ff7",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.questionGroupValueInEncounter(\"acea9186-9d18-4e34-aa8d-bb85655e66bd\", \"36d7684e-5ea7-4200-94a5-fd2ac798b5c9\", params.questionGroupIndex).containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "questionGroupEncounter",
+                "conceptName" : "Present complaint Anemia Followup",
+                "conceptUuid" : "acea9186-9d18-4e34-aa8d-bb85655e66bd",
+                "conceptDataType" : "Coded",
+                "parentConceptUuid" : "36d7684e-5ea7-4200-94a5-fd2ac798b5c9"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "parentFormElementUuid" : "5d07dfba-8515-45cf-be67-c93a223b1b06",
+      "mandatory" : true
+    }, {
+      "name" : "Duration: No.of days",
+      "uuid" : "19ab0d4b-af24-4e27-b7d2-f72ab154022d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Duration: No.of days",
+        "uuid" : "1b0e0351-0270-4941-8e8e-8c35dfeba72c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 1000.0,
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  //const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.questionGroupValueInEncounter(\"acea9186-9d18-4e34-aa8d-bb85655e66bd\", \"36d7684e-5ea7-4200-94a5-fd2ac798b5c9\", params.questionGroupIndex).containsAnswerConceptNameOtherThan(\"82a42f48-df66-423e-8d5b-b9b33604896a\").matches();\n  \n  //visibility = condition11;\n  \n  let que = programEncounter.findGroupedObservation('36d7684e-5ea7-4200-94a5-fd2ac798b5c9')[params.questionGroupIndex];\n  if(que){\n    let durationRaw = que.findObservationByConceptUUID('1b0e0351-0270-4941-8e8e-8c35dfeba72c');\n    if(!_.isNil(durationRaw)){\n      let durationRawValue = durationRaw.getValue(); \n      const durationValue = parseFloat(durationRawValue);\n      if (!isNaN(durationValue) && !Number.isInteger(durationValue)) {\n        validationErrors.push('Duration cannot be a decimal value.');\n      }\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "parentFormElementUuid" : "5d07dfba-8515-45cf-be67-c93a223b1b06",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Present complaint and Duration",
+    "timed" : false
+  }, {
+    "uuid" : "b726edb2-f648-4f53-a87d-2c4e1191a9ac",
+    "name" : "General Conditions",
+    "displayOrder" : 4.0,
+    "formElements" : [ {
+      "name" : "Present general condition",
+      "uuid" : "ad420980-7db4-4794-86fb-f4fbe90181c0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Present general condition",
+        "uuid" : "ce6a3250-b9d4-499c-8c6b-df16fcea1b05",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Healthy",
+          "uuid" : "b77368bf-864e-4767-9fd8-f24681f48360",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Active",
+          "uuid" : "15ee4cc1-5ebd-4999-995c-1cd792b65243",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Mobile",
+          "uuid" : "5ef5c491-9372-49a2-8860-3b5fa63527ea",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Bedridden",
+          "uuid" : "24e6dd2f-d6dc-462f-8189-f66e717d291b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Cachexic",
+          "uuid" : "dbea6350-9788-4af7-b947-8df1faccdf7d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Weak",
+          "uuid" : "42359d05-1e99-41eb-b14e-c867c35b74e6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Oriented",
+          "uuid" : "a47adee2-dd1b-4fc9-b72f-e2edded4ba35",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unconscious",
+          "uuid" : "0001e141-5a16-4c30-8e07-d903e3a7f624",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Conscious",
+          "uuid" : "0471726f-26de-4fd4-8907-16719ead3c93",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Disoriented",
+          "uuid" : "11811344-2572-4f5c-b593-5f53b111a56a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stable",
+          "uuid" : "76d17fb0-d579-4560-9280-1b9bcd8bb4b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Speech",
+      "uuid" : "7ffaaaa1-82af-463b-8ed5-695cd7e3acc5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speech - Anemia Followup",
+        "uuid" : "efff23c1-c46f-4cb2-882f-507705151a04",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Disoriented speech",
+          "uuid" : "1e5e41be-f35f-4b58-9bda-323def30dde5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Unable to speak",
+          "uuid" : "545c5751-a8a3-4e51-a13f-633bb84a6288",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Stuttering and stammering",
+          "uuid" : "cb859f67-379c-4af2-99bb-75613bbb9cca",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Speech, please specify",
+      "uuid" : "30ac0ffd-d814-41fa-a150-ab41a8c4f33c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Speech, please specify",
+        "uuid" : "4db449e3-d1b0-42c5-afe8-08ff0b3fb95f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"efff23c1-c46f-4cb2-882f-507705151a04\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Speech - Anemia Followup",
+                "conceptUuid" : "efff23c1-c46f-4cb2-882f-507705151a04",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Shortness of breath",
+      "uuid" : "58f8f6ab-6111-49a3-a369-4bf617f753d7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Shortness of breath - Anemia Followup",
+        "uuid" : "2fd437d8-bdb1-40fa-9452-44187c7b2023",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Breathlessness without exertion",
+          "uuid" : "9b982757-cd47-4ed2-af4b-114dee59e973",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Breathlessness on exertion",
+          "uuid" : "583be3d0-d96e-4436-8f21-c8f0f74ff0f8",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other issue with Shortness of breath, please specify",
+      "uuid" : "f2d12fce-58f5-4e19-a589-1588adf8fca4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other issue with Shortness of breath, please specify",
+        "uuid" : "138b5d06-9096-413f-bb11-0fc306080fce",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"2fd437d8-bdb1-40fa-9452-44187c7b2023\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Shortness of breath - Anemia Followup",
+                "conceptUuid" : "2fd437d8-bdb1-40fa-9452-44187c7b2023",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Vision",
+      "uuid" : "bba43d6e-14ef-4adc-a648-daeeca26183c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Vision - Anemia Followup",
+        "uuid" : "cf258328-d601-4da4-8d6d-7c1edb2e5dc7",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Not clear",
+          "uuid" : "2850ebec-7262-410e-805e-05558e57d1b6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other issue with Vision, please specify",
+      "uuid" : "17fa9715-89b1-481d-b90d-a671a394fc58",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other issue with Vision, Please specify",
+        "uuid" : "90c013d7-800a-4596-92d6-8b45878f0ded",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"cf258328-d601-4da4-8d6d-7c1edb2e5dc7\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Vision - Anemia Followup",
+                "conceptUuid" : "cf258328-d601-4da4-8d6d-7c1edb2e5dc7",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Pedal Oedema",
+      "uuid" : "2b72f779-eac0-4d55-9d2b-76abb02f7239",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pedal Oedema",
+        "uuid" : "f2041c48-3b65-4c04-bd1a-53f06129644d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Ulcers on feet",
+      "uuid" : "a6051b7e-a39b-4ae6-b6cd-00f60917449e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Ulcers on feet",
+        "uuid" : "d4cbfa64-4597-4c0e-a82e-04aa869babcd",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Urination",
+      "uuid" : "7bfeaf9e-f424-4204-aaf7-3319095233d7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Urination",
+        "uuid" : "a56a5fc6-4956-4d07-8a76-5f96b0a1bd82",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Decreased frequency",
+          "uuid" : "f9ae03af-99d0-40d7-8893-582be8255712",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal frequency",
+          "uuid" : "49dcef7c-f7eb-4654-9ef2-4fc3af3cd212",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "White",
+          "uuid" : "4be28be7-6117-4c14-b268-6f7ee8f5cbd4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Dark yellow",
+          "uuid" : "141df11e-7371-43cf-881c-db950c643902",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Good flow",
+          "uuid" : "b78ec800-2739-448f-860a-389dd449f0e5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Intermittent flow",
+          "uuid" : "0ef999f0-54c1-40b5-bc16-79c7b7fa8396",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Red",
+          "uuid" : "04cb8455-9506-457a-becd-5c5973952e2e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Hazy",
+          "uuid" : "0d3eb92a-458c-43f1-920e-9081b22318a5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Increased frequency",
+          "uuid" : "d53a99c1-8c06-4757-95b0-99c442e4134a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other issue with Urination, please specify",
+      "uuid" : "577f7e18-7282-42fc-90b3-06dc5d5a9c0c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other issue with Urination, please specify",
+        "uuid" : "7ed60110-e63f-43b4-bb92-0f557ede7caa",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a56a5fc6-4956-4d07-8a76-5f96b0a1bd82\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Urination",
+                "conceptUuid" : "a56a5fc6-4956-4d07-8a76-5f96b0a1bd82",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Frequency of food intake",
+      "uuid" : "f8991cd9-225f-406b-ba93-d0e739170914",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Frequency of food intake",
+        "uuid" : "4a30a747-d2f5-4033-b4c1-1e19d2bf5c65",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "1 to 2 times",
+          "uuid" : "9120fcc5-a1bd-4bbe-a13b-4902ee40821b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : ">6",
+          "uuid" : "488099fc-10c4-4ba4-8b28-8a6e9521f3f0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "3 to 4 times",
+          "uuid" : "8f1a24d3-6d19-44a6-acd3-1b07bd67dd8f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "5 to 6 times",
+          "uuid" : "1ef997f8-7a8b-4a6f-a711-8184527ee3be",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Pallor",
+      "uuid" : "73fc236a-2c16-48cd-acad-fb6695d244df",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Pallor",
+        "uuid" : "5f24ab15-3058-43ab-b15b-4199b75fe70f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Severely pale",
+          "uuid" : "34206771-512c-4f99-8d09-a6e611046607",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Pale",
+          "uuid" : "43e92896-7c04-418e-bdd4-4088d25a2cc0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Speech",
+      "uuid" : "682b32d9-8753-4529-acd4-af088a43648f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Speech",
+        "uuid" : "be59677f-ad6b-484f-ad92-657498cbe74d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Oriented speech",
+          "uuid" : "cd833720-d256-44b3-8de1-9baa80b3ec08",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "722371f5-3cb7-493e-8334-aa3c9cc88b86",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Disoriented speech",
+          "uuid" : "1e5e41be-f35f-4b58-9bda-323def30dde5",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Stuttering and stammering",
+          "uuid" : "cb859f67-379c-4af2-99bb-75613bbb9cca",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unable to speak",
+          "uuid" : "545c5751-a8a3-4e51-a13f-633bb84a6288",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "General Conditions",
+    "timed" : false
+  }, {
+    "uuid" : "4c7ca0e1-1a27-4d08-b048-fc10b0498340",
+    "name" : "Treatment",
+    "displayOrder" : 5.0,
+    "formElements" : [ {
+      "name" : "Taking any treatment?",
+      "uuid" : "c1b24762-17ea-4c87-b257-75330a1b5d33",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking any treatment?",
+        "uuid" : "562a67ac-66a3-4cdc-9c4f-b5a5c830b352",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "other",
+          "uuid" : "a3502bf5-ab8c-4d91-9a87-9a0af396122f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other Treatment",
+      "uuid" : "1dfca50e-66a7-4e35-b956-ec40cd6792c1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other Treatment",
+        "uuid" : "bd19f267-675f-45e5-95cf-e9fd8f17a1f2",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"562a67ac-66a3-4cdc-9c4f-b5a5c830b352\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking any treatment?",
+                "conceptUuid" : "562a67ac-66a3-4cdc-9c4f-b5a5c830b352",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Iron folic tablets",
+      "uuid" : "7a1dc6b5-ef42-41ce-9937-b5d807130a47",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Iron Folic Tablets - Anemia Followup",
+        "uuid" : "5f83052e-c2d0-4443-9e18-d3444d888b77",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by doctor",
+          "uuid" : "484a7212-30c1-4e42-a55d-b20085343c00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Iron folic tablets, please specify",
+      "uuid" : "c284fa84-45c0-4f97-89da-f7925811467a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Iron folic tablets, please specify",
+        "uuid" : "3a19cf94-ad49-408d-b58e-0a581321c0a1",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"5f83052e-c2d0-4443-9e18-d3444d888b77\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Iron folic Tablets - Anemia Followup",
+                "conceptUuid" : "5f83052e-c2d0-4443-9e18-d3444d888b77",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Folic Acid tablets",
+      "uuid" : "0c34fb77-67ec-496b-91d3-4b27f27174a2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Folic Acid tablets",
+        "uuid" : "186ed435-e9f5-40c8-8131-f80da74385a0",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by doctor",
+          "uuid" : "484a7212-30c1-4e42-a55d-b20085343c00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Folic Acid Tablets",
+      "uuid" : "4a7d5a3b-e9b2-4ee8-85ca-b4d09b14aee5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Folic Acid Tablets",
+        "uuid" : "6801ddca-69e5-43d9-a486-9f6fe86e9715",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"186ed435-e9f5-40c8-8131-f80da74385a0\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Folic Acid tablets",
+                "conceptUuid" : "186ed435-e9f5-40c8-8131-f80da74385a0",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Vit B12",
+      "uuid" : "951161a2-aa77-4243-bfd2-73641c09e217",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Vit B12 - Anemia Followup",
+        "uuid" : "602278d6-6231-4489-bdd1-1b9e6cdc47ff",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by doctor",
+          "uuid" : "484a7212-30c1-4e42-a55d-b20085343c00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Vit B12 Tablets",
+      "uuid" : "708d9d55-895d-4068-8b34-aba50187b55e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Vit B12 Tablets",
+        "uuid" : "679936e9-b950-4a11-8d06-8204b90b16fc",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"602278d6-6231-4489-bdd1-1b9e6cdc47ff\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Vit B12 - Anemia Followup",
+                "conceptUuid" : "602278d6-6231-4489-bdd1-1b9e6cdc47ff",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "B complex tablets",
+      "uuid" : "17cd00de-631d-4d26-86b9-d15f1a36c880",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "B complex tablets Anemia Followup",
+        "uuid" : "b0f14551-7d18-41bb-a64e-28d3f5507c7f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by doctor",
+          "uuid" : "484a7212-30c1-4e42-a55d-b20085343c00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other B Complex tablets, please specify",
+      "uuid" : "a8c11cd2-b579-42fe-a913-b3e69b453205",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other B Complex tablets, please specify",
+        "uuid" : "295104d0-f5a9-4962-abad-3f69ca3fb871",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0f14551-7d18-41bb-a64e-28d3f5507c7f\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "B complex tablets Anemia Followup",
+                "conceptUuid" : "b0f14551-7d18-41bb-a64e-28d3f5507c7f",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Iron injections",
+      "uuid" : "91b75c13-3862-4e6e-b36f-2117275dea68",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Iron injections Anemia FollowUp",
+        "uuid" : "86fc7951-5d4f-4e38-914e-5de45a977344",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Stopped by doctor",
+          "uuid" : "484a7212-30c1-4e42-a55d-b20085343c00",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Not started",
+          "uuid" : "065c0325-5fe8-4b4c-9e3f-fc616d2007ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other Iron injections, please specify",
+      "uuid" : "7cb97e13-aae6-4a9f-8f2b-b9afe51e2198",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Iron injections, please specify",
+        "uuid" : "53f98c68-4728-47f1-a7ea-650eacf3eb73",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"86fc7951-5d4f-4e38-914e-5de45a977344\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Iron injections Anemia FollowUp",
+                "conceptUuid" : "86fc7951-5d4f-4e38-914e-5de45a977344",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Treatment",
+    "timed" : false
+  }, {
+    "uuid" : "251afdeb-0d2c-4831-bfa1-b01419bb831e",
+    "name" : "Medicines",
+    "displayOrder" : 6.0,
+    "formElements" : [ {
+      "name" : "Taking medicines",
+      "uuid" : "20921dc9-aea9-4501-89f9-e094bf25fa77",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking medicines",
+        "uuid" : "ab2f3b85-202d-4518-a113-039e96c60ff6",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Stopped by themselves",
+          "uuid" : "0353c11e-a7ae-4c10-aa35-15f7a71821ac",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Doctor has stopped medicines",
+          "uuid" : "5fa5dcab-22c2-4378-9bb2-a32d87d26360",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Irregular",
+          "uuid" : "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Regular",
+          "uuid" : "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Any change in medicines?",
+      "uuid" : "10a7764b-10d7-44cb-96ec-6221335a127e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any change in medicines?",
+        "uuid" : "f0932361-f68f-4b2d-8b5b-76725d1425c3",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Any Blood Transfusion given",
+      "uuid" : "2914e234-6859-4bc0-9ae1-6a15b8fefa53",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Any Blood Transfusion given",
+        "uuid" : "816da7d8-1631-4b02-b535-5f52ecbc494f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "If yes, How many bottles",
+      "uuid" : "41237bb2-1ff3-4360-b8d4-eaf9c1fc7bcb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "If yes, How many bottles",
+        "uuid" : "7d499792-fc1f-4a8d-a007-66405865f204",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"816da7d8-1631-4b02-b535-5f52ecbc494f\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Any Blood Transfusion given",
+                "conceptUuid" : "816da7d8-1631-4b02-b535-5f52ecbc494f",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Taking iron rich foods daily?",
+      "uuid" : "a2a90d1e-9bad-4f06-8f0e-9b273bbbb7af",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Taking iron rich foods daily?",
+        "uuid" : "10fdb999-b836-4434-a450-3c306e0fdfc4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Jaggery",
+          "uuid" : "7be07078-1854-4ea9-bead-d50ed802bd8b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "fee0efe2-7385-4db8-a529-1c8d5e937bad",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 10.0,
+          "active" : true
+        }, {
+          "name" : "Black sesame",
+          "uuid" : "bb82c466-8a43-46ab-853c-c9d4fea48e98",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "unique" : true,
+          "active" : true
+        }, {
+          "name" : "Groundnuts",
+          "uuid" : "de90dfe7-302a-44a5-b1d7-ebdb6cf9d3cd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Nagli",
+          "uuid" : "49fc54bb-6877-4636-95f2-7fe6e4476400",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Green leafy vegetables",
+          "uuid" : "55bf4fd9-01f3-4af7-aa44-bd7e77cbbe5e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Non veg food",
+          "uuid" : "526ba3a7-a66a-4606-b6ed-b19fa5965b6d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Dried coconut",
+          "uuid" : "a69f995b-4303-4442-81e4-5e0e21af2819",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Desi pulses and legumes",
+          "uuid" : "745d8330-ba84-4532-8f0f-5704bea76cae",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Soyabean",
+          "uuid" : "f4add6b7-2458-45d1-b345-ac3badbd4412",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 5.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Other iron rich foods, please specify",
+      "uuid" : "75a3e29b-81ae-46bf-b75a-cf4d6b8b779e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other iron rich foods, please specify",
+        "uuid" : "477db18d-f13b-4211-9bac-bd2f1b40ec09",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"10fdb999-b836-4434-a450-3c306e0fdfc4\").containsAnswerConceptName(\"fee0efe2-7385-4db8-a529-1c8d5e937bad\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Taking iron rich foods daily?",
+                "conceptUuid" : "10fdb999-b836-4434-a450-3c306e0fdfc4",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "fee0efe2-7385-4db8-a529-1c8d5e937bad" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Hb levels",
+      "uuid" : "c83cc20e-ebb1-492e-9ab1-f152bbdb53c8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Hb levels",
+        "uuid" : "3968c34d-fa55-49e8-8f81-b3cc6bf73987",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Referred Patient to medical centre?",
+      "uuid" : "1b0ca8ea-3bd1-4eb5-a87b-250a79459dfa",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Referred Patient to medical centre?",
+        "uuid" : "90c6d5c4-c7cf-43a1-8489-260a4bccefac",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"4d9214a0-b24c-4cea-8897-a982016a6b05\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  if(condition11 ){\n    value = \"Yes\";  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "details" : {
+            "value" : "Yes"
+          },
+          "actionType" : "value"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you have any Present complaint?",
+                "conceptUuid" : "4d9214a0-b24c-4cea-8897-a982016a6b05",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Cause of referral",
+      "uuid" : "d95b6ff4-0407-49b2-9190-e7e7d3bc1e01",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cause of Referral",
+        "uuid" : "d58ad76f-229f-4566-b057-70e07b29a553",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"90c6d5c4-c7cf-43a1-8489-260a4bccefac\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Referred Patient to medical centre?",
+                "conceptUuid" : "90c6d5c4-c7cf-43a1-8489-260a4bccefac",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Medicines",
+    "timed" : false
+  }, {
+    "uuid" : "5ed0f1d0-bb07-4e95-abad-2f435a89f464",
+    "name" : "Routine Check Up",
+    "displayOrder" : 7.0,
+    "formElements" : [ {
+      "name" : "Did you go for your routine check-up?",
+      "uuid" : "68cd79d9-a39c-4e39-8130-3b785e165df7",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you go for your routine check-up?",
+        "uuid" : "d6cb7b49-b25e-4c84-8c53-3c5f31addd5f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Did you buy the medicines?",
+      "uuid" : "3ba39426-1b35-4a62-8d09-0baa6d0f2990",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did you buy the medicines?",
+        "uuid" : "aea2286d-7f57-4553-bb62-219b915dba5d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "No",
+          "uuid" : "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Yes",
+          "uuid" : "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"d6cb7b49-b25e-4c84-8c53-3c5f31addd5f\").containsAnswerConceptName(\"1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Next check up",
+      "uuid" : "65774f1d-b3c8-464b-a8f7-28ac5ea5190a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next check up",
+        "uuid" : "ad2ba2fb-01d3-478f-9d85-7e01dc862a66",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let selectedDate = programEncounter.getObservationReadableValue(\"ad2ba2fb-01d3-478f-9d85-7e01dc862a66\");\n  if (selectedDate) {\n      selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n  if(selectedDate) {\n    const currentDate = moment().startOf('day');\n    let selectedMoment = moment(selectedDate, \"YYYY-MM-DD\", true).startOf('day');\n\n    if (selectedMoment.isValid()) {\n      if (selectedMoment.isBefore(currentDate)) {\n          validationErrors.push(\"Invalid date: Past dates are not allowed for the next check up date.\");\n      }\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"a3ef5831-4073-463e-9cef-2403167f7d8d\").containsAnswerConceptName(\"a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this visit",
+              "conceptUuid" : "a3ef5831-4073-463e-9cef-2403167f7d8d",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Routine Check Up",
+    "timed" : false
+  }, {
+    "uuid" : "77e34260-a792-434a-8e25-5a84b9927c39",
+    "name" : "Next follow up",
+    "displayOrder" : 8.0,
+    "formElements" : [ {
+      "name" : "Next home visit date",
+      "uuid" : "a6277a7b-de64-4738-957f-d8562440bbb3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Next home visit date",
+        "uuid" : "fbf6eee4-ed36-4570-a305-e97eacd50136",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let encDateTime = programEncounter.encounterDateTime;\n      \n  const allEncounters = programEncounter.programEnrolment.encounters;\n  \n  const filteredEncounters = allEncounters.filter(enc => enc.filledBy !== null || enc.filledByUUID !== null);\n  \n  const isCurrentIncluded = filteredEncounters.some(enc => enc.uuid === programEncounter.uuid);\n  \n  let validLength = isCurrentIncluded ? filteredEncounters.length : filteredEncounters.length + 1;\n  \n  const cancleVisitQue = programEncounter.getObservationValue('a3ef5831-4073-463e-9cef-2403167f7d8d');\n  const cancleVisitAns = '1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672';\n  \n  if(cancleVisitQue === cancleVisitAns){\n    value = moment(encDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n  } else {\n    if(validLength <= 2){\n      value = moment(encDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n    } else {\n      const takingMedicines = programEncounter.getObservationValue('ab2f3b85-202d-4518-a113-039e96c60ff6');\n      const regular = 'ac4459e4-67f6-4ba6-be05-8c931bd87416';\n      const drStopMed = '5fa5dcab-22c2-4378-9bb2-a32d87d26360';\n      const irregular = 'df8c05e7-e3d4-4cc8-861c-86ec52076cc1';\n      const stopByThemselves = '0353c11e-a7ae-4c10-aa35-15f7a71821ac';\n      if(takingMedicines === regular || takingMedicines === drStopMed){\n        value = moment(encDateTime).add(1, 'month').format(\"YYYY-MM-DD\");  \n      } else if(takingMedicines === irregular || takingMedicines === stopByThemselves){\n        value = moment(encDateTime).add(15, 'days').format(\"YYYY-MM-DD\");\n      }\n    }\n  }\n  \n  let oldSelectedDate = programEncounter.getObservationReadableValue(\"3e3e7172-b052-40d5-9903-c6f464ace466\");\n  if (oldSelectedDate) {\n      oldSelectedDate = moment(oldSelectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n\n  let selectedDate = programEncounter.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  if (selectedDate) {\n      selectedDate = moment(selectedDate, \"YYYY-MM-DD\", true).format(\"YYYY-MM-DD\");\n  }\n  const anemiaFollowups = allEncounters\n      .filter(e => e.encounterType.name === 'Anaemia Followup')\n      .sort((a, b) => moment(b.encounterDateTime).diff(moment(a.encounterDateTime)));\n\n  const lastFollowup = anemiaFollowups[0];\n  const isLatestEncounter = programEncounter.uuid === lastFollowup.uuid;\n  \n  if (!isLatestEncounter) {\n    if (oldSelectedDate && selectedDate && oldSelectedDate !== selectedDate) {\n      validationErrors.push('Cannot modify next home visit date for previous encounters. Only the latest encounter can be modified.');\n    }\n  } else {\n    if(selectedDate) {\n      const currentDate = moment().startOf('day');\n      let selectedMoment = moment(selectedDate, \"YYYY-MM-DD\", true).startOf('day');\n\n      if (selectedMoment.isValid()) {\n        if (selectedMoment.isBefore(currentDate)) {\n            validationErrors.push(\"Invalid date: Past dates are not allowed for the next home visit date.\");\n        } else if (selectedMoment.isSame(currentDate)) {\n            validationErrors.push(\"Invalid date: Today's date is not allowed for the next home visit date.\");\n        }\n      }\n    }\n  }\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "rule" : "",
+    "display" : "Next follow up",
+    "timed" : false
+  }, {
+    "uuid" : "88819a47-9e1c-4f1d-93cd-f394eaf407d6",
+    "name" : "Advice to Anaemic (Hb<12gm) Patients",
+    "displayOrder" : 9.0,
+    "formElements" : [ {
+      "name" : "1. Encourage consumption of iron-rich foods to increase haemoglobin levels",
+      "uuid" : "1498db79-83bc-4c26-a532-8b1c0d8b085a",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advise 1",
+        "uuid" : "06c1853d-aa4e-4af2-b4e6-5f927a72443b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Encourage consumption of iron-rich foods to increase haemoglobin levels",
+          "uuid" : "c0cdae06-e19a-4034-a424-fc20f70be56f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "For non-vegetarians (heme iron sources):",
+      "uuid" : "9ae79ca4-a1ee-48b1-a693-21415fe721cb",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 4",
+        "uuid" : "b392efcf-fedf-4930-9501-42ca834d3e27",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "For non-vegetarians (heme iron sources):",
+          "uuid" : "a6a2507e-71b1-4d26-9dac-35671acf3889",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Red meat, chicken, liver, fish, etc",
+      "uuid" : "22840205-41ed-4821-b352-ac54b9eda7d1",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 2",
+        "uuid" : "ff5170f8-bca7-4493-a609-e2fae9362fd5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Red meat, chicken, liver, fish, etc.",
+          "uuid" : "1567f6ae-c1a8-4c5a-a307-45bc404fafed",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "For vegetarians (non-heme iron sources):",
+      "uuid" : "a74076fb-123c-4b60-91ba-a8f6604879bb",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 5",
+        "uuid" : "798a47c5-b456-408f-99f8-c6ba492d8717",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "For vegetarians (non-heme iron sources):",
+          "uuid" : "5cbb067c-bb50-4917-aba3-35c6ce321b45",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "•  Green leafy vegetables: amaranth leaves, chickpea leaves, radish leaves, fenugreek, spinach, etc.",
+      "uuid" : "02bbdaf7-23b8-4a34-8fed-9f708cde2eb7",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 3",
+        "uuid" : "d2bbcd9b-d2ab-4ad1-b060-883c3f967219",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "•  Pulses and legumes: moong, chickpeas, masoor dal, urad dal, soy chunks",
+      "uuid" : "c547b892-482d-4d7f-b219-81c3b9f65b8d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 6",
+        "uuid" : "75b2b627-9985-4509-8347-5bfb866924ff",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "•  Roasted Bengal gram, black sesame seeds",
+      "uuid" : "d4cb1d02-ae52-428e-ab28-95876e69506a",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 7",
+        "uuid" : "10265b29-8cf2-4c30-b54d-3d3564e3e993",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "•  Jaggery, dates",
+      "uuid" : "cc688d6f-6a96-4d96-bde8-cea57cbf0285",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 8",
+        "uuid" : "d1017279-dee1-4987-ac55-98c29f1f9952",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "•  Whole grains: pearl millet (bajra), finger millet (ragi/nagli), hand-pounded rice, etc.",
+      "uuid" : "12a90aa9-3a24-4397-a900-befb3a4cf83c",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 9",
+        "uuid" : "dabae51f-0985-449a-898a-7e32d51ed0a4",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "2. Explain the importance of taking iron with Vitamin C-rich foods to enhance absorption:",
+      "uuid" : "d0af2eb8-5c44-4425-9e15-303a32f35636",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 10",
+        "uuid" : "ea01d962-f0cc-4c9d-88d8-1c2e4397ba74",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Examples: lemon, amla (Indian gooseberry), guava, oranges, tomatoes, capsicum.",
+      "uuid" : "3ca51263-a19b-4d9d-b2a0-bf2caf099f35",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 11",
+        "uuid" : "3b82b4fb-bcf1-4bb0-8b9b-463d9052259d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Examples: Squeezing lemon juice into dal or vegetables.",
+      "uuid" : "9160e74a-337a-4955-b7a9-69d39dde62e1",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 12",
+        "uuid" : "11cd7338-81f2-4b08-a586-b63811dc9f2a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "3. Avoid tea or coffee for at least 1 hour before and after meals, as they hinder iron absorption.",
+      "uuid" : "1269ff56-ec35-4f56-9fa5-1c8bcd5acdb3",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 13",
+        "uuid" : "b8714dad-1ab5-4104-b265-26e590026784",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "4. Advise cooking in iron utensils (like iron pans or kadais) to increase iron content in food.",
+      "uuid" : "0a3ff477-6d55-4724-b10e-7577eba3cb8a",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 14",
+        "uuid" : "213170b6-9d81-4b13-b7e4-f7a160134904",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "5. Explain that sprouting grains and pulses increases iron absorption.",
+      "uuid" : "066c4485-a173-42d6-843d-f0654cee40bc",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 15",
+        "uuid" : "ebe177b3-c47a-42e6-b15e-3fd42a81e766",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "6. Advise regular intake of iron and folic acid supplements as prescribed by a doctor.",
+      "uuid" : "aa55891a-fc55-4a6f-8bf9-b7fa32e48ab3",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 16",
+        "uuid" : "bc1951e2-b97d-4df4-81b3-139662f904ad",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "7. Inform that iron should not be taken with calcium (e.g., milk or calcium tablets), as calcium interferes with iron absorption.",
+      "uuid" : "52446dc3-6ce8-452f-8b9a-e4d7d4d77a52",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 17",
+        "uuid" : "4b6da222-a3c9-46d2-8f4a-e2a7c63fa396",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "8. Encourage the patient to eat a regular, balanced, and nutritious diet every day.",
+      "uuid" : "6bd68f38-ddbb-422d-ad22-803018994fe3",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Anaemic Advice 18",
+        "uuid" : "bdb50d93-b269-4b26-a28a-fea73b7380f1",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "None",
+          "uuid" : "82a42f48-df66-423e-8d5b-b9b33604896a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"3968c34d-fa55-49e8-8f81-b3cc6bf73987\").lessThanOrEqualTo(12).matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Hb levels",
+              "conceptUuid" : "3968c34d-fa55-49e8-8f81-b3cc6bf73987",
+              "conceptDataType" : "Numeric"
+            },
+            "rhs" : {
+              "type" : "value",
+              "value" : 12
+            },
+            "operator" : "lessThanOrEqualTo"
+          } ],
+          "conjunction" : "and"
+        }
+      } ]
+    } ],
+    "display" : "Advice to Anaemic (Hb<12gm) Patients",
+    "timed" : false
+  } ],
+  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    \n    const condition11 = new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"fbf6eee4-ed36-4570-a305-e97eacd50136\").defined.matches();\n  \n    const nextHomeVisitDate = programEncounter.getObservationReadableValue(\"fbf6eee4-ed36-4570-a305-e97eacd50136\");\n  \n    if(condition11 ){\n        encounterDecisions.push({name: \"Anemia Next followup Due date\", value: nextHomeVisitDate});  \n    }\n  \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n    return decisions;\n};",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEncounter});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter}).when.ageInYears.greaterThan(6).matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEncounter.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(0, 'days').toDate();\n    const maxDate = moment(programEncounter.getObservationReadableValue('fbf6eee4-ed36-4570-a305-e97eacd50136')).add(30, 'days').toDate();\n    scheduleBuilder.add({name: \"Anaemia Followup\", encounterType: \"Anaemia Followup\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ],
+  "visitScheduleDeclarativeRule" : [ {
+    "actions" : [ {
+      "details" : {
+        "dateField" : "Next home visit date",
+        "dateFieldUuid" : "fbf6eee4-ed36-4570-a305-e97eacd50136",
+        "daysToOverdue" : "30",
+        "encounterName" : "Anaemia Followup",
+        "encounterType" : "Anaemia Followup",
+        "daysToSchedule" : "0"
+      },
+      "actionType" : "scheduleVisit"
+    }, { } ],
+    "conditions" : [ {
+      "compoundRule" : {
+        "rules" : [ {
+          "lhs" : {
+            "type" : "ageInYears"
+          },
+          "rhs" : {
+            "type" : "value",
+            "value" : 6
+          },
+          "operator" : "greaterThan"
+        } ]
+      }
+    } ]
+  } ]
+}

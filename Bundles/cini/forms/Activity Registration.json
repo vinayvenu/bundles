@@ -1,0 +1,149 @@
+{
+  "name" : "Activity Registration",
+  "uuid" : "f022aabb-0953-420a-b373-74355fda82b8",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "c9a96d0a-e225-46cf-b18a-c32278ae4ff9",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "School Name",
+      "uuid" : "fb536280-1b24-46ca-b46c-0332f0992b43",
+      "keyValues" : [ {
+        "key" : "searchOptions",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "School",
+        "uuid" : "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+        } ]
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n    //visibility = true;\n    const schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School');\n    if(schoolSubjects.length){\n      \n      answersToShow = _.map(schoolSubjects, ({uuid}) => uuid);\n    }\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No schools were found within the selected cluster.');\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Components",
+      "uuid" : "460586c8-88c8-42da-a9e6-a1874cc2f7c4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Components",
+        "uuid" : "d3dfb36e-7403-4177-aff9-f18f03e867d2",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Volunteer",
+          "uuid" : "e13b75dd-ef9a-4a60-a4a1-e9915364e9fc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Teachers",
+          "uuid" : "172c2e25-8af6-4a26-add2-94cd69dbf18e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "FLN",
+          "uuid" : "161e666c-ed5e-4579-8661-6c8d24aa595e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "SMC",
+          "uuid" : "68b83744-9928-4025-b8f5-5830c65847e4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Library",
+          "uuid" : "fe62cb17-e989-478e-8856-57e9f98bffec",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Morning Assembly",
+          "uuid" : "e6f0718e-6345-40fd-875f-eee3e4fefa85",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Balsansad",
+          "uuid" : "82b6c94c-0270-4b82-b5d7-228f847dc033",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify the other component",
+      "uuid" : "bc19cc09-6486-4ada-822c-cfe128cd141e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify the other component",
+        "uuid" : "4c5a12eb-a39d-4f44-a3ce-6c8735b9a34a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"d3dfb36e-7403-4177-aff9-f18f03e867d2\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Components",
+                "conceptUuid" : "d3dfb36e-7403-4177-aff9-f18f03e867d2",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "f70d3be4-1f20-4982-8a59-dd1d564da163" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  console.log('params-->', params);\n  const individual = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({individual});\n  \n  const editFlag = individual.getEncounters(true).filter((enc) => enc.encounterType.name = 'Activity Monthly Status').length === 0;\n  \n  if(editFlag ){\n    const earliestDate = moment(individual.registrationDate).add(1, 'months').startOf('month').toDate();\n    const maxDate = moment(earliestDate).add(25, 'days').toDate();\n    scheduleBuilder.add({name: \"Activity Monthly Status\", encounterType: \"Activity Monthly Status\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

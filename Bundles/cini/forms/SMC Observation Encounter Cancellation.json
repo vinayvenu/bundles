@@ -1,0 +1,7 @@
+{
+  "name" : "SMC Observation Encounter Cancellation",
+  "uuid" : "d71ee2c2-3366-425a-8632-bcae32cfb38c",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

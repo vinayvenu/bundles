@@ -1,0 +1,380 @@
+{
+  "name" : "Child Exit",
+  "uuid" : "faa6319c-7978-41b4-9c3d-dfe6c2f4fcfe",
+  "formType" : "ProgramExit",
+  "formElementGroups" : [ {
+    "uuid" : "c0768ce3-ca4b-499c-90e2-7d5ca35670c5",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Exit Date",
+      "uuid" : "247114d4-4750-48f1-939b-f51ac7d63fb5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Date of exit",
+        "uuid" : "7a4e17e8-fb14-49aa-bf4c-a3e9cbefde59",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"7a4e17e8-fb14-49aa-bf4c-a3e9cbefde59\").defined.matches();\n  \n  if(condition11 ){\n    const dateofexit = programEnrolment.getObservationReadableValue(\"Date of exit\");\n    const today = moment().startOf('day');\n    if(moment(dateofexit).isAfter(today)){\n      validationErrors.push(\"Exit Date can't be in future\");\n    }    \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Exit Reason",
+      "uuid" : "8abe105f-67c1-4ad4-8ab0-cd86b16c4f80",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Child's Exit Reason",
+        "uuid" : "6dee50d0-9418-48d5-a7ce-0f0ae4a90230",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Permanent Migration",
+          "uuid" : "5dbc378c-d530-4cb6-a122-bb0307a4fc42",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Enrolled to Malnutrition",
+          "uuid" : "35f8693f-2a25-4ad6-b622-0eeff3cd793a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Program Completion",
+          "uuid" : "f722bd1d-57dd-49ce-b945-ea339b8f1e57",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Death of the child",
+          "uuid" : "933e4ad3-ee62-4484-bac0-2e25bea453fd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other reason for exit reason",
+      "uuid" : "832bd3c6-59ab-425c-a025-ac07b3821f50",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify, the other reason for exit",
+        "uuid" : "88ad73b5-68ee-4a5a-9489-d272943d4909",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"6dee50d0-9418-48d5-a7ce-0f0ae4a90230\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Child's Exit Reason",
+                "conceptUuid" : "6dee50d0-9418-48d5-a7ce-0f0ae4a90230",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Cause of death",
+      "uuid" : "7edd6285-e7cc-4347-8613-e51c4c38b3cf",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Child's cause of death",
+        "uuid" : "1b12cf77-8fd9-44fd-9667-481c20ff95cc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Diarrhoea",
+          "uuid" : "10115074-4f01-4d08-b37d-504ebd4b4a12",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "LBW",
+          "uuid" : "95aeb495-ee56-4a60-9266-1ba7d92266c3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Birth Defects",
+          "uuid" : "2920d457-972f-4e9b-9509-c128f4b373b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Snake Bite",
+          "uuid" : "a015046e-456a-49c0-81f2-b8c211439984",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Accidental",
+          "uuid" : "848ae3da-4f7a-4c9a-8399-28a163433416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Severe Jaundice",
+          "uuid" : "baea7e13-37ad-4e63-8284-7fb7cc9d0861",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Pneumonia",
+          "uuid" : "3df15550-80f2-46e1-b778-71a6f8ca1f10",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"6dee50d0-9418-48d5-a7ce-0f0ae4a90230\").containsAnswerConceptName(\"933e4ad3-ee62-4484-bac0-2e25bea453fd\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Child's Exit Reason",
+                "conceptUuid" : "6dee50d0-9418-48d5-a7ce-0f0ae4a90230",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Death of the child" ],
+                "answerConceptUuids" : [ "933e4ad3-ee62-4484-bac0-2e25bea453fd" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other cause of death",
+      "uuid" : "b00d95d1-a6c9-47fa-b38f-c72e659890c4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other, cause of death",
+        "uuid" : "1bb5775e-b0e2-4e31-ba54-84e1406aa6b7",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"1b12cf77-8fd9-44fd-9667-481c20ff95cc\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Child's cause of death",
+                "conceptUuid" : "1b12cf77-8fd9-44fd-9667-481c20ff95cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Date of Death",
+      "uuid" : "653dff20-b4dd-47ff-8bf5-c58f83051917",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Date of Death",
+        "uuid" : "9e3eb0d6-95e4-4b9b-960a-2b6cc3eae5e7",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n\n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"6dee50d0-9418-48d5-a7ce-0f0ae4a90230\").containsAnswerConceptName(\"933e4ad3-ee62-4484-bac0-2e25bea453fd\").matches();\n\n  visibility = condition11;\n\n  if(condition11){\n\n     var dateofdeath = programEnrolment.findExitObservation(\"9e3eb0d6-95e4-4b9b-960a-2b6cc3eae5e7\"); \t\t\n\n\t  if(dateofdeath){\n\t  \tdateofdeath = moment(dateofdeath.getValue());\n\t  \t if(dateofdeath.isAfter(moment(),'day')){ \t\n\t     \tvalidationErrors.push(\"Date of death can't be in future\");\n\t     }\t\n\t  }      \n\n  }\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Place of Death",
+      "uuid" : "67eacf57-8570-4560-be23-2fdd13b36c75",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "While in transit" ]
+      } ],
+      "concept" : {
+        "name" : "Place of Death",
+        "uuid" : "f2459d42-38da-4a87-94f0-9403b9d143e5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "While in transit",
+          "uuid" : "7203bfd4-79c3-4849-b16b-e6673cbe96b6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "In the Hospital",
+          "uuid" : "deaa8c0c-23d7-4439-a61a-79d731c62a9c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "At Home",
+          "uuid" : "17fdae97-1c24-4620-8c77-2ea6e51641d9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"6dee50d0-9418-48d5-a7ce-0f0ae4a90230\").containsAnswerConceptName(\"933e4ad3-ee62-4484-bac0-2e25bea453fd\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Child's Exit Reason",
+                "conceptUuid" : "6dee50d0-9418-48d5-a7ce-0f0ae4a90230",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Death of the child" ],
+                "answerConceptUuids" : [ "933e4ad3-ee62-4484-bac0-2e25bea453fd" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other place of death",
+      "uuid" : "567f3428-81da-4424-a08f-9576a78e34fd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify, other place of death",
+        "uuid" : "72fbab9f-e756-4fbf-9461-01434462ec3a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"f2459d42-38da-4a87-94f0-9403b9d143e5\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Place of Death",
+                "conceptUuid" : "f2459d42-38da-4a87-94f0-9403b9d143e5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

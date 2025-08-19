@@ -1,0 +1,18 @@
+{
+  "name" : "Malnutrition Program",
+  "uuid" : "181089d4-2e7e-46bc-99e9-b1756b19bebc",
+  "formType" : "ProgramEnrolment",
+  "formElementGroups" : [ {
+    "uuid" : "39e752db-2325-4ba2-a3ce-a31983fe29dd",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

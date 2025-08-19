@@ -1,0 +1,174 @@
+{
+  "name" : "CSA Enrolment",
+  "uuid" : "293b7c6b-6526-40e7-824b-600b8e4f83d7",
+  "formType" : "ProgramEnrolment",
+  "formElementGroups" : [ {
+    "uuid" : "1c1a6738-1c16-4c97-8eb5-653a10ff4623",
+    "name" : "CSA onboarding",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Farmer Type",
+      "uuid" : "b0f5cf19-3d51-4c3a-898d-59d7c0490047",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Farmer Type",
+        "uuid" : "97f801a6-343b-4d03-a1d5-fc80c4e01035",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Lead Farmer",
+          "uuid" : "87c7e983-93c8-4efe-be44-8a57534fce53",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Associate Farmer",
+          "uuid" : "4110d321-2979-4f5f-8b85-e9da731cde35",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "CSA Demonstration Area",
+      "uuid" : "a02e4cd0-b751-43c5-9fa7-f6ec467783b5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "CSA Demonstration Area",
+        "uuid" : "8b4b1bdb-d4f5-4979-8744-56708407f060",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Slit Applied?",
+      "uuid" : "80a52d98-6ae6-4d70-8ad3-b3eea9d43e02",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Slit Applied?",
+        "uuid" : "b41dd1ca-81b8-416b-a4de-03a5a86e4780",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "no",
+          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "yes",
+          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Silt Applied",
+      "uuid" : "067a8d33-0827-4dad-913c-28fbbc2c1803",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "slit applied",
+        "uuid" : "e035d6d6-ae33-44ce-b809-3aad6b89fabb",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "yes",
+          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "no",
+          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Slit Applied",
+      "uuid" : "01fa7411-5535-44fc-9e6e-1207229b1d21",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "no" ]
+      } ],
+      "concept" : {
+        "name" : "Slit Applied",
+        "uuid" : "0d5ac429-4def-4038-a579-c1f63eb9f65f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "yes",
+          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "no",
+          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "CSA onboarding",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEnrolment});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.lowestAddressLevel.defined.matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEnrolment.enrolmentDateTime).add(0, 'days').toDate();\n    const maxDate = moment(programEnrolment.enrolmentDateTime).add(3, 'days').toDate();\n    scheduleBuilder.add({name: \"Family Baseline\", encounterType: \"Family Baseline\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ],
+  "visitScheduleDeclarativeRule" : [ {
+    "actions" : [ {
+      "details" : {
+        "dateField" : "enrolmentDateTime",
+        "daysToOverdue" : "3",
+        "encounterName" : "Family Baseline",
+        "encounterType" : "Family Baseline",
+        "daysToSchedule" : "0"
+      },
+      "actionType" : "scheduleVisit"
+    }, { } ],
+    "conditions" : [ {
+      "compoundRule" : {
+        "rules" : [ {
+          "lhs" : {
+            "type" : "lowestAddressLevel"
+          },
+          "rhs" : { },
+          "operator" : "defined"
+        } ],
+        "conjunction" : "and"
+      }
+    } ]
+  } ]
+}

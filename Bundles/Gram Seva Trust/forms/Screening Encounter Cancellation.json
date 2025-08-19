@@ -1,0 +1,7 @@
+{
+  "name" : "Screening Encounter Cancellation",
+  "uuid" : "98726717-0a2d-44e0-ad80-a5517be4faa5",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

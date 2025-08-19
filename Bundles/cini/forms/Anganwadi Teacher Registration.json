@@ -1,0 +1,86 @@
+{
+  "name" : "Anganwadi Teacher Registration",
+  "uuid" : "99687f6a-0bda-4931-92a1-36db15ee4cb0",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "24cb0cae-92d0-47d7-87e4-9c78c34f7b42",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Anganwadi Name",
+      "uuid" : "b2f36c4c-9409-4890-a5b1-66a73601e351",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Anganwadi Name",
+        "uuid" : "2a491381-b8aa-4a8b-9a60-900afad1f91a",
+        "dataType" : "Subject",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ {
+          "key" : "subjectTypeUUID",
+          "value" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32"
+        } ]
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Block'){\n    //visibility = true;\n    const anganwadiSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'Anganwadi');\n    if(anganwadiSubjects.length){\n      \n      answersToShow = _.map(anganwadiSubjects, ({uuid}) => uuid);\n    }\n  }\n  if(answersToShow.length == 0) validationErrors.push('No anganwadi were found within the selected block.');\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Anganwadi Teacher's Designation",
+      "uuid" : "9439527a-e978-4686-a6f3-d7ccadc60501",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teacher Designation",
+        "uuid" : "f8aac153-ead7-4eaf-aeed-ccfdd6830080",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "AWH",
+          "uuid" : "09a18c9f-b7e5-46d5-be31-c962fab9a8f0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "AWW",
+          "uuid" : "6faa57bc-23c6-42fe-88a9-5578493d6c41",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2a491381-b8aa-4a8b-9a60-900afad1f91a\").defined.matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "registration",
+                "conceptName" : "Anganwadi Name",
+                "conceptUuid" : "2a491381-b8aa-4a8b-9a60-900afad1f91a",
+                "conceptDataType" : "Subject"
+              },
+              "rhs" : { },
+              "operator" : "defined"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

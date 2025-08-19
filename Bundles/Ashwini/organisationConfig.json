@@ -1,0 +1,85 @@
+{
+  "uuid" : "26d1eff4-0f32-4680-bfcb-36a85d2ec51d",
+  "settings" : {
+    "extensions" : [ {
+      "label" : "ASHWINI",
+      "fileName" : "ASHWINI-logo-on-splash-screen.html",
+      "extensionScope" : {
+        "name" : "Field App Home Screen",
+        "uuid" : "",
+        "scopeType" : "Field App Home Screen"
+      }
+    } ],
+    "languages" : [ "en" ],
+    "customRegistrationLocations" : [ ],
+    "donotRequirePasswordChangeOnFirstLogin" : false,
+    "showHierarchicalLocation" : false,
+    "searchResultFields" : [ {
+      "subjectTypeName" : "Individual",
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3",
+      "searchResultConcepts" : [ {
+        "name" : "Sangam Number",
+        "uuid" : "c9e64f06-23ac-47dc-b7e4-c93b819f52ce",
+        "displayOrder" : 1
+      }, {
+        "name" : "Tribe",
+        "uuid" : "14c794f1-2db6-4646-94b9-ac933b7e71bd",
+        "displayOrder" : 2
+      } ]
+    } ],
+    "searchFilters" : [ {
+      "type" : "Name",
+      "widget" : "Default",
+      "titleKey" : "Name",
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    }, {
+      "type" : "Age",
+      "widget" : "Default",
+      "titleKey" : "Age",
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    }, {
+      "type" : "Concept",
+      "scope" : "registration",
+      "widget" : "Default",
+      "titleKey" : "Sangam Number",
+      "conceptName" : "Sangam Number",
+      "conceptUUID" : "c9e64f06-23ac-47dc-b7e4-c93b819f52ce",
+      "conceptDataType" : "Text",
+      "scopeParameters" : {
+        "programUUIDs" : [ ],
+        "encounterTypeUUIDs" : [ ]
+      },
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    }, {
+      "type" : "Address",
+      "widget" : "Default",
+      "titleKey" : "Address",
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    }, {
+      "type" : "SearchAll",
+      "titleKey" : "Search All",
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    } ],
+    "hideTotalForProgram" : false,
+    "enableRuleDesigner" : true,
+    "myDashboardFilters" : [ {
+      "type" : "Address",
+      "widget" : "Default",
+      "titleKey" : "Address",
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    }, {
+      "type" : "Concept",
+      "scope" : "programEnrolment",
+      "titleKey" : "Chronic Diagnosis",
+      "conceptName" : "Diagnosis",
+      "conceptUUID" : "41c71d3e-ca74-48f0-a20e-9d48f3457194",
+      "conceptDataType" : "Coded",
+      "scopeParameters" : {
+        "programUUIDs" : [ "9ea7ebb3-d445-4f9d-baab-5e62b7f15777" ],
+        "encounterTypeUUIDs" : [ ]
+      },
+      "subjectTypeUUID" : "9f2af1f9-e150-4f8e-aad3-40bb7eb05aa3"
+    } ]
+  },
+  "worklistUpdationRule" : ""
+}

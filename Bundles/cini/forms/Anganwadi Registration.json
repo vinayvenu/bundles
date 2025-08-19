@@ -1,0 +1,118 @@
+{
+  "name" : "Anganwadi Registration",
+  "uuid" : "a511a72b-026f-4829-8fcd-6469c0cb5015",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "c14af5fc-3699-4b31-a2fb-45584ede998d",
+    "name" : "Anganwadi Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Panchayat Name",
+      "uuid" : "e939e6dd-90cf-4407-8dd3-feb222b9ef8f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Panchayat name",
+        "uuid" : "7593ca22-2a42-44c9-8d16-b1d91abeef26",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Anganwadi Type",
+      "uuid" : "18106e9f-5756-4342-8a86-e642be1ccfd1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Anganwadi Type",
+        "uuid" : "daf3d5e5-f35e-4576-9a70-7ccf6b908efc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "EXTENSIVE",
+          "uuid" : "833ba180-308d-41c0-9dfd-ca0ecb6255a0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "INTENSIVE",
+          "uuid" : "57ff8d7e-d944-4d65-8a58-761e2f9ef7db",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Center Code",
+      "uuid" : "925c1ee3-860c-454c-a529-431e6ec88d12",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Center Code",
+        "uuid" : "e622fc7f-4ba0-4347-ae24-b5fbb8bb737e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Anganwadi Teacher Name",
+      "uuid" : "89054ef2-05fa-4216-afaa-eef55766ff13",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teacher Name",
+        "uuid" : "4e43866b-91a1-4388-bc05-b8db5ec006a3",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Anganwadi Teacher's Designation",
+      "uuid" : "5679f8c1-74d5-4efd-a6f7-22ebdaaae9c6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Teacher Designation",
+        "uuid" : "f8aac153-ead7-4eaf-aeed-ccfdd6830080",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "AWH",
+          "uuid" : "09a18c9f-b7e5-46d5-be31-c962fab9a8f0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "AWW",
+          "uuid" : "6faa57bc-23c6-42fe-88a9-5578493d6c41",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Anganwadi Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "    \"use strict\";\n    ({params, imports}) => {\n        const individual = params.entity;\n        const moment = imports.moment;\n        const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n            individual\n        });\n    \n        const isAnganwadiMonthlyRecordsEncounterAlreadyPresent = individual.getEncounters().filter(enc =>\n            enc.name === 'Anganwadi Monthly Records' && enc.encounterDateTime && !enc.cancelDateTime && !enc.voided\n        ).length > 0;\n    \n        if (!isAnganwadiMonthlyRecordsEncounterAlreadyPresent) {\n            const firstDayOfNextMonth = moment(individual.registrationDate).add(1, 'months').startOf('month');\n            const earliestDate = firstDayOfNextMonth.toDate();\n            const maxDate = firstDayOfNextMonth.add(25, 'days').toDate();\n            scheduleBuilder.add({\n                name: \"Anganwadi Monthly Records\",\n                encounterType: \"Anganwadi Monthly Records\",\n                earliestDate,\n                maxDate\n            });\n        }\n        \n    \n    \n         const getApril = (date) => {\n        const month = moment(date).month();\n        const year = moment(date).year()\n        if(month<3) return moment({year:year-1,month:3,day:1});\n        return moment({year:year,month:3,day:1});\n    }\n    const getOverdueDate=(earliestDate)=>{\n     const nextYear = moment(earliestDate).year() + 1;\n     const maxDate = moment().set({ year: nextYear, month: 2 }).endOf('month').subtract(6, 'H').toDate();\n     \n     return maxDate;\n    }\n\n    \n        function isVisitAlreadyScheduled(encounterType, earliestDate) {\n            return individual.getEncounters().filter((enc) =>\n                enc.encounterType.name === encounterType &&\n                enc.voided === false &&\n                moment(enc.earliestVisitDateTime).startOf('day').isSame(earliestDate, 'day')\n            ).length > 0;\n        }\n    \n        const earliestDateForAnganwadiProfile = getApril(individual.registrationDate);\n        if (isVisitAlreadyScheduled(\"Anganwadi Profile\", earliestDateForAnganwadiProfile) == false) {\n            const earliestDate = earliestDateForAnganwadiProfile.toDate();\n            const maxDate = getOverdueDate(earliestDate);\n            scheduleBuilder.add({\n                name: \"Anganwadi Profile\",\n                encounterType: \"Anganwadi Profile\",\n                earliestDate,\n                maxDate\n            });\n        }\n    \n        const scheduledOrCompletedEncountersOfType = (type) => {\n            const data = individual.encounters.filter((enc) => enc.encounterType.name === type && enc.voided == false && enc.cancelDateTime == null);\n            return data;\n        }\n    \n        const condition20 = scheduledOrCompletedEncountersOfType(\"Anganwadi Teacher Capacity Building\").length > 0;\n        if (!condition20) {\n            const earliestDate = moment(individual.registrationDate).add(1, 'M').startOf('month').toDate();\n            const maxDate = moment(earliestDate).add(25, 'd').toDate();\n            scheduleBuilder.add({\n                name: \"Anganwadi Teacher Capacity Building\",\n                encounterType: \"Anganwadi Teacher Capacity Building\",\n                earliestDate,\n                maxDate\n            });\n        }\n    \n        return scheduleBuilder.getAll();\n    };",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

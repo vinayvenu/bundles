@@ -1,0 +1,19 @@
+{
+  "name" : "Block level teachers capacity building Cancellation (voided~9022)",
+  "uuid" : "511e022c-a90b-4142-b25a-129de79a1c8d",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ {
+    "uuid" : "b083c875-413c-46e4-bfd0-6ea43002d857",
+    "name" : "Cancel",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "display" : "Cancel",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n\n    const encounters = encounter.individual.getEncounters();\n\n    const nextEarliestDate = moment(encounter.earliestVisitDateTime).add(1, 'months').startOf('month');\n\n    const isEncounterAlreadyPresent = encounters.some(enc => \n        !enc.voided && \n        enc.encounterType.name === 'Block level teachers capacity building' && \n        moment(enc.earliestVisitDateTime).isSame(nextEarliestDate, 'day')\n    );\n\n    if (!isEncounterAlreadyPresent) {\n        const earliestDate = nextEarliestDate.toDate();\n        const maxDate = moment(earliestDate).add(25, 'days').toDate();\n        \n        scheduleBuilder.add({\n            name: \"Block level teachers capacity building\", encounterType: \"Block level teachers capacity building\", earliestDate, maxDate\n        });\n    }\n\n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ],
+  "voided" : true
+}

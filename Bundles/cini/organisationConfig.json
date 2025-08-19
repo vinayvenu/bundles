@@ -1,0 +1,97 @@
+{
+  "uuid" : "450ce00c-8073-4ee7-9fd1-fb0ece3076d4",
+  "settings" : {
+    "enableComments" : true,
+    "languages" : [ "en", "hi_IN", "od_IN" ],
+    "customRegistrationLocations" : [ {
+      "subjectTypeUUID" : "1d89e7ee-1c88-4151-a0fd-9fd5f2d2cf3d",
+      "locationTypeUUIDs" : [ "726cee75-02c4-4d58-8a71-cbbbb0d2d050" ]
+    }, {
+      "subjectTypeUUID" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32",
+      "locationTypeUUIDs" : [ "56c63b2e-b5f9-4e59-b131-1be2758464cd" ]
+    }, {
+      "subjectTypeUUID" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016",
+      "locationTypeUUIDs" : [ "56c63b2e-b5f9-4e59-b131-1be2758464cd" ]
+    }, {
+      "subjectTypeUUID" : "5e66ae95-c7b1-4adf-a13d-8f2416d17b95",
+      "locationTypeUUIDs" : [ "56c63b2e-b5f9-4e59-b131-1be2758464cd" ]
+    }, {
+      "subjectTypeUUID" : "6f1c4969-c893-47be-ac8a-56fda9ffd613",
+      "locationTypeUUIDs" : [ "56c63b2e-b5f9-4e59-b131-1be2758464cd" ]
+    } ],
+    "saveDrafts" : true,
+    "lowestAddressLevelType" : [ "1535.1536" ],
+    "searchFilters" : [ {
+      "type" : "Name",
+      "widget" : "Default",
+      "titleKey" : "School Name",
+      "subjectTypeUUID" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+    }, {
+      "type" : "Name",
+      "titleKey" : "Anganwadi Name",
+      "subjectTypeUUID" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32"
+    } ],
+    "myDashboardFilters" : [ {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "School Date Range",
+      "subjectTypeUUID" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "School Teacher Date Range",
+      "subjectTypeUUID" : "a4bacf39-bf0b-4fbf-a440-c019254dc94d"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Anganwadi Date Range",
+      "subjectTypeUUID" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "District Date Range",
+      "subjectTypeUUID" : "1d89e7ee-1c88-4151-a0fd-9fd5f2d2cf3d"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Field Coordinator Date Range",
+      "subjectTypeUUID" : "89e1d418-805a-4417-bc1a-bf49b5a51f9f"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Block Date Range",
+      "subjectTypeUUID" : "6f1c4969-c893-47be-ac8a-56fda9ffd613"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Volunteer Date Range",
+      "subjectTypeUUID" : "52e6b8d7-dd12-4f4a-b86d-f2356ed758ec"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Anganwadi Teacher Date Range",
+      "subjectTypeUUID" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Activity Date Range",
+      "subjectTypeUUID" : "2e6c8c1e-3ab9-4051-8f48-9dbef3f5ab30"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "State Date Range",
+      "subjectTypeUUID" : "9f151877-4553-42dc-9de1-60cda1bfd5a5"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "Action Item Date Range",
+      "subjectTypeUUID" : "583c1231-8a43-4023-b3cc-658b2d42c132"
+    }, {
+      "type" : "EncounterDate",
+      "widget" : "Range",
+      "titleKey" : "CRP/BRP Date Range",
+      "subjectTypeUUID" : "5e66ae95-c7b1-4adf-a13d-8f2416d17b95"
+    } ]
+  },
+  "worklistUpdationRule" : ""
+}

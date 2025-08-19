@@ -1,0 +1,75 @@
+{
+  "name" : "CSA Exit",
+  "uuid" : "288a2546-9394-4ff7-a427-f0d39d701edf",
+  "formType" : "ProgramExit",
+  "formElementGroups" : [ {
+    "uuid" : "2f0c6194-16e3-49f5-9805-99533a9e65f6",
+    "name" : "Date of Visit",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Date of Visit",
+      "uuid" : "8b1e27e2-cd57-45f7-8a94-0919e2c07be1",
+      "keyValues" : [ {
+        "key" : "datePickerMode",
+        "value" : "calendar"
+      }, {
+        "key" : "durationOptions",
+        "value" : [ "days" ]
+      } ],
+      "concept" : {
+        "name" : "Date of Visit",
+        "uuid" : "7ba30eb7-e2e9-4660-a42d-95a54cfcdcbf",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Date of Visit",
+    "voided" : true,
+    "timed" : false
+  }, {
+    "uuid" : "ea657a4d-a572-4293-adb9-b8b2ccd78aa0",
+    "name" : "Post Harvesting",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Have you adopted any improved practice for Post Harvesting?",
+      "uuid" : "92b5122b-512f-4dfb-9e98-5338ec5d85ef",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Have you adopted any improved practice for Post Harvesting?",
+        "uuid" : "403ac9b2-7db3-4146-91da-76caf8db9740",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "no",
+          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "yes",
+          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "display" : "Post Harvesting",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

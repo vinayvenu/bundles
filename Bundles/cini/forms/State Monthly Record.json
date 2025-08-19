@@ -1,0 +1,224 @@
+{
+  "name" : "State Monthly Record",
+  "uuid" : "353b4f12-160d-4773-b544-d1e646b22eaf",
+  "formType" : "Encounter",
+  "formElementGroups" : [ {
+    "uuid" : "ae8f93e5-7f60-4c9f-b97b-d2a7becadba4",
+    "name" : "Status",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Did State Monthly Record happen?",
+      "uuid" : "c104c868-92e6-4d72-bbfe-843e19c3d28d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Did state monthly record happen",
+        "uuid" : "846e00f1-e0ce-41d6-8d24-113a6ac61478",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n // let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n // if(isOverdue ){\n   // validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n // }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    } ],
+    "display" : "Status",
+    "timed" : false
+  }, {
+    "uuid" : "43019e90-cb0d-4840-925d-d8802750c4e6",
+    "name" : "Laison with Department - State",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Date of Meeting",
+      "uuid" : "cab70be0-0d24-4200-a2a3-1827ac581c1f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Date of Meeting",
+        "uuid" : "3e7e9bec-686c-4226-8502-6d2c82d5937b",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let encounter_date = moment(encounter.encounterDateTime).toDate();\n  let answer_date = moment(encounter.getObservationReadableValue(\"Date of Meeting\")).toDate();\n  let condition11 = moment(answer_date).isAfter(encounter_date);\n  \n  if(condition11 ){\n    validationErrors.push(`Date of Meeting can not be in future`);  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Meeting conducted with",
+      "uuid" : "617b07fb-269b-49d0-bdae-67b75033075c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Meeting conducted with",
+        "uuid" : "6034c43a-09c2-4f94-9673-1ba4bbf47d6e",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Any Other- Please speficy",
+          "uuid" : "bf4ddb6e-c3e1-4b8d-8fe4-6ef157021db0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "State Project Director (SPD)",
+          "uuid" : "62aaebff-49bf-4e0d-b930-ec21beb8c34a",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "State Project Officer (SPO)-Quality Cell",
+          "uuid" : "30a3c1c2-db77-4c4a-a145-5f39d35d720d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "State Project Officer (SPO)-Community Cell",
+          "uuid" : "43290640-dbaa-41db-9f1d-bec8407442da",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "State Project Officer (SPO)-OoSC",
+          "uuid" : "e464d3c5-1147-4d44-9f03-fc1b13b79827",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "MultiSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Any Other- Please speficy",
+      "uuid" : "728a8d64-b01f-4b9c-b7fb-c75874600c0a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Meeting conducted with-other",
+        "uuid" : "dca9471b-5ab2-4ba3-90ae-05b0e721935a",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"6034c43a-09c2-4f94-9673-1ba4bbf47d6e\").containsAnswerConceptName(\"bf4ddb6e-c3e1-4b8d-8fe4-6ef157021db0\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Meeting conducted with",
+                "conceptUuid" : "6034c43a-09c2-4f94-9673-1ba4bbf47d6e",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Any Other- Please speficy" ],
+                "answerConceptUuids" : [ "bf4ddb6e-c3e1-4b8d-8fe4-6ef157021db0" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Agenda of the meeting",
+      "uuid" : "95d751a2-e915-4cd5-ba1b-a315b5f71a61",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Agenda of the meeting",
+        "uuid" : "e66cf526-7134-45a6-9a4b-d85619c1b6d5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Meeting Minutes",
+      "uuid" : "dcd932f4-be4f-4b0e-ab25-a80ba1f60356",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Meeting Minutes",
+        "uuid" : "f7806872-f134-412e-928e-c72609ff9a0f",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Documents Shared",
+      "uuid" : "bf5b76fd-12c3-46ce-bc87-cefc3e8c3a4f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Documents Shared",
+        "uuid" : "9b8345a8-f732-439a-8371-7eea5aa4f0b9",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"846e00f1-e0ce-41d6-8d24-113a6ac61478\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Did state monthly record happen",
+              "conceptUuid" : "846e00f1-e0ce-41d6-8d24-113a6ac61478",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "Yes" ],
+              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Laison with Department - State",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n  \n    const scheduledOrCompletedEncountersOfType = (type,nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();          \n      const data = encounter.individual.encounters.filter((enc)=> \n      enc.encounterType.name === type \n      && enc.voided == false \n      && moment(enc.earliestVisitDateTime).year()== nextDateYear  \n      && moment(enc.earliestVisitDateTime).month()== nextDateMonth );\n      return data;\n  }\n  const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n  const earliestDate = moment(visitDate).add(1,'M').startOf('month').toDate();\n  const condition11 = scheduledOrCompletedEncountersOfType(\"State Monthly Record\",earliestDate).length > 0;\n  \n  if(!condition11){\n    const maxDate = moment(earliestDate).add(26,'d').toDate();\n    scheduleBuilder.add({name: \"State Monthly Record\", encounterType: \"State Monthly Record\", earliestDate, maxDate});  \n  }\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

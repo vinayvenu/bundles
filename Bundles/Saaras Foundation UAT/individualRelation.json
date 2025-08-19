@@ -1,0 +1,19 @@
+[ {
+  "id" : 2684,
+  "name" : "Member",
+  "uuid" : "76bfa2b4-8800-4468-946a-732d7cb06a25",
+  "voided" : false,
+  "genders" : [ {
+    "uuid" : "a953997a-ed67-4d07-8416-0331bbfe1bbe",
+    "name" : "Male",
+    "voided" : false
+  }, {
+    "uuid" : "90c64256-dc8b-448f-81a0-f30bd3e24bfa",
+    "name" : "Female",
+    "voided" : false
+  }, {
+    "uuid" : "c2866db3-065d-4216-8e39-b99cf97a1556",
+    "name" : "Other",
+    "voided" : false
+  } ]
+} ]

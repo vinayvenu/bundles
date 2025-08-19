@@ -1,0 +1,23 @@
+[ {
+  "uuid" : "9973f5f1-f1fe-446e-b87f-b4a0cd9310c9",
+  "groupSubjectTypeUUID" : "79a3e20c-ece3-4b77-b09c-4c672c175d7a",
+  "memberSubjectTypeUUID" : "9f194eba-dde4-46b0-a3f4-583272fb5866",
+  "role" : "Head of household",
+  "subjectMemberName" : "Individual",
+  "groupRoleUUID" : "9973f5f1-f1fe-446e-b87f-b4a0cd9310c9",
+  "maximumNumberOfMembers" : 1,
+  "minimumNumberOfMembers" : 1,
+  "primary" : false,
+  "voided" : false
+}, {
+  "uuid" : "f0e05e58-7046-4d00-be36-4d6242c87cbb",
+  "groupSubjectTypeUUID" : "79a3e20c-ece3-4b77-b09c-4c672c175d7a",
+  "memberSubjectTypeUUID" : "9f194eba-dde4-46b0-a3f4-583272fb5866",
+  "role" : "Member",
+  "subjectMemberName" : "Individual",
+  "groupRoleUUID" : "f0e05e58-7046-4d00-be36-4d6242c87cbb",
+  "maximumNumberOfMembers" : 100,
+  "minimumNumberOfMembers" : 1,
+  "primary" : false,
+  "voided" : false
+} ]

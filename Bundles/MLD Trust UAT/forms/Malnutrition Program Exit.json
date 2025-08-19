@@ -1,0 +1,357 @@
+{
+  "name" : "Malnutrition Program Exit",
+  "uuid" : "f6551eca-90e8-40b2-9f53-8624b6c5d90e",
+  "formType" : "ProgramExit",
+  "formElementGroups" : [ {
+    "uuid" : "07db2b07-f4a6-41cf-9297-cfeaf9ef796b",
+    "name" : "Malnutrition Exit Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Exit Reason",
+      "uuid" : "0c262199-9fec-490b-a44d-8d844ba46238",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for exit",
+        "uuid" : "bf947105-34bc-4400-bc9e-c572235e9399",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Child more than 6 years of age",
+          "uuid" : "1bd6acdd-67d5-4546-876c-0b622bc816da",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Death of the child",
+          "uuid" : "933e4ad3-ee62-4484-bac0-2e25bea453fd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Permanent Migration",
+          "uuid" : "5dbc378c-d530-4cb6-a122-bb0307a4fc42",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other reason for exit reason",
+      "uuid" : "90818a9a-f261-4967-8c73-e685c8f3bfc3",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other reason for exit reason",
+        "uuid" : "6b7d3e13-53d2-4a03-bcbb-67c548c79650",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"bf947105-34bc-4400-bc9e-c572235e9399\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Reason for exit",
+                "conceptUuid" : "bf947105-34bc-4400-bc9e-c572235e9399",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Child's date of death",
+      "uuid" : "a67e8f2c-b972-452a-a0b9-0abe4ccc53ff",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Date of Death",
+        "uuid" : "9e3eb0d6-95e4-4b9b-960a-2b6cc3eae5e7",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"bf947105-34bc-4400-bc9e-c572235e9399\").containsAnswerConceptName(\"933e4ad3-ee62-4484-bac0-2e25bea453fd\").matches();\n    \n  const today = moment();\n  const condition12 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"9e3eb0d6-95e4-4b9b-960a-2b6cc3eae5e7\").greaterThan(today,true).matches();\n  \n  visibility = condition11 ;\n  \n  if(condition12 ){\n    validationErrors.push(\"Future Date is not accepatable\");  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Place of death",
+      "uuid" : "4202a571-bed9-481b-8864-81b33061eebc",
+      "keyValues" : [ {
+        "key" : "ExcludedAnswers",
+        "value" : [ "While in transit" ]
+      } ],
+      "concept" : {
+        "name" : "Place of Death",
+        "uuid" : "f2459d42-38da-4a87-94f0-9403b9d143e5",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "While in transit",
+          "uuid" : "7203bfd4-79c3-4849-b16b-e6673cbe96b6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "In the Hospital",
+          "uuid" : "deaa8c0c-23d7-4439-a61a-79d731c62a9c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "At Home",
+          "uuid" : "17fdae97-1c24-4620-8c77-2ea6e51641d9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"bf947105-34bc-4400-bc9e-c572235e9399\").containsAnswerConceptName(\"933e4ad3-ee62-4484-bac0-2e25bea453fd\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Reason for exit",
+                "conceptUuid" : "bf947105-34bc-4400-bc9e-c572235e9399",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Death of the child" ],
+                "answerConceptUuids" : [ "933e4ad3-ee62-4484-bac0-2e25bea453fd" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other, place of death",
+      "uuid" : "6bcc7b41-5eb2-4024-8916-171ca595b29e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other, place of death",
+        "uuid" : "2af1d58a-43ad-418e-a2d0-6abaf0be6030",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"f2459d42-38da-4a87-94f0-9403b9d143e5\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Place of Death",
+                "conceptUuid" : "f2459d42-38da-4a87-94f0-9403b9d143e5",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Cause of death",
+      "uuid" : "840651c4-cc72-4104-b995-8733e711989d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Child's cause of death",
+        "uuid" : "1b12cf77-8fd9-44fd-9667-481c20ff95cc",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Diarrhoea",
+          "uuid" : "10115074-4f01-4d08-b37d-504ebd4b4a12",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "LBW",
+          "uuid" : "95aeb495-ee56-4a60-9266-1ba7d92266c3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Birth Defects",
+          "uuid" : "2920d457-972f-4e9b-9509-c128f4b373b1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Snake Bite",
+          "uuid" : "a015046e-456a-49c0-81f2-b8c211439984",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Accidental",
+          "uuid" : "848ae3da-4f7a-4c9a-8399-28a163433416",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Severe Jaundice",
+          "uuid" : "baea7e13-37ad-4e63-8284-7fb7cc9d0861",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Pneumonia",
+          "uuid" : "3df15550-80f2-46e1-b778-71a6f8ca1f10",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"bf947105-34bc-4400-bc9e-c572235e9399\").containsAnswerConceptName(\"933e4ad3-ee62-4484-bac0-2e25bea453fd\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Reason for exit",
+                "conceptUuid" : "bf947105-34bc-4400-bc9e-c572235e9399",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Death of the child" ],
+                "answerConceptUuids" : [ "933e4ad3-ee62-4484-bac0-2e25bea453fd" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other, cause of death",
+      "uuid" : "a2fc555b-bca0-4a4b-a67e-276a79d18f4c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other, cause of death",
+        "uuid" : "1bb5775e-b0e2-4e31-ba54-84e1406aa6b7",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInExit(\"1b12cf77-8fd9-44fd-9667-481c20ff95cc\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "exit",
+                "conceptName" : "Child's cause of death",
+                "conceptUuid" : "1b12cf77-8fd9-44fd-9667-481c20ff95cc",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Malnutrition Exit Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

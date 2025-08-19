@@ -1,0 +1,89 @@
+[ {
+  "uuid" : "c9053d1f-f2bd-4279-bb46-1cbdb4f222be",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "933909a3-f711-4075-b835-fd8aa562b90c",
+  "groupName" : "Cluster Coordinator",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : false,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "f2ab5212-c759-4d5b-9eef-33dde36951c3",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "608cf252-7666-4807-9298-ce001460b8e6",
+  "groupName" : "Field Coordinator",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : false,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "38c1f614-729a-40c1-9410-de966fe9de81",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "fe7c79c5-78a2-4217-91e6-b2ff3f739496",
+  "groupName" : "State Coordinator",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : false,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "2aded0a4-b413-4f0a-8aea-cb571999e185",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "76ad78c8-e9b2-4c50-b70d-6cc433db779a",
+  "groupName" : "Admin Jarkhand",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : false,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "a58cf788-9b7b-4b3c-9e3e-70c0690f6c5e",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "21291ad7-c5fb-4983-9d43-dc8af60ab7d6",
+  "groupName" : "Admin Orissa",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : false,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "907ef680-f3cc-4d7c-8fe5-0d364c3698b5",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "9e081de9-75b2-4381-bb29-f483c8e42c8d",
+  "groupName" : "Karnataka State Coordinator",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : true,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "97ac1f2c-0a8c-40ab-9483-4f74bbc1e8d7",
+  "voided" : true,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "933909a3-f711-4075-b835-fd8aa562b90c",
+  "groupName" : "Cluster Coordinator",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : false,
+  "primaryDashboard" : true,
+  "secondaryDashboard" : false
+}, {
+  "uuid" : "b1cfde9d-6cb5-40cd-a718-8eb496268abb",
+  "voided" : false,
+  "dashboardUUID" : "51a81a51-8313-4f46-87bd-bd64e2df734a",
+  "groupUUID" : "3586f486-f426-4eea-ab68-e6a2a343554e",
+  "groupName" : "Administrators",
+  "dashboardName" : "Dashboard",
+  "dashboardDescription" : "",
+  "groupOneOfTheDefaultGroups" : true,
+  "primaryDashboard" : false,
+  "secondaryDashboard" : false
+} ]

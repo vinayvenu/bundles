@@ -1,0 +1,530 @@
+{
+  "name" : "Sickle cell Enrolment",
+  "uuid" : "c0707bff-0c8a-4e6b-916d-2af23f6455ff",
+  "formType" : "ProgramEnrolment",
+  "formElementGroups" : [ {
+    "uuid" : "8de83d0c-415d-4250-81ab-2d17a7d8024f",
+    "name" : "Identification",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Sickle cell status",
+      "uuid" : "9e705c37-b2a7-4e6d-a6ba-e7c69e3e6166",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sickle cell status",
+        "uuid" : "3ce87b7a-14ee-4523-a112-ac07aab59dc9",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "AA",
+          "uuid" : "daa7c62f-c663-4981-a134-1f662b3036d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "SS",
+          "uuid" : "3648a650-2f3e-4c2c-a899-c0a8212aace1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "AS",
+          "uuid" : "77ee8a6a-2a01-421f-85ca-fc0ab39abcdb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Lab number of patient",
+      "uuid" : "a9e1eab7-56eb-4c11-866c-a0a278b85618",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Lab number of patient",
+        "uuid" : "74a79157-ab42-4359-979d-147c8db4488c",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Date of diagnosis",
+      "uuid" : "f4d877b0-5a80-42cb-90d0-eae683b79168",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Date of diagnosis",
+        "uuid" : "74cef427-c818-4961-b685-e1362015e6ed",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "How was the diagnosis done",
+      "uuid" : "44cfd99d-90b6-4210-b71b-3df75abd20db",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "How was the diagnosis done",
+        "uuid" : "08b5af5d-af34-4424-b87f-b44c81b38992",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Electrophoresis test",
+          "uuid" : "df54f693-a0ff-4de1-a6aa-e3f437094be0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "New born screening",
+          "uuid" : "2f592ee5-82b0-480b-99f5-aa58824ed73c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Name of father",
+      "uuid" : "2206b49e-e1ed-4a4c-a96d-030378e96fec",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of father",
+        "uuid" : "6e4ef85b-01f0-41e2-a53c-23449d18f6d3",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Sickle cell status of father",
+      "uuid" : "c757c428-7412-4c37-a637-20ac498c05a6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sickle cell status of father",
+        "uuid" : "4b5fe402-f790-4fd5-bef8-26953d733916",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "AS",
+          "uuid" : "77ee8a6a-2a01-421f-85ca-fc0ab39abcdb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "AA",
+          "uuid" : "daa7c62f-c663-4981-a134-1f662b3036d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "SS",
+          "uuid" : "3648a650-2f3e-4c2c-a899-c0a8212aace1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unknown",
+          "uuid" : "501c7aed-991c-4151-b84a-25742a1c65c2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Name of mother",
+      "uuid" : "062310d4-fe69-475a-a850-80c0eb714cd1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of mother",
+        "uuid" : "09dd660c-cfa4-4348-991f-0737cdf89354",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Sickle cell status of mother",
+      "uuid" : "14ec13d6-43ab-41e3-abef-fb8c234bc53c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sickle cell status of mother",
+        "uuid" : "a7d6a095-1fb1-4538-9e0d-95297b8a7183",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "AS",
+          "uuid" : "77ee8a6a-2a01-421f-85ca-fc0ab39abcdb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "Unknown",
+          "uuid" : "501c7aed-991c-4151-b84a-25742a1c65c2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "SS",
+          "uuid" : "3648a650-2f3e-4c2c-a899-c0a8212aace1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "AA",
+          "uuid" : "daa7c62f-c663-4981-a134-1f662b3036d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Marriage status",
+      "uuid" : "a4dd0150-4e9f-42e6-b921-acf8a3f8bb38",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Marriage status",
+        "uuid" : "1e22b17a-fc20-4e23-9dcd-b3bd264a6d8b",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Name of spouse",
+      "uuid" : "d6b78602-4392-4420-8754-9fe323487f0a",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of spouse",
+        "uuid" : "d62a9fd7-a50e-4e11-bbdb-804b15ec0d73",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Marriage status').containsAnswerConceptName(\"Yes\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Sickle cell status of spouse",
+      "uuid" : "04560f87-1323-4232-a54a-ef9e8c873fe6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Sickle cell status of spouse",
+        "uuid" : "28038ef9-9f5f-47f1-b489-ac63c91f2b2f",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "AA",
+          "uuid" : "daa7c62f-c663-4981-a134-1f662b3036d0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "SS",
+          "uuid" : "3648a650-2f3e-4c2c-a899-c0a8212aace1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "abnormal" : true,
+          "active" : true
+        }, {
+          "name" : "AS",
+          "uuid" : "77ee8a6a-2a01-421f-85ca-fc0ab39abcdb",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "abnormal" : true,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Marriage status').containsAnswerConceptName(\"Yes\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Blood group of patient",
+      "uuid" : "80d87cc9-b55b-432e-9ce5-e1c8c5cc7756",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Blood group of patient",
+        "uuid" : "3eecd8c8-a79b-4cd0-aae5-92aa3b52258d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "O+ve",
+          "uuid" : "7b204b04-7f10-4720-a27b-3dde3d6da434",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "O-ve",
+          "uuid" : "9ff3d028-1fda-4b23-bd76-320d115fa8ff",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "B+ve",
+          "uuid" : "c473ca26-1222-4087-ac8e-11619a6ef0d7",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "AB+ve",
+          "uuid" : "85b6e4eb-5de1-4589-9a14-ab6b28284fb9",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "AB-ve",
+          "uuid" : "54954cb4-914a-413f-abfa-01d312feadd1",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "A-ve",
+          "uuid" : "5f7da473-1316-41b7-99a0-c523bb248955",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "A+ve",
+          "uuid" : "741c3bc8-ae30-4df4-a14e-ac0b386fc64e",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "B-ve",
+          "uuid" : "cd048264-eaa0-4019-8dfb-2299b630fbb3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "New patient",
+      "uuid" : "7eca3e3e-8b8d-48b4-a817-70e0ead4528c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "New patient SC",
+        "uuid" : "fa7c02a4-c281-41a1-bef2-67cce2ac6ce8",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Hb gm% during diagnosis",
+      "uuid" : "6cbf1a9a-726a-4c99-900c-9391ede1ea91",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Hb gm% during diagnosis",
+        "uuid" : "39087460-a7aa-45d8-a342-42bd50adf226",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('New patient SC').containsAnswerConceptName(\"Yes\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+      "mandatory" : true
+    }, {
+      "name" : "WBC count during diagnosis",
+      "uuid" : "0c87a4b8-77fb-42df-8461-33cbf17518f0",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "WBC count during diagnosis",
+        "uuid" : "01f9c0b0-014b-4384-b989-28f1621a05e6",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('New patient SC').containsAnswerConceptName(\"Yes\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Urine RE during diagnosis",
+      "uuid" : "2b23e977-acc2-41f1-be46-a2f37ed5277e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Urine RE during diagnosis",
+        "uuid" : "ee7f2fe4-6707-4771-9639-98989ceb2c57",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('New patient SC').containsAnswerConceptName(\"Yes\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Was pneumococcal vaccine administered",
+      "uuid" : "0c694041-24aa-4d90-a957-5b0e6119b6e5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Was pneumococcal vaccine administered",
+        "uuid" : "3ab49431-78b7-4b2f-9683-e39f27ee5272",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Date of pneumococcal vaccination",
+      "uuid" : "263eda3c-6495-4ae1-9f29-7b491577462b",
+      "keyValues" : [ {
+        "key" : "datePickerMode",
+        "value" : "Calendar"
+      } ],
+      "concept" : {
+        "name" : "Date of pneumococcal vaccination",
+        "uuid" : "3edeb007-9065-4fa1-9a45-0d202e9dbcd3",
+        "dataType" : "Date",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Was pneumococcal vaccine administered').containsAnswerConceptName(\"Yes\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Name of spouse",
+      "uuid" : "62e2379f-30f8-4d9b-998d-a5873edea3e8",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of spouse",
+        "uuid" : "d62a9fd7-a50e-4e11-bbdb-804b15ec0d73",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    } ],
+    "display" : "Identification",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const programEnrolment = params.entity;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    programEnrolment\n  });\n  //add new visit schedule object to scheduleBuilder\n  scheduleBuilder\n    .add({\n      name: \"Sickle Cell followup\",\n      encounterType: \"Sickle Cell followup\",\n      earliestDate: programEnrolment.enrolmentDateTime,\n      maxDate: imports.moment(programEnrolment.enrolmentDateTime).add(20, 'days').toDate()\n    });\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

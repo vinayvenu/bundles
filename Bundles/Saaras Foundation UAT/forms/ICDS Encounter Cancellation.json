@@ -1,0 +1,7 @@
+{
+  "name" : "ICDS Encounter Cancellation",
+  "uuid" : "4ce2d518-dc59-4dde-af69-e9454fd2c26e",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

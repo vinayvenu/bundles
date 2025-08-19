@@ -1,0 +1,27 @@
+{
+  "operationalSubjectTypes" : [ {
+    "uuid" : "24e40a0a-f5df-49a1-8e59-295f91073cc5",
+    "subjectType" : {
+      "uuid" : "79a3e20c-ece3-4b77-b09c-4c672c175d7a",
+      "voided" : false
+    },
+    "name" : "Household",
+    "voided" : false
+  }, {
+    "uuid" : "b3e1aaa8-bb47-4654-8bcb-ece2626be81b",
+    "subjectType" : {
+      "uuid" : "9f194eba-dde4-46b0-a3f4-583272fb5866",
+      "voided" : false
+    },
+    "name" : "Individual",
+    "voided" : false
+  }, {
+    "uuid" : "317943ce-1b33-495f-957a-a13bce25eeb3",
+    "subjectType" : {
+      "uuid" : "52eaff5c-0224-486e-8eb2-d22b93af47a0",
+      "voided" : false
+    },
+    "name" : "hhh (voided~1928)",
+    "voided" : true
+  } ]
+}

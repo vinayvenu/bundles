@@ -1,0 +1,18 @@
+{
+  "name" : "Anaemia Followup Encounter Cancellation",
+  "uuid" : "e9532a0c-8ff3-490d-8260-7427d9e34ff0",
+  "formType" : "ProgramEncounterCancellation",
+  "formElementGroups" : [ {
+    "uuid" : "1269aeb1-c0d4-429a-be6e-29d90c353015",
+    "name" : "No",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "display" : "No",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

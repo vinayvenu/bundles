@@ -1,0 +1,29 @@
+[ {
+  "name" : "CSA",
+  "uuid" : "e4d8c65f-7343-4f66-a1d0-436baa030630",
+  "colour" : "#fdafaf",
+  "voided" : false,
+  "active" : null,
+  "enrolmentEligibilityCheckRule" : "",
+  "enrolmentSummaryRule" : "",
+  "enrolmentEligibilityCheckDeclarativeRule" : null,
+  "manualEligibilityCheckRequired" : false,
+  "showGrowthChart" : false,
+  "manualEnrolmentEligibilityCheckRule" : "",
+  "manualEnrolmentEligibilityCheckDeclarativeRule" : null,
+  "allowMultipleEnrolments" : false
+}, {
+  "name" : "Horticulture",
+  "uuid" : "9d13b117-0d68-44a1-8a9e-b3e173d4b21c",
+  "colour" : "#69e8a7",
+  "voided" : false,
+  "active" : null,
+  "enrolmentEligibilityCheckRule" : "",
+  "enrolmentSummaryRule" : "",
+  "enrolmentEligibilityCheckDeclarativeRule" : null,
+  "manualEligibilityCheckRequired" : false,
+  "showGrowthChart" : false,
+  "manualEnrolmentEligibilityCheckRule" : "",
+  "manualEnrolmentEligibilityCheckDeclarativeRule" : null,
+  "allowMultipleEnrolments" : false
+} ]

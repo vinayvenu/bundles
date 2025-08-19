@@ -1,0 +1,8 @@
+{
+  "name" : "test enc Encounter Cancellation (voided~9223)",
+  "uuid" : "774c586b-1da6-4327-b178-f49a3d06f917",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ],
+  "voided" : true
+}

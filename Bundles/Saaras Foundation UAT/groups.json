@@ -1,0 +1,18 @@
+[ {
+  "uuid" : "effe02e2-4e9f-4fb9-a5f7-ffa10b8a61c6",
+  "id" : 2503,
+  "name" : "Admin"
+}, {
+  "uuid" : "a59a740b-786c-4f50-9af7-77ce64554023",
+  "id" : 2501,
+  "name" : "Everyone",
+  "notEveryoneGroup" : false
+}, {
+  "uuid" : "4417289b-3670-41a3-b158-6349ca2b5aa5",
+  "id" : 2504,
+  "name" : "App Designer"
+}, {
+  "uuid" : "38ca73bd-06e5-40e3-944d-1d08442273db",
+  "id" : 2746,
+  "name" : "Metabase Users"
+} ]

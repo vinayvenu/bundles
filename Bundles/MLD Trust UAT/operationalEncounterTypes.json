@@ -1,0 +1,83 @@
+{
+  "operationalEncounterTypes" : [ {
+    "uuid" : "f41c5e75-c543-46ce-879e-45c2a68bbdb7",
+    "encounterType" : {
+      "uuid" : "531bcc7c-1395-48f2-abfd-532b9bcb8008",
+      "voided" : false
+    },
+    "name" : "ANC",
+    "voided" : false
+  }, {
+    "uuid" : "40f93ace-60b2-4e0e-9238-71fe05d00778",
+    "encounterType" : {
+      "uuid" : "352d5aad-4ecd-4b7e-8d2f-e40ce882a484",
+      "voided" : false
+    },
+    "name" : "PNC",
+    "voided" : false
+  }, {
+    "uuid" : "3b210654-1c96-4653-9c75-5c3cab87ed6e",
+    "encounterType" : {
+      "uuid" : "f0e9f04c-0c65-4009-8044-12e570e6ff9b",
+      "voided" : false
+    },
+    "name" : "Delivery",
+    "voided" : false
+  }, {
+    "uuid" : "36ea6033-28cb-4e67-ac14-e25ae4ae1da4",
+    "encounterType" : {
+      "uuid" : "86e50fef-1188-4db2-a038-f10a5aba23db",
+      "voided" : false
+    },
+    "name" : "Hb Checkup Followup",
+    "voided" : false
+  }, {
+    "uuid" : "5ed75fdb-22d4-4398-a3b3-a6adcb8a50d4",
+    "encounterType" : {
+      "uuid" : "f05e2920-36ac-4965-a16a-0392fedec494",
+      "voided" : false
+    },
+    "name" : "Birth form",
+    "voided" : false
+  }, {
+    "uuid" : "d87b0392-875e-429e-b386-40ff3a2b02cb",
+    "encounterType" : {
+      "uuid" : "4d8d1bc9-c2e3-4786-8ce3-c5cce0940c56",
+      "voided" : false
+    },
+    "name" : "Child PNC",
+    "voided" : false
+  }, {
+    "uuid" : "d72708fe-f847-4321-9275-0b1eba1b8f33",
+    "encounterType" : {
+      "uuid" : "0cfa2202-b6ce-4579-88e0-dd0b112f53c4",
+      "voided" : false
+    },
+    "name" : "Child Monthly Gradation Form",
+    "voided" : false
+  }, {
+    "uuid" : "6534a718-e09f-444c-b97a-af247c9fe762",
+    "encounterType" : {
+      "uuid" : "9281ca97-c84c-495d-bc4d-a64cf1d0df65",
+      "voided" : false
+    },
+    "name" : "Child Gradation Screening",
+    "voided" : false
+  }, {
+    "uuid" : "966b7b52-450c-44a5-98fb-837978a7ea79",
+    "encounterType" : {
+      "uuid" : "a1e1fa71-22d2-4249-b1b5-2695999b0616",
+      "voided" : false
+    },
+    "name" : "Homeo Treatment Form: For Malnourished Children",
+    "voided" : false
+  }, {
+    "uuid" : "ffe60596-c8fb-4afe-8748-c7d39f5d0975",
+    "encounterType" : {
+      "uuid" : "4acda774-9227-40d2-89d1-23d2555e47e5",
+      "voided" : false
+    },
+    "name" : "Malnutrition History Form by CHW",
+    "voided" : false
+  } ]
+}

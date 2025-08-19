@@ -1,0 +1,709 @@
+{
+  "name" : "Homeo Treatment Form: For Malnourished Children Encounter",
+  "uuid" : "d1938bd7-9cb1-4760-914e-509f0d9db25c",
+  "formType" : "ProgramEncounter",
+  "formElementGroups" : [ {
+    "uuid" : "9b9d606b-1720-42a9-a2c8-ac4b9365b796",
+    "name" : "Homeo Treatment Followup Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Visit Month/Year",
+      "uuid" : "bc9d7d04-a6bf-4f4c-8ff5-7d612ac812d9",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "VIsit Month/Year",
+        "uuid" : "f2b15736-8b83-49e1-a2d9-be7ea25a5b20",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  let encDateTime = programEncounter.encounterDateTime;\n  \n  value = moment(encDateTime).format(\"MMM-YYYY\");   \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : true
+    }, {
+      "name" : "Do you want to cancel this Homeo Treatment Followup?",
+      "uuid" : "f426d350-0d4b-45ec-943c-8ca201d6de63",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Do you want to cancel this Homeo Treatment Followup?",
+        "uuid" : "5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Reason for Cancellation of this Homeo Treatment Followup?",
+      "uuid" : "c89f5f9e-95db-4e45-a1d9-1f7434478141",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Reason for Cancellation of this Homeo Treatment Followup?",
+        "uuid" : "4b6b468b-c001-4fa3-8913-e23e98a9c25a",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "The visit did not happen",
+          "uuid" : "d1f6fd65-d730-437f-beff-96438f9d8b80",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Child Unavailable",
+          "uuid" : "400d4efc-ee97-4c5e-8d3d-3b5b4ec40a5c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Child Death",
+          "uuid" : "71be5a4c-1a44-466e-8e28-b7c3a54ff1c3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Do you want to cancel this Homeo Treatment Followup?",
+                "conceptUuid" : "5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Yes" ],
+                "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    }, {
+      "name" : "Please specify other reasons for Homeo Treatment Followup cancellation",
+      "uuid" : "d7e02a4a-b9b8-418b-a7d3-7f6646e39545",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Please specify other reasons for Homeo Treatment Followup cancellation",
+        "uuid" : "7f776ee1-45e3-42bc-acc0-105015e9a8f9",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"4b6b468b-c001-4fa3-8913-e23e98a9c25a\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "encounter",
+                "conceptName" : "Reason for Cancellation of this Homeo Treatment Followup?",
+                "conceptUuid" : "4b6b468b-c001-4fa3-8913-e23e98a9c25a",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "display" : "Homeo Treatment Followup Details",
+    "timed" : false
+  }, {
+    "uuid" : "78fb4c03-f51a-4ab8-ba1f-2b1664bcd27c",
+    "name" : "Vaccination Details",
+    "displayOrder" : 2.0,
+    "formElements" : [ {
+      "name" : "Vaccination Completed?",
+      "uuid" : "526ebfd0-e33b-463f-9f2c-45619c6bfd18",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Vaccination Completed",
+        "uuid" : "ef57c1d0-1899-4947-9c8c-a7429dbe2954",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Yes",
+          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "No",
+          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.ageInYears.greaterThanOrEqualTo(2).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "ageInYears"
+              },
+              "rhs" : {
+                "type" : "value",
+                "value" : 2
+              },
+              "operator" : "greaterThanOrEqualTo"
+            } ]
+          }
+        } ]
+      } ],
+      "mandatory" : true
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this Homeo Treatment Followup?",
+              "conceptUuid" : "5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Vaccination Details",
+    "timed" : false
+  }, {
+    "uuid" : "381be4ae-945a-427f-b95b-bc1c956f9d4e",
+    "name" : "Malnourished Child's Details",
+    "displayOrder" : 3.0,
+    "formElements" : [ {
+      "name" : "Weight",
+      "uuid" : "db36dcb9-cb8e-4d1b-a44e-a647e579ca7c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Weight",
+        "uuid" : "148fb61a-9d85-4876-b20f-50235c0d1d6e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 300.0,
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Expected weight for that age",
+      "uuid" : "bd5d8031-6ec9-4d5a-9385-524994f5af86",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Expected weight for that age",
+        "uuid" : "7ab21797-838d-4caa-86a7-cfd056562ba5",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 200.0,
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const ageInYears = programEncounter.programEnrolment.individual.getAgeInYears(moment(programEncounter.encounterDateTime), true);\n  const ageInMonths = programEncounter.programEnrolment.individual.getAgeInMonths(moment(programEncounter.encounterDateTime), true);\n\n if (ageInYears >= 1 && ageInYears <= 6) {\n    value = ageInYears * 2 + 8;\n    value = value.toFixed(2);\n} else if (ageInYears < 1) { \n    value = 0.5 * (ageInYears * 12) + 4;  \n    value = value.toFixed(2);\n}\n\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Weight percentile",
+      "uuid" : "c4bc1606-7f32-4275-9bf6-d5a2af609e1d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight percentile - Malnutrition",
+        "uuid" : "d81e0251-33f2-4ddc-972c-cd9058e52f9c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const weight = programEncounter.getObservationValue('148fb61a-9d85-4876-b20f-50235c0d1d6e');\n  const expectedWeight = programEncounter.getObservationValue(\"7ab21797-838d-4caa-86a7-cfd056562ba5\");\n  \n  if(weight && expectedWeight){\n    value = weight / expectedWeight * 100;\n    value = value.toFixed(2);\n  }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Expected weight for that age",
+      "uuid" : "3af44db6-f6e7-4162-8adc-e5ad1ad97896",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Expected weight for that age (voided~268441)",
+        "uuid" : "d7892158-9c00-4006-ac9f-cef6af262488",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const ageInYears = programEncounter.programEnrolment.individual.getAgeInYears(moment(programEncounter.encounterDateTime), true);\n  const ageInMonths = programEncounter.programEnrolment.individual.getAgeInMonths(moment(programEncounter.encounterDateTime), true);\n\n if (ageInYears >= 1 && ageInYears <= 6) {\n    value = ageInYears * 2 + 8;\n    value = value.toFixed(2);\n} else if (ageInYears < 1) { \n    value = 0.5 * (ageInYears * 12) + 4;  \n    value = value.toFixed(2);\n}\n\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Weight percentile",
+      "uuid" : "6238c9e8-0706-402e-8079-14fbe2cecf13",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight percentile - Malnutrition (voided~268442)",
+        "uuid" : "8466a400-88d7-48f8-927d-137a5b5be494",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "voided" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const weight = programEncounter.getObservationValue('148fb61a-9d85-4876-b20f-50235c0d1d6e');\n  const expectedWeight = programEncounter.getObservationValue(\"d7892158-9c00-4006-ac9f-cef6af262488\");\n  \n  if(weight && expectedWeight){\n    value = weight / expectedWeight * 100;\n    value = value.toFixed(2);\n  }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Expected weight for that age",
+      "uuid" : "87381c35-9b0c-46dc-bb2a-af7cde659760",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Expected Weight",
+        "uuid" : "0dfc0ba5-38c9-49e1-a9d2-d34296d11a68",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Weight percentile",
+      "uuid" : "34971b56-9296-4a4d-af54-8787c2a2e642",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Weight percentile",
+        "uuid" : "3b03765e-6abf-421e-b2f2-e233bbf4989c",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Height",
+      "uuid" : "0168cdaa-d6a2-44d0-bc5e-b90bd3dd4b7b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Height",
+        "uuid" : "f9319bd3-de50-48df-873b-bdce97793855",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 250.0,
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Expected Height for that age",
+      "uuid" : "cce7c177-77f5-4864-9a26-7f86b61a9220",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Expected Height for that age",
+        "uuid" : "98733409-3192-44cc-b00b-a097fb843434",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const age = programEncounter.programEnrolment.individual.getAgeInYears(moment(programEncounter.encounterDateTime));\n  \n  //visibility = age >= 1;\n\n  value = (6 * age) + 77;\n  \n  value = value.toFixed(2);\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Height percentile",
+      "uuid" : "069a33b9-c46f-4e97-9793-7124ebbafb2d",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Height percentile - Malnutrition",
+        "uuid" : "1094b385-2f28-4ef4-bf07-417cef5c6dcc",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const age = programEncounter.programEnrolment.individual.getAgeInYears(moment(programEncounter.encounterDateTime));\n\n  //visibility = age >= 1;\n\n  const height = programEncounter.getObservationValue('f9319bd3-de50-48df-873b-bdce97793855');\n  const expectedHeight = programEncounter.getObservationValue(\"98733409-3192-44cc-b00b-a097fb843434\");\n  \n  if(height && expectedHeight){\n    value = height / expectedHeight * 100;\n    value = value.toFixed(2);\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Expected Height for that age",
+      "uuid" : "ede17526-7ef4-411c-a733-7a1e69436b6a",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Expected Height",
+        "uuid" : "05bdf418-5670-48f9-a7d8-2e80ff6acb0f",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Height percentile",
+      "uuid" : "2436cf19-bb71-4128-baf0-4a83395b1f61",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Height percentile",
+        "uuid" : "45eaf53d-670a-4a70-afec-522ee410911f",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Mid-Upper arm Circumference",
+      "uuid" : "7c637660-8c83-48b1-ae3f-9a3671cabbd9",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Mid-arm circumference",
+        "uuid" : "506884c5-b725-4c35-9507-3be4da7826c5",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 50.0,
+        "active" : true
+      },
+      "displayOrder" : 13.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Head Circumference",
+      "uuid" : "1018cc67-c2b0-4cbe-b666-b3929e56105c",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Head Circumference",
+        "uuid" : "50e119a7-73e1-4111-ba4d-03d8b136125b",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 14.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Chest Circumference",
+      "uuid" : "20362088-235a-4815-b769-c703250a83d4",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Chest Circumference",
+        "uuid" : "111c7184-543a-4c8a-8e7c-4fae01f10706",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 1.0,
+        "highAbsolute" : 100.0,
+        "active" : true
+      },
+      "displayOrder" : 15.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Grade of Malnutrition",
+      "uuid" : "ba97ccad-ceb5-4227-aff6-159a86caa265",
+      "keyValues" : [ {
+        "key" : "editable",
+        "value" : false
+      } ],
+      "concept" : {
+        "name" : "Grade of Malnutrition",
+        "uuid" : "0e8a4b19-9e99-4fbf-8b70-b7cc2f12855d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grade 4 Malnutrition",
+          "uuid" : "86741cc4-46fe-4e6c-a4e4-2a38ff0480a4",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Grade 2 Malnutrition",
+          "uuid" : "a08db12b-6179-4d71-bbe0-aa212a931809",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Normal",
+          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grade 1 Malnutrition",
+          "uuid" : "3b58433d-36be-4c0c-8fbe-ddc71dd83a59",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Grade 3 Malnutrition",
+          "uuid" : "8adb8d12-9c70-4730-a840-312178864c92",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 16.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    let weightPercentile = null;\n    \n    const weight = programEncounter.getObservationValue('148fb61a-9d85-4876-b20f-50235c0d1d6e');\n\n    let expectedWeight = null;\n    if (weight) {\n        const ageInYears = programEncounter.programEnrolment.individual.getAgeInYears(moment(programEncounter.encounterDateTime), true);\n        const ageInMonths = programEncounter.programEnrolment.individual.getAgeInMonths(moment(programEncounter.encounterDateTime), true);\n\n        if (ageInYears >= 1 && ageInYears <= 6) {\n            expectedWeight = ageInYears * 2 + 8;\n            expectedWeight = expectedWeight.toFixed(2);\n        } else if (ageInYears < 1) { \n            expectedWeight = 0.5 * (ageInYears * 12) + 4;  \n            expectedWeight = expectedWeight.toFixed(2);\n        } else if (ageInYears > 6) {\n            expectedWeight = ageInYears * 2 + 8;\n            expectedWeight = expectedWeight.toFixed(2);\n        }\n\n        if (expectedWeight) {\n            weightPercentile = (weight / expectedWeight) * 100;\n            weightPercentile = weightPercentile.toFixed(2);\n        }\n    }\n\n    if (weightPercentile) {\n        if (weightPercentile > 80) {\n            value = \"Normal\";\n        } else if (weightPercentile > 70 && weightPercentile <= 80) {\n            value = \"Grade 1 Malnutrition\";\n        } else if (weightPercentile > 60 && weightPercentile <= 70) {\n            value = \"Grade 2 Malnutrition\";\n        } else if (weightPercentile > 50 && weightPercentile <= 60) {\n            value = \"Grade 3 Malnutrition\";\n        } else if (weightPercentile <= 50) {\n            value = \"Grade 4 Malnutrition\";\n        }\n    }\n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "mandatory" : false
+    }, {
+      "name" : "Treatment",
+      "uuid" : "e8814c37-1c89-4c8b-895f-f2f459977d30",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Treatment",
+        "uuid" : "2fd5c730-fd05-459e-a150-3c6de554eadb",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 17.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Homeo CR",
+      "uuid" : "274cd286-9580-4b32-be3e-4b27875cf74d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Homeo CR",
+        "uuid" : "3dfde5a2-70ff-480c-a113-8418f57b71dc",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 18.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Acute Remedy",
+      "uuid" : "e98a92b5-fa77-41fe-ac8f-bd70844a04f1",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Acute Remedy",
+        "uuid" : "d0c97f90-31c9-4494-9494-78832844ec79",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 19.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Intercurrent remedy",
+      "uuid" : "39babd10-ccaf-4ec9-ae04-ae0d2446d1d5",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Intercurrent remedy",
+        "uuid" : "8dd176bb-770b-4952-97f3-fed24211b242",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 20.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    } ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf\").containsAnswerConceptName(\"81b675d6-277b-46c8-9e9d-703d940c7f69\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "declarativeRule" : [ {
+      "actions" : [ {
+        "actionType" : "showFormElementGroup"
+      }, { } ],
+      "conditions" : [ {
+        "compoundRule" : {
+          "rules" : [ {
+            "lhs" : {
+              "type" : "concept",
+              "scope" : "encounter",
+              "conceptName" : "Do you want to cancel this Homeo Treatment Followup?",
+              "conceptUuid" : "5f0b1ac5-076b-4bbd-a229-e4b2cc71eddf",
+              "conceptDataType" : "Coded"
+            },
+            "rhs" : {
+              "type" : "answerConcept",
+              "answerConceptNames" : [ "No" ],
+              "answerConceptUuids" : [ "81b675d6-277b-46c8-9e9d-703d940c7f69" ]
+            },
+            "operator" : "containsAnswerConceptName"
+          } ]
+        }
+      } ]
+    } ],
+    "display" : "Malnourished Child's Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const _ = imports.lodash;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    \n    let encDateTime = programEncounter.encounterDateTime;\n    let momentDate = moment(encDateTime);\n    \n    let year = momentDate.year(); \n    let month = momentDate.month() + 1; \n    let homeoTreatmentNumber = (year * 100)+month;\n\n    encounterDecisions.push({name: \"Homeo Treatment Number\", value: homeoTreatmentNumber});  \n    \n    \n    const height = programEncounter.getObservationValue(\"Height\");\n    const weight = programEncounter.getObservationValue(\"Weight\");\n    const asOnDate = programEncounter.encounterDateTime;\n    const individual = programEncounter.programEnrolment.individual;\n    const age = programEncounter.programEnrolment.individual.getAgeInMonths();\n    \n    const getGradeforZscore = (zScore) => {\n        let grade;\n        if (zScore <= -3) {\n            grade = 3;\n        } else if (zScore > -3 && zScore < -2) {\n            grade = 2;\n        } else if (zScore >= -2) {\n            grade = 1;\n        }\n        return grade;\n    };\n    \n    const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n\n    /*Weight for age*/\n    const zScoreGradeStatusMappingWeightForAge = {\n      '1': 'Green',\n      '2': 'Yellow',\n      '3': 'Red'\n    };\n    \n    const wfaGrade = getGradeforZscore(zScoresForChild.wfa);\n    const wfaStatus = zScoreGradeStatusMappingWeightForAge[wfaGrade];\n    const wfaZScore= zScoresForChild.wfa;\n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Weight for Age)\", value: wfaZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Colour (Weight for Age)\", value: wfaStatus});  \n    \n    /*Weight for age*/\n    \n    /*Height for age*/\n    const zScoreGradeStatusMappingHeightForAge = {\n      '1': 'Normal Height',\n      '2': 'Stunted',\n      '3': 'Severely Stunted'\n    };\n\n    const hfaGrade = getGradeforZscore(zScoresForChild.hfa);\n    const hfaZScore = zScoresForChild.hfa;\n    const hfaStatus = zScoreGradeStatusMappingHeightForAge[hfaGrade];\n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Height for Age)\", value: hfaZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Category (Height for Age)\", value: hfaStatus});  \n    /*Height for age*/\n    \n    \n    /*Weight for height*/\n    const zScoreGradeStatusMappingWeightForHeight = {\n      '1': 'Normal',\n      '2': 'Moderate Wasting',\n      '3': 'Severe Wasting'\n    };\n    \n    const wfhGrade = getGradeforZscore(zScoresForChild.wfh);\n    const wfhStatus = zScoreGradeStatusMappingWeightForHeight[wfhGrade];\n    const wfhZScore = zScoresForChild.wfh;\n    \n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Weight for Height)\", value: wfhZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Category (Weight for Height)\", value: wfhStatus});  \n    /*Weight for height*/ \n    \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n    return decisions;\n};",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ {
+    "name" : "Z-Score Gradation Value (Weight for Height)",
+    "uuid" : "4bb4eeba-e610-4bbd-8884-62a1e41c89a5",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Z-Score Gradation Value (Height for Age)",
+    "uuid" : "5bcc032c-b239-4c93-89bd-dc76370613ac",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Z-Score Gradation Colour (Weight for Age)",
+    "uuid" : "1dc8f245-24db-4ac3-87bb-2590a6483554",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Z-Score Gradation Category (Height for Age)",
+    "uuid" : "9e7022e9-307b-48d9-8555-db859ac7d72c",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Z-Score Gradation Value (Weight for Age)",
+    "uuid" : "804c0173-fd4e-4bae-a713-9a4b9bd802e1",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Z-Score Gradation Category (Weight for Height)",
+    "uuid" : "aa9ab47e-cd40-4a98-8500-c0b35062d104",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  }, {
+    "name" : "Homeo Treatment Number",
+    "uuid" : "9748885f-e34c-4dd7-9863-33189e4965b6",
+    "dataType" : "Text",
+    "answers" : [ ],
+    "active" : true,
+    "keyValues" : [ ]
+  } ]
+}

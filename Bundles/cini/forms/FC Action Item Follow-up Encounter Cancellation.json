@@ -1,0 +1,88 @@
+{
+  "name" : "FC Action Item Follow-up Encounter Cancellation",
+  "uuid" : "eca2270f-3482-448e-8550-8da75e687fa0",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ {
+    "uuid" : "c43c0c0b-fa46-4cfa-aecc-9b1162fe4a76",
+    "name" : "Cancel",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Cancel Reason",
+      "uuid" : "f0553414-f1f1-417e-9f8e-bf00d5eacd00",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cancel Reason",
+        "uuid" : "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Visit did not happen",
+          "uuid" : "135e5225-2f64-4d51-8ae3-28e122dc7bcd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const encounterReadyForCancellation = moment().isSameOrAfter(moment(encounter.earliestVisitDateTime));\n  \n  if(encounterReadyForCancellation == false) validationErrors.push(\"Future visits cannot be cancelled\");\n      \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other Reason",
+      "uuid" : "17fcea35-d33c-42bf-9f69-1febf9f9c30f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Reason",
+        "uuid" : "3e37bc6f-b723-414b-a068-63024ed14fe5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInCancelEncounter(\"247c3a4d-a89c-473f-bf25-6e37cd2d47ee\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "cancelEncounter",
+                "conceptName" : "Cancel Reason",
+                "conceptUuid" : "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Other" ],
+                "answerConceptUuids" : [ "f70d3be4-1f20-4982-8a59-dd1d564da163" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Cancel",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

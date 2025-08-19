@@ -1,0 +1,18 @@
+{
+  "name" : "ANC Encounter Cancellation",
+  "uuid" : "d2f44d77-a922-4418-ad28-bdbdf6e1d035",
+  "formType" : "ProgramEncounterCancellation",
+  "formElementGroups" : [ {
+    "uuid" : "c5b4a149-6752-4591-ba5c-cc856f22b304",
+    "name" : "ANC Cancellation",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "display" : "ANC Cancellation",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

@@ -1,0 +1,54 @@
+[ {
+  "uuid" : "eab6d5bd-c432-41d5-a22b-bb9e4a3c0e94",
+  "id" : 2295,
+  "name" : "Everyone",
+  "notEveryoneGroup" : false
+}, {
+  "uuid" : "9a747a93-3218-4d4a-a6f2-3d245bc5baa8",
+  "id" : 2405,
+  "name" : "CHW"
+}, {
+  "uuid" : "93d8feb5-3952-4a60-882c-d19fc89b3838",
+  "id" : 2406,
+  "name" : "MPW"
+}, {
+  "uuid" : "c8aa6b31-bce5-4cd7-a281-1ee659b11179",
+  "id" : 2407,
+  "name" : "Field Supervisor"
+}, {
+  "uuid" : "629ef4b9-e42c-424b-85b3-08aabffdc6fc",
+  "id" : 2408,
+  "name" : "Doctor"
+}, {
+  "uuid" : "884d6af9-5b7c-43c4-afb0-c90907229aa0",
+  "id" : 2409,
+  "name" : "Program Manager/Centre Manager"
+}, {
+  "uuid" : "12730b22-7872-41d6-a5d9-bcebc6e6728c",
+  "id" : 2429,
+  "name" : "Admin"
+}, {
+  "uuid" : "8f9e7d44-362e-4877-9b28-aeb37f18fc2e",
+  "id" : 2692,
+  "name" : "Metabase Users"
+}, {
+  "uuid" : "41ffb6cf-73cd-452b-a497-4366369361a6",
+  "id" : 2758,
+  "name" : "CHW - Gujarat"
+}, {
+  "uuid" : "38daffdd-b642-445d-83da-d5a2afb16e29",
+  "id" : 2759,
+  "name" : "MPW - Gujarat"
+}, {
+  "uuid" : "e381a12c-51c7-41b2-b9d3-4cb2557d26f9",
+  "id" : 2760,
+  "name" : "Field Supervisor- Gujarat"
+}, {
+  "uuid" : "935f8bdc-7408-4a80-a6d4-900ac3b99916",
+  "id" : 2761,
+  "name" : "Doctor - Gujarat"
+}, {
+  "uuid" : "855499db-ab97-43a3-a482-d38acb3abd79",
+  "id" : 2762,
+  "name" : "Program Manager/Centre Manager- Gujarat"
+} ]

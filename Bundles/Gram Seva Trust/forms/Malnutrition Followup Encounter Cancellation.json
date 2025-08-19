@@ -1,0 +1,7 @@
+{
+  "name" : "Malnutrition Followup Encounter Cancellation",
+  "uuid" : "0690d1ad-f6f7-4038-9c8b-431d49be1281",
+  "formType" : "ProgramEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

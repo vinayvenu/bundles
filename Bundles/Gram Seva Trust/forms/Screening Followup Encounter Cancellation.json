@@ -1,0 +1,7 @@
+{
+  "name" : "Screening Followup Encounter Cancellation",
+  "uuid" : "1a068c85-23e1-4fad-8664-31aa80be5827",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ ],
+  "decisionConcepts" : [ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name" : "CRP/BRPs Capacity Building Encounter Cancellation",
+  "uuid" : "4cdc33c0-5d63-4306-8d8d-2f9d612321e6",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ {
+    "uuid" : "bf57b39a-1dae-487a-a434-4c69b40e2a83",
+    "name" : "Cancel",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "display" : "Cancel",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n\n    const encounters = encounter.individual.getEncounters();\n\n    const nextEarliestDate = moment(encounter.earliestVisitDateTime).add(1, 'months').startOf('month');\n\n    const isEncounterAlreadyPresent = encounters.some(enc => \n        !enc.voided && \n        enc.encounterType.name === 'CRP/BRPs Capacity Building' && \n        moment(enc.earliestVisitDateTime).isSame(nextEarliestDate, 'day')\n    );\n\n    if (!isEncounterAlreadyPresent) {\n        const earliestDate = nextEarliestDate.toDate();\n        const maxDate = moment(earliestDate).add(25, 'days').toDate();\n        \n        scheduleBuilder.add({\n            name: \"CRP/BRPs Capacity Building\", encounterType: \"CRP/BRPs Capacity Building\", earliestDate, maxDate\n        });\n    }\n\n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

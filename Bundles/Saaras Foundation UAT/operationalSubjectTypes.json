@@ -1,0 +1,19 @@
+{
+  "operationalSubjectTypes" : [ {
+    "uuid" : "13f31989-99f7-4bc2-8d1f-ceec3ec2933b",
+    "subjectType" : {
+      "uuid" : "ef404155-62c8-4ef1-b71c-2755d491d3c6",
+      "voided" : false
+    },
+    "name" : "Individual",
+    "voided" : false
+  }, {
+    "uuid" : "8401b8a1-7262-41f2-8f66-f7fd925d3a04",
+    "subjectType" : {
+      "uuid" : "f9801f63-bc1e-4a2a-a19a-443dffd4f57e",
+      "voided" : false
+    },
+    "name" : "Household",
+    "voided" : false
+  } ]
+}

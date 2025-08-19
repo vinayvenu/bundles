@@ -1,0 +1,251 @@
+{
+  "operationalEncounterTypes" : [ {
+    "uuid" : "a11e227f-ef25-4622-8491-79608cf77bdb",
+    "encounterType" : {
+      "uuid" : "fec4064d-7938-41a8-b1e2-028a7dec832b",
+      "voided" : false
+    },
+    "name" : "FC Action Item Follow Up for Field Coordinator",
+    "voided" : false
+  }, {
+    "uuid" : "ede1de56-6b5d-4fa1-a4ee-fa24d68751e7",
+    "encounterType" : {
+      "uuid" : "0ee8f718-f52f-48b5-82f9-d94cc3e2bc2e",
+      "voided" : false
+    },
+    "name" : "Library Monthly Report",
+    "voided" : false
+  }, {
+    "uuid" : "f6d88337-df8b-4caf-bdfe-2801f3bf64cb",
+    "encounterType" : {
+      "uuid" : "f0ca5a0b-3c17-42a9-b133-5d3c745bb9a4",
+      "voided" : false
+    },
+    "name" : "Block Monthly Record",
+    "voided" : false
+  }, {
+    "uuid" : "007d4763-b7fc-4c30-bd49-235f793aec01",
+    "encounterType" : {
+      "uuid" : "85555235-469b-4808-8762-5502d12bf304",
+      "voided" : false
+    },
+    "name" : "Monthly School Monitoring",
+    "voided" : false
+  }, {
+    "uuid" : "4dd5b3b4-9f28-49cd-b100-b7b8acdc3f1d",
+    "encounterType" : {
+      "uuid" : "c157179b-f4e5-44a6-b991-abb1611a9f0e",
+      "voided" : false
+    },
+    "name" : "District Team Capacity Building",
+    "voided" : false
+  }, {
+    "uuid" : "1a2d8760-d528-4e5f-a320-25539b77a1a5",
+    "encounterType" : {
+      "uuid" : "79fe24b2-af15-4a6c-bf32-12441b4131a9",
+      "voided" : false
+    },
+    "name" : "Anganwadi Monthly Records",
+    "voided" : false
+  }, {
+    "uuid" : "bb302acf-4081-4317-8736-7a9602bf215a",
+    "encounterType" : {
+      "uuid" : "7cd7e800-0359-40ad-a367-cecb3127ac8e",
+      "voided" : false
+    },
+    "name" : "Volunteer Monthly Report",
+    "voided" : false
+  }, {
+    "uuid" : "0d827ee9-a48b-435f-a4f8-bdbc7c69c54d",
+    "encounterType" : {
+      "uuid" : "012fc95d-0f81-4b3e-8be2-1aaa4db58def",
+      "voided" : false
+    },
+    "name" : "PTM",
+    "voided" : false
+  }, {
+    "uuid" : "e9a8127a-88ae-4287-a1a2-753f740ecfb8",
+    "encounterType" : {
+      "uuid" : "3931fa81-44d3-48e3-ac2b-9e76936bfc65",
+      "voided" : false
+    },
+    "name" : "School Annual Form",
+    "voided" : false
+  }, {
+    "uuid" : "86c1935c-4e79-4988-bf28-cae2414bcf55",
+    "encounterType" : {
+      "uuid" : "c3c2e710-c61f-4877-9954-a231895db941",
+      "voided" : false
+    },
+    "name" : "Activity Monthly Status",
+    "voided" : false
+  }, {
+    "uuid" : "ddd3e27f-e3bf-4fbb-a620-18fa142c7765",
+    "encounterType" : {
+      "uuid" : "a235ee74-1b8c-4e10-b289-82225ff30c1c",
+      "voided" : false
+    },
+    "name" : "SMC Observation",
+    "voided" : false
+  }, {
+    "uuid" : "36926499-ece1-4f2e-9c27-9873bebdf724",
+    "encounterType" : {
+      "uuid" : "f71d1d1f-b613-4e56-a391-6fcc4d000010",
+      "voided" : false
+    },
+    "name" : "Library Space and Collection - Library Profiling",
+    "voided" : false
+  }, {
+    "uuid" : "51098fc9-ced4-436a-86d3-d375214964ff",
+    "encounterType" : {
+      "uuid" : "2abf56a9-ca3d-4b5e-b06e-9374ec56007d",
+      "voided" : false
+    },
+    "name" : "District Monthly Record",
+    "voided" : false
+  }, {
+    "uuid" : "1ffc853a-44c9-4530-a81f-0282226559b7",
+    "encounterType" : {
+      "uuid" : "258eebe5-8431-4ef9-9aa9-f80f0c5f4d58",
+      "voided" : false
+    },
+    "name" : "State Monthly Record",
+    "voided" : false
+  }, {
+    "uuid" : "1a63c298-0678-4aac-99c7-0029ffb63aab",
+    "encounterType" : {
+      "uuid" : "85709a5e-ae08-4800-86ce-b18858cb1c36",
+      "voided" : false
+    },
+    "name" : "Onsite Support To Teachers",
+    "voided" : false
+  }, {
+    "uuid" : "117a77e0-e624-420a-ab97-a96f8d4faba4",
+    "encounterType" : {
+      "uuid" : "9b4f7398-0ecd-438c-9742-681cc29188af",
+      "voided" : false
+    },
+    "name" : "SMC School Monitoring",
+    "voided" : false
+  }, {
+    "uuid" : "2672e3e0-462b-4dca-ad5f-2ed0b1f9f399",
+    "encounterType" : {
+      "uuid" : "8c7c0e13-be6c-4a09-93fd-dbe376615a6f",
+      "voided" : false
+    },
+    "name" : "Anganwadi Observations",
+    "voided" : false
+  }, {
+    "uuid" : "75c3152e-371d-4102-a0ee-a2b12ee92606",
+    "encounterType" : {
+      "uuid" : "ee6b66f8-fafd-4047-b078-a763eeef5e7b",
+      "voided" : false
+    },
+    "name" : "Classroom Observation",
+    "voided" : false
+  }, {
+    "uuid" : "56f9c0c5-1649-46c3-b351-a6014647ac42",
+    "encounterType" : {
+      "uuid" : "c82b7ecc-7bdd-418a-884f-d8637d1846df",
+      "voided" : false
+    },
+    "name" : "Action Item Follow Up for Cluster Coordinator (CC)",
+    "voided" : false
+  }, {
+    "uuid" : "54174ec5-a3d6-4f09-bdac-a3543cbbc2e1",
+    "encounterType" : {
+      "uuid" : "5c54d1a3-1874-4ddc-b836-25f5ffea8809",
+      "voided" : false
+    },
+    "name" : "School Student Assessment",
+    "voided" : false
+  }, {
+    "uuid" : "9c228b0d-4734-44b2-b4dc-f4dc06a2c164",
+    "encounterType" : {
+      "uuid" : "2dc59485-2952-4116-8e96-3b75d3f9e170",
+      "voided" : false
+    },
+    "name" : "Anganwadi Student Assessment",
+    "voided" : false
+  }, {
+    "uuid" : "aa076e1f-428d-4e56-a0b3-20bfc8961ba4",
+    "encounterType" : {
+      "uuid" : "32fb5085-875f-4426-9aed-01378dd42b7e",
+      "voided" : false
+    },
+    "name" : "Teachers Capacity Building (voided) (voided~2890)",
+    "voided" : true
+  }, {
+    "uuid" : "7e22eac1-2b00-4145-a2ac-76e3762827d9",
+    "encounterType" : {
+      "uuid" : "728b06e9-0404-435a-9b86-671a33b24268",
+      "voided" : false
+    },
+    "name" : "Teachers Capacity Building",
+    "voided" : false
+  }, {
+    "uuid" : "d3289714-550b-49b6-b9dc-257996e2fd19",
+    "encounterType" : {
+      "uuid" : "9668a544-4479-4b64-8ad9-48b8012859b4",
+      "voided" : false
+    },
+    "name" : "Annual Target Form",
+    "voided" : false
+  }, {
+    "uuid" : "42c51804-bf5b-401f-a6b4-113b93040b56",
+    "encounterType" : {
+      "uuid" : "17883b1b-bdb4-49b9-8a3b-1e8255206383",
+      "voided" : false
+    },
+    "name" : "Anganwadi Profile",
+    "voided" : false
+  }, {
+    "uuid" : "be805368-72d4-4d05-b8c7-b96096df3695",
+    "encounterType" : {
+      "uuid" : "4ff1dbe9-c025-4e92-b402-6774a391fbbe",
+      "voided" : false
+    },
+    "name" : "CRP/BRPs Capacity Building archived (voided~3031)",
+    "voided" : true
+  }, {
+    "uuid" : "075c7116-fafe-4552-b78f-1dc37a8b1b2c",
+    "encounterType" : {
+      "uuid" : "94c7c7a4-844a-4677-b38d-8b9ea8af8352",
+      "voided" : false
+    },
+    "name" : "CRP/BRPs Capacity Building",
+    "voided" : false
+  }, {
+    "uuid" : "06df7f80-73ab-4f44-a57c-135a477bb99f",
+    "encounterType" : {
+      "uuid" : "ba84d71e-0686-4fce-9ed9-e6f4d3763006",
+      "voided" : false
+    },
+    "name" : "test enc (voided~3101)",
+    "voided" : true
+  }, {
+    "uuid" : "9a85511e-4d2d-40fc-89d9-52ff05e878dc",
+    "encounterType" : {
+      "uuid" : "64cb5119-71ea-4076-a672-9e0146ca74e1",
+      "voided" : false
+    },
+    "name" : "Block level teachers capacity building (voided~3127)",
+    "voided" : true
+  }, {
+    "uuid" : "16e48fd5-0ba2-4c1c-90c2-71de38abc844",
+    "encounterType" : {
+      "uuid" : "3de7fa3b-2630-46ee-81ba-423420d9d369",
+      "voided" : false
+    },
+    "name" : "School Teacher Capacity Building",
+    "voided" : false
+  }, {
+    "uuid" : "04566055-3bb0-4cc5-8945-6bba89ea6591",
+    "encounterType" : {
+      "uuid" : "594c9352-ef61-46f4-8a92-79cfd780ee9e",
+      "voided" : false
+    },
+    "name" : "Anganwadi Teacher Capacity Building",
+    "voided" : false
+  } ]
+}

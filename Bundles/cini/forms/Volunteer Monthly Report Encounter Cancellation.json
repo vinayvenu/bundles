@@ -1,0 +1,64 @@
+{
+  "name" : "Volunteer Monthly Report Encounter Cancellation",
+  "uuid" : "bee9c427-5b20-4467-b8d9-2ba3fedb7a87",
+  "formType" : "IndividualEncounterCancellation",
+  "formElementGroups" : [ {
+    "uuid" : "c9fb55b1-4f62-49c4-bb24-dbfd1977bb79",
+    "name" : "Cancel",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Cancel Reason",
+      "uuid" : "b2cb198a-df9c-4146-980d-98ab927d98bd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Cancel Reason",
+        "uuid" : "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Visit did not happen",
+          "uuid" : "135e5225-2f64-4d51-8ae3-28e122dc7bcd",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Other",
+          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const encounterReadyForCancellation = moment().isSameOrAfter(moment(encounter.earliestVisitDateTime));\n  \n  if(encounterReadyForCancellation == false) validationErrors.push(\"Future visits cannot be cancelled\");\n      \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Other Reason",
+      "uuid" : "ccc03aca-14b6-4f58-8ed7-83be16c1ea2d",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Other Reason",
+        "uuid" : "3e37bc6f-b723-414b-a068-63024ed14fe5",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInCancelEncounter(\"247c3a4d-a89c-473f-bf25-6e37cd2d47ee\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Cancel",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n\n    const encounters = encounter.individual.getEncounters();\n\n    const nextEarliestDate = moment(encounter.earliestVisitDateTime).add(1, 'months').startOf('month');\n\n    const isEncounterAlreadyPresent = encounters.some(enc => \n        !enc.voided && \n        enc.encounterType.name === 'Volunteer Monthly Report' && \n        moment(enc.earliestVisitDateTime).isSame(nextEarliestDate, 'day')\n    );\n\n    if (!isEncounterAlreadyPresent) {\n        const earliestDate = nextEarliestDate.toDate();\n        const maxDate = moment(earliestDate).add(25, 'days').toDate();\n        \n        scheduleBuilder.add({\n            name: \"Volunteer Monthly Report\", encounterType: \"Volunteer Monthly Report\", earliestDate, maxDate\n        });\n    }\n\n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

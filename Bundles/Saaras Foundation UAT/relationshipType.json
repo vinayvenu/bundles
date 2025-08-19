@@ -1,0 +1,16 @@
+[ {
+  "uuid" : "6cbbb30f-4cb3-426f-a812-b2ce71b9476a",
+  "id" : 2272,
+  "individualAIsToBRelation" : {
+    "uuid" : "76bfa2b4-8800-4468-946a-732d7cb06a25",
+    "id" : 2684,
+    "name" : "Member",
+    "genders" : [ "Male", "Female", "Other" ]
+  },
+  "individualBIsToARelation" : {
+    "uuid" : "76bfa2b4-8800-4468-946a-732d7cb06a25",
+    "id" : 2684,
+    "name" : "Member",
+    "genders" : [ "Male", "Female", "Other" ]
+  }
+} ]

@@ -1,0 +1,191 @@
+[ {
+  "name" : "Onsite Support To Teachers",
+  "uuid" : "85709a5e-ae08-4800-86ce-b18858cb1c36",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Anganwadi Observations",
+  "uuid" : "8c7c0e13-be6c-4a09-93fd-dbe376615a6f",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  return true;\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Annual Target Form",
+  "uuid" : "9668a544-4479-4b64-8ad9-48b8012859b4",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "SMC Observation",
+  "uuid" : "a235ee74-1b8c-4e10-b289-82225ff30c1c",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Teachers Capacity Building (voided) (voided~2885)",
+  "uuid" : "32fb5085-875f-4426-9aed-01378dd42b7e",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  return false;\n};",
+  "active" : true,
+  "immutable" : false,
+  "voided" : true
+}, {
+  "name" : "CRP/BRPs Capacity Building archived (voided~3043)",
+  "uuid" : "4ff1dbe9-c025-4e92-b402-6774a391fbbe",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  return false;\n};",
+  "active" : true,
+  "immutable" : false,
+  "voided" : true
+}, {
+  "name" : "test enc (voided~3113)",
+  "uuid" : "ba84d71e-0686-4fce-9ed9-e6f4d3763006",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false,
+  "voided" : true
+}, {
+  "name" : "Block level teachers capacity building (voided~3121)",
+  "uuid" : "64cb5119-71ea-4076-a672-9e0146ca74e1",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false,
+  "voided" : true
+}, {
+  "name" : "School Student Assessment",
+  "uuid" : "5c54d1a3-1874-4ddc-b836-25f5ffea8809",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Anganwadi Student Assessment",
+  "uuid" : "2dc59485-2952-4116-8e96-3b75d3f9e170",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Classroom Observation",
+  "uuid" : "ee6b66f8-fafd-4047-b078-a763eeef5e7b",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  return true;\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Library Monthly Report",
+  "uuid" : "0ee8f718-f52f-48b5-82f9-d94cc3e2bc2e",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "School Annual Form",
+  "uuid" : "3931fa81-44d3-48e3-ac2b-9e76936bfc65",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "District Monthly Record",
+  "uuid" : "2abf56a9-ca3d-4b5e-b06e-9374ec56007d",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Teachers Capacity Building",
+  "uuid" : "728b06e9-0404-435a-9b86-671a33b24268",
+  "entityEligibilityCheckRule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Anganwadi Profile",
+  "uuid" : "17883b1b-bdb4-49b9-8a3b-1e8255206383",
+  "entityEligibilityCheckRule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "FC Action Item Follow Up for Field Coordinator",
+  "uuid" : "fec4064d-7938-41a8-b1e2-028a7dec832b",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Block Monthly Record",
+  "uuid" : "f0ca5a0b-3c17-42a9-b133-5d3c745bb9a4",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Monthly School Monitoring",
+  "uuid" : "85555235-469b-4808-8762-5502d12bf304",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "District Team Capacity Building",
+  "uuid" : "c157179b-f4e5-44a6-b991-abb1611a9f0e",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Activity Monthly Status",
+  "uuid" : "c3c2e710-c61f-4877-9954-a231895db941",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Library Space and Collection - Library Profiling",
+  "uuid" : "f71d1d1f-b613-4e56-a391-6fcc4d000010",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Anganwadi Monthly Records",
+  "uuid" : "79fe24b2-af15-4a6c-bf32-12441b4131a9",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "State Monthly Record",
+  "uuid" : "258eebe5-8431-4ef9-9aa9-f80f0c5f4d58",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "SMC School Monitoring",
+  "uuid" : "9b4f7398-0ecd-438c-9742-681cc29188af",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Action Item Follow Up for Cluster Coordinator (CC)",
+  "uuid" : "c82b7ecc-7bdd-418a-884f-d8637d1846df",
+  "entityEligibilityCheckRule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Volunteer Monthly Report",
+  "uuid" : "7cd7e800-0359-40ad-a367-cecb3127ac8e",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "CRP/BRPs Capacity Building",
+  "uuid" : "94c7c7a4-844a-4677-b38d-8b9ea8af8352",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  \n  const userGroups = params.myUserGroups\n      .map((grp) => grp.groupName);\n      \n  const isUserAdministrators = userGroups.includes('Admin Jarkhand') || userGroups.includes('Admin Orissa');\n  \n  if(isUserAdministrators){\n     return true;\n   }\n  else{\n     return false;\n   }\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "School Teacher Capacity Building",
+  "uuid" : "3de7fa3b-2630-46ee-81ba-423420d9d369",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  return false;\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "Anganwadi Teacher Capacity Building",
+  "uuid" : "594c9352-ef61-46f4-8a92-79cfd780ee9e",
+  "entityEligibilityCheckRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  return false;\n};",
+  "active" : true,
+  "immutable" : false
+}, {
+  "name" : "PTM",
+  "uuid" : "012fc95d-0f81-4b3e-8be2-1aaa4db58def",
+  "entityEligibilityCheckRule" : "",
+  "active" : true,
+  "immutable" : false
+} ]

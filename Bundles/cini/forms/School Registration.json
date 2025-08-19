@@ -1,0 +1,271 @@
+{
+  "name" : "School Registration",
+  "uuid" : "9a3e5cca-06b9-4be1-b42a-97150f8389bf",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "c03eaaaa-31f6-43cc-b9ea-02d3f3dc2795",
+    "name" : "School Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "School Type",
+      "uuid" : "3548e1ec-d375-4f2d-92ba-3bf646cefe5f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "School Type",
+        "uuid" : "6d082cc1-c03a-4deb-b2dc-dbac8d885f2d",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "EXTENSIVE",
+          "uuid" : "833ba180-308d-41c0-9dfd-ca0ecb6255a0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "INTENSIVE",
+          "uuid" : "57ff8d7e-d944-4d65-8a58-761e2f9ef7db",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Lowest Grade in the School covered under the program",
+      "uuid" : "1ce55f7b-42d7-471f-83a9-e585caff8cbd",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Lowest Grades",
+        "uuid" : "fca69dbe-954f-4c5f-a826-29f05038e681",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grade 7",
+          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Grade 1",
+          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grade 5",
+          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Grade 3",
+          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Grade 9",
+          "uuid" : "b79a66bc-59f2-490c-85b6-075e80836282",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Grade 4",
+          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Grade 8",
+          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Grade 6",
+          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        }, {
+          "name" : "Grade 2",
+          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Highest Grade in the School covered under the program",
+      "uuid" : "7590358e-9de4-4aca-88c9-9e54ccd6a0be",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Highest Grades",
+        "uuid" : "af43defb-2c11-4b51-a496-e90bdc26f813",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Grade 7",
+          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 6.0,
+          "active" : true
+        }, {
+          "name" : "Grade 3",
+          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Grade 8",
+          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 7.0,
+          "active" : true
+        }, {
+          "name" : "Grade 2",
+          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        }, {
+          "name" : "Grade 9",
+          "uuid" : "b79a66bc-59f2-490c-85b6-075e80836282",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 8.0,
+          "active" : true
+        }, {
+          "name" : "Grade 1",
+          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Grade 10",
+          "uuid" : "a8376121-48e0-4fc0-a56c-89c699f25fc3",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 9.0,
+          "active" : true
+        }, {
+          "name" : "Grade 4",
+          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Grade 5",
+          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 4.0,
+          "active" : true
+        }, {
+          "name" : "Grade 6",
+          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 5.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : true
+    }, {
+      "name" : "Lowest Grade in the School covered under the program",
+      "uuid" : "968ff9f8-b318-4f0f-9f0b-ff57259a08fe",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Lowest Grade",
+        "uuid" : "29d2194c-1221-41bd-afd9-7db888ac7c46",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Highest Grade in the School covered under the program",
+      "uuid" : "5980ce4a-ca5d-44e3-9702-36e224d35e4e",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Highest Grade",
+        "uuid" : "54461e51-98c1-4c67-a890-34331a6ba284",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "DISE code of school",
+      "uuid" : "ce1850de-92a1-4433-9cb7-b2ce2791d4b6",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "DISE code",
+        "uuid" : "41ad6f64-9bb0-45c9-9f15-c3ec443e5db3",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "DISE code of school",
+      "uuid" : "7224ad03-1b51-45ca-a539-59014deb6e23",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "School DISE code",
+        "uuid" : "05b59967-faf5-4d20-851e-cbdf381fa768",
+        "dataType" : "Text",
+        "answers" : [ ],
+        "active" : true,
+        "keyValues" : [ ]
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "validFormat" : {
+        "regex" : "^\\d{11}$",
+        "descriptionKey" : "Number shold be (11 digits)"
+      },
+      "mandatory" : true
+    } ],
+    "display" : "School Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "\"use strict\";\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({individual});\n\n    const isLibraryMonthlyReportEncounterAlreadyPresent = individual.getEncounters().filter(encounter =>\n        encounter.name === 'Library Monthly Report' && encounter.encounterDateTime && !encounter.cancelDateTime && !encounter.voided\n    ).length > 0;\n\n    if (!isLibraryMonthlyReportEncounterAlreadyPresent) {\n        const firstDayOfNextMonth = moment(individual.registrationDate).add(1, 'months').startOf('month');\n        const earliestDate = firstDayOfNextMonth.toDate();\n        const maxDate = firstDayOfNextMonth.add(25, 'days').toDate();\n        scheduleBuilder.add({\n            name: \"Library Monthly Report\",\n            encounterType: \"Library Monthly Report\",\n            earliestDate,\n            maxDate\n        });\n    }\n\n    const isSMCSchoolMonitoringEncounterAlreadyPresent = individual.getEncounters().filter(encounter =>\n        encounter.name === 'SMC School Monitoring' && encounter.encounterDateTime && !encounter.cancelDateTime && !encounter.voided\n    ).length > 0;\n\n    if (!isSMCSchoolMonitoringEncounterAlreadyPresent) {\n        const firstDayOfNextMonth = moment(individual.registrationDate).add(1, 'months').startOf('month');\n        const earliestDate = firstDayOfNextMonth.toDate();\n        const maxDate = firstDayOfNextMonth.add(25, 'days').toDate();\n        scheduleBuilder.add({\n            name: \"SMC School Monitoring\",\n            encounterType: \"SMC School Monitoring\",\n            earliestDate,\n            maxDate\n        });\n    }\n\n\n\n    const getApril = (date) => {\n        const month = moment(date).month();\n        const year = moment(date).year()\n        if(month<3) return moment({year:year-1,month:3,day:1});\n        return moment({year:year,month:3,day:1});\n    }\n    const getOverdueDate=(earliestDate)=>{\n     const nextYear = moment(earliestDate).year() + 1;\n     const maxDate = moment().set({ year: nextYear, month: 2 }).endOf('month').subtract(6, 'H').toDate();\n     \n     return maxDate;\n    }\n\n    const scheduledOrCompletedEncountersOfType = (type) => {\n        const data = individual.encounters.filter((enc)=> enc.encounterType.name === type && enc.voided == false && enc.cancelDateTime == null)\n        return data;\n    }\n\n    const condition21 = scheduledOrCompletedEncountersOfType(\"Monthly School Monitoring\").length > 0;\n\n    if(!condition21){\n        const earliestDate = moment(individual.registrationDate).add(1,'M').startOf('month').toDate();\n        const maxDate = moment(earliestDate).add(25,'d').toDate();\n        scheduleBuilder.add({name: \"Monthly School Monitoring\", encounterType: \"Monthly School Monitoring\", earliestDate, maxDate});\n    }\n\n    const condition41 = scheduledOrCompletedEncountersOfType(\"School Annual Form\").length > 0;\n\n    if(!condition41){\n        const earliestDate = getApril(individual.registrationDate).toDate();\n        const maxDate = getOverdueDate(earliestDate);\n        scheduleBuilder.add({name: \"School Annual Form\", encounterType: \"School Annual Form\", earliestDate, maxDate});\n    }\n\n    const isLibraryEncounterDone = scheduledOrCompletedEncountersOfType(\"Library Space and Collection - Library Profiling\").length === 0;\n\n    if(isLibraryEncounterDone){\n        const earliestDate = getApril(individual.registrationDate).toDate();\n        const maxDate = getOverdueDate(earliestDate);\n        scheduleBuilder.add({name: \"Library Space and Collection - Library Profiling\", encounterType: \"Library Space and Collection - Library Profiling\", earliestDate, maxDate});\n    }\n    \n\n    const condition22 = scheduledOrCompletedEncountersOfType(\"School Teacher Capacity Building\").length > 0;\n    if (!condition22) {\n        const earliestDate = moment(individual.registrationDate).add(1,'M').startOf('month').toDate();\n        const maxDate = moment(earliestDate).add(25,'d').toDate();\n        scheduleBuilder.add({name: \"School Teacher Capacity Building\", encounterType: \"School Teacher Capacity Building\", earliestDate, maxDate});\n    }\n\n\n    return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

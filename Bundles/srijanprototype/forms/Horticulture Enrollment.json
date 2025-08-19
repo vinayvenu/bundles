@@ -1,0 +1,388 @@
+{
+  "name" : "Horticulture Enrollment",
+  "uuid" : "de356a65-e026-46ec-b77a-e4cb39fa6efd",
+  "formType" : "ProgramEnrolment",
+  "formElementGroups" : [ {
+    "uuid" : "0333b905-9b88-4f88-a989-79a765899602",
+    "name" : "Fruit plant Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ {
+      "name" : "Name of the Fruit Plant",
+      "uuid" : "92675597-47b4-43cb-9967-177f68227efb",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of the fruit plant",
+        "uuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Guava",
+          "uuid" : "5e2992ff-f428-4471-862f-6a664b66bbb6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Mango",
+          "uuid" : "ac169e86-e440-4ead-bfe7-1dd82d3a04a0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Amla",
+          "uuid" : "fafe06ae-37bf-477b-bf10-419765907c66",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Lemon",
+          "uuid" : "9b930b80-67d6-43d4-ac48-83978a32f12d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 1.0,
+      "type" : "MultiSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Name of the fruit plant",
+      "uuid" : "4e3d84fc-0521-4126-8eac-7e18863af819",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of the fruit plant",
+        "uuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Guava",
+          "uuid" : "5e2992ff-f428-4471-862f-6a664b66bbb6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Mango",
+          "uuid" : "ac169e86-e440-4ead-bfe7-1dd82d3a04a0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Amla",
+          "uuid" : "fafe06ae-37bf-477b-bf10-419765907c66",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Lemon",
+          "uuid" : "9b930b80-67d6-43d4-ac48-83978a32f12d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 2.0,
+      "type" : "SingleSelect",
+      "rule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n    const enrolment = params.entity;\n    const questionGroupIndex = params.questionGroupIndex;\n    const formElement = params.formElement;\n    const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({encounter, formElement});\n\n    let allPlants = encounter.findGroupedObservation('Fruit plant list');\n    const answersToBeSkipped = [];\n    for (let index = 0; index < allDripItems.length; index++) {\n        let dripItem = allDripItems[index];\n        if (index !== questionGroupIndex) {\n            const answer = dripItem.findObservationByConceptUUID('Drip item details');\n            if (answer) {\n                answersToBeSkipped.push(answer.getReadableValue());\n            }\n        }\n    }\n    if (answersToBeSkipped.length > 0) {\n        statusBuilder.skipAnswers(...answersToBeSkipped);\n    }\n    return statusBuilder.build();\n};\n",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Fruit plant list",
+      "uuid" : "e51fc97f-ea69-47ee-8c48-64499462820f",
+      "keyValues" : [ {
+        "key" : "repeatable",
+        "value" : true
+      } ],
+      "concept" : {
+        "name" : "Fruit plant list",
+        "uuid" : "bd58a2c9-a8bd-4a67-836e-0a1cf5ecd53e",
+        "dataType" : "QuestionGroup",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 3.0,
+      "type" : "SingleSelect",
+      "mandatory" : false
+    }, {
+      "name" : "Name of the fruit plant",
+      "uuid" : "96a36e08-2f14-400d-b24e-2d2db9cd4453",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Name of the fruit plant",
+        "uuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+        "dataType" : "Coded",
+        "answers" : [ {
+          "name" : "Guava",
+          "uuid" : "5e2992ff-f428-4471-862f-6a664b66bbb6",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 2.0,
+          "active" : true
+        }, {
+          "name" : "Mango",
+          "uuid" : "ac169e86-e440-4ead-bfe7-1dd82d3a04a0",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 0.0,
+          "active" : true
+        }, {
+          "name" : "Amla",
+          "uuid" : "fafe06ae-37bf-477b-bf10-419765907c66",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 3.0,
+          "active" : true
+        }, {
+          "name" : "Lemon",
+          "uuid" : "9b930b80-67d6-43d4-ac48-83978a32f12d",
+          "dataType" : "NA",
+          "answers" : [ ],
+          "order" : 1.0,
+          "active" : true
+        } ],
+        "active" : true
+      },
+      "displayOrder" : 4.0,
+      "type" : "SingleSelect",
+      "rule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n    const enrolment = params.entity;\n    const questionGroupIndex = params.questionGroupIndex;\n    const formElement = params.formElement;\n    const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({enrolment, formElement});\n\n    let allPlants = enrolment.findGroupedObservation('Fruit plant list');\n    const answersToBeSkipped = [];\n    for (let index = 0; index < allPlants.length; index++) {\n        let plant = allPlants[index];\n        if (index !== questionGroupIndex) {\n            const answer = plant.findObservationByConceptUUID('Name of the fruit plant');\n            if (answer) {\n                answersToBeSkipped.push(answer.getReadableValue());\n            }\n        }\n    }\n    if (answersToBeSkipped.length > 0) {\n        statusBuilder.skipAnswers(...answersToBeSkipped);\n    }\n    return statusBuilder.build();\n};\n",
+      "parentFormElementUuid" : "e51fc97f-ea69-47ee-8c48-64499462820f",
+      "mandatory" : false
+    }, {
+      "name" : "Number of plants",
+      "uuid" : "90374271-f892-45b0-8ebe-72c56302fd9b",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of plants",
+        "uuid" : "4a3b7494-e2e6-4a0b-aace-374c8e58204f",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "lowAbsolute" : 0.0,
+        "lowNormal" : 0.0,
+        "active" : true
+      },
+      "displayOrder" : 5.0,
+      "type" : "SingleSelect",
+      "parentFormElementUuid" : "e51fc97f-ea69-47ee-8c48-64499462820f",
+      "mandatory" : true
+    }, {
+      "name" : "Number of Mango plant",
+      "uuid" : "5e72da8a-ecfd-4878-ab44-589cebc7f8be",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of plant 1",
+        "uuid" : "a695397a-09b4-4633-9f38-6117dd96062e",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 6.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"bfa64304-4a0a-4858-870e-c0ffc32e1297\").containsAnswerConceptName(\"ac169e86-e440-4ead-bfe7-1dd82d3a04a0\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Name of the fruit plant",
+                "conceptUuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Mango" ],
+                "answerConceptUuids" : [ "ac169e86-e440-4ead-bfe7-1dd82d3a04a0" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Number of Lemon plant",
+      "uuid" : "758f39a6-450c-411f-8a77-3a920b4acba2",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of Lemon plant",
+        "uuid" : "0cb1d1b0-5fa8-4af5-996a-1134da24a223",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 7.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"bfa64304-4a0a-4858-870e-c0ffc32e1297\").containsAnswerConceptName(\"9b930b80-67d6-43d4-ac48-83978a32f12d\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Name of the fruit plant",
+                "conceptUuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Lemon" ],
+                "answerConceptUuids" : [ "9b930b80-67d6-43d4-ac48-83978a32f12d" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Number of Guava plant",
+      "uuid" : "8f894561-1b02-47ce-8409-e38dead02266",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of Guava plant",
+        "uuid" : "8ff000cf-08b0-46f7-bb00-6ef57de29d50",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 8.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"bfa64304-4a0a-4858-870e-c0ffc32e1297\").containsAnswerConceptName(\"5e2992ff-f428-4471-862f-6a664b66bbb6\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Name of the fruit plant",
+                "conceptUuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Guava" ],
+                "answerConceptUuids" : [ "5e2992ff-f428-4471-862f-6a664b66bbb6" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Number of Amla plant",
+      "uuid" : "8c8a9be7-43f3-45a3-8d36-33c5cabb6b06",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of Amla plant",
+        "uuid" : "43a3185f-d796-483d-8000-59d41f6ef2fc",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 9.0,
+      "type" : "SingleSelect",
+      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"bfa64304-4a0a-4858-870e-c0ffc32e1297\").containsAnswerConceptName(\"fafe06ae-37bf-477b-bf10-419765907c66\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+      "declarativeRule" : [ {
+        "actions" : [ {
+          "actionType" : "showFormElement"
+        }, { } ],
+        "conditions" : [ {
+          "compoundRule" : {
+            "rules" : [ {
+              "lhs" : {
+                "type" : "concept",
+                "scope" : "enrolment",
+                "conceptName" : "Name of the fruit plant",
+                "conceptUuid" : "bfa64304-4a0a-4858-870e-c0ffc32e1297",
+                "conceptDataType" : "Coded"
+              },
+              "rhs" : {
+                "type" : "answerConcept",
+                "answerConceptNames" : [ "Amla" ],
+                "answerConceptUuids" : [ "fafe06ae-37bf-477b-bf10-419765907c66" ]
+              },
+              "operator" : "containsAnswerConceptName"
+            } ]
+          }
+        } ]
+      } ],
+      "voided" : true,
+      "mandatory" : false
+    }, {
+      "name" : "Number of the Fruit Plant Mango",
+      "uuid" : "b244dadb-0589-4133-a1de-da6f8976ce0f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of the Fruit Plant Mango",
+        "uuid" : "58572df7-8606-4848-a231-87bb32139ee1",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 10.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Number of the Fruit Plant Lemon",
+      "uuid" : "6ea50809-3ffd-48d9-a59d-d0d2cbe8bb8f",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of the Fruit Plant Lemon",
+        "uuid" : "d01411a0-11d2-4539-950a-0290c5c0c6ca",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 11.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    }, {
+      "name" : "Number of the Fruit Plant Guava",
+      "uuid" : "36e36141-0927-4703-a124-da2772fa5c44",
+      "keyValues" : [ ],
+      "concept" : {
+        "name" : "Number of the Fruit Plant Guava",
+        "uuid" : "f4d0bd5d-4a45-4a46-bc11-58cbded9bc8b",
+        "dataType" : "Numeric",
+        "answers" : [ ],
+        "active" : true
+      },
+      "displayOrder" : 12.0,
+      "type" : "SingleSelect",
+      "voided" : true,
+      "mandatory" : true
+    } ],
+    "display" : "Fruit plant Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}

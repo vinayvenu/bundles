@@ -1,0 +1,19 @@
+{
+  "name" : "State Registration",
+  "uuid" : "fe6bd8be-c729-4ffb-a399-71df64511f9f",
+  "formType" : "IndividualProfile",
+  "formElementGroups" : [ {
+    "uuid" : "b86bbcbb-5626-47fc-9787-d28f6c7eff25",
+    "name" : "Details",
+    "displayOrder" : 1.0,
+    "formElements" : [ ],
+    "rule" : "'use strict';\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = false;\n    return formElementGroup.formElements.map((formElement) =>{\n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+    "display" : "Details",
+    "timed" : false
+  } ],
+  "decisionRule" : "",
+  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const individual = params.entity;\n    const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    individual\n  });\n  //add new visit schedule object to scheduleBuilder\n   const scheduledOrCompletedEncountersOfType = (type) => {\n      const data = individual.encounters.filter((enc)=> enc.encounterType.name === type && enc.voided == false && enc.cancelDateTime == null)\n      return data;\n  }\n  \n  const condition11 = scheduledOrCompletedEncountersOfType(\"State Monthly Record\").length > 0;\n  \n  \n  if(!condition11){\n     const earliestDate = moment(individual.registrationDate).add(1,'M').startOf('month').toDate();\n     const maxDate = moment(earliestDate).add(26,'d').toDate();      \n     scheduleBuilder.add({name: \"State Monthly Record\", encounterType: \"State Monthly Record\", earliestDate, maxDate});  \n  }\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule" : "",
+  "checklistsRule" : "",
+  "decisionConcepts" : [ ]
+}
