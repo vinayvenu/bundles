@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "total_merged_concepts": 11228,
+    "total_original_concepts": 11600,
+    "uuid_name_conflicts": 0,
+    "name_uuid_conflicts": 0,
+    "datatype_mismatches": 1
+  },
+  "issues_found": {
+    "uuid_with_multiple_names": [],
+    "name_with_multiple_uuids": [],
+    "datatype_mismatches": [
+      {
+        "merged_concept": {
+          "uuid": "43c4860f-fccf-48c9-818a-191bc0f8d0cf",
+          "name": "Aadhaar ID",
+          "dataType": "Numeric"
+        },
+        "original_datatypes": [
+          "Text"
+        ],
+        "original_matches": [
+          {
+            "match_type": "uuid",
+            "concept": {
+              "name": "Aadhaar ID",
+              "uuid": "43c4860f-fccf-48c9-818a-191bc0f8d0cf",
+              "dataType": "Text",
+              "active": true
+            },
+            "org": [
+              "Ashwini",
+              "JSCS"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
