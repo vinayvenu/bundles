@@ -9744,37 +9744,37 @@
     "active": true
   },
   {
-    "name": "No. of children enrolled: boys (3 – 4 Yrs.)",
+    "name": "No. of children enrolled: boys (3 \u2013 4 Yrs.)",
     "uuid": "0cd13ce6-71ae-445b-a194-c43f6f86a27d",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: boys (4 – 5 Yrs.)",
+    "name": "No. of children enrolled: boys (4 \u2013 5 Yrs.)",
     "uuid": "521c991a-3da8-4624-b4d0-7e7ac583628d",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: boys (5 – 6 Yrs.)",
+    "name": "No. of children enrolled: boys (5 \u2013 6 Yrs.)",
     "uuid": "187a93b3-d3aa-4b29-9497-b659c9a792a3",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: girls (3 – 4 Yrs.)",
+    "name": "No. of children enrolled: girls (3 \u2013 4 Yrs.)",
     "uuid": "222b6b6e-1948-46ff-8a77-fdcf15dcf9c4",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: girls (4 – 5 Yrs.)",
+    "name": "No. of children enrolled: girls (4 \u2013 5 Yrs.)",
     "uuid": "62a2c240-1996-42a1-8f82-2a877f9a7cf7",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: girls (5 – 6 Yrs.)",
+    "name": "No. of children enrolled: girls (5 \u2013 6 Yrs.)",
     "uuid": "7e3a9ebb-c2b3-469d-bfcb-7ebb8f4e6351",
     "dataType": "Numeric",
     "active": true
@@ -16564,7 +16564,7 @@
     "active": true
   },
   {
-    "name": "Total number of eligible children dropout",
+    "name": "Total number of eligible children\u00a0dropout",
     "uuid": "be9b3a01-14c5-473a-802c-fb371d211c87",
     "dataType": "Numeric",
     "active": true

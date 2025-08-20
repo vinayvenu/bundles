@@ -412,7 +412,7 @@
     "active": true
   },
   {
-    "name": "abscess (फोड़ा )",
+    "name": "abscess (\u092b\u094b\u095c\u093e )",
     "uuid": "e9c333f6-2351-491c-87a0-832fa4942f35",
     "dataType": "NA",
     "active": true,
@@ -2815,7 +2815,7 @@
     "dataType": "Numeric",
     "lowNormal": 18.5,
     "highNormal": 24.9,
-    "unit": "kg/m²",
+    "unit": "kg/m\u00b2",
     "active": true
   },
   {
@@ -3245,7 +3245,7 @@
     "active": true
   },
   {
-    "name": "Can’t be treated at health centre level",
+    "name": "Can\u2019t be treated at health centre level",
     "uuid": "02282c77-4aed-4545-b855-a6478b457e1e",
     "dataType": "NA",
     "active": true
@@ -4103,7 +4103,7 @@
     "dataType": "Numeric",
     "lowNormal": 97.5,
     "highNormal": 99.5,
-    "unit": "°F",
+    "unit": "\u00b0F",
     "active": true
   },
   {
@@ -14623,7 +14623,7 @@
         "voided": true
       },
       {
-        "name": "abscess (फोड़ा )",
+        "name": "abscess (\u092b\u094b\u095c\u093e )",
         "uuid": "e9c333f6-2351-491c-87a0-832fa4942f35",
         "order": 16.0,
         "voided": true
@@ -19454,7 +19454,7 @@
     "active": true,
     "answers": [
       {
-        "name": "Can’t be treated at health centre level",
+        "name": "Can\u2019t be treated at health centre level",
         "uuid": "02282c77-4aed-4545-b855-a6478b457e1e",
         "order": 1.0
       },
@@ -22779,7 +22779,7 @@
     "dataType": "Numeric",
     "lowNormal": 97.0,
     "highNormal": 99.0,
-    "unit": "°F",
+    "unit": "\u00b0F",
     "active": true
   },
   {

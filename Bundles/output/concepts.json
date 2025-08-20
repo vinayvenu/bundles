@@ -1139,7 +1139,7 @@
     "keyValues": []
   },
   {
-    "name": "Acyanotic congenital heart disease [H]",
+    "name": "Acyanotic congenital heart\u00a0disease [H]",
     "uuid": "f1e04485-5436-4ef7-bb17-77b81286357f",
     "dataType": "NA",
     "active": true,
@@ -5904,7 +5904,7 @@
     "dataType": "Numeric",
     "lowNormal": 18.5,
     "highNormal": 24.9,
-    "unit": "kg/m²",
+    "unit": "kg/m\u00b2",
     "active": true
   },
   {
@@ -10174,7 +10174,7 @@
     "dataType": "Numeric",
     "lowNormal": 97.5,
     "highNormal": 99.5,
-    "unit": "°F",
+    "unit": "\u00b0F",
     "active": true
   },
   {
@@ -15481,7 +15481,7 @@
     "active": true
   },
   {
-    "name": "Defaulter – DF [H]",
+    "name": "Defaulter \u2013 DF [H]",
     "uuid": "5cedaaa9-4c9a-4a71-b783-70cb925754fb",
     "dataType": "NA",
     "active": true
@@ -19956,7 +19956,7 @@
     ]
   },
   {
-    "name": "Doesn’t recognise symptoms [H]",
+    "name": "Doesn\u2019t recognise symptoms [H]",
     "uuid": "52a59dbb-804b-4307-a92a-1affcc2f6623",
     "dataType": "NA",
     "active": true
@@ -24771,7 +24771,7 @@
     "active": true
   },
   {
-    "name": "Generalized / Tonic – Clonic [H]",
+    "name": "Generalized / Tonic \u2013 Clonic [H]",
     "uuid": "6e4fe705-357f-41a9-9ab7-73e093d17827",
     "dataType": "NA",
     "active": true
@@ -30747,7 +30747,7 @@
         "order": 3.0
       },
       {
-        "name": "Defaulter – DF [H]",
+        "name": "Defaulter \u2013 DF [H]",
         "uuid": "5cedaaa9-4c9a-4a71-b783-70cb925754fb",
         "order": 4.0
       },
@@ -33962,7 +33962,7 @@
     "active": true,
     "answers": [
       {
-        "name": "Defaulter – DF [H]",
+        "name": "Defaulter \u2013 DF [H]",
         "uuid": "5cedaaa9-4c9a-4a71-b783-70cb925754fb",
         "order": 1.0
       },
@@ -33977,7 +33977,7 @@
         "order": 3.0
       },
       {
-        "name": "Release from Treatment – RFT [H]",
+        "name": "Release from Treatment \u2013 RFT [H]",
         "uuid": "e10c354d-c6ab-4cc6-a03e-71b2542be6ba",
         "order": 4.0
       }
@@ -50455,7 +50455,7 @@
     "active": true
   },
   {
-    "name": "Release from Treatment – RFT [H]",
+    "name": "Release from Treatment \u2013 RFT [H]",
     "uuid": "e10c354d-c6ab-4cc6-a03e-71b2542be6ba",
     "dataType": "NA",
     "active": true
@@ -51834,7 +51834,7 @@
     ]
   },
   {
-    "name": "Seizure Disorder, If patient doesn’t take medicines, why not [H]",
+    "name": "Seizure Disorder, If patient doesn\u2019t take medicines, why not [H]",
     "uuid": "4c0b162e-6bee-4cc4-b2d7-06c9f74362cc",
     "dataType": "Text",
     "active": true
@@ -51876,7 +51876,7 @@
     "active": true,
     "answers": [
       {
-        "name": "Generalized / Tonic – Clonic [H]",
+        "name": "Generalized / Tonic \u2013 Clonic [H]",
         "uuid": "6e4fe705-357f-41a9-9ab7-73e093d17827",
         "order": 1.0
       },
@@ -55914,7 +55914,7 @@
     "dataType": "Numeric",
     "lowNormal": 97.0,
     "highNormal": 99.0,
-    "unit": "°F",
+    "unit": "\u00b0F",
     "active": true
   },
   {
@@ -79843,7 +79843,7 @@
     "active": true
   },
   {
-    "name": "abscess (फोड़ा )",
+    "name": "abscess (\u092b\u094b\u095c\u093e )",
     "uuid": "e9c333f6-2351-491c-87a0-832fa4942f35",
     "dataType": "NA",
     "active": true,
@@ -81893,7 +81893,7 @@
     "active": true
   },
   {
-    "name": "Can’t be treated at health centre level",
+    "name": "Can\u2019t be treated at health centre level",
     "uuid": "02282c77-4aed-4545-b855-a6478b457e1e",
     "dataType": "NA",
     "active": true
@@ -89480,7 +89480,7 @@
         "voided": true
       },
       {
-        "name": "abscess (फोड़ा )",
+        "name": "abscess (\u092b\u094b\u095c\u093e )",
         "uuid": "e9c333f6-2351-491c-87a0-832fa4942f35",
         "order": 16.0,
         "voided": true
@@ -92793,7 +92793,7 @@
     "active": true,
     "answers": [
       {
-        "name": "Can’t be treated at health centre level",
+        "name": "Can\u2019t be treated at health centre level",
         "uuid": "02282c77-4aed-4545-b855-a6478b457e1e",
         "order": 1.0
       },
@@ -123005,37 +123005,37 @@
     "active": true
   },
   {
-    "name": "No. of children enrolled: boys (3 – 4 Yrs.)",
+    "name": "No. of children enrolled: boys (3 \u2013 4 Yrs.)",
     "uuid": "0cd13ce6-71ae-445b-a194-c43f6f86a27d",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: boys (4 – 5 Yrs.)",
+    "name": "No. of children enrolled: boys (4 \u2013 5 Yrs.)",
     "uuid": "521c991a-3da8-4624-b4d0-7e7ac583628d",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: boys (5 – 6 Yrs.)",
+    "name": "No. of children enrolled: boys (5 \u2013 6 Yrs.)",
     "uuid": "187a93b3-d3aa-4b29-9497-b659c9a792a3",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: girls (3 – 4 Yrs.)",
+    "name": "No. of children enrolled: girls (3 \u2013 4 Yrs.)",
     "uuid": "222b6b6e-1948-46ff-8a77-fdcf15dcf9c4",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: girls (4 – 5 Yrs.)",
+    "name": "No. of children enrolled: girls (4 \u2013 5 Yrs.)",
     "uuid": "62a2c240-1996-42a1-8f82-2a877f9a7cf7",
     "dataType": "Numeric",
     "active": true
   },
   {
-    "name": "No. of children enrolled: girls (5 – 6 Yrs.)",
+    "name": "No. of children enrolled: girls (5 \u2013 6 Yrs.)",
     "uuid": "7e3a9ebb-c2b3-469d-bfcb-7ebb8f4e6351",
     "dataType": "Numeric",
     "active": true
@@ -129747,7 +129747,7 @@
     "active": true
   },
   {
-    "name": "Total number of eligible children dropout",
+    "name": "Total number of eligible children\u00a0dropout",
     "uuid": "be9b3a01-14c5-473a-802c-fb371d211c87",
     "dataType": "Numeric",
     "active": true
@@ -131929,7 +131929,7 @@
     "active": true
   },
   {
-    "name": "Beneficiary have a bank account ?",
+    "name": "Beneficiary have a bank account\u00a0?",
     "uuid": "08c7575f-e7fc-4ae7-9b08-bec8f07b818b",
     "dataType": "Coded",
     "active": true,

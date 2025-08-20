@@ -1,253 +1,266 @@
-[ {
-  "name" : "CRP/BRP",
-  "uuid" : "5e66ae95-c7b1-4adf-a13d-8f2416d17b95",
-  "active" : true,
-  "type" : "Person",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+[
+  {
+    "name": "CRP/BRP",
+    "uuid": "5e66ae95-c7b1-4adf-a13d-8f2416d17b95",
+    "active": true,
+    "type": "Person",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "State",
-  "uuid" : "9f151877-4553-42dc-9de1-60cda1bfd5a5",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "State",
+    "uuid": "9f151877-4553-42dc-9de1-60cda1bfd5a5",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Anganwadi",
-  "uuid" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "Anganwadi",
+    "uuid": "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Volunteer",
-  "uuid" : "52e6b8d7-dd12-4f4a-b86d-f2356ed758ec",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "Volunteer",
+    "uuid": "52e6b8d7-dd12-4f4a-b86d-f2356ed758ec",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Block",
-  "uuid" : "6f1c4969-c893-47be-ac8a-56fda9ffd613",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "Block",
+    "uuid": "6f1c4969-c893-47be-ac8a-56fda9ffd613",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "District",
-  "uuid" : "1d89e7ee-1c88-4151-a0fd-9fd5f2d2cf3d",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "District",
+    "uuid": "1d89e7ee-1c88-4151-a0fd-9fd5f2d2cf3d",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "School",
-  "uuid" : "8c0d3de4-f138-4161-98d6-5c470c4d7611",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "School",
+    "uuid": "8c0d3de4-f138-4161-98d6-5c470c4d7611",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Activity",
-  "uuid" : "2e6c8c1e-3ab9-4051-8f48-9dbef3f5ab30",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "Activity",
+    "uuid": "2e6c8c1e-3ab9-4051-8f48-9dbef3f5ab30",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Action Item",
-  "uuid" : "583c1231-8a43-4023-b3cc-658b2d42c132",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "Action Item",
+    "uuid": "583c1231-8a43-4023-b3cc-658b2d42c132",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Field Coordinator",
-  "uuid" : "89e1d418-805a-4417-bc1a-bf49b5a51f9f",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "Field Coordinator",
+    "uuid": "89e1d418-805a-4417-bc1a-bf49b5a51f9f",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "School Teacher",
-  "uuid" : "a4bacf39-bf0b-4fbf-a440-c019254dc94d",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
+  {
+    "name": "School Teacher",
+    "uuid": "a4bacf39-bf0b-4fbf-a440-c019254dc94d",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
   },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-}, {
-  "name" : "Anganwadi Teacher",
-  "uuid" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016",
-  "active" : true,
-  "type" : "Individual",
-  "subjectSummaryRule" : "",
-  "programEligibilityCheckRule" : "",
-  "allowEmptyLocation" : false,
-  "allowMiddleName" : false,
-  "lastNameOptional" : false,
-  "allowProfilePicture" : false,
-  "uniqueName" : false,
-  "shouldSyncByLocation" : true,
-  "settings" : {
-    "displayRegistrationDetails" : true,
-    "displayPlannedEncounters" : true
-  },
-  "household" : false,
-  "group" : false,
-  "directlyAssignable" : false,
-  "voided" : false
-} ]
+  {
+    "name": "Anganwadi Teacher",
+    "uuid": "85b4bc35-5435-46e0-9d0f-37fde6eb2016",
+    "active": true,
+    "type": "Individual",
+    "subjectSummaryRule": "",
+    "programEligibilityCheckRule": "",
+    "allowEmptyLocation": false,
+    "allowMiddleName": false,
+    "lastNameOptional": false,
+    "allowProfilePicture": false,
+    "uniqueName": false,
+    "shouldSyncByLocation": true,
+    "settings": {
+      "displayRegistrationDetails": true,
+      "displayPlannedEncounters": true
+    },
+    "household": false,
+    "group": false,
+    "directlyAssignable": false,
+    "voided": false
+  }
+]

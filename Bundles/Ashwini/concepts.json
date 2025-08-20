@@ -1138,7 +1138,7 @@
     "keyValues": []
   },
   {
-    "name": "Acyanotic congenital heart disease [H]",
+    "name": "Acyanotic congenital heart\u00a0disease [H]",
     "uuid": "f1e04485-5436-4ef7-bb17-77b81286357f",
     "dataType": "NA",
     "active": true,
@@ -5891,7 +5891,7 @@
     "dataType": "Numeric",
     "lowNormal": 18.5,
     "highNormal": 24.9,
-    "unit": "kg/m²",
+    "unit": "kg/m\u00b2",
     "active": true
   },
   {
@@ -10144,7 +10144,7 @@
     "dataType": "Numeric",
     "lowNormal": 97.5,
     "highNormal": 99.5,
-    "unit": "°F",
+    "unit": "\u00b0F",
     "active": true
   },
   {
@@ -15451,7 +15451,7 @@
     "active": true
   },
   {
-    "name": "Defaulter – DF [H]",
+    "name": "Defaulter \u2013 DF [H]",
     "uuid": "5cedaaa9-4c9a-4a71-b783-70cb925754fb",
     "dataType": "NA",
     "active": true
@@ -19956,7 +19956,7 @@
     ]
   },
   {
-    "name": "Doesn’t recognise symptoms [H]",
+    "name": "Doesn\u2019t recognise symptoms [H]",
     "uuid": "52a59dbb-804b-4307-a92a-1affcc2f6623",
     "dataType": "NA",
     "active": true
@@ -24777,7 +24777,7 @@
     "active": true
   },
   {
-    "name": "Generalized / Tonic – Clonic [H]",
+    "name": "Generalized / Tonic \u2013 Clonic [H]",
     "uuid": "6e4fe705-357f-41a9-9ab7-73e093d17827",
     "dataType": "NA",
     "active": true
@@ -30731,7 +30731,7 @@
         "order": 3.0
       },
       {
-        "name": "Defaulter – DF [H]",
+        "name": "Defaulter \u2013 DF [H]",
         "uuid": "5cedaaa9-4c9a-4a71-b783-70cb925754fb",
         "order": 4.0
       },
@@ -33946,7 +33946,7 @@
     "active": true,
     "answers": [
       {
-        "name": "Defaulter – DF [H]",
+        "name": "Defaulter \u2013 DF [H]",
         "uuid": "5cedaaa9-4c9a-4a71-b783-70cb925754fb",
         "order": 1.0
       },
@@ -33961,7 +33961,7 @@
         "order": 3.0
       },
       {
-        "name": "Release from Treatment – RFT [H]",
+        "name": "Release from Treatment \u2013 RFT [H]",
         "uuid": "e10c354d-c6ab-4cc6-a03e-71b2542be6ba",
         "order": 4.0
       }
@@ -50408,7 +50408,7 @@
     "active": true
   },
   {
-    "name": "Release from Treatment – RFT [H]",
+    "name": "Release from Treatment \u2013 RFT [H]",
     "uuid": "e10c354d-c6ab-4cc6-a03e-71b2542be6ba",
     "dataType": "NA",
     "active": true
@@ -51787,7 +51787,7 @@
     ]
   },
   {
-    "name": "Seizure Disorder, If patient doesn’t take medicines, why not [H]",
+    "name": "Seizure Disorder, If patient doesn\u2019t take medicines, why not [H]",
     "uuid": "4c0b162e-6bee-4cc4-b2d7-06c9f74362cc",
     "dataType": "Text",
     "active": true
@@ -51829,7 +51829,7 @@
     "active": true,
     "answers": [
       {
-        "name": "Generalized / Tonic – Clonic [H]",
+        "name": "Generalized / Tonic \u2013 Clonic [H]",
         "uuid": "6e4fe705-357f-41a9-9ab7-73e093d17827",
         "order": 1.0
       },
@@ -55866,7 +55866,7 @@
     "dataType": "Numeric",
     "lowNormal": 97.0,
     "highNormal": 99.0,
-    "unit": "°F",
+    "unit": "\u00b0F",
     "active": true
   },
   {

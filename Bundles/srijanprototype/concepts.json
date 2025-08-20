@@ -226,7 +226,7 @@
     "active": true
   },
   {
-    "name": "Beneficiary have a bank account ?",
+    "name": "Beneficiary have a bank account\u00a0?",
     "uuid": "08c7575f-e7fc-4ae7-9b08-bec8f07b818b",
     "dataType": "Coded",
     "active": true,
