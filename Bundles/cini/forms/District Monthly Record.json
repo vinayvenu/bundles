@@ -1,369 +1,447 @@
 {
-  "name" : "District Monthly Record",
-  "uuid" : "64062b2f-e2ba-4388-ad7e-1858d2f5ad33",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "b639194e-f55f-420b-8c7a-99c6247eba58",
-    "name" : "Reporting",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Was District Monthly Reporting done?",
-      "uuid" : "ab82ba0c-0b1d-4a13-9fce-a3e36d08b56c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Was district monthly reporting done",
-        "uuid" : "b2e16031-b451-42e6-9897-67b4f7acc37b",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n // let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n // if(isOverdue ){\n   // validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n // }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    } ],
-    "display" : "Reporting",
-    "timed" : false
-  }, {
-    "uuid" : "079ccdf2-c8f7-4949-9593-1ecdf1b6e957",
-    "name" : "Laison with Department - District",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Number of Joint visit with DEO/DSE/ADPO/APO/Any education officer",
-      "uuid" : "aa2f19e1-d974-44d6-9455-2e36229deb1c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of joint visit with any education officer",
-        "uuid" : "3d2ef4a1-4eac-45d1-bd52-09ca1af4b5e6",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "4",
-          "uuid" : "33d6a5d2-1b53-4999-ba43-fa26e2a1993b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "5 and above",
-          "uuid" : "bc6fdd38-3796-4de3-b91c-732f0e5fe781",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "0",
-          "uuid" : "34e3cb50-7ae5-4a84-9af8-813d390f76b9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "1",
-          "uuid" : "9139d435-2178-46d9-aea9-429597e533b2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "2",
-          "uuid" : "b9eeebf4-2664-4b64-b3d2-28e6b08304d1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "3",
-          "uuid" : "23c178b9-136f-459d-9fc9-403af79c4673",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Purpose of joint visit",
-      "uuid" : "bfe34a48-15d7-42c3-9966-5468b5741977",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Purpose of joint visit",
-        "uuid" : "b661d355-4b1c-4055-aa13-d76ce427629a",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Any observations from the joint visit?",
-      "uuid" : "67c59c45-610f-4d1f-900b-92474a1bb029",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any observations from the joint visit",
-        "uuid" : "86317ccb-57cc-4124-a6a4-9539f3285209",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "If yes, what are the observations?",
-      "uuid" : "3bc9675c-c8d4-4576-afcd-96cf6f937514",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "If yes what are the observations",
-        "uuid" : "218b5efd-97a9-42ab-b3bc-3d797190473b",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"86317ccb-57cc-4124-a6a4-9539f3285209\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Any observations from the joint visit",
-                "conceptUuid" : "86317ccb-57cc-4124-a6a4-9539f3285209",
-                "conceptDataType" : "Coded"
+  "name": "District Monthly Record",
+  "uuid": "64062b2f-e2ba-4388-ad7e-1858d2f5ad33",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "b639194e-f55f-420b-8c7a-99c6247eba58",
+      "name": "Reporting",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Was District Monthly Reporting done?",
+          "uuid": "ab82ba0c-0b1d-4a13-9fce-a3e36d08b56c",
+          "keyValues": [],
+          "concept": {
+            "name": "Was district monthly reporting done",
+            "uuid": "b2e16031-b451-42e6-9897-67b4f7acc37b",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Number of meetings done with DEO/DSE/ADPO/APO/Any education officer",
-      "uuid" : "de997cdb-c7c6-40c0-b403-a033c48e1560",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of meetings done with any education officer",
-        "uuid" : "276ea04f-8d8c-4f70-a5f5-498a95badf8c",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "2",
-          "uuid" : "b9eeebf4-2664-4b64-b3d2-28e6b08304d1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "1",
-          "uuid" : "9139d435-2178-46d9-aea9-429597e533b2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "5 and above",
-          "uuid" : "bc6fdd38-3796-4de3-b91c-732f0e5fe781",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "0",
-          "uuid" : "34e3cb50-7ae5-4a84-9af8-813d390f76b9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "4",
-          "uuid" : "33d6a5d2-1b53-4999-ba43-fa26e2a1993b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "3",
-          "uuid" : "23c178b9-136f-459d-9fc9-403af79c4673",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Number of Participants",
-      "uuid" : "fb5228fc-6c3e-4f7d-9fe3-1b109315df22",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of participants",
-        "uuid" : "4c28ac6a-4ccb-450c-ae9e-f4876c4d6d15",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 1000.0,
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"af22ec1d-f8d4-4164-add9-62b47ec69c3c\").lessThan(0).matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"af22ec1d-f8d4-4164-add9-62b47ec69c3c\").greaterThan(99).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative.\");  \n}\n    if(condition12 ){\n    validationErrors.push(\"Number can not exceed 99\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative."
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of Participants",
-                "conceptUuid" : "af22ec1d-f8d4-4164-add9-62b47ec69c3c",
-                "conceptDataType" : "Numeric"
-              },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
-              },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number can not exceed 99"
-          },
-          "actionType" : "validationError"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of Participants",
-                "conceptUuid" : "af22ec1d-f8d4-4164-add9-62b47ec69c3c",
-                "conceptDataType" : "Numeric"
-              },
-              "rhs" : {
-                "type" : "value",
-                "value" : 99
-              },
-              "operator" : "greaterThan"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Are monthly update report  shared with DEO/DSE/ADPO/APO/Education officer?",
-      "uuid" : "52317f21-d96d-47ad-b04f-4c3723cfb5a8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Are monthly update report  shared with education officer",
-        "uuid" : "2ba53309-620b-4231-93bc-cf128fb90353",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2e16031-b451-42e6-9897-67b4f7acc37b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Was district monthly reporting done",
-              "conceptUuid" : "b2e16031-b451-42e6-9897-67b4f7acc37b",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n // let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n // if(isOverdue ){\n   // validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n // }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Laison with Department - District",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({ encounter });\n        \n    const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();\n      const data = encounter.individual.encounters.filter((enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).month() == nextDateMonth);\n      return data;\n    };\n\n    const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n    const nextDate = moment(visitDate).add(1, 'M').startOf('month').toDate();\n    const condition11 = scheduledOrCompletedEncountersOfType(\"District Monthly Record\", nextDate).length > 0;\n\n    if (!condition11) {\n      const earliestDate = nextDate;\n      const maxDate = moment(earliestDate).add(25, 'days').toDate();\n      scheduleBuilder.add({name: \"District Monthly Record\",encounterType: \"District Monthly Record\",earliestDate,maxDate});\n    }\n\n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+      ],
+      "display": "Reporting",
+      "timed": false
+    },
+    {
+      "uuid": "079ccdf2-c8f7-4949-9593-1ecdf1b6e957",
+      "name": "Laison with Department - District",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Number of Joint visit with DEO/DSE/ADPO/APO/Any education officer",
+          "uuid": "aa2f19e1-d974-44d6-9455-2e36229deb1c",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of joint visit with any education officer",
+            "uuid": "3d2ef4a1-4eac-45d1-bd52-09ca1af4b5e6",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "4",
+                "uuid": "0e6db8ec-0669-47db-84b1-b171a63a0267",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "5 and above",
+                "uuid": "bc6fdd38-3796-4de3-b91c-732f0e5fe781",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "0",
+                "uuid": "947f747e-5b28-4564-b372-6c991f5b7312",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "1",
+                "uuid": "89d00da2-ae73-4d80-876c-64f20ec815f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "2",
+                "uuid": "4cc96a24-c868-43ae-987b-33db701009e2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "3",
+                "uuid": "e7668654-1ac7-4b3f-ab8b-8c3011c8146e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Purpose of joint visit",
+          "uuid": "bfe34a48-15d7-42c3-9966-5468b5741977",
+          "keyValues": [],
+          "concept": {
+            "name": "Purpose of joint visit",
+            "uuid": "b661d355-4b1c-4055-aa13-d76ce427629a",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Any observations from the joint visit?",
+          "uuid": "67c59c45-610f-4d1f-900b-92474a1bb029",
+          "keyValues": [],
+          "concept": {
+            "name": "Any observations from the joint visit",
+            "uuid": "86317ccb-57cc-4124-a6a4-9539f3285209",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "If yes, what are the observations?",
+          "uuid": "3bc9675c-c8d4-4576-afcd-96cf6f937514",
+          "keyValues": [],
+          "concept": {
+            "name": "If yes what are the observations",
+            "uuid": "218b5efd-97a9-42ab-b3bc-3d797190473b",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"86317ccb-57cc-4124-a6a4-9539f3285209\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Any observations from the joint visit",
+                          "conceptUuid": "86317ccb-57cc-4124-a6a4-9539f3285209",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Number of meetings done with DEO/DSE/ADPO/APO/Any education officer",
+          "uuid": "de997cdb-c7c6-40c0-b403-a033c48e1560",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of meetings done with any education officer",
+            "uuid": "276ea04f-8d8c-4f70-a5f5-498a95badf8c",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "2",
+                "uuid": "4cc96a24-c868-43ae-987b-33db701009e2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "1",
+                "uuid": "89d00da2-ae73-4d80-876c-64f20ec815f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "5 and above",
+                "uuid": "bc6fdd38-3796-4de3-b91c-732f0e5fe781",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "0",
+                "uuid": "947f747e-5b28-4564-b372-6c991f5b7312",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "4",
+                "uuid": "0e6db8ec-0669-47db-84b1-b171a63a0267",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "3",
+                "uuid": "e7668654-1ac7-4b3f-ab8b-8c3011c8146e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Number of Participants",
+          "uuid": "fb5228fc-6c3e-4f7d-9fe3-1b109315df22",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of participants",
+            "uuid": "4c28ac6a-4ccb-450c-ae9e-f4876c4d6d15",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 1000.0,
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"af22ec1d-f8d4-4164-add9-62b47ec69c3c\").lessThan(0).matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"af22ec1d-f8d4-4164-add9-62b47ec69c3c\").greaterThan(99).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative.\");  \n}\n    if(condition12 ){\n    validationErrors.push(\"Number can not exceed 99\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative."
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of Participants",
+                          "conceptUuid": "af22ec1d-f8d4-4164-add9-62b47ec69c3c",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number can not exceed 99"
+                  },
+                  "actionType": "validationError"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of Participants",
+                          "conceptUuid": "af22ec1d-f8d4-4164-add9-62b47ec69c3c",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 99
+                        },
+                        "operator": "greaterThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Are monthly update report  shared with DEO/DSE/ADPO/APO/Education officer?",
+          "uuid": "52317f21-d96d-47ad-b04f-4c3723cfb5a8",
+          "keyValues": [],
+          "concept": {
+            "name": "Are monthly update report  shared with education officer",
+            "uuid": "2ba53309-620b-4231-93bc-cf128fb90353",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2e16031-b451-42e6-9897-67b4f7acc37b\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Was district monthly reporting done",
+                      "conceptUuid": "b2e16031-b451-42e6-9897-67b4f7acc37b",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Laison with Department - District",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({ encounter });\n        \n    const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();\n      const data = encounter.individual.encounters.filter((enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).month() == nextDateMonth);\n      return data;\n    };\n\n    const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n    const nextDate = moment(visitDate).add(1, 'M').startOf('month').toDate();\n    const condition11 = scheduledOrCompletedEncountersOfType(\"District Monthly Record\", nextDate).length > 0;\n\n    if (!condition11) {\n      const earliestDate = nextDate;\n      const maxDate = moment(earliestDate).add(25, 'days').toDate();\n      scheduleBuilder.add({name: \"District Monthly Record\",encounterType: \"District Monthly Record\",earliestDate,maxDate});\n    }\n\n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

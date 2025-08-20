@@ -1,735 +1,870 @@
 {
-  "name" : "Pregnancy Enrolment",
-  "uuid" : "9defcecd-cf2f-4f33-99ff-a1038159880b",
-  "formType" : "ProgramEnrolment",
-  "formElementGroups" : [ {
-    "uuid" : "61d101a2-74cb-42e6-b2cf-de4b34ce2797",
-    "name" : "Basic Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Is woman married?",
-      "uuid" : "9d3edac4-4e96-4fd0-812d-b80a8cebfae8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Is woman married?",
-        "uuid" : "216fc04e-3b01-47f1-b01d-2a00594a5e2e",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Woman's age at marriage",
-      "uuid" : "b412b8b4-32c9-4d07-9ebe-e9ebad843214",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Age of Mother at marriage",
-        "uuid" : "5c8d8cd4-1bae-44e4-a1b0-91a6e7e5f6d8",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 100.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"216fc04e-3b01-47f1-b01d-2a00594a5e2e\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "enrolment",
-                "conceptName" : "Is woman married?",
-                "conceptUuid" : "216fc04e-3b01-47f1-b01d-2a00594a5e2e",
-                "conceptDataType" : "Coded"
+  "name": "Pregnancy Enrolment",
+  "uuid": "9defcecd-cf2f-4f33-99ff-a1038159880b",
+  "formType": "ProgramEnrolment",
+  "formElementGroups": [
+    {
+      "uuid": "61d101a2-74cb-42e6-b2cf-de4b34ce2797",
+      "name": "Basic Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Is woman married?",
+          "uuid": "9d3edac4-4e96-4fd0-812d-b80a8cebfae8",
+          "keyValues": [],
+          "concept": {
+            "name": "Is woman married?",
+            "uuid": "216fc04e-3b01-47f1-b01d-2a00594a5e2e",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Woman's age at marriage",
+          "uuid": "b412b8b4-32c9-4d07-9ebe-e9ebad843214",
+          "keyValues": [],
+          "concept": {
+            "name": "Age of Mother at marriage",
+            "uuid": "5c8d8cd4-1bae-44e4-a1b0-91a6e7e5f6d8",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 100.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"216fc04e-3b01-47f1-b01d-2a00594a5e2e\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "enrolment",
+                          "conceptName": "Is woman married?",
+                          "conceptUuid": "216fc04e-3b01-47f1-b01d-2a00594a5e2e",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Husband's age at marriage",
+          "uuid": "d358201e-d500-4fde-b95a-88b11c67d85e",
+          "keyValues": [],
+          "concept": {
+            "name": "Age of father during marriage",
+            "uuid": "ba34dd4f-aaad-4470-85d7-0ede85c66ba2",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 98.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"216fc04e-3b01-47f1-b01d-2a00594a5e2e\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "enrolment",
+                          "conceptName": "Is woman married?",
+                          "conceptUuid": "216fc04e-3b01-47f1-b01d-2a00594a5e2e",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Height",
+          "uuid": "f99ecd9c-9b6d-4c9d-9f93-86e0b9e10c96",
+          "keyValues": [],
+          "concept": {
+            "name": "Height for women",
+            "uuid": "54f7f791-d714-47c0-9f32-58b4fb8d0c0d",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 250.0,
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n    const programEnrolment = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const num = programEnrolment.getObservationValue(\"54f7f791-d714-47c0-9f32-58b4fb8d0c0d\");\n    \n    if(num && !(num >= 1 && num <= 250)){\n        validationErrors.push(\"Please enter a number between 1 and 250.\");\n    }\n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        }
+      ],
+      "rule": "",
+      "display": "Basic Details",
+      "timed": false
+    },
+    {
+      "uuid": "d54f89bb-41ea-43e0-8489-9a13a483e24b",
+      "name": "Menstruation Details",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Last Menstrual Period",
+          "uuid": "3cb32e27-6689-4977-a6ab-bb4533cde1e4",
+          "keyValues": [],
+          "concept": {
+            "name": "LMP",
+            "uuid": "a37fd4c1-8f78-405b-aaf9-4e25691e78aa",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const today = moment();\n  const endDate = moment();\n  \n  const dateMinus365 = today.subtract(365, 'days'); \n  \n  const selectedDate = new Date(programEnrolment.getObservationValue(\"d7377770-74df-4375-b1d4-83fbdee68209\"));\n  const datePart = moment(selectedDate);\n    \n  if (datePart.isValid()) {\n    if(datePart > dateMinus365 && datePart < endDate) {\n    } else {\n      validationErrors.push('Selected Date is not accepatable');\n    }\n  }  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Estimated Delivery Date",
+          "uuid": "b99abc2c-4404-4084-b5f3-98f4165c2b32",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "EDD",
+            "uuid": "d01f9517-c68a-401f-8650-059776f548a5",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isLmpDefined = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"d7377770-74df-4375-b1d4-83fbdee68209\").defined.matches();\n  \n  if(isLmpDefined){\n      let lmp = moment(programEnrolment.getObservationValue('d7377770-74df-4375-b1d4-83fbdee68209'));\n      let edd = lmp.add(280, 'days').toDate();  \n      value = edd;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Menstrual Cycle",
+          "uuid": "b7874272-9110-4164-8759-95c636045a51",
+          "keyValues": [],
+          "concept": {
+            "name": "Menstrual Cycle",
+            "uuid": "b9e42387-d9e6-48a3-adb2-56b0debf82c5",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Irregular",
+                "uuid": "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Husband's age at marriage",
-      "uuid" : "d358201e-d500-4fde-b95a-88b11c67d85e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Age of father during marriage",
-        "uuid" : "ba34dd4f-aaad-4470-85d7-0ede85c66ba2",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 98.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"216fc04e-3b01-47f1-b01d-2a00594a5e2e\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "enrolment",
-                "conceptName" : "Is woman married?",
-                "conceptUuid" : "216fc04e-3b01-47f1-b01d-2a00594a5e2e",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Regular",
+                "uuid": "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Menstruation Details",
+      "timed": false
+    },
+    {
+      "uuid": "5a0cf8f8-3bd5-43a0-a565-7b5ac01c16e0",
+      "name": "History of previous pregnancies",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Gravida",
+          "uuid": "3634f016-a1b9-409c-b22d-2443b6edf3bb",
+          "keyValues": [],
+          "concept": {
+            "name": "Gravida",
+            "uuid": "dc2c23e9-19ad-471f-81d1-213069ccc975",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 15.0,
+            "lowNormal": 1.0,
+            "highNormal": 15.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  \n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n\n  // Convert values to numbers\n  const gravidaRaw = parseFloat(programEnrolment.getObservationReadableValue('Gravida'));\n  const para = programEnrolment.getObservationReadableValue('Para');\n  const miscarriages = programEnrolment.getObservationReadableValue('Miscarriages');\n  const stillBirth = programEnrolment.getObservationReadableValue('Still births');\n\n  if(!isNaN(gravidaRaw)) {\n    if(!isInteger(gravidaRaw)) {\n      validationErrors.push('Gravida cannot be a decimal value.');\n    } else if (gravidaRaw > 1) {\n      if(para !== null && para !== undefined && miscarriages !== null && miscarriages !== undefined && stillBirth !== null && stillBirth !== undefined) {\n        const paraNum = parseFloat(para) || 0;\n        const miscarriagesNum = parseFloat(miscarriages) || 0;\n        const stillBirthNum = parseFloat(stillBirth) || 0;\n        \n        let additionOfOther = paraNum + miscarriagesNum + stillBirthNum + 1;\n\n        if (additionOfOther !== gravidaRaw) {\n          validationErrors.push(\"Gravida count should be the sum of Para, Miscarriages, and Still Birth + 1.\");\n        }\n      }\n    }\n  }\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Para (Live births)",
+          "uuid": "f06c3c8a-c942-4ab8-bfca-f4f4b42fd83b",
+          "keyValues": [],
+          "concept": {
+            "name": "Para",
+            "uuid": "772b8a3f-3167-43bd-8265-79a65c9563ce",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 15.0,
+            "lowNormal": 0.0,
+            "highNormal": 15.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  const paraRaw = programEnrolment.getObservationReadableValue('Para');\n\n  if (!_.isNil(paraRaw)) {\n    const para = parseFloat(paraRaw);\n    \n    if (!isInteger(para)) {\n      validationErrors.push('Para cannot be a decimal value.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Miscarriages",
+          "uuid": "df02214d-64e2-42da-b9fa-2d7b8b648b66",
+          "keyValues": [],
+          "concept": {
+            "name": "Miscarriages",
+            "uuid": "c43bfa50-9d1f-4467-a329-8d3afee6b539",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 15.0,
+            "lowNormal": 0.0,
+            "highNormal": 15.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  const miscarriagesRaw = programEnrolment.getObservationReadableValue('Miscarriages');\n  \n  if (!_.isNil(miscarriagesRaw)) {\n    const miscarriages = parseFloat(miscarriagesRaw);\n    \n    if (!isInteger(miscarriages)) {\n      validationErrors.push('Miscarriages cannot be a decimal value.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Still births",
+          "uuid": "fd09d5e7-4da8-46f6-ab69-8891f532930d",
+          "keyValues": [],
+          "concept": {
+            "name": "Still births",
+            "uuid": "b30c1c9e-e487-4625-8a36-11c755519488",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 15.0,
+            "lowNormal": 0.0,
+            "highNormal": 15.0,
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  const stillBirthRaw = programEnrolment.getObservationReadableValue('Still births');\n  \n  if (!_.isNil(stillBirthRaw)) {\n    const stillBirth = parseFloat(stillBirthRaw);\n    \n    if (!isInteger(stillBirth)) {\n      validationErrors.push('Still Birth cannot be a decimal value.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "State of health of the mother during previous pregnancy",
+          "uuid": "10b8f97a-844c-4709-af79-fa060b8285da",
+          "keyValues": [],
+          "concept": {
+            "name": "State of health of the mother during previous pregnancy",
+            "uuid": "6c86e1c9-7137-4cf2-ad35-839fea78d85c",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "High Risk (voided~262332)",
+                "uuid": "398c265d-9898-488c-8755-fd13c019f0a8",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true,
+                "voided": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Height",
-      "uuid" : "f99ecd9c-9b6d-4c9d-9f93-86e0b9e10c96",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Height for women",
-        "uuid" : "54f7f791-d714-47c0-9f32-58b4fb8d0c0d",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 250.0,
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n    const programEnrolment = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const num = programEnrolment.getObservationValue(\"54f7f791-d714-47c0-9f32-58b4fb8d0c0d\");\n    \n    if(num && !(num >= 1 && num <= 250)){\n        validationErrors.push(\"Please enter a number between 1 and 250.\");\n    }\n    \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    } ],
-    "rule" : "",
-    "display" : "Basic Details",
-    "timed" : false
-  }, {
-    "uuid" : "d54f89bb-41ea-43e0-8489-9a13a483e24b",
-    "name" : "Menstruation Details",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Last Menstrual Period",
-      "uuid" : "3cb32e27-6689-4977-a6ab-bb4533cde1e4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "LMP",
-        "uuid" : "d7377770-74df-4375-b1d4-83fbdee68209",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const today = moment();\n  const endDate = moment();\n  \n  const dateMinus365 = today.subtract(365, 'days'); \n  \n  const selectedDate = new Date(programEnrolment.getObservationValue(\"d7377770-74df-4375-b1d4-83fbdee68209\"));\n  const datePart = moment(selectedDate);\n    \n  if (datePart.isValid()) {\n    if(datePart > dateMinus365 && datePart < endDate) {\n    } else {\n      validationErrors.push('Selected Date is not accepatable');\n    }\n  }  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Estimated Delivery Date",
-      "uuid" : "b99abc2c-4404-4084-b5f3-98f4165c2b32",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "EDD",
-        "uuid" : "d01f9517-c68a-401f-8650-059776f548a5",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isLmpDefined = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"d7377770-74df-4375-b1d4-83fbdee68209\").defined.matches();\n  \n  if(isLmpDefined){\n      let lmp = moment(programEnrolment.getObservationValue('d7377770-74df-4375-b1d4-83fbdee68209'));\n      let edd = lmp.add(280, 'days').toDate();  \n      value = edd;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Menstrual Cycle",
-      "uuid" : "b7874272-9110-4164-8759-95c636045a51",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Menstrual Cycle",
-        "uuid" : "b9e42387-d9e6-48a3-adb2-56b0debf82c5",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Irregular",
-          "uuid" : "79bbc375-384d-4461-be11-a4d186e5bb18",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Regular",
-          "uuid" : "34ed588d-7161-4511-8667-3295e4f23514",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Menstruation Details",
-    "timed" : false
-  }, {
-    "uuid" : "5a0cf8f8-3bd5-43a0-a565-7b5ac01c16e0",
-    "name" : "History of previous pregnancies",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Gravida",
-      "uuid" : "3634f016-a1b9-409c-b22d-2443b6edf3bb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Gravida",
-        "uuid" : "49b0319e-bb76-49d1-8963-bce7c98b3036",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 15.0,
-        "lowNormal" : 1.0,
-        "highNormal" : 15.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  \n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n\n  // Convert values to numbers\n  const gravidaRaw = parseFloat(programEnrolment.getObservationReadableValue('Gravida'));\n  const para = programEnrolment.getObservationReadableValue('Para');\n  const miscarriages = programEnrolment.getObservationReadableValue('Miscarriages');\n  const stillBirth = programEnrolment.getObservationReadableValue('Still births');\n\n  if(!isNaN(gravidaRaw)) {\n    if(!isInteger(gravidaRaw)) {\n      validationErrors.push('Gravida cannot be a decimal value.');\n    } else if (gravidaRaw > 1) {\n      if(para !== null && para !== undefined && miscarriages !== null && miscarriages !== undefined && stillBirth !== null && stillBirth !== undefined) {\n        const paraNum = parseFloat(para) || 0;\n        const miscarriagesNum = parseFloat(miscarriages) || 0;\n        const stillBirthNum = parseFloat(stillBirth) || 0;\n        \n        let additionOfOther = paraNum + miscarriagesNum + stillBirthNum + 1;\n\n        if (additionOfOther !== gravidaRaw) {\n          validationErrors.push(\"Gravida count should be the sum of Para, Miscarriages, and Still Birth + 1.\");\n        }\n      }\n    }\n  }\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Para (Live births)",
-      "uuid" : "f06c3c8a-c942-4ab8-bfca-f4f4b42fd83b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Para",
-        "uuid" : "772b8a3f-3167-43bd-8265-79a65c9563ce",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 15.0,
-        "lowNormal" : 0.0,
-        "highNormal" : 15.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  const paraRaw = programEnrolment.getObservationReadableValue('Para');\n\n  if (!_.isNil(paraRaw)) {\n    const para = parseFloat(paraRaw);\n    \n    if (!isInteger(para)) {\n      validationErrors.push('Para cannot be a decimal value.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Miscarriages",
-      "uuid" : "df02214d-64e2-42da-b9fa-2d7b8b648b66",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Miscarriages",
-        "uuid" : "c43bfa50-9d1f-4467-a329-8d3afee6b539",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 15.0,
-        "lowNormal" : 0.0,
-        "highNormal" : 15.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  const miscarriagesRaw = programEnrolment.getObservationReadableValue('Miscarriages');\n  \n  if (!_.isNil(miscarriagesRaw)) {\n    const miscarriages = parseFloat(miscarriagesRaw);\n    \n    if (!isInteger(miscarriages)) {\n      validationErrors.push('Miscarriages cannot be a decimal value.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Still births",
-      "uuid" : "fd09d5e7-4da8-46f6-ab69-8891f532930d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Still births",
-        "uuid" : "b30c1c9e-e487-4625-8a36-11c755519488",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 15.0,
-        "lowNormal" : 0.0,
-        "highNormal" : 15.0,
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  function isInteger(value) {\n    const number = parseFloat(value);\n    return !isNaN(number) && Number.isInteger(number);\n  }\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  const stillBirthRaw = programEnrolment.getObservationReadableValue('Still births');\n  \n  if (!_.isNil(stillBirthRaw)) {\n    const stillBirth = parseFloat(stillBirthRaw);\n    \n    if (!isInteger(stillBirth)) {\n      validationErrors.push('Still Birth cannot be a decimal value.');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "State of health of the mother during previous pregnancy",
-      "uuid" : "10b8f97a-844c-4709-af79-fa060b8285da",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "State of health of the mother during previous pregnancy",
-        "uuid" : "6c86e1c9-7137-4cf2-ad35-839fea78d85c",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "High Risk (voided~262332)",
-          "uuid" : "398c265d-9898-488c-8755-fd13c019f0a8",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true,
-          "voided" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "High Risk",
-          "uuid" : "31e93dd4-6c95-41a3-bcd8-5aa0813922f4",
-          "dataType" : "Coded",
-          "answers" : [ {
-            "name" : "H/O Premature delivery",
-            "uuid" : "8dc5a105-6438-4e7d-a12b-6b059ffa366b",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 4.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O still birth",
-            "uuid" : "1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 5.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O Convulsions",
-            "uuid" : "8189304e-6ac6-4259-9b49-529354e3d6ac",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 2.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O abortion",
-            "uuid" : "59faa88c-0f13-4937-ab35-dba56356d233",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 6.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O High Blood pressure",
-            "uuid" : "3fe8b630-ff07-42e4-84e1-ee55005c74a0",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 0.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O Swelling feet/allover",
-            "uuid" : "12277ace-2646-4944-a424-4c525428b517",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 1.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O Iron Sucrose injection",
-            "uuid" : "272897c0-6713-414c-8495-2fc582fc61b3",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 3.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O LSCS",
-            "uuid" : "abd08e88-9a3f-440a-95e2-77d5c5c5e723",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 7.0,
-            "abnormal" : true,
-            "active" : true
-          }, {
-            "name" : "H/O preterm deliveries",
-            "uuid" : "fa76e769-ca6b-4267-8c0e-87352ba48ae3",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 8.0,
-            "abnormal" : true,
-            "active" : true
-          } ],
-          "order" : 2.0,
-          "active" : true,
-          "keyValues" : [ ]
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "enrolment",
-                "conceptName" : "Gravida",
-                "conceptUuid" : "49b0319e-bb76-49d1-8963-bce7c98b3036",
-                "conceptDataType" : "Numeric"
+              {
+                "name": "High Risk",
+                "uuid": "31e93dd4-6c95-41a3-bcd8-5aa0813922f4",
+                "dataType": "Coded",
+                "answers": [
+                  {
+                    "name": "H/O Premature delivery",
+                    "uuid": "8dc5a105-6438-4e7d-a12b-6b059ffa366b",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 4.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O still birth",
+                    "uuid": "1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 5.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O Convulsions",
+                    "uuid": "8189304e-6ac6-4259-9b49-529354e3d6ac",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 2.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O abortion",
+                    "uuid": "59faa88c-0f13-4937-ab35-dba56356d233",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 6.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O High Blood pressure",
+                    "uuid": "3fe8b630-ff07-42e4-84e1-ee55005c74a0",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 0.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O Swelling feet/allover",
+                    "uuid": "12277ace-2646-4944-a424-4c525428b517",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 1.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O Iron Sucrose injection",
+                    "uuid": "272897c0-6713-414c-8495-2fc582fc61b3",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 3.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O LSCS",
+                    "uuid": "abd08e88-9a3f-440a-95e2-77d5c5c5e723",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 7.0,
+                    "abnormal": true,
+                    "active": true
+                  },
+                  {
+                    "name": "H/O preterm deliveries",
+                    "uuid": "fa76e769-ca6b-4267-8c0e-87352ba48ae3",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 8.0,
+                    "abnormal": true,
+                    "active": true
+                  }
+                ],
+                "order": 2.0,
+                "active": true,
+                "keyValues": []
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"49b0319e-bb76-49d1-8963-bce7c98b3036\").greaterThan(1).matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "enrolment",
+                          "conceptName": "Gravida",
+                          "conceptUuid": "dc2c23e9-19ad-471f-81d1-213069ccc975",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 1
+                        },
+                        "operator": "greaterThan"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "History of High Risk Factors",
+          "uuid": "29f00737-2175-4527-bad3-59bf01ab36b4",
+          "keyValues": [],
+          "concept": {
+            "name": "History of High Risk Factors",
+            "uuid": "cccfc848-b816-485a-86f7-e9d8369dda5d",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "H/O Hyperemesis",
+                "uuid": "361d83a8-2d2a-446a-bab9-e788d7d93dac",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "abnormal": true,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 1
+              {
+                "name": "H/O still birth",
+                "uuid": "1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "abnormal": true,
+                "active": true
               },
-              "operator" : "greaterThan"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "History of High Risk Factors",
-      "uuid" : "29f00737-2175-4527-bad3-59bf01ab36b4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "History of High Risk Factors",
-        "uuid" : "cccfc848-b816-485a-86f7-e9d8369dda5d",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "H/O Hyperemesis",
-          "uuid" : "361d83a8-2d2a-446a-bab9-e788d7d93dac",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O still birth",
-          "uuid" : "1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O Convulsions",
-          "uuid" : "8189304e-6ac6-4259-9b49-529354e3d6ac",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O preterm deliveries",
-          "uuid" : "fa76e769-ca6b-4267-8c0e-87352ba48ae3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 10.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O LSCS",
-          "uuid" : "abd08e88-9a3f-440a-95e2-77d5c5c5e723",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 9.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "None",
-          "uuid" : "283bc393-3405-4060-a216-9347c6948c96",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "unique" : true,
-          "active" : true
-        }, {
-          "name" : "H/O Swelling feet/allover",
-          "uuid" : "12277ace-2646-4944-a424-4c525428b517",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "Others",
-          "uuid" : "2da93781-2f8a-448b-8a6f-d99f4a783572",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 11.0,
-          "active" : true
-        }, {
-          "name" : "H/O Premature delivery",
-          "uuid" : "8dc5a105-6438-4e7d-a12b-6b059ffa366b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 12.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O abortion",
-          "uuid" : "59faa88c-0f13-4937-ab35-dba56356d233",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O Iron Sucrose injection",
-          "uuid" : "272897c0-6713-414c-8495-2fc582fc61b3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "H/O High Blood pressure",
-          "uuid" : "3fe8b630-ff07-42e4-84e1-ee55005c74a0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "abnormal" : true,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"6c86e1c9-7137-4cf2-ad35-839fea78d85c\").containsAnswerConceptNameOtherThan(\"e7e96197-e859-4eb0-b81d-7f2afb05ed27\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "enrolment",
-                "conceptName" : "State of health of the mother during previous pregnancy",
-                "conceptUuid" : "6c86e1c9-7137-4cf2-ad35-839fea78d85c",
-                "conceptDataType" : "Coded"
+              {
+                "name": "H/O Convulsions",
+                "uuid": "8189304e-6ac6-4259-9b49-529354e3d6ac",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "abnormal": true,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Normal" ],
-                "answerConceptUuids" : [ "e7e96197-e859-4eb0-b81d-7f2afb05ed27" ]
+              {
+                "name": "H/O preterm deliveries",
+                "uuid": "fa76e769-ca6b-4267-8c0e-87352ba48ae3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 10.0,
+                "abnormal": true,
+                "active": true
               },
-              "operator" : "containsAnswerConceptNameOtherThan"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Please specify other high risk factors",
-      "uuid" : "3126a559-5888-4ab4-a0ad-0fa9ba6b91d4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Please specify other high risk factors",
-        "uuid" : "e671a4c6-7a2f-4056-a1a3-3cf1cba483e1",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"cccfc848-b816-485a-86f7-e9d8369dda5d\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "enrolment",
-                "conceptName" : "History of High Risk Factors",
-                "conceptUuid" : "cccfc848-b816-485a-86f7-e9d8369dda5d",
-                "conceptDataType" : "Coded"
+              {
+                "name": "H/O LSCS",
+                "uuid": "abd08e88-9a3f-440a-95e2-77d5c5c5e723",
+                "dataType": "NA",
+                "answers": [],
+                "order": 9.0,
+                "abnormal": true,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Other" ],
-                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              {
+                "name": "None",
+                "uuid": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "unique": true,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Addictions",
-      "uuid" : "fd298863-d0e9-4ed9-91af-ef7bd558e834",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Addictions",
-        "uuid" : "5970f282-3a90-43d1-b232-7c6c69e5a26d",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Alcohol",
-          "uuid" : "f5c7d3b0-8a8c-4083-9c76-82c96ae13f48",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Liquor",
-          "uuid" : "ae1c6281-2646-49f6-a4b5-12ac6b9cdf49",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Toddy",
-          "uuid" : "f1466b32-2224-4123-9b9b-f9315772e1ee",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "None",
-          "uuid" : "283bc393-3405-4060-a216-9347c6948c96",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "unique" : true,
-          "active" : true
-        }, {
-          "name" : "Cigarette",
-          "uuid" : "bffd2403-52e6-4f7d-b0ee-497e8a9cb99a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Smoking",
-          "uuid" : "12644c3a-1f3e-4ec9-9690-c74581f1b3a3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Tobacco",
-          "uuid" : "dabed2df-f1ba-4224-af87-76e76fdd7723",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Bidi",
-          "uuid" : "980555d0-3eb8-47b3-b666-d9c104dade12",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    } ],
-    "display" : "History of previous pregnancies",
-    "timed" : false
-  }, {
-    "uuid" : "b5045020-4998-4bd8-ad2e-db7f531b418e",
-    "name" : "Form Level Details",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "Tell us any data that you will not enter for this person",
-      "uuid" : "cb307fd7-c8fa-4e43-9294-28733661b674",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Tell us any data that you will not enter for this person",
-        "uuid" : "260af561-785e-40ac-9f06-145c9b53c957",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "ANC",
-          "uuid" : "9ffe8f17-9866-48c5-ad03-7b563b4b5385",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Mother PNC",
-          "uuid" : "a38cd493-c1d5-43e4-9f59-82517292c5af",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Will Enter All Data",
-          "uuid" : "3073c486-fd94-476e-9d2f-d71d3ce63c2b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "unique" : true,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "MultiSelect",
-      "documentation" : {
-        "label" : "Form Level Details Documentation",
-        "value" : "ca5c5f49-2bce-49ed-834a-1f2efa499c1e"
-      },
-      "voided" : true,
-      "mandatory" : false
-    } ],
-    "display" : "Form Level Details",
-    "voided" : true,
-    "timed" : false
-  } ],
-  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEnrolment = params.entity;\n    const moment = imports.moment;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    \n    const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.valueInEnrolment(\"cccfc848-b816-485a-86f7-e9d8369dda5d\").containsAnyAnswerConceptName(\"3fe8b630-ff07-42e4-84e1-ee55005c74a0\",\"8189304e-6ac6-4259-9b49-529354e3d6ac\",\"361d83a8-2d2a-446a-bab9-e788d7d93dac\",\"abd08e88-9a3f-440a-95e2-77d5c5c5e723\",\"1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed\",\"272897c0-6713-414c-8495-2fc582fc61b3\",\"fa76e769-ca6b-4267-8c0e-87352ba48ae3\",\"8dc5a105-6438-4e7d-a12b-6b059ffa366b\",\"8dc5a105-6438-4e7d-a12b-6b059ffa366b\",\"12277ace-2646-4944-a424-4c525428b517\",\"59faa88c-0f13-4937-ab35-dba56356d233\").matches();\n  \n    const uuidToNameMapper = {\n\"361d83a8-2d2a-446a-bab9-e788d7d93dac\": \"H/O Hyperemesis\",\n\"1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed\": \"H/O still birth\",\n\"8189304e-6ac6-4259-9b49-529354e3d6ac\": \"H/O Convulsions\",\n\"59faa88c-0f13-4937-ab35-dba56356d233\": \"H/O abortion\",\n\"fa76e769-ca6b-4267-8c0e-87352ba48ae3\": \"H/O preterm deliveries\",\n\"abd08e88-9a3f-440a-95e2-77d5c5c5e723\": \"H/O LSCS\",\n\"12277ace-2646-4944-a424-4c525428b517\": \"H/O Swelling feet/allover\",\n\"272897c0-6713-414c-8495-2fc582fc61b3\": \"H/O Iron Sucrose injection\",\n\"8dc5a105-6438-4e7d-a12b-6b059ffa366b\": \"H/O Premature delivery\",\n\"3fe8b630-ff07-42e4-84e1-ee55005c74a0\": \"H/O High Blood pressure\"\n}\n    if(condition11){\n      const observationValue = programEnrolment.getObservationValue(\"cccfc848-b816-485a-86f7-e9d8369dda5d\");\n      if(observationValue) {\n        const mappedConceptNames = programEnrolment.getObservationValue(\"cccfc848-b816-485a-86f7-e9d8369dda5d\").map(uuid => uuidToNameMapper[uuid]).filter((name) => name !== \"H/O Hyperemesis\");\n        if (mappedConceptNames.length > 0) {\n          enrolmentDecisions.push({name: \"High Risk\", value: mappedConceptNames});   \n        }\n      }\n    }\n  \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n    return decisions;\n};",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "H/O Swelling feet/allover",
+                "uuid": "12277ace-2646-4944-a424-4c525428b517",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "Others",
+                "uuid": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 11.0,
+                "active": true
+              },
+              {
+                "name": "H/O Premature delivery",
+                "uuid": "8dc5a105-6438-4e7d-a12b-6b059ffa366b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 12.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "H/O abortion",
+                "uuid": "59faa88c-0f13-4937-ab35-dba56356d233",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "H/O Iron Sucrose injection",
+                "uuid": "272897c0-6713-414c-8495-2fc582fc61b3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "H/O High Blood pressure",
+                "uuid": "3fe8b630-ff07-42e4-84e1-ee55005c74a0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "abnormal": true,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"6c86e1c9-7137-4cf2-ad35-839fea78d85c\").containsAnswerConceptNameOtherThan(\"e7e96197-e859-4eb0-b81d-7f2afb05ed27\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "enrolment",
+                          "conceptName": "State of health of the mother during previous pregnancy",
+                          "conceptUuid": "6c86e1c9-7137-4cf2-ad35-839fea78d85c",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Normal"
+                          ],
+                          "answerConceptUuids": [
+                            "ba43b326-18a1-4f8d-ad04-29b0371461e0"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptNameOtherThan"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Please specify other high risk factors",
+          "uuid": "3126a559-5888-4ab4-a0ad-0fa9ba6b91d4",
+          "keyValues": [],
+          "concept": {
+            "name": "Please specify other high risk factors",
+            "uuid": "e671a4c6-7a2f-4056-a1a3-3cf1cba483e1",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment, formElement}).when.valueInEnrolment(\"cccfc848-b816-485a-86f7-e9d8369dda5d\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "enrolment",
+                          "conceptName": "History of High Risk Factors",
+                          "conceptUuid": "cccfc848-b816-485a-86f7-e9d8369dda5d",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Other"
+                          ],
+                          "answerConceptUuids": [
+                            "05ea583c-51d2-412d-ad00-06c432ffe538"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Addictions",
+          "uuid": "fd298863-d0e9-4ed9-91af-ef7bd558e834",
+          "keyValues": [],
+          "concept": {
+            "name": "Addictions",
+            "uuid": "5970f282-3a90-43d1-b232-7c6c69e5a26d",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Alcohol",
+                "uuid": "c1a3e569-4f6d-486d-998a-3a9741ae610a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Liquor",
+                "uuid": "ae1c6281-2646-49f6-a4b5-12ac6b9cdf49",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Toddy",
+                "uuid": "f1466b32-2224-4123-9b9b-f9315772e1ee",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "None",
+                "uuid": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "unique": true,
+                "active": true
+              },
+              {
+                "name": "Cigarette",
+                "uuid": "bffd2403-52e6-4f7d-b0ee-497e8a9cb99a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Smoking",
+                "uuid": "27614c97-4dda-456f-837e-d756a01402b0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Tobacco",
+                "uuid": "6bbb06a9-f820-481b-b558-79622c18a2ab",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Bidi",
+                "uuid": "980555d0-3eb8-47b3-b666-d9c104dade12",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "History of previous pregnancies",
+      "timed": false
+    },
+    {
+      "uuid": "b5045020-4998-4bd8-ad2e-db7f531b418e",
+      "name": "Form Level Details",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "Tell us any data that you will not enter for this person",
+          "uuid": "cb307fd7-c8fa-4e43-9294-28733661b674",
+          "keyValues": [],
+          "concept": {
+            "name": "Tell us any data that you will not enter for this person",
+            "uuid": "260af561-785e-40ac-9f06-145c9b53c957",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "ANC",
+                "uuid": "84235796-e1e2-4f6c-85ad-8fdee5d63edb",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Mother PNC",
+                "uuid": "a38cd493-c1d5-43e4-9f59-82517292c5af",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Will Enter All Data",
+                "uuid": "3073c486-fd94-476e-9d2f-d71d3ce63c2b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "unique": true,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "MultiSelect",
+          "documentation": {
+            "label": "Form Level Details Documentation",
+            "value": "ca5c5f49-2bce-49ed-834a-1f2efa499c1e"
+          },
+          "voided": true,
+          "mandatory": false
+        }
+      ],
+      "display": "Form Level Details",
+      "voided": true,
+      "timed": false
+    }
+  ],
+  "decisionRule": "\"use strict\";\n({params, imports}) => {\n    const programEnrolment = params.entity;\n    const moment = imports.moment;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    \n    const condition11 = new imports.rulesConfig.RuleCondition({programEnrolment}).when.valueInEnrolment(\"cccfc848-b816-485a-86f7-e9d8369dda5d\").containsAnyAnswerConceptName(\"3fe8b630-ff07-42e4-84e1-ee55005c74a0\",\"8189304e-6ac6-4259-9b49-529354e3d6ac\",\"361d83a8-2d2a-446a-bab9-e788d7d93dac\",\"abd08e88-9a3f-440a-95e2-77d5c5c5e723\",\"1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed\",\"272897c0-6713-414c-8495-2fc582fc61b3\",\"fa76e769-ca6b-4267-8c0e-87352ba48ae3\",\"8dc5a105-6438-4e7d-a12b-6b059ffa366b\",\"8dc5a105-6438-4e7d-a12b-6b059ffa366b\",\"12277ace-2646-4944-a424-4c525428b517\",\"59faa88c-0f13-4937-ab35-dba56356d233\").matches();\n  \n    const uuidToNameMapper = {\n\"361d83a8-2d2a-446a-bab9-e788d7d93dac\": \"H/O Hyperemesis\",\n\"1d5381dd-17d0-4fdb-87ea-322b1c1fc4ed\": \"H/O still birth\",\n\"8189304e-6ac6-4259-9b49-529354e3d6ac\": \"H/O Convulsions\",\n\"59faa88c-0f13-4937-ab35-dba56356d233\": \"H/O abortion\",\n\"fa76e769-ca6b-4267-8c0e-87352ba48ae3\": \"H/O preterm deliveries\",\n\"abd08e88-9a3f-440a-95e2-77d5c5c5e723\": \"H/O LSCS\",\n\"12277ace-2646-4944-a424-4c525428b517\": \"H/O Swelling feet/allover\",\n\"272897c0-6713-414c-8495-2fc582fc61b3\": \"H/O Iron Sucrose injection\",\n\"8dc5a105-6438-4e7d-a12b-6b059ffa366b\": \"H/O Premature delivery\",\n\"3fe8b630-ff07-42e4-84e1-ee55005c74a0\": \"H/O High Blood pressure\"\n}\n    if(condition11){\n      const observationValue = programEnrolment.getObservationValue(\"cccfc848-b816-485a-86f7-e9d8369dda5d\");\n      if(observationValue) {\n        const mappedConceptNames = programEnrolment.getObservationValue(\"cccfc848-b816-485a-86f7-e9d8369dda5d\").map(uuid => uuidToNameMapper[uuid]).filter((name) => name !== \"H/O Hyperemesis\");\n        if (mappedConceptNames.length > 0) {\n          enrolmentDecisions.push({name: \"High Risk\", value: mappedConceptNames});   \n        }\n      }\n    }\n  \n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n    decisions.registrationDecisions.push(...registrationDecisions);\n    return decisions;\n};",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

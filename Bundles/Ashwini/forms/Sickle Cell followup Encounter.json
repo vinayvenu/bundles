@@ -1,930 +1,1043 @@
 {
-  "name" : "Sickle Cell followup Encounter",
-  "uuid" : "461e8676-90f3-465f-8679-71eb3e43fc46",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "a3dcd63a-647f-4f52-a1be-48d5a2cdb1d3",
-    "name" : "Followup",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Date of visit",
-      "uuid" : "21d9a6be-5565-4af2-93e4-b742d1c49c69",
-      "keyValues" : [ {
-        "key" : "datePickerMode",
-        "value" : "Calendar"
-      } ],
-      "concept" : {
-        "name" : "Date of visit",
-        "uuid" : "44fbe023-36f8-48e5-b24f-ffe6987c699d",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : false
-    }, {
-      "name" : "Weight of patient",
-      "uuid" : "e3e576f4-6605-4130-b745-f35592546df6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Weight of patient",
-        "uuid" : "0a970d54-f2f3-4827-97ae-cca3956f4c5c",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "Height",
-      "uuid" : "73df2559-2496-4772-9e87-624c5430f33d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Height",
-        "uuid" : "d883d5fe-e17d-4136-b989-089fa0295e34",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 20.0,
-        "highAbsolute" : 300.0,
-        "lowNormal" : 30.0,
-        "highNormal" : 200.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "BMI",
-      "uuid" : "bbbb6027-8fa1-4cf9-8ada-fc3f6795b9a3",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "BMI",
-        "uuid" : "7ac0d759-c50d-4971-88e0-84274224c839",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowNormal" : 18.5,
-        "highNormal" : 24.9,
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const formElement = params.formElement;\n  \nlet height = programEncounter.findLatestObservationInEntireEnrolment(\"Height\", programEncounter);\nlet weight = programEncounter.findObservation(\"Weight of patient\");\n        height = height && height.getValue();\n        weight = weight && weight.getValue();\n        console.log('height',height);\n        console.log('Weight of patient',weight);\n        let value = '';\n  \n  if (_.isFinite(weight) && _.isFinite(height)) {\n         value = ruleServiceLibraryInterfaceForSharingModules.common.calculateBMI(weight, height);\n       }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, true, value);  \n};\n",
-      "mandatory" : false
-    }, {
-      "name" : "Audit Date",
-      "uuid" : "2b18c768-dc4d-437a-aeb0-dc6a6eb39dd0",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Audit Date",
-        "uuid" : "3e0d8272-9562-48a0-8cc8-dce9ad8007fb",
-        "dataType" : "DateTime",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"0a970d54-f2f3-4827-97ae-cca3956f4c5c\").defined.matches();\n  \n  if(condition11 ){\n    value = imports.moment().toDate();  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Hb (gm %)",
-      "uuid" : "24ab723e-9fc2-4f9b-b36b-b113ccd2b6ec",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Hb (gm %)",
-        "uuid" : "47e996c7-3aef-4eea-9eae-a213bd2851e1",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "",
-      "mandatory" : true
-    }, {
-      "name" : "WBC count",
-      "uuid" : "00c96a16-5e15-4b1c-9d05-288a1d0bb559",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "WBC count",
-        "uuid" : "2cd031ef-3115-457b-96df-400be8c64bb7",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "What is the present condition",
-      "uuid" : "ad9a0d49-b8c1-485b-9228-adabfa18b2a4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Present condition",
-        "uuid" : "178fb218-2b26-4d43-9e35-f1c28f1bf361",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Recurrent infections",
-          "uuid" : "677a3e7b-c449-4c4a-a98f-1f9c7eec2c81",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "Suffering from pain",
-          "uuid" : "4352dedc-b33f-452c-88ac-8bd6f90ce0de",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "Admitted in hospital",
-          "uuid" : "1b55841b-14ad-4f5c-a423-34132dbfdad7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "ba43b326-18a1-4f8d-ad04-29b0371461e0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 8.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "What infections did you have in the past month",
-      "uuid" : "790a92fb-a738-427e-8c18-4ba9c4aee69a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "What infections did you have in the past month",
-        "uuid" : "c5add62c-e517-447d-af60-029c80f5f68e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Present condition').containsAnswerConceptName(\"Recurrent infections\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Where do you experience pain",
-      "uuid" : "3d2bee65-99b0-4a3a-b04d-e71cb8945f90",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Where do you experience pain",
-        "uuid" : "780eabbc-73af-4430-b033-b0e7d18842c9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Thigh",
-          "uuid" : "2c769499-95d3-4249-adee-053465cbe213",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Lower extremity",
-          "uuid" : "19342b19-d795-4a52-9e2d-ec736aa7e9e4",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "Arm",
-          "uuid" : "83478747-17ed-4146-9145-6ddc98fa4b96",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "05ea583c-51d2-412d-ad00-06c432ffe538",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "active" : true
-        }, {
-          "name" : "Others",
-          "uuid" : "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 9.0,
-          "active" : true
-        }, {
-          "name" : "Back",
-          "uuid" : "18e96efd-355c-4324-a126-e5bbf12f3677",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Lower back",
-          "uuid" : "08210d60-4e5f-476e-b158-0f7e943d52d1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Upper extremity",
-          "uuid" : "539be009-1b3c-41cb-a784-6eb78693f452",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Shin",
-          "uuid" : "0ba13f4d-98ea-42f7-9c43-b84dbced5b78",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Knee",
-          "uuid" : "b7822117-a12b-495e-9bdc-e53f32bd35fc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 10.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Present condition').containsAnswerConceptName(\"Suffering from pain\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Area of pain",
-      "uuid" : "fd7ed4dd-f6b4-4e97-ab96-db2256e74080",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Area of pain_Upper extremity",
-        "uuid" : "da4dc300-d78e-453b-929c-c4eb43c99f1d",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Forearm",
-          "uuid" : "c911de95-4387-4782-8173-cd4bf6d65a29",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Hand",
-          "uuid" : "0b57088f-496d-4c0a-9c95-5a4f3d9f35d3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Fingers",
-          "uuid" : "96af2945-1fb1-4fa9-8698-cebd09b2434d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Arm",
-          "uuid" : "83478747-17ed-4146-9145-6ddc98fa4b96",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 11.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Upper extremity');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Area of pain",
-      "uuid" : "61b2ba9c-6e58-4253-902a-f8477ae70ffb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Area of pain_Lower extremity",
-        "uuid" : "903b133c-1c79-406d-a2d6-3216262c2827",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Foot",
-          "uuid" : "253fdbab-e35a-4a42-ac55-612bf5e339d2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Thigh",
-          "uuid" : "2c769499-95d3-4249-adee-053465cbe213",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Leg",
-          "uuid" : "7296749f-81b0-4865-b694-9aebc15f3d25",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Pelvis",
-          "uuid" : "1855b47b-1f82-44f4-81b9-f2db75c40bec",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Knee",
-          "uuid" : "b7822117-a12b-495e-9bdc-e53f32bd35fc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Hip",
-          "uuid" : "a2c6caeb-ff4d-4b48-9915-a7069a3996b6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 12.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Lower extremity');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Area of pain",
-      "uuid" : "7ecdf64c-f795-42e4-861c-0a26537f514e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Area of pain_Back",
-        "uuid" : "fdd7dd6f-9116-4eab-87ed-667205acd735",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Neck",
-          "uuid" : "e2e2fecc-cbfa-469c-921a-2981efea721a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Upper back",
-          "uuid" : "2e256f07-d788-4aab-a8eb-27a432001c5a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Lower back",
-          "uuid" : "08210d60-4e5f-476e-b158-0f7e943d52d1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 13.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Back');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Area of pain",
-      "uuid" : "7725d242-3983-4ece-a20e-270c5b56860e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Area of pain_Other",
-        "uuid" : "ae7f34c7-ae87-4052-9d75-50877354027f",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Chest",
-          "uuid" : "869996d2-6241-42d6-bdb5-9c45a8f41a32",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Abdomen",
-          "uuid" : "5d7ef1b8-3c9e-48dd-945f-268fb403eb2e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Head",
-          "uuid" : "02c42c95-468e-4885-ba38-d259e50c0d86",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 14.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Others');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Physical examination",
-      "uuid" : "45bb1b05-89f5-458a-835c-c83776dbffd5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Physical examination",
-        "uuid" : "69398be9-e4df-49b9-af29-b4678a5ec040",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "None",
-          "uuid" : "ebda5e05-a995-43ca-ad1a-30af3b937539",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Anaemia",
-          "uuid" : "3de68d67-09fc-4e98-9606-e342053c12de",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Hepatomegaly",
-          "uuid" : "10d4959b-0d39-4934-a210-fab2f923e470",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Splenomegaly",
-          "uuid" : "3bedcc61-a465-4b1f-95b5-4d06131a556c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Leg ulcer",
-          "uuid" : "b914f458-1389-47b4-bd69-3dd14d7a9277",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Jaundice",
-          "uuid" : "352bb8a4-1569-492f-9a53-14e3b134c104",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 15.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Hepatomegaly - Size",
-      "uuid" : "3462c612-3623-418b-bf3f-204f38130f4f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Hepatomegaly - Size",
-        "uuid" : "814f2e93-4173-4e94-9212-305dabe502e1",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 16.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Hepatomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Hepatomegaly - Tenderness",
-      "uuid" : "72e71be0-d576-49d4-b748-898296f2aab6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Hepatomegaly - Tenderness",
-        "uuid" : "e5a11bd4-fdc3-495c-8ef7-169033d8d347",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 17.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Hepatomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Splenomegaly - Size",
-      "uuid" : "0323e910-a3a5-4274-89cb-3a627ab10018",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Splenomegaly - Size",
-        "uuid" : "bd65bb92-a6da-45b4-94ba-37bd24483740",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 18.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Splenomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Splenomegaly - Tenderness",
-      "uuid" : "53cc5795-be3e-47ce-90a2-5ea443b14cd0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Splenomegaly - Tenderness",
-        "uuid" : "2de272e1-3bc6-4635-ab93-8ddf37e67d60",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 19.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Splenomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Any other health issues in the past month",
-      "uuid" : "3f818662-5d77-4420-b330-ede8d0af2e6b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any other health issues in the past month",
-        "uuid" : "42783f83-e7f6-451e-bb2d-a0140a110e74",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 20.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did you miss household chores/work/school in the past month due to the condition",
-      "uuid" : "6e25df7a-d5e9-493f-a2a0-cd55025041c1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did you miss household chores/work/school in the past month due to the condition",
-        "uuid" : "adf9c5fa-a3ea-4a3f-805b-5ddcc8ad77ff",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 21.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "How many days in the month did you miss chores/school/work",
-      "uuid" : "ce22059d-80d3-4b59-a462-b2b8f05a38f3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "How many days in the month did you miss chores/school/work",
-        "uuid" : "c31e3c7e-9edc-4eb6-8c1d-79f3a6d1349c",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 22.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Did you miss household chores/work/school in the past month due to the condition').containsAnyAnswerConceptName('Yes');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Reason for missing",
-      "uuid" : "c2cec488-7098-48c1-a027-376c34e76771",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Reason for missing",
-        "uuid" : "1a4021ae-fc2c-4e2a-83eb-34090e4c3deb",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 23.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Did you miss household chores/work/school in the past month due to the condition').containsAnyAnswerConceptName('Yes');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Were you seen by a doctor in the past month",
-      "uuid" : "6ff97464-9ef8-4209-ba95-3f04a5df5b46",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Were you seen by a doctor in the past month",
-        "uuid" : "5365bb1d-836f-4528-b7d8-1382e30a80ec",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 24.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Which drug was administered",
-      "uuid" : "7dc070c3-4626-4523-a1e6-3e073f64c23f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Drug administered",
-        "uuid" : "449959b7-e724-44da-941d-482544122075",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Vit B complex",
-          "uuid" : "4300c014-8bc1-4647-bcd0-0ecdfbc0ab67",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Folic acid",
-          "uuid" : "86c39430-bf12-4718-99b1-33b8af49ebbe",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Iron",
-          "uuid" : "eb039a93-7034-4945-b573-e6ec031b33e0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Paracetamol",
-          "uuid" : "5d3962d5-c20f-4dbe-9af6-c195ff01dd97",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "None",
-          "uuid" : "ebda5e05-a995-43ca-ad1a-30af3b937539",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "unique" : true,
-          "active" : true
-        }, {
-          "name" : "Amoxycillin",
-          "uuid" : "e12059e8-3402-4122-a647-8da950c0d984",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true,
-          "keyValues" : [ ]
-        }, {
-          "name" : "Others",
-          "uuid" : "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Hydroxy urea",
-          "uuid" : "f198d1d6-f307-402e-a786-74dc35ffbc00",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Penicillin",
-          "uuid" : "49425091-9284-4063-8570-5714a77f09e5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 25.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Dosage",
-      "uuid" : "a44ec6d2-a3de-4288-94a2-3201dd6ca537",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Dosage",
-        "uuid" : "18c40493-e81a-4c21-b9aa-0b271954b8b8",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 26.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Drug administered').containsAnyAnswerConceptName('Penicillin','Hydroxy urea');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Dosage of hydroxyurea",
-      "uuid" : "c0b46f89-9284-4c50-9b4e-fde7b2d192b0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Dosage of hydroxyurea",
-        "uuid" : "efb81577-ecd4-4a47-ab9e-5ac609c523bf",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "<250",
-          "uuid" : "c867a5e9-35ab-43ef-9249-69c4eec8cbd8",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true,
-          "keyValues" : [ ]
-        }, {
-          "name" : "750",
-          "uuid" : "a1b1cd71-c6bb-48b4-b765-074348c56b5b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true,
-          "keyValues" : [ ]
-        }, {
-          "name" : "250",
-          "uuid" : "ec6f583b-7636-43e5-a0a9-a9283a7744c5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true,
-          "keyValues" : [ ]
-        }, {
-          "name" : ">750",
-          "uuid" : "b91fb2e0-b769-4887-bbf6-d575a6a89610",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true,
-          "keyValues" : [ ]
-        }, {
-          "name" : "500",
-          "uuid" : "24f5ad0b-cfaa-4014-a4b2-fa81d9f4b82e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true,
-          "keyValues" : [ ]
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 27.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Drug administered').containsAnyAnswerConceptName('Hydroxy urea');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Remarks for the month",
-      "uuid" : "34d87c52-5a4b-4832-8087-d4730aab3e97",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Remarks for the month",
-        "uuid" : "26aab8dc-4106-4d4f-b94d-b9416fb877e8",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 28.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "What were the other drugs",
-      "uuid" : "5a0836b1-0662-49f2-8964-a980edd812f0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "What were the other drugs",
-        "uuid" : "3b6dc309-3f7c-47cf-b16d-046fef8850c3",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 29.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Drug administered').containsAnswerConceptName(\"Others\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Was counselling given this month",
-      "uuid" : "94a58827-5f3d-4100-a7a6-85b596b55017",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Was counselling given this month",
-        "uuid" : "c4d6f312-1c73-4961-b83a-60ff49d0947f",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "e7b50c78-3d90-484d-a224-9887887780dc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "abnormal" : true,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "04bb1773-c353-44a1-a68c-9b448e07ff70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 30.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Followup",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const programEncounter = params.entity;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    programEncounter\n  });\n  //add new visit schedule object to scheduleBuilder\n  let visitDate = imports.moment(programEncounter.encounterDateTime).add(30, 'days').toDate();\n  \n  scheduleBuilder\n    .add({\n      name: \"Sickle Cell followup\",\n      encounterType: \"Sickle Cell followup\",\n      earliestDate: visitDate,\n      maxDate: imports.moment(visitDate).add(20, 'days').toDate()\n    });\n  \n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+  "name": "Sickle Cell followup Encounter",
+  "uuid": "461e8676-90f3-465f-8679-71eb3e43fc46",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "a3dcd63a-647f-4f52-a1be-48d5a2cdb1d3",
+      "name": "Followup",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Date of visit",
+          "uuid": "21d9a6be-5565-4af2-93e4-b742d1c49c69",
+          "keyValues": [
+            {
+              "key": "datePickerMode",
+              "value": "Calendar"
+            }
+          ],
+          "concept": {
+            "name": "Date of visit",
+            "uuid": "44fbe023-36f8-48e5-b24f-ffe6987c699d",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": false
+        },
+        {
+          "name": "Weight of patient",
+          "uuid": "e3e576f4-6605-4130-b745-f35592546df6",
+          "keyValues": [],
+          "concept": {
+            "name": "Weight of patient",
+            "uuid": "0a970d54-f2f3-4827-97ae-cca3956f4c5c",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "Height",
+          "uuid": "73df2559-2496-4772-9e87-624c5430f33d",
+          "keyValues": [],
+          "concept": {
+            "name": "Height",
+            "uuid": "d883d5fe-e17d-4136-b989-089fa0295e34",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 20.0,
+            "highAbsolute": 300.0,
+            "lowNormal": 30.0,
+            "highNormal": 200.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "BMI",
+          "uuid": "bbbb6027-8fa1-4cf9-8ada-fc3f6795b9a3",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "BMI",
+            "uuid": "7ac0d759-c50d-4971-88e0-84274224c839",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowNormal": 18.5,
+            "highNormal": 24.9,
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const formElement = params.formElement;\n  \nlet height = programEncounter.findLatestObservationInEntireEnrolment(\"Height\", programEncounter);\nlet weight = programEncounter.findObservation(\"Weight of patient\");\n        height = height && height.getValue();\n        weight = weight && weight.getValue();\n        console.log('height',height);\n        console.log('Weight of patient',weight);\n        let value = '';\n  \n  if (_.isFinite(weight) && _.isFinite(height)) {\n         value = ruleServiceLibraryInterfaceForSharingModules.common.calculateBMI(weight, height);\n       }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, true, value);  \n};\n",
+          "mandatory": false
+        },
+        {
+          "name": "Audit Date",
+          "uuid": "2b18c768-dc4d-437a-aeb0-dc6a6eb39dd0",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Audit Date",
+            "uuid": "3e0d8272-9562-48a0-8cc8-dce9ad8007fb",
+            "dataType": "DateTime",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"0a970d54-f2f3-4827-97ae-cca3956f4c5c\").defined.matches();\n  \n  if(condition11 ){\n    value = imports.moment().toDate();  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Hb (gm %)",
+          "uuid": "24ab723e-9fc2-4f9b-b36b-b113ccd2b6ec",
+          "keyValues": [],
+          "concept": {
+            "name": "Hb (gm %)",
+            "uuid": "47e996c7-3aef-4eea-9eae-a213bd2851e1",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "",
+          "mandatory": true
+        },
+        {
+          "name": "WBC count",
+          "uuid": "00c96a16-5e15-4b1c-9d05-288a1d0bb559",
+          "keyValues": [],
+          "concept": {
+            "name": "WBC count",
+            "uuid": "2cd031ef-3115-457b-96df-400be8c64bb7",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "What is the present condition",
+          "uuid": "ad9a0d49-b8c1-485b-9228-adabfa18b2a4",
+          "keyValues": [],
+          "concept": {
+            "name": "Present condition",
+            "uuid": "178fb218-2b26-4d43-9e35-f1c28f1bf361",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Recurrent infections",
+                "uuid": "677a3e7b-c449-4c4a-a98f-1f9c7eec2c81",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "Suffering from pain",
+                "uuid": "4352dedc-b33f-452c-88ac-8bd6f90ce0de",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "Admitted in hospital",
+                "uuid": "1b55841b-14ad-4f5c-a423-34132dbfdad7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 8.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "What infections did you have in the past month",
+          "uuid": "790a92fb-a738-427e-8c18-4ba9c4aee69a",
+          "keyValues": [],
+          "concept": {
+            "name": "What infections did you have in the past month",
+            "uuid": "c5add62c-e517-447d-af60-029c80f5f68e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Present condition').containsAnswerConceptName(\"Recurrent infections\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Where do you experience pain",
+          "uuid": "3d2bee65-99b0-4a3a-b04d-e71cb8945f90",
+          "keyValues": [],
+          "concept": {
+            "name": "Where do you experience pain",
+            "uuid": "780eabbc-73af-4430-b033-b0e7d18842c9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Thigh",
+                "uuid": "2c769499-95d3-4249-adee-053465cbe213",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Lower extremity",
+                "uuid": "19342b19-d795-4a52-9e2d-ec736aa7e9e4",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "Arm",
+                "uuid": "83478747-17ed-4146-9145-6ddc98fa4b96",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "active": true
+              },
+              {
+                "name": "Others",
+                "uuid": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 9.0,
+                "active": true
+              },
+              {
+                "name": "Back",
+                "uuid": "18e96efd-355c-4324-a126-e5bbf12f3677",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Lower back",
+                "uuid": "08210d60-4e5f-476e-b158-0f7e943d52d1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Upper extremity",
+                "uuid": "539be009-1b3c-41cb-a784-6eb78693f452",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Shin",
+                "uuid": "0ba13f4d-98ea-42f7-9c43-b84dbced5b78",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Knee",
+                "uuid": "b7822117-a12b-495e-9bdc-e53f32bd35fc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 10.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Present condition').containsAnswerConceptName(\"Suffering from pain\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Area of pain",
+          "uuid": "fd7ed4dd-f6b4-4e97-ab96-db2256e74080",
+          "keyValues": [],
+          "concept": {
+            "name": "Area of pain_Upper extremity",
+            "uuid": "da4dc300-d78e-453b-929c-c4eb43c99f1d",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Forearm",
+                "uuid": "c911de95-4387-4782-8173-cd4bf6d65a29",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Hand",
+                "uuid": "0b57088f-496d-4c0a-9c95-5a4f3d9f35d3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Fingers",
+                "uuid": "96af2945-1fb1-4fa9-8698-cebd09b2434d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Arm",
+                "uuid": "83478747-17ed-4146-9145-6ddc98fa4b96",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 11.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Upper extremity');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Area of pain",
+          "uuid": "61b2ba9c-6e58-4253-902a-f8477ae70ffb",
+          "keyValues": [],
+          "concept": {
+            "name": "Area of pain_Lower extremity",
+            "uuid": "903b133c-1c79-406d-a2d6-3216262c2827",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Foot",
+                "uuid": "253fdbab-e35a-4a42-ac55-612bf5e339d2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Thigh",
+                "uuid": "2c769499-95d3-4249-adee-053465cbe213",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Leg",
+                "uuid": "7296749f-81b0-4865-b694-9aebc15f3d25",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Pelvis",
+                "uuid": "1855b47b-1f82-44f4-81b9-f2db75c40bec",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Knee",
+                "uuid": "b7822117-a12b-495e-9bdc-e53f32bd35fc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Hip",
+                "uuid": "a2c6caeb-ff4d-4b48-9915-a7069a3996b6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 12.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Lower extremity');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Area of pain",
+          "uuid": "7ecdf64c-f795-42e4-861c-0a26537f514e",
+          "keyValues": [],
+          "concept": {
+            "name": "Area of pain_Back",
+            "uuid": "fdd7dd6f-9116-4eab-87ed-667205acd735",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Neck",
+                "uuid": "3396e72b-2b58-4ea1-aadf-3e121d71bd08",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Upper back",
+                "uuid": "2e256f07-d788-4aab-a8eb-27a432001c5a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Lower back",
+                "uuid": "08210d60-4e5f-476e-b158-0f7e943d52d1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 13.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Back');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Area of pain",
+          "uuid": "7725d242-3983-4ece-a20e-270c5b56860e",
+          "keyValues": [],
+          "concept": {
+            "name": "Area of pain_Other",
+            "uuid": "ae7f34c7-ae87-4052-9d75-50877354027f",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Chest",
+                "uuid": "869996d2-6241-42d6-bdb5-9c45a8f41a32",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Abdomen",
+                "uuid": "5d7ef1b8-3c9e-48dd-945f-268fb403eb2e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Head",
+                "uuid": "02c42c95-468e-4885-ba38-d259e50c0d86",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 14.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Where do you experience pain').containsAnyAnswerConceptName('Others');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Physical examination",
+          "uuid": "45bb1b05-89f5-458a-835c-c83776dbffd5",
+          "keyValues": [],
+          "concept": {
+            "name": "Physical examination",
+            "uuid": "69398be9-e4df-49b9-af29-b4678a5ec040",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "None",
+                "uuid": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Anaemia",
+                "uuid": "3de68d67-09fc-4e98-9606-e342053c12de",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Hepatomegaly",
+                "uuid": "10d4959b-0d39-4934-a210-fab2f923e470",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Splenomegaly",
+                "uuid": "3bedcc61-a465-4b1f-95b5-4d06131a556c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Leg ulcer",
+                "uuid": "b914f458-1389-47b4-bd69-3dd14d7a9277",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Jaundice",
+                "uuid": "352bb8a4-1569-492f-9a53-14e3b134c104",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 15.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Hepatomegaly - Size",
+          "uuid": "3462c612-3623-418b-bf3f-204f38130f4f",
+          "keyValues": [],
+          "concept": {
+            "name": "Hepatomegaly - Size",
+            "uuid": "814f2e93-4173-4e94-9212-305dabe502e1",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 16.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Hepatomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Hepatomegaly - Tenderness",
+          "uuid": "72e71be0-d576-49d4-b748-898296f2aab6",
+          "keyValues": [],
+          "concept": {
+            "name": "Hepatomegaly - Tenderness",
+            "uuid": "e5a11bd4-fdc3-495c-8ef7-169033d8d347",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 17.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Hepatomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Splenomegaly - Size",
+          "uuid": "0323e910-a3a5-4274-89cb-3a627ab10018",
+          "keyValues": [],
+          "concept": {
+            "name": "Splenomegaly - Size",
+            "uuid": "bd65bb92-a6da-45b4-94ba-37bd24483740",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 18.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Splenomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Splenomegaly - Tenderness",
+          "uuid": "53cc5795-be3e-47ce-90a2-5ea443b14cd0",
+          "keyValues": [],
+          "concept": {
+            "name": "Splenomegaly - Tenderness",
+            "uuid": "2de272e1-3bc6-4635-ab93-8ddf37e67d60",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 19.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Physical examination').containsAnyAnswerConceptName('Splenomegaly');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Any other health issues in the past month",
+          "uuid": "3f818662-5d77-4420-b330-ede8d0af2e6b",
+          "keyValues": [],
+          "concept": {
+            "name": "Any other health issues in the past month",
+            "uuid": "42783f83-e7f6-451e-bb2d-a0140a110e74",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 20.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did you miss household chores/work/school in the past month due to the condition",
+          "uuid": "6e25df7a-d5e9-493f-a2a0-cd55025041c1",
+          "keyValues": [],
+          "concept": {
+            "name": "Did you miss household chores/work/school in the past month due to the condition",
+            "uuid": "adf9c5fa-a3ea-4a3f-805b-5ddcc8ad77ff",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 21.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "How many days in the month did you miss chores/school/work",
+          "uuid": "ce22059d-80d3-4b59-a462-b2b8f05a38f3",
+          "keyValues": [],
+          "concept": {
+            "name": "How many days in the month did you miss chores/school/work",
+            "uuid": "c31e3c7e-9edc-4eb6-8c1d-79f3a6d1349c",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 22.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Did you miss household chores/work/school in the past month due to the condition').containsAnyAnswerConceptName('Yes');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Reason for missing",
+          "uuid": "c2cec488-7098-48c1-a027-376c34e76771",
+          "keyValues": [],
+          "concept": {
+            "name": "Reason for missing",
+            "uuid": "1a4021ae-fc2c-4e2a-83eb-34090e4c3deb",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 23.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Did you miss household chores/work/school in the past month due to the condition').containsAnyAnswerConceptName('Yes');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Were you seen by a doctor in the past month",
+          "uuid": "6ff97464-9ef8-4209-ba95-3f04a5df5b46",
+          "keyValues": [],
+          "concept": {
+            "name": "Were you seen by a doctor in the past month",
+            "uuid": "5365bb1d-836f-4528-b7d8-1382e30a80ec",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 24.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Which drug was administered",
+          "uuid": "7dc070c3-4626-4523-a1e6-3e073f64c23f",
+          "keyValues": [],
+          "concept": {
+            "name": "Drug administered",
+            "uuid": "449959b7-e724-44da-941d-482544122075",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Vit B complex",
+                "uuid": "4300c014-8bc1-4647-bcd0-0ecdfbc0ab67",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Folic acid",
+                "uuid": "86c39430-bf12-4718-99b1-33b8af49ebbe",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Iron",
+                "uuid": "eb039a93-7034-4945-b573-e6ec031b33e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Paracetamol",
+                "uuid": "5d3962d5-c20f-4dbe-9af6-c195ff01dd97",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "None",
+                "uuid": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "unique": true,
+                "active": true
+              },
+              {
+                "name": "Amoxycillin",
+                "uuid": "e12059e8-3402-4122-a647-8da950c0d984",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true,
+                "keyValues": []
+              },
+              {
+                "name": "Others",
+                "uuid": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Hydroxy urea",
+                "uuid": "f198d1d6-f307-402e-a786-74dc35ffbc00",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Penicillin",
+                "uuid": "49425091-9284-4063-8570-5714a77f09e5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 25.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Dosage",
+          "uuid": "a44ec6d2-a3de-4288-94a2-3201dd6ca537",
+          "keyValues": [],
+          "concept": {
+            "name": "Dosage",
+            "uuid": "18c40493-e81a-4c21-b9aa-0b271954b8b8",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 26.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Drug administered').containsAnyAnswerConceptName('Penicillin','Hydroxy urea');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Dosage of hydroxyurea",
+          "uuid": "c0b46f89-9284-4c50-9b4e-fde7b2d192b0",
+          "keyValues": [],
+          "concept": {
+            "name": "Dosage of hydroxyurea",
+            "uuid": "efb81577-ecd4-4a47-ab9e-5ac609c523bf",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "<250",
+                "uuid": "c867a5e9-35ab-43ef-9249-69c4eec8cbd8",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true,
+                "keyValues": []
+              },
+              {
+                "name": "750",
+                "uuid": "a1b1cd71-c6bb-48b4-b765-074348c56b5b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true,
+                "keyValues": []
+              },
+              {
+                "name": "250",
+                "uuid": "ec6f583b-7636-43e5-a0a9-a9283a7744c5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true,
+                "keyValues": []
+              },
+              {
+                "name": ">750",
+                "uuid": "b91fb2e0-b769-4887-bbf6-d575a6a89610",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true,
+                "keyValues": []
+              },
+              {
+                "name": "500",
+                "uuid": "24f5ad0b-cfaa-4014-a4b2-fa81d9f4b82e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true,
+                "keyValues": []
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 27.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Drug administered').containsAnyAnswerConceptName('Hydroxy urea');\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Remarks for the month",
+          "uuid": "34d87c52-5a4b-4832-8087-d4730aab3e97",
+          "keyValues": [],
+          "concept": {
+            "name": "Remarks for the month",
+            "uuid": "26aab8dc-4106-4d4f-b94d-b9416fb877e8",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 28.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "What were the other drugs",
+          "uuid": "5a0836b1-0662-49f2-8964-a980edd812f0",
+          "keyValues": [],
+          "concept": {
+            "name": "What were the other drugs",
+            "uuid": "3b6dc309-3f7c-47cf-b16d-046fef8850c3",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 29.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n  statusBuilder.show().when.valueInEnrolment('Drug administered').containsAnswerConceptName(\"Others\");\n  return statusBuilder.build();//this method returns FormElementStatus object with visibility true if the conditions given above matches\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Was counselling given this month",
+          "uuid": "94a58827-5f3d-4100-a7a6-85b596b55017",
+          "keyValues": [],
+          "concept": {
+            "name": "Was counselling given this month",
+            "uuid": "c4d6f312-1c73-4961-b83a-60ff49d0947f",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "abnormal": true,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 30.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Followup",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const programEncounter = params.entity;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    programEncounter\n  });\n  //add new visit schedule object to scheduleBuilder\n  let visitDate = imports.moment(programEncounter.encounterDateTime).add(30, 'days').toDate();\n  \n  scheduleBuilder\n    .add({\n      name: \"Sickle Cell followup\",\n      encounterType: \"Sickle Cell followup\",\n      earliestDate: visitDate,\n      maxDate: imports.moment(visitDate).add(20, 'days').toDate()\n    });\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

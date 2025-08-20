@@ -1,720 +1,854 @@
 {
-  "name" : "Onsite Support To Teachers",
-  "uuid" : "d1c79a52-857d-449e-b33b-e851512b3bd6",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "3c4ff515-5585-4597-a0a7-27fd8ee6d2e3",
-    "name" : "General Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Teacher Name",
-      "uuid" : "eb2ce3ad-ec6b-473e-9aad-3f2dcfcf33e7",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teacher name",
-        "uuid" : "7fea6c42-bbc9-41e4-8add-879d26932052",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "a4bacf39-bf0b-4fbf-a440-c019254dc94d"
-        } ]
-      },
-      "displayOrder" : 1.0,
-      "type" : "MultiSelect",
-      "rule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n  \n  const schoolTeacherSubjects = individualService.getSubjectsInLocation(encounter.individual.lowestAddressLevel, 'School Teacher');\n  if(schoolTeacherSubjects.length){\n    \n    answersToShow = _.map(schoolTeacherSubjects, ({uuid}) => uuid);\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No school taeachers were found within the selected cluster.');\n    \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Select the date on which this form was filled",
-      "uuid" : "3b772720-c799-43ff-ac75-6ceb0fd34eab",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Select the date on which this form was filled",
-        "uuid" : "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                return enc.encounterType.name === \"Onsite Support To Teachers\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "General Details",
-    "timed" : false
-  }, {
-    "uuid" : "c218913e-518c-4f35-ac77-c25be84b43d7",
-    "name" : "Demo classes",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Was demo class conducted for teachers?",
-      "uuid" : "a191b36b-f505-46ce-b501-ba88082ed5a6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Was demo class conducted for teachers",
-        "uuid" : "c7cf9d88-519b-4597-9bd4-b6fddc42c10e",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Which Grades?",
-      "uuid" : "53675045-5bb4-4347-8ec5-44017559a46d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Which grades",
-        "uuid" : "82f1b822-c800-429a-8ea8-1d24437ccd85",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Grade 3",
-          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Grade 2",
-          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Grade 6",
-          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "KG",
-          "uuid" : "8786b541-8b7e-44ec-b540-d6b7a873f422",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Grade 5",
-          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Grade 7",
-          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Grade 11",
-          "uuid" : "ca638ff6-90cd-4882-8d9e-328c9fa5b5f9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 11.0,
-          "active" : true
-        }, {
-          "name" : "Grade 4",
-          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Grade 9",
-          "uuid" : "b79a66bc-59f2-490c-85b6-075e80836282",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 9.0,
-          "active" : true
-        }, {
-          "name" : "Grade 12",
-          "uuid" : "543e9eb8-ae79-4faf-8f7e-980d56a80cd7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 12.0,
-          "active" : true
-        }, {
-          "name" : "Grade 10",
-          "uuid" : "a8376121-48e0-4fc0-a56c-89c699f25fc3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 10.0,
-          "active" : true
-        }, {
-          "name" : "Grade 1",
-          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Grade 8",
-          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Was demo class conducted for teachers",
-                "conceptUuid" : "c7cf9d88-519b-4597-9bd4-b6fddc42c10e",
-                "conceptDataType" : "Coded"
+  "name": "Onsite Support To Teachers",
+  "uuid": "d1c79a52-857d-449e-b33b-e851512b3bd6",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "3c4ff515-5585-4597-a0a7-27fd8ee6d2e3",
+      "name": "General Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Teacher Name",
+          "uuid": "eb2ce3ad-ec6b-473e-9aad-3f2dcfcf33e7",
+          "keyValues": [],
+          "concept": {
+            "name": "Teacher name",
+            "uuid": "7fea6c42-bbc9-41e4-8add-879d26932052",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "a4bacf39-bf0b-4fbf-a440-c019254dc94d"
+              }
+            ]
+          },
+          "displayOrder": 1.0,
+          "type": "MultiSelect",
+          "rule": "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n  \n  const schoolTeacherSubjects = individualService.getSubjectsInLocation(encounter.individual.lowestAddressLevel, 'School Teacher');\n  if(schoolTeacherSubjects.length){\n    \n    answersToShow = _.map(schoolTeacherSubjects, ({uuid}) => uuid);\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No school taeachers were found within the selected cluster.');\n    \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Select the date on which this form was filled",
+          "uuid": "3b772720-c799-43ff-ac75-6ceb0fd34eab",
+          "keyValues": [],
+          "concept": {
+            "name": "Select the date on which this form was filled",
+            "uuid": "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                return enc.encounterType.name === \"Onsite Support To Teachers\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "General Details",
+      "timed": false
+    },
+    {
+      "uuid": "c218913e-518c-4f35-ac77-c25be84b43d7",
+      "name": "Demo classes",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Was demo class conducted for teachers?",
+          "uuid": "a191b36b-f505-46ce-b501-ba88082ed5a6",
+          "keyValues": [],
+          "concept": {
+            "name": "Was demo class conducted for teachers",
+            "uuid": "c7cf9d88-519b-4597-9bd4-b6fddc42c10e",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Which Grades?",
+          "uuid": "53675045-5bb4-4347-8ec5-44017559a46d",
+          "keyValues": [],
+          "concept": {
+            "name": "Which grades",
+            "uuid": "82f1b822-c800-429a-8ea8-1d24437ccd85",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Grade 3",
+                "uuid": "1606aca7-27a0-474f-ac63-a846018b411f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : false
-    }, {
-      "name" : "Demo Class Details",
-      "uuid" : "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
-      "keyValues" : [ {
-        "key" : "repeatable",
-        "value" : true
-      } ],
-      "concept" : {
-        "name" : "Demo class details",
-        "uuid" : "bcf8b887-bbf1-4a31-8af7-aea3654c9339",
-        "dataType" : "QuestionGroup",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  const demoClassDetails = encounter.getObservationValue('bcf8b887-bbf1-4a31-8af7-aea3654c9339');\n  \n  if(demoClassDetails != undefined && demoClassDetails.length > 13){\n    validationErrors.push('Repeatable Question Groups should be repeated a maximum of 13 times.');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : false
-    }, {
-      "name" : "Which Grades?",
-      "uuid" : "56f55f66-08af-4b90-b1c7-7f55de1077a7",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Which grades",
-        "uuid" : "82f1b822-c800-429a-8ea8-1d24437ccd85",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Grade 3",
-          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Grade 2",
-          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Grade 6",
-          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "KG",
-          "uuid" : "8786b541-8b7e-44ec-b540-d6b7a873f422",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Grade 5",
-          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Grade 7",
-          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Grade 11",
-          "uuid" : "ca638ff6-90cd-4882-8d9e-328c9fa5b5f9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 11.0,
-          "active" : true
-        }, {
-          "name" : "Grade 4",
-          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Grade 9",
-          "uuid" : "b79a66bc-59f2-490c-85b6-075e80836282",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 9.0,
-          "active" : true
-        }, {
-          "name" : "Grade 12",
-          "uuid" : "543e9eb8-ae79-4faf-8f7e-980d56a80cd7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 12.0,
-          "active" : true
-        }, {
-          "name" : "Grade 10",
-          "uuid" : "a8376121-48e0-4fc0-a56c-89c699f25fc3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 10.0,
-          "active" : true
-        }, {
-          "name" : "Grade 1",
-          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Grade 8",
-          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  let alreadyDefinedOptions = [];\n\n  const questionGroupIndex = params.questionGroupIndex;\n\n  const questionGroup = encounter.getObservationValue('bcf8b887-bbf1-4a31-8af7-aea3654c9339');\n\n  if (questionGroup != undefined) {\n  \n    for (let ind = 0; ind < questionGroup.length; ind++) {\n    \n      if (ind == questionGroupIndex) continue;\n      \n      const option = questionGroup[ind].findObservationByConceptUUID('82f1b822-c800-429a-8ea8-1d24437ccd85');\n      \n      if (option != undefined) alreadyDefinedOptions.push(option.getValue());\n    }\n  }\n  \n  _.forEach(alreadyDefinedOptions, (answer) => {\n    const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n    if (answerToSkip) answersToSkip.push(answerToSkip);\n  });\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "parentFormElementUuid" : "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
-      "mandatory" : true
-    }, {
-      "name" : "Which Subject?",
-      "uuid" : "d8260292-123b-412b-87d6-4c5debb47f0a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Which subject",
-        "uuid" : "b149ee81-2541-40e6-a35e-8bbd3a700873",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Others, Please Specify",
-          "uuid" : "daa2ce96-1a99-4356-a212-dca517664d81",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Science",
-          "uuid" : "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "MGML",
-          "uuid" : "bba2d95b-54f2-49f0-9fb2-d5103f6766e3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Library Activity",
-          "uuid" : "47fc265b-7e9e-45d9-86d4-db0ce71a2a09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Hindi",
-          "uuid" : "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Math",
-          "uuid" : "7243279c-e817-4d37-a018-936201e074a7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "",
-      "parentFormElementUuid" : "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
-      "mandatory" : true
-    }, {
-      "name" : "Others, please specify",
-      "uuid" : "548fa5df-12f7-499e-a32f-b502372407ee",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Demo class please specify subject",
-        "uuid" : "9cd95c3d-3d46-492c-8c97-be9c0f325509",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"b149ee81-2541-40e6-a35e-8bbd3a700873\", \"bcf8b887-bbf1-4a31-8af7-aea3654c9339\", params.questionGroupIndex).containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "questionGroupEncounter",
-                "conceptName" : "Which subject",
-                "conceptUuid" : "b149ee81-2541-40e6-a35e-8bbd3a700873",
-                "conceptDataType" : "Coded",
-                "parentConceptUuid" : "bcf8b887-bbf1-4a31-8af7-aea3654c9339"
+              {
+                "name": "Grade 2",
+                "uuid": "cb4d8377-103a-4d6d-9c45-7201283e5289",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Others, Please Specify" ],
-                "answerConceptUuids" : [ "daa2ce96-1a99-4356-a212-dca517664d81" ]
+              {
+                "name": "Grade 6",
+                "uuid": "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "parentFormElementUuid" : "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
-      "mandatory" : true
-    }, {
-      "name" : "What Topic?",
-      "uuid" : "56d4f464-62ca-4dc8-b128-48619154e4bf",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "What topic",
-        "uuid" : "014d4c7f-9a65-4c77-869e-d104cac16f7e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "parentFormElementUuid" : "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
-      "mandatory" : true
-    }, {
-      "name" : "Which Subject?",
-      "uuid" : "b0d224b1-854f-4a0c-81e9-2f4565783488",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Which subject",
-        "uuid" : "b149ee81-2541-40e6-a35e-8bbd3a700873",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Others, Please Specify",
-          "uuid" : "daa2ce96-1a99-4356-a212-dca517664d81",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Science",
-          "uuid" : "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "MGML",
-          "uuid" : "bba2d95b-54f2-49f0-9fb2-d5103f6766e3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Library Activity",
-          "uuid" : "47fc265b-7e9e-45d9-86d4-db0ce71a2a09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Hindi",
-          "uuid" : "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Math",
-          "uuid" : "7243279c-e817-4d37-a018-936201e074a7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "What Topic?",
-      "uuid" : "e7964d05-bd8f-479d-87d1-a42fe61e6a14",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "What topic",
-        "uuid" : "014d4c7f-9a65-4c77-869e-d104cac16f7e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Demo classes",
-    "timed" : false
-  }, {
-    "uuid" : "5502373c-2ec5-48a8-9e4f-27fc289b0774",
-    "name" : "Onsite Support",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Was onsite support provided to the teacher?",
-      "uuid" : "bd4dc0bb-7432-4738-b9af-9d34af28990d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Was onsite support provided to the teacher",
-        "uuid" : "79b58766-9bd8-42f8-a545-f83fe5575932",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Which Subject?",
-      "uuid" : "145e5996-ed05-413b-bc94-fade30f16eb6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "On which subject onsite support provided to the teacher",
-        "uuid" : "b102d5fe-2f9e-49da-a3ce-187637e59a3b",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "MGML",
-          "uuid" : "bba2d95b-54f2-49f0-9fb2-d5103f6766e3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Math",
-          "uuid" : "7243279c-e817-4d37-a018-936201e074a7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Hindi",
-          "uuid" : "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Others, Please Specify",
-          "uuid" : "daa2ce96-1a99-4356-a212-dca517664d81",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Library Activity",
-          "uuid" : "47fc265b-7e9e-45d9-86d4-db0ce71a2a09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Science",
-          "uuid" : "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"79b58766-9bd8-42f8-a545-f83fe5575932\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Was onsite support provided to the teacher",
-                "conceptUuid" : "79b58766-9bd8-42f8-a545-f83fe5575932",
-                "conceptDataType" : "Coded"
+              {
+                "name": "KG",
+                "uuid": "8786b541-8b7e-44ec-b540-d6b7a873f422",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "Grade 5",
+                "uuid": "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Others, please specify",
-      "uuid" : "dd9ea3af-6c46-40ad-b8f5-4c0629489cbd",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Demo class please specify subject",
-        "uuid" : "9cd95c3d-3d46-492c-8c97-be9c0f325509",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b102d5fe-2f9e-49da-a3ce-187637e59a3b\").containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "On which subject onsite support provided to the teacher",
-                "conceptUuid" : "b102d5fe-2f9e-49da-a3ce-187637e59a3b",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Grade 7",
+                "uuid": "8aeb612c-dca1-47f2-b568-127cb603aca3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Others, Please Specify" ],
-                "answerConceptUuids" : [ "daa2ce96-1a99-4356-a212-dca517664d81" ]
+              {
+                "name": "Grade 11",
+                "uuid": "ca638ff6-90cd-4882-8d9e-328c9fa5b5f9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 11.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Others, please specify",
-      "uuid" : "6f2a5412-42bc-4008-a240-fbe019e0209c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any Other please specify",
-        "uuid" : "d683d686-d91b-44fc-a197-41cad913c930",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b102d5fe-2f9e-49da-a3ce-187637e59a3b\").containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Which Topic?",
-      "uuid" : "6794c836-9b21-4d6e-927a-fcb39da6db41",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "On which topic onsite support provided to the teacher",
-        "uuid" : "f381c17b-1c1e-4222-9c95-ad2480296185",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"79b58766-9bd8-42f8-a545-f83fe5575932\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    } ],
-    "display" : "Onsite Support",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "Grade 4",
+                "uuid": "90733988-4231-45d2-9115-1669dd13d1f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Grade 9",
+                "uuid": "b79a66bc-59f2-490c-85b6-075e80836282",
+                "dataType": "NA",
+                "answers": [],
+                "order": 9.0,
+                "active": true
+              },
+              {
+                "name": "Grade 12",
+                "uuid": "543e9eb8-ae79-4faf-8f7e-980d56a80cd7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 12.0,
+                "active": true
+              },
+              {
+                "name": "Grade 10",
+                "uuid": "a8376121-48e0-4fc0-a56c-89c699f25fc3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 10.0,
+                "active": true
+              },
+              {
+                "name": "Grade 1",
+                "uuid": "92148814-2f09-414d-a966-ead4d4a19b4f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Grade 8",
+                "uuid": "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Was demo class conducted for teachers",
+                          "conceptUuid": "c7cf9d88-519b-4597-9bd4-b6fddc42c10e",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": false
+        },
+        {
+          "name": "Demo Class Details",
+          "uuid": "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
+          "keyValues": [
+            {
+              "key": "repeatable",
+              "value": true
+            }
+          ],
+          "concept": {
+            "name": "Demo class details",
+            "uuid": "bcf8b887-bbf1-4a31-8af7-aea3654c9339",
+            "dataType": "QuestionGroup",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  const demoClassDetails = encounter.getObservationValue('bcf8b887-bbf1-4a31-8af7-aea3654c9339');\n  \n  if(demoClassDetails != undefined && demoClassDetails.length > 13){\n    validationErrors.push('Repeatable Question Groups should be repeated a maximum of 13 times.');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": false
+        },
+        {
+          "name": "Which Grades?",
+          "uuid": "56f55f66-08af-4b90-b1c7-7f55de1077a7",
+          "keyValues": [],
+          "concept": {
+            "name": "Which grades",
+            "uuid": "82f1b822-c800-429a-8ea8-1d24437ccd85",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Grade 3",
+                "uuid": "1606aca7-27a0-474f-ac63-a846018b411f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Grade 2",
+                "uuid": "cb4d8377-103a-4d6d-9c45-7201283e5289",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Grade 6",
+                "uuid": "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "KG",
+                "uuid": "8786b541-8b7e-44ec-b540-d6b7a873f422",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Grade 5",
+                "uuid": "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Grade 7",
+                "uuid": "8aeb612c-dca1-47f2-b568-127cb603aca3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Grade 11",
+                "uuid": "ca638ff6-90cd-4882-8d9e-328c9fa5b5f9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 11.0,
+                "active": true
+              },
+              {
+                "name": "Grade 4",
+                "uuid": "90733988-4231-45d2-9115-1669dd13d1f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Grade 9",
+                "uuid": "b79a66bc-59f2-490c-85b6-075e80836282",
+                "dataType": "NA",
+                "answers": [],
+                "order": 9.0,
+                "active": true
+              },
+              {
+                "name": "Grade 12",
+                "uuid": "543e9eb8-ae79-4faf-8f7e-980d56a80cd7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 12.0,
+                "active": true
+              },
+              {
+                "name": "Grade 10",
+                "uuid": "a8376121-48e0-4fc0-a56c-89c699f25fc3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 10.0,
+                "active": true
+              },
+              {
+                "name": "Grade 1",
+                "uuid": "92148814-2f09-414d-a966-ead4d4a19b4f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Grade 8",
+                "uuid": "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  let alreadyDefinedOptions = [];\n\n  const questionGroupIndex = params.questionGroupIndex;\n\n  const questionGroup = encounter.getObservationValue('bcf8b887-bbf1-4a31-8af7-aea3654c9339');\n\n  if (questionGroup != undefined) {\n  \n    for (let ind = 0; ind < questionGroup.length; ind++) {\n    \n      if (ind == questionGroupIndex) continue;\n      \n      const option = questionGroup[ind].findObservationByConceptUUID('82f1b822-c800-429a-8ea8-1d24437ccd85');\n      \n      if (option != undefined) alreadyDefinedOptions.push(option.getValue());\n    }\n  }\n  \n  _.forEach(alreadyDefinedOptions, (answer) => {\n    const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n    if (answerToSkip) answersToSkip.push(answerToSkip);\n  });\n\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "parentFormElementUuid": "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
+          "mandatory": true
+        },
+        {
+          "name": "Which Subject?",
+          "uuid": "d8260292-123b-412b-87d6-4c5debb47f0a",
+          "keyValues": [],
+          "concept": {
+            "name": "Which subject",
+            "uuid": "b149ee81-2541-40e6-a35e-8bbd3a700873",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Others, Please Specify",
+                "uuid": "daa2ce96-1a99-4356-a212-dca517664d81",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Science",
+                "uuid": "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "MGML",
+                "uuid": "bba2d95b-54f2-49f0-9fb2-d5103f6766e3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Library Activity",
+                "uuid": "47fc265b-7e9e-45d9-86d4-db0ce71a2a09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Hindi",
+                "uuid": "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Math",
+                "uuid": "7243279c-e817-4d37-a018-936201e074a7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "",
+          "parentFormElementUuid": "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
+          "mandatory": true
+        },
+        {
+          "name": "Others, please specify",
+          "uuid": "548fa5df-12f7-499e-a32f-b502372407ee",
+          "keyValues": [],
+          "concept": {
+            "name": "Demo class please specify subject",
+            "uuid": "9cd95c3d-3d46-492c-8c97-be9c0f325509",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.questionGroupValueInEncounter(\"b149ee81-2541-40e6-a35e-8bbd3a700873\", \"bcf8b887-bbf1-4a31-8af7-aea3654c9339\", params.questionGroupIndex).containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "questionGroupEncounter",
+                          "conceptName": "Which subject",
+                          "conceptUuid": "b149ee81-2541-40e6-a35e-8bbd3a700873",
+                          "conceptDataType": "Coded",
+                          "parentConceptUuid": "bcf8b887-bbf1-4a31-8af7-aea3654c9339"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Others, Please Specify"
+                          ],
+                          "answerConceptUuids": [
+                            "daa2ce96-1a99-4356-a212-dca517664d81"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "parentFormElementUuid": "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
+          "mandatory": true
+        },
+        {
+          "name": "What Topic?",
+          "uuid": "56d4f464-62ca-4dc8-b128-48619154e4bf",
+          "keyValues": [],
+          "concept": {
+            "name": "What topic",
+            "uuid": "014d4c7f-9a65-4c77-869e-d104cac16f7e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "parentFormElementUuid": "7c48ca8e-363a-45a0-b8cb-f3e7e920c870",
+          "mandatory": true
+        },
+        {
+          "name": "Which Subject?",
+          "uuid": "b0d224b1-854f-4a0c-81e9-2f4565783488",
+          "keyValues": [],
+          "concept": {
+            "name": "Which subject",
+            "uuid": "b149ee81-2541-40e6-a35e-8bbd3a700873",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Others, Please Specify",
+                "uuid": "daa2ce96-1a99-4356-a212-dca517664d81",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Science",
+                "uuid": "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "MGML",
+                "uuid": "bba2d95b-54f2-49f0-9fb2-d5103f6766e3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Library Activity",
+                "uuid": "47fc265b-7e9e-45d9-86d4-db0ce71a2a09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Hindi",
+                "uuid": "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Math",
+                "uuid": "7243279c-e817-4d37-a018-936201e074a7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "What Topic?",
+          "uuid": "e7964d05-bd8f-479d-87d1-a42fe61e6a14",
+          "keyValues": [],
+          "concept": {
+            "name": "What topic",
+            "uuid": "014d4c7f-9a65-4c77-869e-d104cac16f7e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c7cf9d88-519b-4597-9bd4-b6fddc42c10e\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Demo classes",
+      "timed": false
+    },
+    {
+      "uuid": "5502373c-2ec5-48a8-9e4f-27fc289b0774",
+      "name": "Onsite Support",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Was onsite support provided to the teacher?",
+          "uuid": "bd4dc0bb-7432-4738-b9af-9d34af28990d",
+          "keyValues": [],
+          "concept": {
+            "name": "Was onsite support provided to the teacher",
+            "uuid": "79b58766-9bd8-42f8-a545-f83fe5575932",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Which Subject?",
+          "uuid": "145e5996-ed05-413b-bc94-fade30f16eb6",
+          "keyValues": [],
+          "concept": {
+            "name": "On which subject onsite support provided to the teacher",
+            "uuid": "b102d5fe-2f9e-49da-a3ce-187637e59a3b",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "MGML",
+                "uuid": "bba2d95b-54f2-49f0-9fb2-d5103f6766e3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Math",
+                "uuid": "7243279c-e817-4d37-a018-936201e074a7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Hindi",
+                "uuid": "8c74ba2d-e3e5-4ce9-9d5f-a603f7b846a9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Others, Please Specify",
+                "uuid": "daa2ce96-1a99-4356-a212-dca517664d81",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Library Activity",
+                "uuid": "47fc265b-7e9e-45d9-86d4-db0ce71a2a09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Science",
+                "uuid": "9f2abc0c-3903-48b5-8e73-15a22e6a2e19",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"79b58766-9bd8-42f8-a545-f83fe5575932\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Was onsite support provided to the teacher",
+                          "conceptUuid": "79b58766-9bd8-42f8-a545-f83fe5575932",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Others, please specify",
+          "uuid": "dd9ea3af-6c46-40ad-b8f5-4c0629489cbd",
+          "keyValues": [],
+          "concept": {
+            "name": "Demo class please specify subject",
+            "uuid": "9cd95c3d-3d46-492c-8c97-be9c0f325509",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b102d5fe-2f9e-49da-a3ce-187637e59a3b\").containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "On which subject onsite support provided to the teacher",
+                          "conceptUuid": "b102d5fe-2f9e-49da-a3ce-187637e59a3b",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Others, Please Specify"
+                          ],
+                          "answerConceptUuids": [
+                            "daa2ce96-1a99-4356-a212-dca517664d81"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Others, please specify",
+          "uuid": "6f2a5412-42bc-4008-a240-fbe019e0209c",
+          "keyValues": [],
+          "concept": {
+            "name": "Any Other please specify",
+            "uuid": "d683d686-d91b-44fc-a197-41cad913c930",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b102d5fe-2f9e-49da-a3ce-187637e59a3b\").containsAnswerConceptName(\"daa2ce96-1a99-4356-a212-dca517664d81\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Which Topic?",
+          "uuid": "6794c836-9b21-4d6e-927a-fcb39da6db41",
+          "keyValues": [],
+          "concept": {
+            "name": "On which topic onsite support provided to the teacher",
+            "uuid": "f381c17b-1c1e-4222-9c95-ad2480296185",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"79b58766-9bd8-42f8-a545-f83fe5575932\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        }
+      ],
+      "display": "Onsite Support",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

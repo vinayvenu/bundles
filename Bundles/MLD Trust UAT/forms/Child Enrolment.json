@@ -1,138 +1,152 @@
 {
-  "name" : "Child Enrolment",
-  "uuid" : "e4c28583-8435-46b3-b225-0c627e5b7b32",
-  "formType" : "ProgramEnrolment",
-  "formElementGroups" : [ {
-    "uuid" : "81c7f8ac-96f4-43b1-b054-d2ba297176e0",
-    "name" : "Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Weight",
-      "uuid" : "8a93dd7a-26e5-435b-b254-0ef439ebdc0d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Weight for women",
-        "uuid" : "3d695144-d04e-44ee-8003-6ee5bdb8146e",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 300.0,
-        "lowNormal" : 45.0,
-        "highNormal" : 100.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  formElement.concept.lowAbsolute(0);\n  formElement.concept.hiAbsolute(300); \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Weight",
-      "uuid" : "ef2d25ab-c1c8-4fc1-9552-3d5651f5c559",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Weight",
-        "uuid" : "148fb61a-9d85-4876-b20f-50235c0d1d6e",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 300.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Height",
-      "uuid" : "52fac628-497d-4e3b-9d18-2fdd68804e69",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Height",
-        "uuid" : "f9319bd3-de50-48df-873b-bdce97793855",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 250.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "Height",
-      "uuid" : "01a1bdfb-079a-4c52-aad0-27501e155491",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Height for women",
-        "uuid" : "54f7f791-d714-47c0-9f32-58b4fb8d0c0d",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 250.0,
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n\n  const formElementValue = programEnrolment.getObservationValue(\"54f7f791-d714-47c0-9f32-58b4fb8d0c0d\");\n\n  if (formElementValue <= 0) {\n    statusBuilder.validationError(\"Value cannot be zero or negative. It can be in Decimal\");\n  }\n\n  formElement.concept.lowAbsolute = 1;\n  formElement.concept.hiAbsolute = 250; \n  formElement.concept.lowNormal = 47;   \n  formElement.concept.hiNormal = 53;   \n\n  return statusBuilder.build();\n};\n",
-      "voided" : true,
-      "mandatory" : false
-    } ],
-    "display" : "Details",
-    "timed" : false
-  }, {
-    "uuid" : "04f356f4-1802-4699-86eb-cdb1f0b9fdf7",
-    "name" : "Form Level Details",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Tell us any data that you will not enter for this person",
-      "uuid" : "7d69f420-52c1-4d95-91f1-895979949c27",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Tell us any data - other",
-        "uuid" : "f0d6acbc-56f4-4d61-8043-1296845660c4",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Will Enter All Data",
-          "uuid" : "3073c486-fd94-476e-9d2f-d71d3ce63c2b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "unique" : true,
-          "active" : true
-        }, {
-          "name" : "Child PNC",
-          "uuid" : "eb591f60-a17b-4dbc-a84d-6d7cde4b8ffa",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Birth Form",
-          "uuid" : "35d0121d-2ff8-40bb-a104-54a07c6385e2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "MultiSelect",
-      "documentation" : {
-        "label" : "Tell us any data that you will not enter for this person",
-        "value" : "a6d38211-32e7-4191-9c6a-39e72dfe00b1"
-      },
-      "voided" : true,
-      "mandatory" : false
-    } ],
-    "display" : "Form Level Details",
-    "voided" : true,
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+  "name": "Child Enrolment",
+  "uuid": "e4c28583-8435-46b3-b225-0c627e5b7b32",
+  "formType": "ProgramEnrolment",
+  "formElementGroups": [
+    {
+      "uuid": "81c7f8ac-96f4-43b1-b054-d2ba297176e0",
+      "name": "Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Weight",
+          "uuid": "8a93dd7a-26e5-435b-b254-0ef439ebdc0d",
+          "keyValues": [],
+          "concept": {
+            "name": "Weight for women",
+            "uuid": "3d695144-d04e-44ee-8003-6ee5bdb8146e",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 300.0,
+            "lowNormal": 45.0,
+            "highNormal": 100.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  formElement.concept.lowAbsolute(0);\n  formElement.concept.hiAbsolute(300); \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Weight",
+          "uuid": "ef2d25ab-c1c8-4fc1-9552-3d5651f5c559",
+          "keyValues": [],
+          "concept": {
+            "name": "Weight",
+            "uuid": "75b1656e-2777-4753-9612-ce03a766a5e1",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 300.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Height",
+          "uuid": "52fac628-497d-4e3b-9d18-2fdd68804e69",
+          "keyValues": [],
+          "concept": {
+            "name": "Height",
+            "uuid": "d883d5fe-e17d-4136-b989-089fa0295e34",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 250.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "Height",
+          "uuid": "01a1bdfb-079a-4c52-aad0-27501e155491",
+          "keyValues": [],
+          "concept": {
+            "name": "Height for women",
+            "uuid": "54f7f791-d714-47c0-9f32-58b4fb8d0c0d",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 250.0,
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEnrolment = params.entity;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({programEnrolment, formElement});\n\n  const formElementValue = programEnrolment.getObservationValue(\"54f7f791-d714-47c0-9f32-58b4fb8d0c0d\");\n\n  if (formElementValue <= 0) {\n    statusBuilder.validationError(\"Value cannot be zero or negative. It can be in Decimal\");\n  }\n\n  formElement.concept.lowAbsolute = 1;\n  formElement.concept.hiAbsolute = 250; \n  formElement.concept.lowNormal = 47;   \n  formElement.concept.hiNormal = 53;   \n\n  return statusBuilder.build();\n};\n",
+          "voided": true,
+          "mandatory": false
+        }
+      ],
+      "display": "Details",
+      "timed": false
+    },
+    {
+      "uuid": "04f356f4-1802-4699-86eb-cdb1f0b9fdf7",
+      "name": "Form Level Details",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Tell us any data that you will not enter for this person",
+          "uuid": "7d69f420-52c1-4d95-91f1-895979949c27",
+          "keyValues": [],
+          "concept": {
+            "name": "Tell us any data - other",
+            "uuid": "f0d6acbc-56f4-4d61-8043-1296845660c4",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Will Enter All Data",
+                "uuid": "3073c486-fd94-476e-9d2f-d71d3ce63c2b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "unique": true,
+                "active": true
+              },
+              {
+                "name": "Child PNC",
+                "uuid": "eb591f60-a17b-4dbc-a84d-6d7cde4b8ffa",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Birth Form",
+                "uuid": "35d0121d-2ff8-40bb-a104-54a07c6385e2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "MultiSelect",
+          "documentation": {
+            "label": "Tell us any data that you will not enter for this person",
+            "value": "a6d38211-32e7-4191-9c6a-39e72dfe00b1"
+          },
+          "voided": true,
+          "mandatory": false
+        }
+      ],
+      "display": "Form Level Details",
+      "voided": true,
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

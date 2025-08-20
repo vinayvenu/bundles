@@ -1,360 +1,436 @@
 {
-  "name" : "Family Baseline Encounter",
-  "uuid" : "5aeb5b2e-2e80-436c-9893-10c7d24a71de",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "44b49bea-6cbf-4d04-866f-f97cd4b2b1d0",
-    "name" : "Family Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Marital Status",
-      "uuid" : "2accb893-1bc2-41d3-a80f-573615911af5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Marital Status",
-        "uuid" : "7fa6d933-6f58-4e89-ae57-e9ad718ebedd",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Unmarried",
-          "uuid" : "7ba29635-a2fe-4029-b3da-97a75f2a699d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Widow",
-          "uuid" : "178ca8f5-6f8b-4fc3-aab3-e588cf6f08be",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Married",
-          "uuid" : "f032d77c-cefc-4e4b-b83e-863d6274909f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Do you have drinking water sources connection at home",
-      "uuid" : "bc3990c5-9c79-433a-8da8-1da9465db7cb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Do you have drinking water sources connection at home",
-        "uuid" : "5ef14b08-c277-4652-a529-747d3913a57e",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "no",
-          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "yes",
-          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "House type:",
-      "uuid" : "2a3dc3a9-6675-4278-aaa1-6018ac55f237",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "House type:",
-        "uuid" : "5f75b641-545f-4570-a13c-aa31a40df6d1",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Pakka",
-          "uuid" : "675ba2b2-27d9-4962-8992-34071b4ad7d2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Kaccha",
-          "uuid" : "32071d3a-1a82-4415-ba0f-800ab06d15fe",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Semi - Pakka",
-          "uuid" : "055c9962-1400-4451-9ca4-b1ee7e4a10c4",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Electricity Connection of the House",
-      "uuid" : "61ed14da-2412-4659-b8a0-a3c876d189d6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Electricity Connection of the House",
-        "uuid" : "917631c3-32e0-4638-a3f5-e36e2462a629",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "no",
-          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "yes",
-          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Have a toilet:",
-      "uuid" : "3dedc23a-8e4f-4401-89f5-3239a1f86bd0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Have a toilet:",
-        "uuid" : "bf4e1add-e2c2-462b-95f6-36744333b64e",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "yes",
-          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "no",
-          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Husband/Father's Name",
-      "uuid" : "42407863-3fb9-4a99-8195-9ed5f940d772",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Husband/Father's Name",
-        "uuid" : "e189734f-9397-4a9a-9365-d0643929216e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Family Details",
-    "timed" : false
-  }, {
-    "uuid" : "f3f7a72f-939d-41d0-ab0e-d50fa1160a27",
-    "name" : "Disability",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Are any of your Family Member Disable?",
-      "uuid" : "87a94b24-214f-4d5d-8acf-0bbba523d70c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Are Any of your Family Member Disable",
-        "uuid" : "c6d6380a-4eae-4954-817c-c2a208f67e4f",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "no",
-          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "yes",
-          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "If, Yes how many of your family member are disable",
-      "uuid" : "e28a35cd-3557-4b2b-a0dc-a9f38566d325",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "If, Yes how many of your family member are disable",
-        "uuid" : "fb2233bf-e085-477c-8782-462837848da6",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"c6d6380a-4eae-4954-817c-c2a208f67e4f\").containsAnswerConceptName(\"8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Are Any of your Family Member Disable",
-                "conceptUuid" : "c6d6380a-4eae-4954-817c-c2a208f67e4f",
-                "conceptDataType" : "Coded"
+  "name": "Family Baseline Encounter",
+  "uuid": "5aeb5b2e-2e80-436c-9893-10c7d24a71de",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "44b49bea-6cbf-4d04-866f-f97cd4b2b1d0",
+      "name": "Family Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Marital Status",
+          "uuid": "2accb893-1bc2-41d3-a80f-573615911af5",
+          "keyValues": [],
+          "concept": {
+            "name": "Marital Status",
+            "uuid": "f5d929d2-e615-4532-8a9c-d85fd6637743",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Unmarried",
+                "uuid": "dc4628f3-de0a-4997-9f98-fc27c482b6f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "yes" ],
-                "answerConceptUuids" : [ "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b" ]
+              {
+                "name": "Widow",
+                "uuid": "3f57e7d4-8339-486b-a335-e3e7d03d7848",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
+              {
+                "name": "Married",
+                "uuid": "a9024722-cb0b-4bbc-835b-da8cde6d92c7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Do you have drinking water sources connection at home",
+          "uuid": "bc3990c5-9c79-433a-8da8-1da9465db7cb",
+          "keyValues": [],
+          "concept": {
+            "name": "Do you have drinking water sources connection at home",
+            "uuid": "5ef14b08-c277-4652-a529-747d3913a57e",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "no",
+                "uuid": "149e3620-0482-4422-b267-d1c353701bfc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "yes",
+                "uuid": "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "House type:",
+          "uuid": "2a3dc3a9-6675-4278-aaa1-6018ac55f237",
+          "keyValues": [],
+          "concept": {
+            "name": "House type:",
+            "uuid": "5f75b641-545f-4570-a13c-aa31a40df6d1",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Pakka",
+                "uuid": "675ba2b2-27d9-4962-8992-34071b4ad7d2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Kaccha",
+                "uuid": "32071d3a-1a82-4415-ba0f-800ab06d15fe",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Semi - Pakka",
+                "uuid": "055c9962-1400-4451-9ca4-b1ee7e4a10c4",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Electricity Connection of the House",
+          "uuid": "61ed14da-2412-4659-b8a0-a3c876d189d6",
+          "keyValues": [],
+          "concept": {
+            "name": "Electricity Connection of the House",
+            "uuid": "917631c3-32e0-4638-a3f5-e36e2462a629",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "no",
+                "uuid": "149e3620-0482-4422-b267-d1c353701bfc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "yes",
+                "uuid": "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Have a toilet:",
+          "uuid": "3dedc23a-8e4f-4401-89f5-3239a1f86bd0",
+          "keyValues": [],
+          "concept": {
+            "name": "Have a toilet:",
+            "uuid": "bf4e1add-e2c2-462b-95f6-36744333b64e",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "yes",
+                "uuid": "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "no",
+                "uuid": "149e3620-0482-4422-b267-d1c353701bfc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Husband/Father's Name",
+          "uuid": "42407863-3fb9-4a99-8195-9ed5f940d772",
+          "keyValues": [],
+          "concept": {
+            "name": "Husband/Father's Name",
+            "uuid": "e189734f-9397-4a9a-9365-d0643929216e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Family Details",
+      "timed": false
+    },
+    {
+      "uuid": "f3f7a72f-939d-41d0-ab0e-d50fa1160a27",
+      "name": "Disability",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Are any of your Family Member Disable?",
+          "uuid": "87a94b24-214f-4d5d-8acf-0bbba523d70c",
+          "keyValues": [],
+          "concept": {
+            "name": "Are Any of your Family Member Disable",
+            "uuid": "c6d6380a-4eae-4954-817c-c2a208f67e4f",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "no",
+                "uuid": "149e3620-0482-4422-b267-d1c353701bfc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "yes",
+                "uuid": "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "If, Yes how many of your family member are disable",
+          "uuid": "e28a35cd-3557-4b2b-a0dc-a9f38566d325",
+          "keyValues": [],
+          "concept": {
+            "name": "If, Yes how many of your family member are disable",
+            "uuid": "fb2233bf-e085-477c-8782-462837848da6",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"c6d6380a-4eae-4954-817c-c2a208f67e4f\").containsAnswerConceptName(\"8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Are Any of your Family Member Disable",
+                          "conceptUuid": "c6d6380a-4eae-4954-817c-c2a208f67e4f",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "yes"
+                          ],
+                          "answerConceptUuids": [
+                            "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": false
+        }
+      ],
+      "display": "Disability",
+      "timed": false
+    },
+    {
+      "uuid": "c340563b-f69a-4de3-9628-2020bc6963a9",
+      "name": "Migration Details",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Are any of your family member Migrates",
+          "uuid": "3a4b28f5-8c45-431f-9573-dc8ff5f8c395",
+          "keyValues": [],
+          "concept": {
+            "name": "Are Any of your family member Migrates",
+            "uuid": "a82b20ce-80a6-4d61-9d52-faa10dd08799",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "no",
+                "uuid": "149e3620-0482-4422-b267-d1c353701bfc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "yes",
+                "uuid": "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Migration Details",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "\"use strict\";\n({ params, imports }) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEncounter});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"97f801a6-343b-4d03-a1d5-fc80c4e01035\").containsAnswerConceptName(\"87c7e983-93c8-4efe-be44-8a57534fce53\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"97f801a6-343b-4d03-a1d5-fc80c4e01035\").containsAnswerConceptName(\"4110d321-2979-4f5f-8b85-e9da731cde35\").matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEncounter.encounterDateTime).add(0, 'days').toDate();\n    const maxDate = moment(programEncounter.encounterDateTime).add(3, 'days').toDate();\n    scheduleBuilder.add({name: \"Lead Farmer Onboarding\", encounterType: \"Lead Farmer Onboarding\", earliestDate, maxDate});  \n}\n    if(condition12 ){\n    const earliestDate = moment(programEncounter.encounterDateTime).add(0, 'days').toDate();\n    const maxDate = moment(programEncounter.encounterDateTime).add(3, 'days').toDate();\n    scheduleBuilder.add({name: \"Associate Farmer Onboarding\", encounterType: \"Associate Farmer Onboarding\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": [],
+  "visitScheduleDeclarativeRule": [
+    {
+      "actions": [
+        {
+          "details": {
+            "dateField": "encounterDateTime",
+            "daysToOverdue": "3",
+            "encounterName": "Lead Farmer Onboarding",
+            "encounterType": "Lead Farmer Onboarding",
+            "daysToSchedule": "0"
+          },
+          "actionType": "scheduleVisit"
+        },
+        {}
+      ],
+      "conditions": [
+        {
+          "compoundRule": {
+            "rules": [
+              {
+                "lhs": {
+                  "type": "concept",
+                  "scope": "encounter",
+                  "conceptName": "Farmer Type",
+                  "conceptUuid": "97f801a6-343b-4d03-a1d5-fc80c4e01035",
+                  "conceptDataType": "Coded"
+                },
+                "rhs": {
+                  "type": "answerConcept",
+                  "answerConceptNames": [
+                    "Lead Farmer"
+                  ],
+                  "answerConceptUuids": [
+                    "87c7e983-93c8-4efe-be44-8a57534fce53"
+                  ]
+                },
+                "operator": "containsAnswerConceptName"
+              }
+            ],
+            "conjunction": "and"
           }
-        } ]
-      } ],
-      "mandatory" : false
-    } ],
-    "display" : "Disability",
-    "timed" : false
-  }, {
-    "uuid" : "c340563b-f69a-4de3-9628-2020bc6963a9",
-    "name" : "Migration Details",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Are any of your family member Migrates",
-      "uuid" : "3a4b28f5-8c45-431f-9573-dc8ff5f8c395",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Are Any of your family member Migrates",
-        "uuid" : "a82b20ce-80a6-4d61-9d52-faa10dd08799",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "no",
-          "uuid" : "149e3620-0482-4422-b267-d1c353701bfc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "yes",
-          "uuid" : "8cdd8e1a-ead4-4bc6-8ba8-ba4ba1ce7f9b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Migration Details",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({programEncounter});\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"97f801a6-343b-4d03-a1d5-fc80c4e01035\").containsAnswerConceptName(\"87c7e983-93c8-4efe-be44-8a57534fce53\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"97f801a6-343b-4d03-a1d5-fc80c4e01035\").containsAnswerConceptName(\"4110d321-2979-4f5f-8b85-e9da731cde35\").matches();\n  \n  if(condition11 ){\n    const earliestDate = moment(programEncounter.encounterDateTime).add(0, 'days').toDate();\n    const maxDate = moment(programEncounter.encounterDateTime).add(3, 'days').toDate();\n    scheduleBuilder.add({name: \"Lead Farmer Onboarding\", encounterType: \"Lead Farmer Onboarding\", earliestDate, maxDate});  \n}\n    if(condition12 ){\n    const earliestDate = moment(programEncounter.encounterDateTime).add(0, 'days').toDate();\n    const maxDate = moment(programEncounter.encounterDateTime).add(3, 'days').toDate();\n    scheduleBuilder.add({name: \"Associate Farmer Onboarding\", encounterType: \"Associate Farmer Onboarding\", earliestDate, maxDate});  \n}\n  \n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ],
-  "visitScheduleDeclarativeRule" : [ {
-    "actions" : [ {
-      "details" : {
-        "dateField" : "encounterDateTime",
-        "daysToOverdue" : "3",
-        "encounterName" : "Lead Farmer Onboarding",
-        "encounterType" : "Lead Farmer Onboarding",
-        "daysToSchedule" : "0"
-      },
-      "actionType" : "scheduleVisit"
-    }, { } ],
-    "conditions" : [ {
-      "compoundRule" : {
-        "rules" : [ {
-          "lhs" : {
-            "type" : "concept",
-            "scope" : "encounter",
-            "conceptName" : "Farmer Type",
-            "conceptUuid" : "97f801a6-343b-4d03-a1d5-fc80c4e01035",
-            "conceptDataType" : "Coded"
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "details": {
+            "dateField": "encounterDateTime",
+            "daysToOverdue": "3",
+            "encounterName": "Associate Farmer Onboarding",
+            "encounterType": "Associate Farmer Onboarding",
+            "daysToSchedule": "0"
           },
-          "rhs" : {
-            "type" : "answerConcept",
-            "answerConceptNames" : [ "Lead Farmer" ],
-            "answerConceptUuids" : [ "87c7e983-93c8-4efe-be44-8a57534fce53" ]
-          },
-          "operator" : "containsAnswerConceptName"
-        } ],
-        "conjunction" : "and"
-      }
-    } ]
-  }, {
-    "actions" : [ {
-      "details" : {
-        "dateField" : "encounterDateTime",
-        "daysToOverdue" : "3",
-        "encounterName" : "Associate Farmer Onboarding",
-        "encounterType" : "Associate Farmer Onboarding",
-        "daysToSchedule" : "0"
-      },
-      "actionType" : "scheduleVisit"
-    } ],
-    "conditions" : [ {
-      "compoundRule" : {
-        "rules" : [ {
-          "lhs" : {
-            "type" : "concept",
-            "scope" : "encounter",
-            "conceptName" : "Farmer Type",
-            "conceptUuid" : "97f801a6-343b-4d03-a1d5-fc80c4e01035",
-            "conceptDataType" : "Coded"
-          },
-          "rhs" : {
-            "type" : "answerConcept",
-            "answerConceptNames" : [ "Associate Farmer" ],
-            "answerConceptUuids" : [ "4110d321-2979-4f5f-8b85-e9da731cde35" ]
-          },
-          "operator" : "containsAnswerConceptName"
-        } ],
-        "conjunction" : "and"
-      }
-    } ]
-  } ]
+          "actionType": "scheduleVisit"
+        }
+      ],
+      "conditions": [
+        {
+          "compoundRule": {
+            "rules": [
+              {
+                "lhs": {
+                  "type": "concept",
+                  "scope": "encounter",
+                  "conceptName": "Farmer Type",
+                  "conceptUuid": "97f801a6-343b-4d03-a1d5-fc80c4e01035",
+                  "conceptDataType": "Coded"
+                },
+                "rhs": {
+                  "type": "answerConcept",
+                  "answerConceptNames": [
+                    "Associate Farmer"
+                  ],
+                  "answerConceptUuids": [
+                    "4110d321-2979-4f5f-8b85-e9da731cde35"
+                  ]
+                },
+                "operator": "containsAnswerConceptName"
+              }
+            ],
+            "conjunction": "and"
+          }
+        }
+      ]
+    }
+  ]
 }

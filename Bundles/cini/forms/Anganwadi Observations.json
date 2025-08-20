@@ -1,821 +1,970 @@
 {
-  "name" : "Anganwadi Observations",
-  "uuid" : "09e8c1b1-00b6-44d5-9e18-ee97a2581d8b",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "d71910c8-4521-48e4-9a9f-3d8a67fc26f4",
-    "name" : "Observation  Status",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Did Anganwadi Observation happen?",
-      "uuid" : "95c973d4-dffb-4bec-a834-3041b70d53bb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did anganwadi observation happen",
-        "uuid" : "e38312a4-553d-45c1-82ce-3164a6173d03",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  //let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n  //if(isOverdue ){\n    //validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n  //}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Select the date on which this form was filled",
-      "uuid" : "bd2d6b30-b454-4214-ab4b-e36ea5f96225",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Select the date on which this form was filled",
-        "uuid" : "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const didTheAnganwadiObservationHappen = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n    visibility = didTheAnganwadiObservationHappen ;\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                const wasEncounterFilled = enc.getObservationReadableValue(\"e38312a4-553d-45c1-82ce-3164a6173d03\") === 'Yes';\n                return enc.encounterType.name === \"Anganwadi Observations\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && wasEncounterFilled && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Observation  Status",
-    "timed" : false
-  }, {
-    "uuid" : "ccda78c1-6111-4692-a29c-86325169c3bd",
-    "name" : "General",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "AWC is clean and usable?",
-      "uuid" : "95f1978b-c8e9-4e77-80e0-6bc311867b8b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "AWC is clean and usable?",
-        "uuid" : "7dd72b44-2d44-44a3-aace-15899923e979",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "AWC room used for ECE is very clean",
-          "uuid" : "6ab04126-f28b-43a6-89e0-a6eaccff3779",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "AWC room used for ECE is dirty",
-          "uuid" : "d963dc07-4e8e-46db-8dca-2fac7a6a8885",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "WC room used for ECE is very clean",
-          "uuid" : "9984dd96-9e90-4d8e-8c1d-3bdc05999178",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "AWC room used for ECE is somewhat clean",
-          "uuid" : "1139ee96-d2f2-44bc-8301-1d6574983586",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "Is AWC clean and usable?",
-        "value" : "512bb23e-a487-4a76-a416-1c5efbad2ea6"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Which of the following display of print rich material are at the children's eye level and accessible?",
-      "uuid" : "adaeb630-38e7-4ff8-92eb-d638f62848e8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Accessible Displays",
-        "uuid" : "e418cc90-133f-45d4-8e63-1afc62bdc8b7",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Age appropriate story & picture books",
-          "uuid" : "96f19501-4fb8-4f98-b123-ac610cc2877f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Pictures/ charts relevant to the ongoing themes/ topics",
-          "uuid" : "22c4c2af-1109-4d1a-b05f-6880eb604274",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Labelling the environment of AWC",
-          "uuid" : "245fe0bc-2a88-485e-a1ed-6fd1153e08bb",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Weather chart, calendar and attendance charts",
-          "uuid" : "32b093c7-484c-45ee-920d-6727625454be",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "MultiSelect",
-      "documentation" : {
-        "label" : "Accessible Displays",
-        "value" : "9823b353-ce8b-45c7-94e8-90ff47d74de4"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "AWB with ECE relevant print-rich environment are available?",
-      "uuid" : "76156e36-a057-45ad-887e-3326dd9d9c76",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "AWB in ECE Print-Rich Environment Availability",
-        "uuid" : "bf257691-1448-4155-a3d5-f3d8a3ccf9e6",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "AWC has all the relevant print-rich material in AWC",
-          "uuid" : "5c52a4a3-078e-4a6f-8c05-5ca53bdc8bf5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "AWC has no extremely limited print-rich material",
-          "uuid" : "3670042c-22df-4fba-9ff3-1984f8c3e841",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "AWC has few age appropriate story and picture books",
-          "uuid" : "451d811c-440b-4cf3-93c4-de48ac95dc8e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "AWB in ECE Print-Rich Environment Availability",
-        "value" : "4b7c6180-8b19-429a-8a0a-7e261604ff95"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "AWCs with display of children's work",
-      "uuid" : "b76052fe-9535-412f-924c-464e35d51862",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "AWCs with display of children's work",
-        "uuid" : "a8fe835b-c024-4a32-80f2-41c71fe4aa82",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "A good display of children's work",
-          "uuid" : "142b9d7d-2a0e-4b80-a777-3d66297df468",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Few old art works have been displayed",
-          "uuid" : "b31a75ca-853c-4668-8541-0e5e3f4bc498",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Some new display of of children's work",
-          "uuid" : "b15aa496-0140-41e7-9451-f28d7072c683",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "No display of children's work",
-          "uuid" : "367a595f-c71f-4153-abbd-14f3fa032abe",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "AWCs with display of children's work",
-        "value" : "e553999b-7a3b-4aba-beda-fe80962a2d32"
-      },
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Did anganwadi observation happen",
-              "conceptUuid" : "e38312a4-553d-45c1-82ce-3164a6173d03",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+  "name": "Anganwadi Observations",
+  "uuid": "09e8c1b1-00b6-44d5-9e18-ee97a2581d8b",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "d71910c8-4521-48e4-9a9f-3d8a67fc26f4",
+      "name": "Observation  Status",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Did Anganwadi Observation happen?",
+          "uuid": "95c973d4-dffb-4bec-a834-3041b70d53bb",
+          "keyValues": [],
+          "concept": {
+            "name": "Did anganwadi observation happen",
+            "uuid": "e38312a4-553d-45c1-82ce-3164a6173d03",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  //let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n  //if(isOverdue ){\n    //validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n  //}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Select the date on which this form was filled",
+          "uuid": "bd2d6b30-b454-4214-ab4b-e36ea5f96225",
+          "keyValues": [],
+          "concept": {
+            "name": "Select the date on which this form was filled",
+            "uuid": "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const didTheAnganwadiObservationHappen = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n    visibility = didTheAnganwadiObservationHappen ;\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                const wasEncounterFilled = enc.getObservationReadableValue(\"e38312a4-553d-45c1-82ce-3164a6173d03\") === 'Yes';\n                return enc.encounterType.name === \"Anganwadi Observations\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && wasEncounterFilled && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "General",
-    "timed" : false
-  }, {
-    "uuid" : "52e64037-70ea-4412-ae42-d6def339ac3c",
-    "name" : "Teaching - Learning Materials",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "AWC has necessary range and variety of developmentally appropriate contextualised ECE materials",
-      "uuid" : "15fb936a-f41b-4506-811f-06978677cb90",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "AWC Provides Suitable ECE Materials",
-        "uuid" : "21a84c9a-8449-4157-a6b6-88d9e134bc84",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Most materials are available but of inadequate quantity",
-          "uuid" : "db52d4f6-295b-48b6-be43-3253f1d397f6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Very less quantity materials are available",
-          "uuid" : "30b6f19f-4e47-446d-8ce8-c13d9879e0a1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Has all types of materials available",
-          "uuid" : "9e8b5533-a035-42e3-8ac4-316ad6287144",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "No material / Very few",
-          "uuid" : "932ad31f-d606-4ad9-9316-148da6693ac8",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "AWC Provides Suitable ECE Materials",
-        "value" : "13460ad1-1202-4627-977b-afbf840085b5"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Appropriate utilisation of resources/ECE Kit/TLMs by AWWs",
-      "uuid" : "1b7ebcd5-95d2-45a7-a2b3-380b1ed6ef11",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Appropriate utilisation of resources/ECE Kit/TLMs by AWWs",
-        "uuid" : "747d800e-d3f8-455a-847b-9f53c22686e1",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Some effort towards appropriate utilisation was observed",
-          "uuid" : "f7c52d81-ad32-4408-91e0-70194724ade0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "No usage of any play and learning material was observed",
-          "uuid" : "cf12862d-4e60-4b8e-9ca8-60662363c399",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Well planned, relevant & effective usage of material observed",
-          "uuid" : "35dbf0bb-f174-4adb-8728-f76257eb9424",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "Appropriate utilisation of resources/ECE Kit/TLMs by AWWs",
-        "value" : "39704fcb-fa98-4ef6-9c26-66f9784c6ca0"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Materials are categorised and stored systematically",
-      "uuid" : "04fe187f-dbae-407c-922c-8dee5af53f6c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Materials are categorised and stored systematically",
-        "uuid" : "8945e504-6442-439d-970c-8841357df1c5",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Most materials are categorised & stored",
-          "uuid" : "d0a257da-9dcb-4167-a3c7-93a6a52feda7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "No materials are categorised & stored",
-          "uuid" : "6a510443-d677-43bf-839e-5a1fc6b1224a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Few materials categorised & stored",
-          "uuid" : "21ab1083-e330-4ec6-a0af-05af95839b27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "All materials categorised & stored",
-          "uuid" : "2a54f2c0-9ae2-4b00-a4f5-6906bb976397",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "AWW maintaining children's portfolio at individual level",
-      "uuid" : "97be0748-9143-4718-80a4-eaf0c6170a8f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "AWW maintaining children's portfolio at individual level",
-        "uuid" : "418b4e64-1635-42c5-b753-54ce51b1c1bd",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Individual portfolios are made for most/all children",
-          "uuid" : "2f9997bb-46d9-4fe0-b59d-0afddac0de63",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Individual portfolios of all children are maintained",
-          "uuid" : "10ab7a82-39fd-4014-a180-e0709d9fd980",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "No individual children's portfolio maintained",
-          "uuid" : "67e6cfd3-e92f-466d-8c33-2662cabd911c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "AWW maintaining children's portfolio at individual level",
-        "value" : "1ce7a942-d0cc-4b45-b683-e7e1a4b86685"
-      },
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Did anganwadi observation happen",
-              "conceptUuid" : "e38312a4-553d-45c1-82ce-3164a6173d03",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+      ],
+      "display": "Observation  Status",
+      "timed": false
+    },
+    {
+      "uuid": "ccda78c1-6111-4692-a29c-86325169c3bd",
+      "name": "General",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "AWC is clean and usable?",
+          "uuid": "95f1978b-c8e9-4e77-80e0-6bc311867b8b",
+          "keyValues": [],
+          "concept": {
+            "name": "AWC is clean and usable?",
+            "uuid": "7dd72b44-2d44-44a3-aace-15899923e979",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "AWC room used for ECE is very clean",
+                "uuid": "6ab04126-f28b-43a6-89e0-a6eaccff3779",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "AWC room used for ECE is dirty",
+                "uuid": "d963dc07-4e8e-46db-8dca-2fac7a6a8885",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "WC room used for ECE is very clean",
+                "uuid": "9984dd96-9e90-4d8e-8c1d-3bdc05999178",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "AWC room used for ECE is somewhat clean",
+                "uuid": "1139ee96-d2f2-44bc-8301-1d6574983586",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "Is AWC clean and usable?",
+            "value": "512bb23e-a487-4a76-a416-1c5efbad2ea6"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Which of the following display of print rich material are at the children's eye level and accessible?",
+          "uuid": "adaeb630-38e7-4ff8-92eb-d638f62848e8",
+          "keyValues": [],
+          "concept": {
+            "name": "Accessible Displays",
+            "uuid": "e418cc90-133f-45d4-8e63-1afc62bdc8b7",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Age appropriate story & picture books",
+                "uuid": "96f19501-4fb8-4f98-b123-ac610cc2877f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Pictures/ charts relevant to the ongoing themes/ topics",
+                "uuid": "22c4c2af-1109-4d1a-b05f-6880eb604274",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Labelling the environment of AWC",
+                "uuid": "245fe0bc-2a88-485e-a1ed-6fd1153e08bb",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Weather chart, calendar and attendance charts",
+                "uuid": "32b093c7-484c-45ee-920d-6727625454be",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "MultiSelect",
+          "documentation": {
+            "label": "Accessible Displays",
+            "value": "9823b353-ce8b-45c7-94e8-90ff47d74de4"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "AWB with ECE relevant print-rich environment are available?",
+          "uuid": "76156e36-a057-45ad-887e-3326dd9d9c76",
+          "keyValues": [],
+          "concept": {
+            "name": "AWB in ECE Print-Rich Environment Availability",
+            "uuid": "bf257691-1448-4155-a3d5-f3d8a3ccf9e6",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "AWC has all the relevant print-rich material in AWC",
+                "uuid": "5c52a4a3-078e-4a6f-8c05-5ca53bdc8bf5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "AWC has no extremely limited print-rich material",
+                "uuid": "3670042c-22df-4fba-9ff3-1984f8c3e841",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "AWC has few age appropriate story and picture books",
+                "uuid": "451d811c-440b-4cf3-93c4-de48ac95dc8e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "AWB in ECE Print-Rich Environment Availability",
+            "value": "4b7c6180-8b19-429a-8a0a-7e261604ff95"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "AWCs with display of children's work",
+          "uuid": "b76052fe-9535-412f-924c-464e35d51862",
+          "keyValues": [],
+          "concept": {
+            "name": "AWCs with display of children's work",
+            "uuid": "a8fe835b-c024-4a32-80f2-41c71fe4aa82",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "A good display of children's work",
+                "uuid": "142b9d7d-2a0e-4b80-a777-3d66297df468",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Few old art works have been displayed",
+                "uuid": "b31a75ca-853c-4668-8541-0e5e3f4bc498",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Some new display of of children's work",
+                "uuid": "b15aa496-0140-41e7-9451-f28d7072c683",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "No display of children's work",
+                "uuid": "367a595f-c71f-4153-abbd-14f3fa032abe",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "AWCs with display of children's work",
+            "value": "e553999b-7a3b-4aba-beda-fe80962a2d32"
+          },
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Teaching - Learning Materials",
-    "timed" : false
-  }, {
-    "uuid" : "277b5448-46f5-48ee-87c3-686b30ec96a0",
-    "name" : "Programme and Time",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "Duration of structured quality ECCE program in the AWCs",
-      "uuid" : "ee0f6c9e-82f6-4527-85ff-e94d2a700bac",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Duration of structured quality ECCE program in the AWCs",
-        "uuid" : "4916d769-b924-4a3a-80c5-4ffe97a04fd3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Less than 1 hour",
-          "uuid" : "ac9a8be3-020b-4a40-877e-765ec5e1e877",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Programme not conducted/interrupted",
-          "uuid" : "81ab15a6-6d67-4728-a006-d195de01a912",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "More than one hour but less than two hours",
-          "uuid" : "d8c0c127-7347-49f3-a972-c13faa34a823",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Two and more than two hours",
-          "uuid" : "25405850-a654-4236-a9e6-36038c80b290",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Availability of day-wise time table?",
-      "uuid" : "e5960ddd-79a7-4299-b22d-48f394f8bf0a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Availability of day-wise time table?",
-        "uuid" : "7196c6a1-26f2-4e46-ada1-4a093e37556d",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Planned for six or less days but lacks variety in activities",
-          "uuid" : "d4cefe1f-de78-4d2f-90ed-968c68693391",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Planned for all six days, has lot of varieties in activities",
-          "uuid" : "66f89f33-011b-4016-bf6b-0aeb24380c8a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Not planned",
-          "uuid" : "0c57be15-f142-4f7f-9bc6-4f416896ac58",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Planned for four days, has variety in activities",
-          "uuid" : "b5c3487e-f1b2-46c6-8e61-1cdce0f2de5f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "ECE Programme is run according to the planned time-table if available",
-      "uuid" : "91be9133-82c1-4219-95f2-35abb6368f11",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "ECE Programme is run according to the planned time-table if available",
-        "uuid" : "964466fe-91ba-49d6-a208-bbde1d8ffb86",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Completely according to the planned time-table",
-          "uuid" : "c83c6c0f-13fd-46f4-922e-5b22e014066c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Not at all according to the planned time-table",
-          "uuid" : "99023e4a-4acc-4cb8-9b79-16cc3bb4b4c9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Some activities according to the planned time-table",
-          "uuid" : "ce3df211-bfcb-42e0-b124-8c3b6e41d376",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Seating arrangement was appropriate to achieve the objectives of the activity observed",
-      "uuid" : "67936b78-e7b2-4728-bcdf-01f446c79629",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Appropriate Seating for Activity Objectives",
-        "uuid" : "cbe0f9bd-c55b-4c44-873f-84df58bcd42f",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Seating arrangement was stagnant",
-          "uuid" : "2c564d53-346e-4a3b-9bb1-864c1d1f0ea4",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Some changes in the seating arrangement",
-          "uuid" : "4ac1a74a-1b90-454f-832c-9159e37361e6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Seating arrangement adjusted to meet the planned objectives",
-          "uuid" : "8999c568-2ba9-40fe-9148-0eb98a191713",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "Appropriate Seating for Activity Objectives",
-        "value" : "61c76188-fec3-4bce-aa45-e1578c374986"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "An affectionate, supportive environment observed?",
-      "uuid" : "9e405d09-c73c-4d4e-ac5f-0f3f7c598ad7",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "An affectionate, supportive environment observed?",
-        "uuid" : "c49ab791-f1b4-40d8-9683-f73201827ed2",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Expressive Opportunities",
-          "uuid" : "3e618614-f283-4167-bc9e-483d00a72445",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "An appreciated, affirmative environment",
-          "uuid" : "2149e103-71fc-4bdc-b04b-b2cd24419874",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Fearless environment",
-          "uuid" : "daa0b764-2fc3-4253-9b18-c5d4cee9c3aa",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "An affectionate, supportive environment observed?",
-        "value" : "6d1fd222-12af-472d-a0f3-7c52fd125164"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Discrimination in the classroom observed?",
-      "uuid" : "cc3229d9-3373-4e46-b6c8-6707cdc6aa41",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Discrimination in the classroom observed?",
-        "uuid" : "bf295ea4-8d23-4d4f-8d1b-54170aa7cc20",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Somewhat attends distressed children/ignores/labelling",
-          "uuid" : "e1ba3aff-311e-4b68-909b-19b043fe41f1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "No labelling/comparing but not attending distressed children",
-          "uuid" : "12bbc616-8e7e-419a-8791-ecd9ad6eb49e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Attending distressed children. No labelling/comparing",
-          "uuid" : "9335c8d2-cd77-4e2f-a0c6-7f1cf6b3d054",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Labelling/Comparing/ Not attending distressed children",
-          "uuid" : "d763a21d-14f0-42a2-82ea-24f0c5fe393b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "documentation" : {
-        "label" : "Discrimination in the classroom observed?",
-        "value" : "f8e98cc1-4210-469c-abc7-1c18d43dfe6a"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Any other remarks/observations, record here",
-      "uuid" : "afd44acf-b8fe-4a2a-9c22-6e6dec07464f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any other remarks/observations, record here",
-        "uuid" : "1925a7bb-9d10-4b4b-a83f-f836bd145d9d",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Did anganwadi observation happen",
-              "conceptUuid" : "e38312a4-553d-45c1-82ce-3164a6173d03",
-              "conceptDataType" : "Coded"
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
             },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Did anganwadi observation happen",
+                      "conceptUuid": "e38312a4-553d-45c1-82ce-3164a6173d03",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
         }
-      } ]
-    } ],
-    "display" : "Programme and Time",
-    "timed" : false
-  }, {
-    "uuid" : "aa714087-0d9e-43d1-accf-f3f1ad81fd7f",
-    "name" : "Observer Details",
-    "displayOrder" : 5.0,
-    "formElements" : [ {
-      "name" : "Name of the Point Of Contact with whom Observation discussion are done by the Field Coordinator",
-      "uuid" : "7c02613d-a88b-42f4-8a8b-b75ddafb599a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Name",
-        "uuid" : "90c2e190-8b3a-408b-9b97-0ab0e938bc8d",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Date of Observation",
-      "uuid" : "17d99948-c41e-46fa-bd70-42d16c8cf223",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Date of Observation",
-        "uuid" : "dcd4e759-ff3b-4c78-a9cf-68d16efe3144",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"dcd4e759-ff3b-4c78-a9cf-68d16efe3144\").greaterThan(moment().startOf('day').toDate()).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Date cannot be in the future\");  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Did anganwadi observation happen",
-              "conceptUuid" : "e38312a4-553d-45c1-82ce-3164a6173d03",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+      ],
+      "display": "General",
+      "timed": false
+    },
+    {
+      "uuid": "52e64037-70ea-4412-ae42-d6def339ac3c",
+      "name": "Teaching - Learning Materials",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "AWC has necessary range and variety of developmentally appropriate contextualised ECE materials",
+          "uuid": "15fb936a-f41b-4506-811f-06978677cb90",
+          "keyValues": [],
+          "concept": {
+            "name": "AWC Provides Suitable ECE Materials",
+            "uuid": "21a84c9a-8449-4157-a6b6-88d9e134bc84",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Most materials are available but of inadequate quantity",
+                "uuid": "db52d4f6-295b-48b6-be43-3253f1d397f6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Very less quantity materials are available",
+                "uuid": "30b6f19f-4e47-446d-8ce8-c13d9879e0a1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Has all types of materials available",
+                "uuid": "9e8b5533-a035-42e3-8ac4-316ad6287144",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "No material / Very few",
+                "uuid": "932ad31f-d606-4ad9-9316-148da6693ac8",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "AWC Provides Suitable ECE Materials",
+            "value": "13460ad1-1202-4627-977b-afbf840085b5"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Appropriate utilisation of resources/ECE Kit/TLMs by AWWs",
+          "uuid": "1b7ebcd5-95d2-45a7-a2b3-380b1ed6ef11",
+          "keyValues": [],
+          "concept": {
+            "name": "Appropriate utilisation of resources/ECE Kit/TLMs by AWWs",
+            "uuid": "747d800e-d3f8-455a-847b-9f53c22686e1",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Some effort towards appropriate utilisation was observed",
+                "uuid": "f7c52d81-ad32-4408-91e0-70194724ade0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "No usage of any play and learning material was observed",
+                "uuid": "cf12862d-4e60-4b8e-9ca8-60662363c399",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Well planned, relevant & effective usage of material observed",
+                "uuid": "35dbf0bb-f174-4adb-8728-f76257eb9424",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "Appropriate utilisation of resources/ECE Kit/TLMs by AWWs",
+            "value": "39704fcb-fa98-4ef6-9c26-66f9784c6ca0"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Materials are categorised and stored systematically",
+          "uuid": "04fe187f-dbae-407c-922c-8dee5af53f6c",
+          "keyValues": [],
+          "concept": {
+            "name": "Materials are categorised and stored systematically",
+            "uuid": "8945e504-6442-439d-970c-8841357df1c5",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Most materials are categorised & stored",
+                "uuid": "d0a257da-9dcb-4167-a3c7-93a6a52feda7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "No materials are categorised & stored",
+                "uuid": "6a510443-d677-43bf-839e-5a1fc6b1224a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Few materials categorised & stored",
+                "uuid": "21ab1083-e330-4ec6-a0af-05af95839b27",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "All materials categorised & stored",
+                "uuid": "2a54f2c0-9ae2-4b00-a4f5-6906bb976397",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "AWW maintaining children's portfolio at individual level",
+          "uuid": "97be0748-9143-4718-80a4-eaf0c6170a8f",
+          "keyValues": [],
+          "concept": {
+            "name": "AWW maintaining children's portfolio at individual level",
+            "uuid": "418b4e64-1635-42c5-b753-54ce51b1c1bd",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Individual portfolios are made for most/all children",
+                "uuid": "2f9997bb-46d9-4fe0-b59d-0afddac0de63",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Individual portfolios of all children are maintained",
+                "uuid": "10ab7a82-39fd-4014-a180-e0709d9fd980",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "No individual children's portfolio maintained",
+                "uuid": "67e6cfd3-e92f-466d-8c33-2662cabd911c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "AWW maintaining children's portfolio at individual level",
+            "value": "1ce7a942-d0cc-4b45-b683-e7e1a4b86685"
+          },
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Observer Details",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const validationResults = [];\n\n    let currentEncDate = moment(encounter.encounterDateTime); // Ensure it's a moment object\n    let currentEncUUID = encounter.uuid;\n\n    let encounterAlreadyFilled = encounter.individual.getEncounters(true).some(enc => {\n        if (!enc || !enc.encounterDateTime) return false;  // Skip undefined encounters or encounters without a date\n\n        let isEncConducted = enc.getObservationReadableValue(\"e38312a4-553d-45c1-82ce-3164a6173d03\");\n\n\n        if (isEncConducted === 'Yes') {\n            let encDate = moment(enc.encounterDateTime);  // Convert encounter date to a moment object\n\n            // Check for encounter of the same month with different UUID\n            return enc.encounterType.name === \"Anganwadi Observations\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && encDate.isSame(currentEncDate, 'month');\n        }\n    });\n\n\n    if (encounterAlreadyFilled) {\n        validationResults.push(imports.common.createValidationError(\"This form is already filled for this month\"));\n    }\n\n    return validationResults;\n};\n",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Did anganwadi observation happen",
+                      "conceptUuid": "e38312a4-553d-45c1-82ce-3164a6173d03",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Teaching - Learning Materials",
+      "timed": false
+    },
+    {
+      "uuid": "277b5448-46f5-48ee-87c3-686b30ec96a0",
+      "name": "Programme and Time",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "Duration of structured quality ECCE program in the AWCs",
+          "uuid": "ee0f6c9e-82f6-4527-85ff-e94d2a700bac",
+          "keyValues": [],
+          "concept": {
+            "name": "Duration of structured quality ECCE program in the AWCs",
+            "uuid": "4916d769-b924-4a3a-80c5-4ffe97a04fd3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Less than 1 hour",
+                "uuid": "ac9a8be3-020b-4a40-877e-765ec5e1e877",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Programme not conducted/interrupted",
+                "uuid": "81ab15a6-6d67-4728-a006-d195de01a912",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "More than one hour but less than two hours",
+                "uuid": "d8c0c127-7347-49f3-a972-c13faa34a823",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Two and more than two hours",
+                "uuid": "25405850-a654-4236-a9e6-36038c80b290",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Availability of day-wise time table?",
+          "uuid": "e5960ddd-79a7-4299-b22d-48f394f8bf0a",
+          "keyValues": [],
+          "concept": {
+            "name": "Availability of day-wise time table?",
+            "uuid": "7196c6a1-26f2-4e46-ada1-4a093e37556d",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Planned for six or less days but lacks variety in activities",
+                "uuid": "d4cefe1f-de78-4d2f-90ed-968c68693391",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Planned for all six days, has lot of varieties in activities",
+                "uuid": "66f89f33-011b-4016-bf6b-0aeb24380c8a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Not planned",
+                "uuid": "0c57be15-f142-4f7f-9bc6-4f416896ac58",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Planned for four days, has variety in activities",
+                "uuid": "b5c3487e-f1b2-46c6-8e61-1cdce0f2de5f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "ECE Programme is run according to the planned time-table if available",
+          "uuid": "91be9133-82c1-4219-95f2-35abb6368f11",
+          "keyValues": [],
+          "concept": {
+            "name": "ECE Programme is run according to the planned time-table if available",
+            "uuid": "964466fe-91ba-49d6-a208-bbde1d8ffb86",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Completely according to the planned time-table",
+                "uuid": "c83c6c0f-13fd-46f4-922e-5b22e014066c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Not at all according to the planned time-table",
+                "uuid": "99023e4a-4acc-4cb8-9b79-16cc3bb4b4c9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Some activities according to the planned time-table",
+                "uuid": "ce3df211-bfcb-42e0-b124-8c3b6e41d376",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Seating arrangement was appropriate to achieve the objectives of the activity observed",
+          "uuid": "67936b78-e7b2-4728-bcdf-01f446c79629",
+          "keyValues": [],
+          "concept": {
+            "name": "Appropriate Seating for Activity Objectives",
+            "uuid": "cbe0f9bd-c55b-4c44-873f-84df58bcd42f",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Seating arrangement was stagnant",
+                "uuid": "2c564d53-346e-4a3b-9bb1-864c1d1f0ea4",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Some changes in the seating arrangement",
+                "uuid": "4ac1a74a-1b90-454f-832c-9159e37361e6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Seating arrangement adjusted to meet the planned objectives",
+                "uuid": "8999c568-2ba9-40fe-9148-0eb98a191713",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "Appropriate Seating for Activity Objectives",
+            "value": "61c76188-fec3-4bce-aa45-e1578c374986"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "An affectionate, supportive environment observed?",
+          "uuid": "9e405d09-c73c-4d4e-ac5f-0f3f7c598ad7",
+          "keyValues": [],
+          "concept": {
+            "name": "An affectionate, supportive environment observed?",
+            "uuid": "c49ab791-f1b4-40d8-9683-f73201827ed2",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Expressive Opportunities",
+                "uuid": "3e618614-f283-4167-bc9e-483d00a72445",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "An appreciated, affirmative environment",
+                "uuid": "2149e103-71fc-4bdc-b04b-b2cd24419874",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Fearless environment",
+                "uuid": "daa0b764-2fc3-4253-9b18-c5d4cee9c3aa",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "An affectionate, supportive environment observed?",
+            "value": "6d1fd222-12af-472d-a0f3-7c52fd125164"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Discrimination in the classroom observed?",
+          "uuid": "cc3229d9-3373-4e46-b6c8-6707cdc6aa41",
+          "keyValues": [],
+          "concept": {
+            "name": "Discrimination in the classroom observed?",
+            "uuid": "bf295ea4-8d23-4d4f-8d1b-54170aa7cc20",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Somewhat attends distressed children/ignores/labelling",
+                "uuid": "e1ba3aff-311e-4b68-909b-19b043fe41f1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "No labelling/comparing but not attending distressed children",
+                "uuid": "12bbc616-8e7e-419a-8791-ecd9ad6eb49e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Attending distressed children. No labelling/comparing",
+                "uuid": "9335c8d2-cd77-4e2f-a0c6-7f1cf6b3d054",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Labelling/Comparing/ Not attending distressed children",
+                "uuid": "d763a21d-14f0-42a2-82ea-24f0c5fe393b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "documentation": {
+            "label": "Discrimination in the classroom observed?",
+            "value": "f8e98cc1-4210-469c-abc7-1c18d43dfe6a"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Any other remarks/observations, record here",
+          "uuid": "afd44acf-b8fe-4a2a-9c22-6e6dec07464f",
+          "keyValues": [],
+          "concept": {
+            "name": "Any other remarks/observations, record here",
+            "uuid": "1925a7bb-9d10-4b4b-a83f-f836bd145d9d",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Did anganwadi observation happen",
+                      "conceptUuid": "e38312a4-553d-45c1-82ce-3164a6173d03",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Programme and Time",
+      "timed": false
+    },
+    {
+      "uuid": "aa714087-0d9e-43d1-accf-f3f1ad81fd7f",
+      "name": "Observer Details",
+      "displayOrder": 5.0,
+      "formElements": [
+        {
+          "name": "Name of the Point Of Contact with whom Observation discussion are done by the Field Coordinator",
+          "uuid": "7c02613d-a88b-42f4-8a8b-b75ddafb599a",
+          "keyValues": [],
+          "concept": {
+            "name": "Name",
+            "uuid": "90c2e190-8b3a-408b-9b97-0ab0e938bc8d",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Date of Observation",
+          "uuid": "17d99948-c41e-46fa-bd70-42d16c8cf223",
+          "keyValues": [],
+          "concept": {
+            "name": "Date of Observation",
+            "uuid": "dcd4e759-ff3b-4c78-a9cf-68d16efe3144",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"dcd4e759-ff3b-4c78-a9cf-68d16efe3144\").greaterThan(moment().startOf('day').toDate()).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Date cannot be in the future\");  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"e38312a4-553d-45c1-82ce-3164a6173d03\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Did anganwadi observation happen",
+                      "conceptUuid": "e38312a4-553d-45c1-82ce-3164a6173d03",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Observer Details",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const validationResults = [];\n\n    let currentEncDate = moment(encounter.encounterDateTime); // Ensure it's a moment object\n    let currentEncUUID = encounter.uuid;\n\n    let encounterAlreadyFilled = encounter.individual.getEncounters(true).some(enc => {\n        if (!enc || !enc.encounterDateTime) return false;  // Skip undefined encounters or encounters without a date\n\n        let isEncConducted = enc.getObservationReadableValue(\"e38312a4-553d-45c1-82ce-3164a6173d03\");\n\n\n        if (isEncConducted === 'Yes') {\n            let encDate = moment(enc.encounterDateTime);  // Convert encounter date to a moment object\n\n            // Check for encounter of the same month with different UUID\n            return enc.encounterType.name === \"Anganwadi Observations\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && encDate.isSame(currentEncDate, 'month');\n        }\n    });\n\n\n    if (encounterAlreadyFilled) {\n        validationResults.push(imports.common.createValidationError(\"This form is already filled for this month\"));\n    }\n\n    return validationResults;\n};\n",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

@@ -1,838 +1,1035 @@
 {
-  "name" : "Intercrop",
-  "uuid" : "c01f920c-009d-4736-85e6-59e5ee5ee312",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "4f86d852-54ef-4518-924f-15ac2e783af9",
-    "name" : "Intercrop",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Year",
-      "uuid" : "a797ae4b-1e5e-4faa-8e29-d6309680fbc3",
-      "keyValues" : [ {
-        "key" : "ExcludedAnswers",
-        "value" : [ "2002", "2004", "2003", "2001" ]
-      } ],
-      "concept" : {
-        "name" : "Year",
-        "uuid" : "8224de50-6412-4ed6-bcf2-d23fc88a1b19",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "2002",
-          "uuid" : "377fe919-821b-475d-91c6-72a641cc1b73",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "2004",
-          "uuid" : "d9224056-9479-4031-a3e4-ed6ed14a7b83",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "2003",
-          "uuid" : "0a77c159-e710-4fbb-bcab-485f89036255",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "2001",
-          "uuid" : "b4d50aef-9ed0-4256-9bef-d90bb833ab2d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Year",
-      "uuid" : "a154613f-0e50-47c9-a6ac-58860207b7a2",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "year",
-        "uuid" : "1321897a-6d53-4b3e-993f-5ffce6827e90",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "1st",
-          "uuid" : "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "2nd",
-          "uuid" : "a9680646-53f5-4ecc-9d53-15055d491a69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "4th",
-          "uuid" : "eff8e112-af15-414f-8cf3-897115dbff09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "3rd",
-          "uuid" : "8b82be71-3add-47be-bf85-f1c38d44447a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Season",
-      "uuid" : "4fd8c008-50a4-4eea-b94b-471a9b6be32e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "season",
-        "uuid" : "5dd1b169-578e-4317-ac60-e2f6334690be",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Rabi",
-          "uuid" : "b167e259-fc52-4f34-8043-3416692f707b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Zaid",
-          "uuid" : "c0f902da-88e1-4206-84ea-29a6e20ba51b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Kharif",
-          "uuid" : "58583b46-f8a3-486a-9903-9908899d44ef",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Name of the crop",
-      "uuid" : "cbcb2ae6-7d10-4744-8282-2545b39e7cc5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Name of the crop",
-        "uuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Garlic",
-          "uuid" : "ad0377af-4db3-474d-89f3-36ae114621ec",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Onion",
-          "uuid" : "aa2ec926-a4f6-4466-9e17-28bf508d4873",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Spinach",
-          "uuid" : "dcac9dd8-b24f-4b75-b168-beff35b4785c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Name of the crop",
-      "uuid" : "865256df-c586-49a8-95a5-b7be7c20a777",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Name of the crop",
-        "uuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Garlic",
-          "uuid" : "ad0377af-4db3-474d-89f3-36ae114621ec",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Onion",
-          "uuid" : "aa2ec926-a4f6-4466-9e17-28bf508d4873",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Spinach",
-          "uuid" : "dcac9dd8-b24f-4b75-b168-beff35b4785c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Onion",
-      "uuid" : "bd83b322-9b95-4e31-a0ee-98b7bc176200",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Onion",
-        "uuid" : "22e0e042-64de-4688-9425-73d510a778ee",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\").containsAnswerConceptName(\"aa2ec926-a4f6-4466-9e17-28bf508d4873\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Name of the crop",
-                "conceptUuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-                "conceptDataType" : "Coded"
+  "name": "Intercrop",
+  "uuid": "c01f920c-009d-4736-85e6-59e5ee5ee312",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "4f86d852-54ef-4518-924f-15ac2e783af9",
+      "name": "Intercrop",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Year",
+          "uuid": "a797ae4b-1e5e-4faa-8e29-d6309680fbc3",
+          "keyValues": [
+            {
+              "key": "ExcludedAnswers",
+              "value": [
+                "2002",
+                "2004",
+                "2003",
+                "2001"
+              ]
+            }
+          ],
+          "concept": {
+            "name": "Year",
+            "uuid": "8224de50-6412-4ed6-bcf2-d23fc88a1b19",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "2002",
+                "uuid": "377fe919-821b-475d-91c6-72a641cc1b73",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Onion" ],
-                "answerConceptUuids" : [ "aa2ec926-a4f6-4466-9e17-28bf508d4873" ]
+              {
+                "name": "2004",
+                "uuid": "d9224056-9479-4031-a3e4-ed6ed14a7b83",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Garlic",
-      "uuid" : "4435a6d3-eed6-41b2-883a-9355db07b692",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Garlic",
-        "uuid" : "373d6f15-6098-4089-bd32-92e339a1749f",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\").containsAnswerConceptName(\"ad0377af-4db3-474d-89f3-36ae114621ec\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Name of the crop",
-                "conceptUuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-                "conceptDataType" : "Coded"
+              {
+                "name": "2003",
+                "uuid": "0a77c159-e710-4fbb-bcab-485f89036255",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Garlic" ],
-                "answerConceptUuids" : [ "ad0377af-4db3-474d-89f3-36ae114621ec" ]
+              {
+                "name": "2001",
+                "uuid": "b4d50aef-9ed0-4256-9bef-d90bb833ab2d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Year",
+          "uuid": "a154613f-0e50-47c9-a6ac-58860207b7a2",
+          "keyValues": [],
+          "concept": {
+            "name": "year",
+            "uuid": "1321897a-6d53-4b3e-993f-5ffce6827e90",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "1st",
+                "uuid": "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Spinach",
-      "uuid" : "f20a53d7-2023-42aa-8df3-7752b3fea289",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Spinach",
-        "uuid" : "3a82aae4-96f3-4c35-b792-799b9ca8a87c",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\").containsAnswerConceptName(\"dcac9dd8-b24f-4b75-b168-beff35b4785c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Name of the crop",
-                "conceptUuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-                "conceptDataType" : "Coded"
+              {
+                "name": "2nd",
+                "uuid": "a9680646-53f5-4ecc-9d53-15055d491a69",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Spinach" ],
-                "answerConceptUuids" : [ "dcac9dd8-b24f-4b75-b168-beff35b4785c" ]
+              {
+                "name": "4th",
+                "uuid": "eff8e112-af15-414f-8cf3-897115dbff09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Crop Name",
-      "uuid" : "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
-      "keyValues" : [ {
-        "key" : "repeatable",
-        "value" : true
-      } ],
-      "concept" : {
-        "name" : "CropName",
-        "uuid" : "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec",
-        "dataType" : "QuestionGroup",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : false
-    }, {
-      "name" : "Name of crop",
-      "uuid" : "26710b8d-86c3-4119-bb8b-2503e7f30903",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Name of crop (voided~303718)",
-        "uuid" : "5113534f-311d-4ada-aaed-54b9c25b6ee5",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Garlic",
-          "uuid" : "ad0377af-4db3-474d-89f3-36ae114621ec",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Spinach",
-          "uuid" : "dcac9dd8-b24f-4b75-b168-beff35b4785c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Onion",
-          "uuid" : "aa2ec926-a4f6-4466-9e17-28bf508d4873",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "voided" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "MultiSelect",
-      "parentFormElementUuid" : "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
-      "voided" : true,
-      "mandatory" : false
-    }, {
-      "name" : "Name of the crop",
-      "uuid" : "eca3f627-7986-45db-8c11-34b03a2fe7e5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Name of the crop",
-        "uuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Garlic",
-          "uuid" : "ad0377af-4db3-474d-89f3-36ae114621ec",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Onion",
-          "uuid" : "aa2ec926-a4f6-4466-9e17-28bf508d4873",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Spinach",
-          "uuid" : "dcac9dd8-b24f-4b75-b168-beff35b4785c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "parentFormElementUuid" : "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of onion",
-      "uuid" : "c27a1b69-e806-4151-a574-6852fc01f4a8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Onion",
-        "uuid" : "22e0e042-64de-4688-9425-73d510a778ee",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 12.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\", \"9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec\", params.questionGroupIndex).containsAnswerConceptName(\"aa2ec926-a4f6-4466-9e17-28bf508d4873\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Name of the crop",
-                "conceptUuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-                "conceptDataType" : "Coded",
-                "parentConceptUuid" : "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec"
+              {
+                "name": "3rd",
+                "uuid": "8b82be71-3add-47be-bf85-f1c38d44447a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Season",
+          "uuid": "4fd8c008-50a4-4eea-b94b-471a9b6be32e",
+          "keyValues": [],
+          "concept": {
+            "name": "season",
+            "uuid": "5dd1b169-578e-4317-ac60-e2f6334690be",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Rabi",
+                "uuid": "b167e259-fc52-4f34-8043-3416692f707b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Onion" ],
-                "answerConceptUuids" : [ "aa2ec926-a4f6-4466-9e17-28bf508d4873" ]
+              {
+                "name": "Zaid",
+                "uuid": "c0f902da-88e1-4206-84ea-29a6e20ba51b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "parentFormElementUuid" : "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Garlic",
-      "uuid" : "80ba1781-e3f5-4285-9b9d-3ab6927212a1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Garlic",
-        "uuid" : "373d6f15-6098-4089-bd32-92e339a1749f",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 13.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\", \"9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec\", params.questionGroupIndex).containsAnswerConceptName(\"ad0377af-4db3-474d-89f3-36ae114621ec\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Name of the crop",
-                "conceptUuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-                "conceptDataType" : "Coded",
-                "parentConceptUuid" : "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec"
+              {
+                "name": "Kharif",
+                "uuid": "58583b46-f8a3-486a-9903-9908899d44ef",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Name of the crop",
+          "uuid": "cbcb2ae6-7d10-4744-8282-2545b39e7cc5",
+          "keyValues": [],
+          "concept": {
+            "name": "Name of the crop",
+            "uuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Garlic",
+                "uuid": "ad0377af-4db3-474d-89f3-36ae114621ec",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Garlic" ],
-                "answerConceptUuids" : [ "ad0377af-4db3-474d-89f3-36ae114621ec" ]
+              {
+                "name": "Onion",
+                "uuid": "aa2ec926-a4f6-4466-9e17-28bf508d4873",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "parentFormElementUuid" : "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Spinach",
-      "uuid" : "462e17ec-962c-4237-9587-1e3ce213320f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Spinach",
-        "uuid" : "3a82aae4-96f3-4c35-b792-799b9ca8a87c",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 14.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\", \"9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec\", params.questionGroupIndex).containsAnswerConceptName(\"dcac9dd8-b24f-4b75-b168-beff35b4785c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Name of the crop",
-                "conceptUuid" : "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
-                "conceptDataType" : "Coded",
-                "parentConceptUuid" : "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec"
+              {
+                "name": "Spinach",
+                "uuid": "dcac9dd8-b24f-4b75-b168-beff35b4785c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Name of the crop",
+          "uuid": "865256df-c586-49a8-95a5-b7be7c20a777",
+          "keyValues": [],
+          "concept": {
+            "name": "Name of the crop",
+            "uuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Garlic",
+                "uuid": "ad0377af-4db3-474d-89f3-36ae114621ec",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Spinach" ],
-                "answerConceptUuids" : [ "dcac9dd8-b24f-4b75-b168-beff35b4785c" ]
+              {
+                "name": "Onion",
+                "uuid": "aa2ec926-a4f6-4466-9e17-28bf508d4873",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "parentFormElementUuid" : "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Season",
-      "uuid" : "772950c1-0949-4b1f-b19d-eff5eb7055f9",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Crop name (voided~280555)",
-        "uuid" : "34a7bc18-e17d-42f4-93d1-249034a06492",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Zaid",
-          "uuid" : "c0f902da-88e1-4206-84ea-29a6e20ba51b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Kharif",
-          "uuid" : "58583b46-f8a3-486a-9903-9908899d44ef",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Rabi",
-          "uuid" : "b167e259-fc52-4f34-8043-3416692f707b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true,
-        "voided" : true
-      },
-      "displayOrder" : 15.0,
-      "type" : "MultiSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Season",
-      "uuid" : "72490214-75b5-4c6b-aca5-19227ff9cbac",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "season",
-        "uuid" : "5dd1b169-578e-4317-ac60-e2f6334690be",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Rabi",
-          "uuid" : "b167e259-fc52-4f34-8043-3416692f707b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Zaid",
-          "uuid" : "c0f902da-88e1-4206-84ea-29a6e20ba51b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Kharif",
-          "uuid" : "58583b46-f8a3-486a-9903-9908899d44ef",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 16.0,
-      "type" : "MultiSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Crop Name",
-      "uuid" : "68d787f3-8aba-4e0f-8e4d-f81398979fca",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Crops Name",
-        "uuid" : "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Wheat",
-          "uuid" : "5dc3df97-005d-4b88-b8af-9010f07af467",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Tomato",
-          "uuid" : "ba0d7fe2-339f-48ba-9708-1272334e3118",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "Spinach",
-          "uuid" : "dcac9dd8-b24f-4b75-b168-beff35b4785c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Jowar",
-          "uuid" : "0f2905e4-98b9-4a16-a1b6-60c52f5e3c61",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Garlic",
-          "uuid" : "ad0377af-4db3-474d-89f3-36ae114621ec",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Bajra",
-          "uuid" : "ce13022f-b13f-47b9-a127-dbdf1b693472",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Onion",
-          "uuid" : "aa2ec926-a4f6-4466-9e17-28bf508d4873",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 17.0,
-      "type" : "MultiSelect",
-      "voided" : true,
-      "mandatory" : false
-    }, {
-      "name" : "Total production of onion",
-      "uuid" : "4d2dcf90-0093-4f28-b131-2da55938e8c1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of onion",
-        "uuid" : "083dc60d-3d72-4e20-9544-ec93d3ece224",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 18.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b98f7abd-8d01-4412-9aa8-0817aa5f7074\").containsAnswerConceptName(\"5dc3df97-005d-4b88-b8af-9010f07af467\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Crops Name",
-                "conceptUuid" : "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Spinach",
+                "uuid": "dcac9dd8-b24f-4b75-b168-beff35b4785c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Onion",
+          "uuid": "bd83b322-9b95-4e31-a0ee-98b7bc176200",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Onion",
+            "uuid": "22e0e042-64de-4688-9425-73d510a778ee",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\").containsAnswerConceptName(\"aa2ec926-a4f6-4466-9e17-28bf508d4873\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Name of the crop",
+                          "conceptUuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Onion"
+                          ],
+                          "answerConceptUuids": [
+                            "aa2ec926-a4f6-4466-9e17-28bf508d4873"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Garlic",
+          "uuid": "4435a6d3-eed6-41b2-883a-9355db07b692",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Garlic",
+            "uuid": "373d6f15-6098-4089-bd32-92e339a1749f",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\").containsAnswerConceptName(\"ad0377af-4db3-474d-89f3-36ae114621ec\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Name of the crop",
+                          "conceptUuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Garlic"
+                          ],
+                          "answerConceptUuids": [
+                            "ad0377af-4db3-474d-89f3-36ae114621ec"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Spinach",
+          "uuid": "f20a53d7-2023-42aa-8df3-7752b3fea289",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Spinach",
+            "uuid": "3a82aae4-96f3-4c35-b792-799b9ca8a87c",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\").containsAnswerConceptName(\"dcac9dd8-b24f-4b75-b168-beff35b4785c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Name of the crop",
+                          "conceptUuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Spinach"
+                          ],
+                          "answerConceptUuids": [
+                            "dcac9dd8-b24f-4b75-b168-beff35b4785c"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Crop Name",
+          "uuid": "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
+          "keyValues": [
+            {
+              "key": "repeatable",
+              "value": true
+            }
+          ],
+          "concept": {
+            "name": "CropName",
+            "uuid": "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec",
+            "dataType": "QuestionGroup",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": false
+        },
+        {
+          "name": "Name of crop",
+          "uuid": "26710b8d-86c3-4119-bb8b-2503e7f30903",
+          "keyValues": [],
+          "concept": {
+            "name": "Name of crop (voided~303718)",
+            "uuid": "5113534f-311d-4ada-aaed-54b9c25b6ee5",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Garlic",
+                "uuid": "ad0377af-4db3-474d-89f3-36ae114621ec",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Wheat" ],
-                "answerConceptUuids" : [ "5dc3df97-005d-4b88-b8af-9010f07af467" ]
+              {
+                "name": "Spinach",
+                "uuid": "dcac9dd8-b24f-4b75-b168-beff35b4785c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Garlic",
-      "uuid" : "1aa9168c-cdf2-4713-940f-c3658baaf572",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Garlic",
-        "uuid" : "373d6f15-6098-4089-bd32-92e339a1749f",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 19.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b98f7abd-8d01-4412-9aa8-0817aa5f7074\").containsAnswerConceptName(\"ce13022f-b13f-47b9-a127-dbdf1b693472\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Crops Name",
-                "conceptUuid" : "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Onion",
+                "uuid": "aa2ec926-a4f6-4466-9e17-28bf508d4873",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "voided": true
+          },
+          "displayOrder": 10.0,
+          "type": "MultiSelect",
+          "parentFormElementUuid": "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
+          "voided": true,
+          "mandatory": false
+        },
+        {
+          "name": "Name of the crop",
+          "uuid": "eca3f627-7986-45db-8c11-34b03a2fe7e5",
+          "keyValues": [],
+          "concept": {
+            "name": "Name of the crop",
+            "uuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Garlic",
+                "uuid": "ad0377af-4db3-474d-89f3-36ae114621ec",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Bajra" ],
-                "answerConceptUuids" : [ "ce13022f-b13f-47b9-a127-dbdf1b693472" ]
+              {
+                "name": "Onion",
+                "uuid": "aa2ec926-a4f6-4466-9e17-28bf508d4873",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of Spinach",
-      "uuid" : "1ee172c9-a71b-4b58-b4f2-35b51ed44557",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of Spinach",
-        "uuid" : "3a82aae4-96f3-4c35-b792-799b9ca8a87c",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 20.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b98f7abd-8d01-4412-9aa8-0817aa5f7074\").containsAnswerConceptName(\"0f2905e4-98b9-4a16-a1b6-60c52f5e3c61\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Crops Name",
-                "conceptUuid" : "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Spinach",
+                "uuid": "dcac9dd8-b24f-4b75-b168-beff35b4785c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "parentFormElementUuid": "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of onion",
+          "uuid": "c27a1b69-e806-4151-a574-6852fc01f4a8",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Onion",
+            "uuid": "22e0e042-64de-4688-9425-73d510a778ee",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 12.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\", \"9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec\", params.questionGroupIndex).containsAnswerConceptName(\"aa2ec926-a4f6-4466-9e17-28bf508d4873\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Name of the crop",
+                          "conceptUuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+                          "conceptDataType": "Coded",
+                          "parentConceptUuid": "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Onion"
+                          ],
+                          "answerConceptUuids": [
+                            "aa2ec926-a4f6-4466-9e17-28bf508d4873"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "parentFormElementUuid": "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Garlic",
+          "uuid": "80ba1781-e3f5-4285-9b9d-3ab6927212a1",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Garlic",
+            "uuid": "373d6f15-6098-4089-bd32-92e339a1749f",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 13.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\", \"9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec\", params.questionGroupIndex).containsAnswerConceptName(\"ad0377af-4db3-474d-89f3-36ae114621ec\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Name of the crop",
+                          "conceptUuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+                          "conceptDataType": "Coded",
+                          "parentConceptUuid": "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Garlic"
+                          ],
+                          "answerConceptUuids": [
+                            "ad0377af-4db3-474d-89f3-36ae114621ec"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "parentFormElementUuid": "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Spinach",
+          "uuid": "462e17ec-962c-4237-9587-1e3ce213320f",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Spinach",
+            "uuid": "3a82aae4-96f3-4c35-b792-799b9ca8a87c",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 14.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1aa9cdf8-5762-4a9c-bd46-4e252164bfb0\", \"9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec\", params.questionGroupIndex).containsAnswerConceptName(\"dcac9dd8-b24f-4b75-b168-beff35b4785c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Name of the crop",
+                          "conceptUuid": "1aa9cdf8-5762-4a9c-bd46-4e252164bfb0",
+                          "conceptDataType": "Coded",
+                          "parentConceptUuid": "9c3dfcb6-3bdb-40ed-9742-bc8ace2b07ec"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Spinach"
+                          ],
+                          "answerConceptUuids": [
+                            "dcac9dd8-b24f-4b75-b168-beff35b4785c"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "parentFormElementUuid": "9ddb8c70-1c8e-4c3b-83a2-0fc6e44c52f6",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Season",
+          "uuid": "772950c1-0949-4b1f-b19d-eff5eb7055f9",
+          "keyValues": [],
+          "concept": {
+            "name": "Crop name (voided~280555)",
+            "uuid": "34a7bc18-e17d-42f4-93d1-249034a06492",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Zaid",
+                "uuid": "c0f902da-88e1-4206-84ea-29a6e20ba51b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Jowar" ],
-                "answerConceptUuids" : [ "0f2905e4-98b9-4a16-a1b6-60c52f5e3c61" ]
+              {
+                "name": "Kharif",
+                "uuid": "58583b46-f8a3-486a-9903-9908899d44ef",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of crop Kharif",
-      "uuid" : "1a9e0199-35bd-4e92-87ab-d561ac146964",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "total production of crop Kharif",
-        "uuid" : "bd3cfb6d-6e24-4d28-ad2b-cd1c5be97f80",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 21.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Total production of crop Kharif",
-      "uuid" : "bd414284-6af6-4a3f-a2cd-4e99f6256a46",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Total production of crop Kharif",
-        "uuid" : "3e0b8b3d-9239-4cf2-a182-35afc05967e9",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 22.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Intercrop",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "Rabi",
+                "uuid": "b167e259-fc52-4f34-8043-3416692f707b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true,
+            "voided": true
+          },
+          "displayOrder": 15.0,
+          "type": "MultiSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Season",
+          "uuid": "72490214-75b5-4c6b-aca5-19227ff9cbac",
+          "keyValues": [],
+          "concept": {
+            "name": "season",
+            "uuid": "5dd1b169-578e-4317-ac60-e2f6334690be",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Rabi",
+                "uuid": "b167e259-fc52-4f34-8043-3416692f707b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Zaid",
+                "uuid": "c0f902da-88e1-4206-84ea-29a6e20ba51b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Kharif",
+                "uuid": "58583b46-f8a3-486a-9903-9908899d44ef",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 16.0,
+          "type": "MultiSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Crop Name",
+          "uuid": "68d787f3-8aba-4e0f-8e4d-f81398979fca",
+          "keyValues": [],
+          "concept": {
+            "name": "Crops Name",
+            "uuid": "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Wheat",
+                "uuid": "b43e14f9-7ab0-4202-a4d6-49799ce699b8",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Tomato",
+                "uuid": "438bd880-03f8-4f7d-a0d3-27010bd2b7d6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "Spinach",
+                "uuid": "dcac9dd8-b24f-4b75-b168-beff35b4785c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Jowar",
+                "uuid": "0f2905e4-98b9-4a16-a1b6-60c52f5e3c61",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Garlic",
+                "uuid": "ad0377af-4db3-474d-89f3-36ae114621ec",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Bajra",
+                "uuid": "ce13022f-b13f-47b9-a127-dbdf1b693472",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Onion",
+                "uuid": "aa2ec926-a4f6-4466-9e17-28bf508d4873",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 17.0,
+          "type": "MultiSelect",
+          "voided": true,
+          "mandatory": false
+        },
+        {
+          "name": "Total production of onion",
+          "uuid": "4d2dcf90-0093-4f28-b131-2da55938e8c1",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of onion",
+            "uuid": "083dc60d-3d72-4e20-9544-ec93d3ece224",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 18.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b98f7abd-8d01-4412-9aa8-0817aa5f7074\").containsAnswerConceptName(\"5dc3df97-005d-4b88-b8af-9010f07af467\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Crops Name",
+                          "conceptUuid": "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Wheat"
+                          ],
+                          "answerConceptUuids": [
+                            "b43e14f9-7ab0-4202-a4d6-49799ce699b8"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Garlic",
+          "uuid": "1aa9168c-cdf2-4713-940f-c3658baaf572",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Garlic",
+            "uuid": "373d6f15-6098-4089-bd32-92e339a1749f",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 19.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b98f7abd-8d01-4412-9aa8-0817aa5f7074\").containsAnswerConceptName(\"ce13022f-b13f-47b9-a127-dbdf1b693472\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Crops Name",
+                          "conceptUuid": "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Bajra"
+                          ],
+                          "answerConceptUuids": [
+                            "ce13022f-b13f-47b9-a127-dbdf1b693472"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of Spinach",
+          "uuid": "1ee172c9-a71b-4b58-b4f2-35b51ed44557",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of Spinach",
+            "uuid": "3a82aae4-96f3-4c35-b792-799b9ca8a87c",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 20.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b98f7abd-8d01-4412-9aa8-0817aa5f7074\").containsAnswerConceptName(\"0f2905e4-98b9-4a16-a1b6-60c52f5e3c61\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Crops Name",
+                          "conceptUuid": "b98f7abd-8d01-4412-9aa8-0817aa5f7074",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Jowar"
+                          ],
+                          "answerConceptUuids": [
+                            "0f2905e4-98b9-4a16-a1b6-60c52f5e3c61"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of crop Kharif",
+          "uuid": "1a9e0199-35bd-4e92-87ab-d561ac146964",
+          "keyValues": [],
+          "concept": {
+            "name": "total production of crop Kharif",
+            "uuid": "bd3cfb6d-6e24-4d28-ad2b-cd1c5be97f80",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 21.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Total production of crop Kharif",
+          "uuid": "bd414284-6af6-4a3f-a2cd-4e99f6256a46",
+          "keyValues": [],
+          "concept": {
+            "name": "Total production of crop Kharif",
+            "uuid": "3e0b8b3d-9239-4cf2-a182-35afc05967e9",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 22.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Intercrop",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

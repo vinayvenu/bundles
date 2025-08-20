@@ -1,64 +1,72 @@
 {
-  "name" : "Library Space and Collection - Library Profiling Encounter Cancellation",
-  "uuid" : "913a908d-8c58-4e86-988c-a2e19bf2bc63",
-  "formType" : "IndividualEncounterCancellation",
-  "formElementGroups" : [ {
-    "uuid" : "09fcd4df-1fce-4af9-a3dd-76db4ac16e6b",
-    "name" : "Cancel",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Cancel Reason",
-      "uuid" : "65c9ffdb-27bb-4e5b-9693-0645bf902c16",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Cancel Reason",
-        "uuid" : "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Visit did not happen",
-          "uuid" : "135e5225-2f64-4d51-8ae3-28e122dc7bcd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const encounterReadyForCancellation = moment().isSameOrAfter(moment(encounter.earliestVisitDateTime));\n  \n  if(encounterReadyForCancellation == false) validationErrors.push(\"Future visits cannot be cancelled\");\n      \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Other Reason",
-      "uuid" : "4b50582e-4a19-4b3f-9f2d-e3ca2a09f0f4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Other Reason",
-        "uuid" : "3e37bc6f-b723-414b-a068-63024ed14fe5",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInCancelEncounter(\"247c3a4d-a89c-473f-bf25-6e37cd2d47ee\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Cancel",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "// SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n\nconst getApril = (date) => {\n        const month = moment(date).month();\n        const year = moment(date).year()\n        if(month<3) return moment({year:year-1,month:3,day:1});\n        return moment({year:year,month:3,day:1});\n    }\n    const getOverdueDate=(earliestDate)=>{\n     const nextYear = moment(earliestDate).year() + 1;\n     const maxDate = moment().set({ year: nextYear, month: 2 }).endOf('month').subtract(6, 'H').toDate();\n     \n     return maxDate;\n    }\n\n  const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n    const nextDateMonth = moment(nextVisitDate).month();\n    const nextDateYear = moment(nextVisitDate).year();\n    const data = encounter.individual.encounters.filter((enc) =>\n      enc.encounterType.name === type &&\n      enc.voided == false &&\n      moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n      moment(enc.earliestVisitDateTime).month() == nextDateMonth\n    );\n    return data;\n  };\n  \n  const nextVisitDate = getApril(moment(encounter.earliestVisitDateTime));\n  const earliestDate = nextVisitDate.add(6, 'H').add(1,'y').toDate();\n  const isVisitAlreadyScheduled = scheduledOrCompletedEncountersOfType(\"Library Space and Collection - Library Profiling\", earliestDate).length > 0;\n\n  if (!isVisitAlreadyScheduled) {\n   \n   const maxDate = getOverdueDate(earliestDate)\n    \n    scheduleBuilder.add({ name: \"Library Space and Collection - Library Profiling\", encounterType: \"Library Space and Collection - Library Profiling\", earliestDate, maxDate });\n  }\n\n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const validationResults = [];\n  //use imports.common.createValidationError('sample error') to create validation error and push it to validationResults\n  \n  if (encounter.cancelDateTime < encounter.maxVisitDateTime) {\n  validationResults.push(imports.common.createValidationError(\"Visit cannot be cancelled before it becomes overdue\"));\n  }\n  return validationResults;\n};",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+  "name": "Library Space and Collection - Library Profiling Encounter Cancellation",
+  "uuid": "913a908d-8c58-4e86-988c-a2e19bf2bc63",
+  "formType": "IndividualEncounterCancellation",
+  "formElementGroups": [
+    {
+      "uuid": "09fcd4df-1fce-4af9-a3dd-76db4ac16e6b",
+      "name": "Cancel",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Cancel Reason",
+          "uuid": "65c9ffdb-27bb-4e5b-9693-0645bf902c16",
+          "keyValues": [],
+          "concept": {
+            "name": "Cancel Reason",
+            "uuid": "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Visit did not happen",
+                "uuid": "135e5225-2f64-4d51-8ae3-28e122dc7bcd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const encounterReadyForCancellation = moment().isSameOrAfter(moment(encounter.earliestVisitDateTime));\n  \n  if(encounterReadyForCancellation == false) validationErrors.push(\"Future visits cannot be cancelled\");\n      \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Other Reason",
+          "uuid": "4b50582e-4a19-4b3f-9f2d-e3ca2a09f0f4",
+          "keyValues": [],
+          "concept": {
+            "name": "Other Reason",
+            "uuid": "3e37bc6f-b723-414b-a068-63024ed14fe5",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInCancelEncounter(\"247c3a4d-a89c-473f-bf25-6e37cd2d47ee\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Cancel",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "// SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n\nconst getApril = (date) => {\n        const month = moment(date).month();\n        const year = moment(date).year()\n        if(month<3) return moment({year:year-1,month:3,day:1});\n        return moment({year:year,month:3,day:1});\n    }\n    const getOverdueDate=(earliestDate)=>{\n     const nextYear = moment(earliestDate).year() + 1;\n     const maxDate = moment().set({ year: nextYear, month: 2 }).endOf('month').subtract(6, 'H').toDate();\n     \n     return maxDate;\n    }\n\n  const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n    const nextDateMonth = moment(nextVisitDate).month();\n    const nextDateYear = moment(nextVisitDate).year();\n    const data = encounter.individual.encounters.filter((enc) =>\n      enc.encounterType.name === type &&\n      enc.voided == false &&\n      moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n      moment(enc.earliestVisitDateTime).month() == nextDateMonth\n    );\n    return data;\n  };\n  \n  const nextVisitDate = getApril(moment(encounter.earliestVisitDateTime));\n  const earliestDate = nextVisitDate.add(6, 'H').add(1,'y').toDate();\n  const isVisitAlreadyScheduled = scheduledOrCompletedEncountersOfType(\"Library Space and Collection - Library Profiling\", earliestDate).length > 0;\n\n  if (!isVisitAlreadyScheduled) {\n   \n   const maxDate = getOverdueDate(earliestDate)\n    \n    scheduleBuilder.add({ name: \"Library Space and Collection - Library Profiling\", encounterType: \"Library Space and Collection - Library Profiling\", earliestDate, maxDate });\n  }\n\n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const validationResults = [];\n  //use imports.common.createValidationError('sample error') to create validation error and push it to validationResults\n  \n  if (encounter.cancelDateTime < encounter.maxVisitDateTime) {\n  validationResults.push(imports.common.createValidationError(\"Visit cannot be cancelled before it becomes overdue\"));\n  }\n  return validationResults;\n};",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

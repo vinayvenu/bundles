@@ -1,0 +1,1058 @@
+{
+  "summary": {
+    "total_organizations": 7,
+    "total_files_processed": 492,
+    "total_files_updated": 146,
+    "total_replacements": 5919,
+    "standardized_concepts": 11228
+  },
+  "organization_results": [
+    {
+      "organization": "Ashwini",
+      "uuid_mappings": 9,
+      "files_processed": 110,
+      "files_updated": 11,
+      "total_replacements": 31,
+      "updated_files": [
+        {
+          "file": "Ashwini/concepts.json",
+          "replacements": 19
+        },
+        {
+          "file": "Ashwini/forms/ANC.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/Ashwini Registration Form.json",
+          "replacements": 2
+        },
+        {
+          "file": "Ashwini/forms/Child Exit.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/Mental Health Enrolment.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/Mental Health followup Encounter.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/Mother Enrolment.json",
+          "replacements": 2
+        },
+        {
+          "file": "Ashwini/forms/Mother Exit.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/Screening Program Enrolment.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/Sickle Cell followup Encounter.json",
+          "replacements": 1
+        },
+        {
+          "file": "Ashwini/forms/TB followup Encounter.json",
+          "replacements": 1
+        }
+      ],
+      "uuid_mapping_details": {
+        "92654fda-d485-4b6d-97c5-8a8fe2a9582a": "c1a3e569-4f6d-486d-998a-3a9741ae610a",
+        "232bfa87-9bd3-4d14-a214-b0bce97dd8b0": "b1ee68c8-02d6-4e7f-b49f-e45137a8d007",
+        "c625a4a8-3c71-4ad2-8716-90e29c265b70": "0316f4dc-78ca-42b5-b762-97a677ee8175",
+        "1e46713d-162d-4657-922d-1f458a3011a5": "ba1696b0-3d1a-448b-b05a-4d1bf6d5cb96",
+        "cc861ee1-9815-4ad2-9762-332ed686f39d": "c5135b4f-6a01-45ad-a757-07daffcf9381",
+        "229fac5f-468e-46f0-b812-bdcc56840b6c": "17a3a7ec-b6ce-4eb6-b283-56306481a6ee",
+        "e2e2fecc-cbfa-469c-921a-2981efea721a": "3396e72b-2b58-4ea1-aadf-3e121d71bd08",
+        "ef29759b-5f74-4f5a-b186-fea7697cfb34": "6bbb06a9-f820-481b-b558-79622c18a2ab",
+        "bbeb5221-6dd9-450e-8467-900f217d0e09": "3e8b629f-ac0f-4700-b16c-c163db58d8d4"
+      }
+    },
+    {
+      "organization": "Gram Seva Trust",
+      "uuid_mappings": 68,
+      "files_processed": 46,
+      "files_updated": 17,
+      "total_replacements": 1954,
+      "updated_files": [
+        {
+          "file": "Gram Seva Trust/concepts.json",
+          "replacements": 696
+        },
+        {
+          "file": "Gram Seva Trust/forms/Anaemia  Enrolment.json",
+          "replacements": 82
+        },
+        {
+          "file": "Gram Seva Trust/forms/Anaemia  Exit.json",
+          "replacements": 3
+        },
+        {
+          "file": "Gram Seva Trust/forms/Anaemia Followup.json",
+          "replacements": 107
+        },
+        {
+          "file": "Gram Seva Trust/forms/Diabetes_HTN Enrolment.json",
+          "replacements": 162
+        },
+        {
+          "file": "Gram Seva Trust/forms/Diabetes_HTN Exit.json",
+          "replacements": 3
+        },
+        {
+          "file": "Gram Seva Trust/forms/Diabetes_HTN Followup Encounter.json",
+          "replacements": 109
+        },
+        {
+          "file": "Gram Seva Trust/forms/Individual Registration.json",
+          "replacements": 40
+        },
+        {
+          "file": "Gram Seva Trust/forms/Malnutrition Enrolment.json",
+          "replacements": 113
+        },
+        {
+          "file": "Gram Seva Trust/forms/Malnutrition Exit.json",
+          "replacements": 3
+        },
+        {
+          "file": "Gram Seva Trust/forms/Malnutrition Followup Encounter.json",
+          "replacements": 291
+        },
+        {
+          "file": "Gram Seva Trust/forms/Mental Health  Enrolment.json",
+          "replacements": 114
+        },
+        {
+          "file": "Gram Seva Trust/forms/Mental Health  Exit.json",
+          "replacements": 3
+        },
+        {
+          "file": "Gram Seva Trust/forms/Mental Health Follow Up Encounter.json",
+          "replacements": 96
+        },
+        {
+          "file": "Gram Seva Trust/forms/Screening Encounter.json",
+          "replacements": 17
+        },
+        {
+          "file": "Gram Seva Trust/forms/Screening Followup Encounter.json",
+          "replacements": 31
+        },
+        {
+          "file": "Gram Seva Trust/forms/c3 (voided~11590).json",
+          "replacements": 84
+        }
+      ],
+      "uuid_mapping_details": {
+        "00891cf8-a54b-4f77-b439-712df46a6ca1": "80824328-aaf2-41f3-b389-0205a58d76d2",
+        "eba4304b-7856-4ffd-8125-fb18a25e51c2": "3de68d67-09fc-4e98-9606-e342053c12de",
+        "08d97922-746e-43b4-bdee-87af8098079a": "7117e425-a8d4-4dcf-9f71-ab365ff3e546",
+        "a5b486dd-3ac2-4e96-81fc-705002900fb3": "3d6fcc5e-fb31-4222-aa69-a02d43ff91cf",
+        "9d21790c-319f-40d2-8f19-7e71c5ced1eb": "a71c22f7-c99b-48a4-ac2f-0fccfdbb69ba",
+        "b1d4cd26-ab33-4149-b154-857d9062bf78": "7ff327c5-8678-41e3-af39-c86f214c6f14",
+        "3c99aeff-ca76-49f7-80f8-56c60c738586": "7ac0d759-c50d-4971-88e0-84274224c839",
+        "66e69e71-0b98-4ff8-9020-5b48e541787f": "246df73a-07d8-4924-8cf9-787dea8278fe",
+        "f87c7e3d-9b8f-42cb-8de1-cd2b29bdda56": "e8480835-eca9-44ff-920c-dd0c909a4492",
+        "fb6dfeb9-0345-44ac-b345-3abcf67b3ad6": "3f5e1bb9-ef2c-400a-9bfc-46690fd156b4",
+        "d64b47d1-ff02-47a0-bade-e708c7be51ba": "03b3682a-0d96-4de9-bec7-31e71facd14c",
+        "7be961ef-c96e-44c7-a5e5-85558e21c50a": "0e806cbb-d6c3-4a6b-92f6-d35720dd9a44",
+        "67f6a681-d4cf-499a-84c9-98d7ce84d3c7": "afff87d7-4c40-4dd4-9bf7-8e5d9adb3b83",
+        "45a4eff5-ac72-456c-953a-f0aa030e1371": "0e24c936-6d72-4f1f-9c90-a6f616c78cd2",
+        "f42712e6-8a42-4728-a8f9-7af6039eb2b3": "674f348f-5075-4c85-8bc2-9edfdee27505",
+        "56e23ac3-61a8-455b-8c8d-65a277623588": "88af3c67-3828-4f4b-8993-1497a86bf2bf",
+        "cc1b9dd2-c777-4303-b29b-c64aca17d55f": "a34bf7a0-4d55-41fa-855a-0b8094f369f7",
+        "bbaf8b23-eb8d-45e9-a787-a7fd886fce43": "0b7f3334-f81e-4d84-a13d-b35011e34456",
+        "527bb121-4b6b-4267-98fd-ac137da3aebe": "8e16d2b4-b066-4e4c-8324-5854c3a5df4c",
+        "c7817f75-7d5e-4573-8903-ac56b835ac44": "6b14783c-d400-4c0b-b32e-50c6315fe254",
+        "d43cd6f3-3b7e-46cf-9b1a-6ff6793824d0": "4085f165-ccb8-409b-9d6e-ea7755cf123e",
+        "61f122c0-5283-43e7-b324-f53d680398e1": "d883d5fe-e17d-4136-b989-089fa0295e34",
+        "bb512fbf-dbb8-437f-bbfe-0866e6d1690b": "82738fde-67ef-4ff8-975e-e3b439f63c6c",
+        "4e3949ad-26de-4858-84b2-dbf7853b9bb0": "3eab36f5-13cd-4c7b-9f4d-0ecbdbfdb57e",
+        "5cf4361b-1a3d-4c6f-a238-d9ceadb9c852": "d0d38cbe-871c-41c9-afa1-19eb8cbbb5cc",
+        "f6c5a8f3-d881-46ff-9304-01186a5bf5d7": "b1e4b8e6-0831-45a6-803a-2dd14e373135",
+        "6d88009a-efb2-41e2-b4c8-400ad82be9d2": "998d1bae-05d8-47b9-89b8-0254829f238f",
+        "ba8ed68b-6b71-4b63-bfab-e9419f208ce0": "434a310c-1ef1-4d7c-93e6-de393a78ff4f",
+        "551db876-1748-4c5f-9c87-8629eae1579e": "c7bfff2a-43f6-4547-a0ad-a6837f22688f",
+        "afa2b51d-eafd-44b3-aa69-e1d8aeaeae8f": "8b5390e0-bb10-438f-b57a-44afdc973d9c",
+        "07d3b23b-0a05-4649-99a9-40750f4ba67e": "352bb8a4-1569-492f-9a53-14e3b134c104",
+        "ad72c299-06ba-477a-a726-c7bd69d8edd9": "47e93f5b-3bfb-4fb7-826f-278d8d0e04ce",
+        "f3a74550-f311-4fd2-94fa-496ce65cf17a": "798fa557-bc03-4ba0-943f-8cb9970935b2",
+        "281631ad-cd06-4935-9929-621737a83f3f": "a88390ca-58f0-4119-8e51-3db373885caa",
+        "4b21f93f-7584-45b1-bf2b-1c79c3935c52": "a9024722-cb0b-4bbc-835b-da8cde6d92c7",
+        "47530641-1ca9-4b72-8352-07a00f74aa56": "c64e13b5-1730-444e-9a72-e19e77d59785",
+        "e80f060c-c7c5-45fa-b16a-9d6b9c10ce3d": "674d3b8c-6dc2-41b6-920e-54db974adab8",
+        "0c3eaab3-ca41-4146-87ca-d0865542e3b1": "0168f841-617b-4579-bb7f-11d1a199b183",
+        "d4fdda48-d123-4e8f-9d89-86bd1e6c1933": "5a798bac-6417-4b36-98c8-13d4380aa69e",
+        "a6a7e47d-c258-4e4e-840c-d8bd6cefc7b4": "e7b50c78-3d90-484d-a224-9887887780dc",
+        "82a42f48-df66-423e-8d5b-b9b33604896a": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+        "722371f5-3cb7-493e-8334-aa3c9cc88b86": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+        "873b307e-a39e-4286-82a8-e9170b08e5f1": "5c4fc5e2-f7c8-4e8b-b75a-a735dfb8124f",
+        "fee0efe2-7385-4db8-a529-1c8d5e937bad": "05ea583c-51d2-412d-ad00-06c432ffe538",
+        "64561d3c-689c-4345-ac0e-16a30a5a86ce": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+        "ad0c17e8-66ca-4070-8525-87f840a509fc": "74481c32-e400-4103-b656-b4f52e517fdd",
+        "5f24ab15-3058-43ab-b15b-4199b75fe70f": "226f8715-563b-4a8b-8afa-f75cce2767af",
+        "0061633a-8e99-4a0e-961a-1ac41f4e3531": "f6926105-b8b1-4a85-b47a-bdb5858534b6",
+        "5ca21a84-6b30-410c-b143-afc92483d22f": "ae58f0e6-bccc-4203-9afa-d659822d8cd7",
+        "e0b23ca0-efda-44d4-9bc7-9eed100a52b7": "0fcc81bc-012a-432e-b1eb-5ba69893ce75",
+        "6a32d7e3-b45b-4ee4-9a21-322523d0d4c9": "2d3b8f90-6123-4dbf-b866-4f56ac7d24c8",
+        "a6665dda-1400-45c5-95e0-250d21a4824d": "966bf035-b14f-4fd0-8b2d-22798ad330c7",
+        "c3e74223-bfff-48f3-b921-02fd0d169090": "35dac380-3bba-4736-b2d0-f86e9780d733",
+        "ba8003ab-a8a0-4fc0-a56f-1cc2f58e6342": "895e23c2-8546-45f6-8c03-410b8021af06",
+        "dfb38885-d062-41c8-9029-48efbd847e0c": "d4e236c4-12f6-4799-af6e-60581289a66c",
+        "b21d4a2c-f420-430c-96fe-68a59a49aa5c": "5a6ab8bb-fb14-4747-a66e-3961d718a83e",
+        "9a98830a-0861-4a28-82ba-29f9f0bb69f2": "b2ecbfc6-6403-4812-8fd0-3376e2dd173f",
+        "8f485312-60b6-4338-92e2-4744ebbf2665": "06d65da3-a753-4f75-8d77-a3a1ce3fb75c",
+        "03443c2a-ef94-4730-b217-683fd8a3c4d9": "490e8d6d-13ce-48d8-8d79-d4885f9940a6",
+        "9ea627b0-e396-4ccf-86d9-5d1a7de45ab9": "a479eac6-bb14-47e2-a9a6-76f2839ace32",
+        "308ffc0e-01e6-42a1-8242-e0d3ad2fc50b": "2d11a2c9-cd12-481b-a039-d01c3a2f762a",
+        "0001e141-5a16-4c30-8e07-d903e3a7f624": "04d0248b-72c4-4d78-b4f1-3e3d9cc247b1",
+        "a03b2bef-8cec-48da-b133-22d9128f6414": "dc4628f3-de0a-4997-9f98-fc27c482b6f2",
+        "16cdb079-896d-4b91-b2ed-c4d3ab14832d": "69072b54-1258-4851-917f-0657667f3bcd",
+        "a2233b3e-104e-4781-9993-5e9f12da442d": "8126ae79-28d5-4587-bca1-1c8f518b48f4",
+        "6a964441-e993-497d-abe6-518a42d1d7ef": "25ec9a8c-07df-471c-afac-4919d016464d",
+        "79a70c9a-9f38-40fe-ae67-f118d131a4ed": "75b1656e-2777-4753-9612-ce03a766a5e1",
+        "1bc21eb3-f2f3-4d85-bdc0-ec1ae0e56672": "04bb1773-c353-44a1-a68c-9b448e07ff70"
+      }
+    },
+    {
+      "organization": "JSCS",
+      "uuid_mappings": 82,
+      "files_processed": 107,
+      "files_updated": 28,
+      "total_replacements": 385,
+      "updated_files": [
+        {
+          "file": "JSCS/concepts.json",
+          "replacements": 205
+        },
+        {
+          "file": "JSCS/forms/ANC (voided~2041).json",
+          "replacements": 2
+        },
+        {
+          "file": "JSCS/forms/ANC Visit Encounter Cancellation (voided~10562).json",
+          "replacements": 1
+        },
+        {
+          "file": "JSCS/forms/Adolescent Exit (voided~2049).json",
+          "replacements": 2
+        },
+        {
+          "file": "JSCS/forms/Adolescent School Dropout (voided~2050).json",
+          "replacements": 2
+        },
+        {
+          "file": "JSCS/forms/Baseline Form.json",
+          "replacements": 19
+        },
+        {
+          "file": "JSCS/forms/Check Up Form.json",
+          "replacements": 6
+        },
+        {
+          "file": "JSCS/forms/Epilepsy MP Follow-up.json",
+          "replacements": 9
+        },
+        {
+          "file": "JSCS/forms/Government Lab Facility Registration.json",
+          "replacements": 1
+        },
+        {
+          "file": "JSCS/forms/JSS HSS Registration Form.json",
+          "replacements": 6
+        },
+        {
+          "file": "JSCS/forms/Lab Test Form.json",
+          "replacements": 2
+        },
+        {
+          "file": "JSCS/forms/MH ANC Follow up Visit.json",
+          "replacements": 6
+        },
+        {
+          "file": "JSCS/forms/MH Delivery Encounter.json",
+          "replacements": 4
+        },
+        {
+          "file": "JSCS/forms/MH Enrollment Part -2.json",
+          "replacements": 11
+        },
+        {
+          "file": "JSCS/forms/MH High Risk Follow up.json",
+          "replacements": 27
+        },
+        {
+          "file": "JSCS/forms/MH High Risk Pregnancy Enrolment.json",
+          "replacements": 11
+        },
+        {
+          "file": "JSCS/forms/MH Lab Investigations <Not required, questions added into ANC FU Form) (voided~10647).json",
+          "replacements": 6
+        },
+        {
+          "file": "JSCS/forms/MH Referral Follow Up Form.json",
+          "replacements": 3
+        },
+        {
+          "file": "JSCS/forms/MH program Exit.json",
+          "replacements": 1
+        },
+        {
+          "file": "JSCS/forms/MMU Mobile Medical Unit Visit Encounter.json",
+          "replacements": 2
+        },
+        {
+          "file": "JSCS/forms/Maternal Enrolment (MH).json",
+          "replacements": 2
+        },
+        {
+          "file": "JSCS/forms/Mother Enrolment (voided~2060 (voided~10536).json",
+          "replacements": 1
+        },
+        {
+          "file": "JSCS/forms/Mother Exit (voided~2045).json",
+          "replacements": 1
+        },
+        {
+          "file": "JSCS/forms/Old SCD Followup Form - Don't use (till Dec'23).json",
+          "replacements": 12
+        },
+        {
+          "file": "JSCS/forms/Outpatient (voided~2040).json",
+          "replacements": 4
+        },
+        {
+          "file": "JSCS/forms/Routine Visit.json",
+          "replacements": 10
+        },
+        {
+          "file": "JSCS/forms/SCD follow-up Jan 2024.json",
+          "replacements": 21
+        },
+        {
+          "file": "JSCS/forms/Sickle cell screening.json",
+          "replacements": 8
+        }
+      ],
+      "uuid_mapping_details": {
+        "9139d435-2178-46d9-aea9-429597e533b2": "89d00da2-ae73-4d80-876c-64f20ec815f2",
+        "483d5b00-2ef9-4ffd-af21-dab2da64742c": "ecf02cf1-e8c8-4ad3-a0e9-792e1d307105",
+        "96c17d14-f663-4b62-ba28-1efe49ee9ddd": "70743379-9dc3-4468-9af1-db1250202bc6",
+        "92654fda-d485-4b6d-97c5-8a8fe2a9582a": "c1a3e569-4f6d-486d-998a-3a9741ae610a",
+        "43ea47d8-8c92-4564-a9df-eee28191f85c": "3de68d67-09fc-4e98-9606-e342053c12de",
+        "268fa632-288e-44ad-ab52-774bbd7a2700": "8235c567-4375-4933-9b66-f5e04157ca7a",
+        "36008c2c-7748-426d-9784-ffc5a267db07": "979cb543-2ba5-4348-8971-d5fe34fefcf5",
+        "81671303-a09c-425f-aa4c-bdafd2de37d9": "cfc188da-fd40-41f0-a4a6-eaa7609ca279",
+        "5c9f10e3-3e20-4a3b-a971-f43b40dd017c": "370dcc04-3a0e-4355-af78-2ae881e5dfff",
+        "1df6bce3-79b1-4838-bbbe-431969d6f255": "5484051c-b879-4b36-8215-c17e408a5c5a",
+        "0e78aef9-dabd-49a5-8e21-8889f3b1df19": "0a194b1d-af77-4751-bbb6-44836c608bd9",
+        "dbf1d3cc-beca-48d0-90c7-cfeab5df685f": "aeaa26c0-5fcb-4650-9a54-5898d6fcfbf3",
+        "e635a751-8665-43b4-a578-7f5b37297a97": "b3f9ecc0-117c-42b3-8937-ce7c8de62a41",
+        "ba73a8c8-2cc3-4020-a966-585dcd7f1301": "44a88437-1693-497b-86b5-f9b8fda77c6d",
+        "42553b26-0184-4f12-a841-a34ace0afaa2": "cd3d597f-75b6-4137-923b-889ee91cb781",
+        "50ce0f74-5205-45ac-9201-5157f2bc660e": "66c63f18-45e9-429f-a122-9a9f52dca68e",
+        "e062d472-c5fe-42b0-a6cd-32a1a011a0ed": "f45753f1-ea79-42cb-8d9f-93fda03dfefe",
+        "63658ea8-0447-4180-8026-bed500486e13": "c173abe0-9ed2-41bd-91c8-b46251c117e4",
+        "dd9d3dc9-93fa-4d3f-b4f2-601bc2d354a7": "46c2c333-019d-4c66-8021-e714185f57b6",
+        "ba04b615-f4af-4b5e-87aa-1ce70f28a1b1": "0e806cbb-d6c3-4a6b-92f6-d35720dd9a44",
+        "28b6b4bb-63c8-478a-93d3-a340ec13364c": "e0efe4e1-fd12-44a4-80c9-e9ed0ecb685f",
+        "fb4447dd-83ab-4802-a469-ac512f4d6820": "0316f4dc-78ca-42b5-b762-97a677ee8175",
+        "bad132b2-16d1-4fa5-a396-d864d666ac5d": "caf6931e-cbfc-43c9-9c44-486a967580f5",
+        "5d7e78d9-6e95-44ef-99ba-cf6ae9df4166": "e91ba5ed-83cd-4276-b884-4824e2de5b33",
+        "39595a16-a9c6-49a5-a42b-3f462607058c": "9cec45dd-1b0a-4285-9f25-8b5916f9433c",
+        "114c7f99-add9-492b-affc-f30265fdc433": "19569c9c-7945-4761-b88c-9cc40a55925b",
+        "47cdaaf4-fc4c-4ffc-8803-0825aa5698f3": "26ca7d78-a99a-4216-80d0-61c90f15bee4",
+        "1e46713d-162d-4657-922d-1f458a3011a5": "ba1696b0-3d1a-448b-b05a-4d1bf6d5cb96",
+        "d9302639-a187-47df-92e0-6b8b989b342f": "b2b2b5a1-0314-4442-8758-9a5cf71db575",
+        "4b569ac1-3965-47a0-9ca7-2317f40fdd61": "7fd0747d-d868-47c6-a203-2166a375d384",
+        "5361a2f5-f249-4a20-9da9-4f357e21db1e": "17fa7d3c-1e02-48ec-b7f6-d6fd23b81ee2",
+        "7f1ceee8-415b-47df-97ff-c9ff74aab4f7": "b2a41648-da47-4a79-a746-ec412bf8162b",
+        "ca03f17e-07bb-440b-a9e3-f8fdfe0b9389": "a68bbed0-bab5-4a81-b078-cce10ac22305",
+        "6f6ff411-5f62-467b-9e91-6f978aaf0e5d": "1d10118f-492a-4c49-87c7-032adffca5f2",
+        "136a7882-31af-4174-9d7d-2f02f2cc6e7d": "7bca05b1-60ea-47ba-af02-c420aba316af",
+        "32d058a0-5738-4bc8-8c3d-23ce41c2d901": "0c84770b-8181-42db-9976-6884d75cfd05",
+        "3305a303-be7f-4270-9f52-055a037b1f1f": "a0a6accf-5c20-4342-937d-3e751f0d68cc",
+        "b0bc9fe3-f96f-483d-81c3-74ed77ee8a2a": "436040e7-6650-4be3-b953-b6772c6a3db7",
+        "4d82a430-76f6-4bff-90b4-ae5cf45442e5": "e5cb5bf0-dfa7-42e0-b747-e9fca7e2580e",
+        "e7116c89-7fc5-406c-b2ab-c022fd84fb1a": "434a310c-1ef1-4d7c-93e6-de393a78ff4f",
+        "7348b656-6d8e-4fb7-9ff8-5e667cd31151": "300a3eaf-ed73-4945-8ead-e9a72eb257fc",
+        "4dbfc65e-f3f4-469a-b10d-54b803368e17": "a9024722-cb0b-4bbc-835b-da8cde6d92c7",
+        "4def495d-65b7-44c1-b027-818ebe9103b8": "f8634e48-322d-4f91-b1a9-9788c1cf0e53",
+        "229fac5f-468e-46f0-b812-bdcc56840b6c": "17a3a7ec-b6ce-4eb6-b283-56306481a6ee",
+        "a72674a4-1de6-4cb0-bb62-c6217ca691dc": "90d90cec-5ed6-46c2-9a43-a456f31b05a1",
+        "ede9528f-0051-4d23-a668-1d08d0561d64": "fdc8d60d-155b-4aca-8089-785176e9525e",
+        "75d4529f-2d3d-4f73-866a-e19df0b0b793": "000fdb18-20fe-4711-b048-c8c313e73a1a",
+        "b5719e3e-db9c-49c1-af0c-3047b1b9c57a": "e66b41ba-fde0-4d1f-92b8-9e1ed367e0da",
+        "026a5c07-8988-4a9a-9c94-edefd931d5a7": "3396e72b-2b58-4ea1-aadf-3e121d71bd08",
+        "ef35d82b-86de-4d41-85af-5838aa101633": "1bb815e5-8fe7-4769-b989-fdebcd238686",
+        "d6207a1d-ee60-4cd9-b3e0-cb63de81282b": "9a283d53-f008-4f39-902a-cbab6719f163",
+        "90916abb-6b70-41ae-ab45-9ddf972444bb": "5d3962d5-c20f-4dbe-9af6-c195ff01dd97",
+        "358ee8d7-f43e-42f1-b1e9-5762e16ca968": "8911ddfc-4d24-439f-a64b-9e8254deab3f",
+        "e500ef46-7793-47f5-994a-359fd41948db": "19fd7ea8-27d0-4ea0-89a7-655e234fad74",
+        "f8e47462-cd79-4e48-ae1e-b37d773f53ae": "f6926105-b8b1-4a85-b47a-bdb5858534b6",
+        "f96f536d-319b-4adb-9f83-44fb14f55740": "ae58f0e6-bccc-4203-9afa-d659822d8cd7",
+        "adc37af2-06c1-4adf-9f10-0e121b8a49b8": "c463103d-124a-463a-ac5a-cff2516c27b0",
+        "bd21f0b6-b64c-452e-82dc-0b508c864bdb": "4c3478cf-7804-420e-a905-1024add200aa",
+        "2eb44825-5c72-41f1-a62c-5f97be1f354b": "e953c35c-da94-42b5-b3dc-f3fd5f0fb009",
+        "559e91eb-37c6-4527-8594-ed35913049b0": "86fd345d-4e27-4b3b-84de-4dce55cf394c",
+        "4b6c0a5e-d89c-4bdc-befe-85c15c666bb1": "18d7ce4f-1c47-471e-b630-2f6bbfb3e636",
+        "f728efe5-6620-424a-ac91-ad3efe43df97": "895e23c2-8546-45f6-8c03-410b8021af06",
+        "00f2eb9a-94c6-48eb-bfad-0b93784d3cb9": "ab498889-4b7f-4cdb-aa6c-c5b6e743e3b4",
+        "e6cf5359-4732-41d6-8859-8e947518ce91": "23fb6352-06ed-4295-b971-47061306af50",
+        "d2a53632-b778-4757-9573-1dc51a8f66dc": "ab5e762d-c9ed-440e-8024-0310ef29c907",
+        "981ad210-a025-417d-b814-f4c647e1b7c6": "06d65da3-a753-4f75-8d77-a3a1ce3fb75c",
+        "1a7e9c3e-8b71-46c0-acd5-3d547655116b": "987a0eff-357d-433f-93a3-587093d955df",
+        "d5990426-a36c-4b56-a234-432ad34c69ec": "f467139e-45cb-4045-84a5-ab9c2f28371e",
+        "e89f9c53-177f-436a-9400-969087226df0": "27614c97-4dda-456f-837e-d756a01402b0",
+        "4ab468c6-edca-44ae-8158-e98baac08fab": "eded3f3c-bcaa-418a-8272-a549d7e2adea",
+        "e4f1fd13-4580-43cd-8667-ab6f7c4855d9": "2b6d2e99-277b-4aa3-acd1-58742083b34f",
+        "27a7116c-0cd9-40ed-a17a-76462ef78e63": "f7d6e756-60ec-4632-a09b-74710f2c704f",
+        "70866aba-d585-48ba-993c-1fa86498751c": "68ecd7fb-87a3-466d-a5cc-48e8c659758c",
+        "ef29759b-5f74-4f5a-b186-fea7697cfb34": "6bbb06a9-f820-481b-b558-79622c18a2ab",
+        "3955f78e-38ea-4b34-a2a7-7571ad61426c": "5c2f2229-4f76-41e9-a001-baa27319ae2e",
+        "d4943a59-16da-45e1-98c1-354c710fdbc0": "b5719e3e-db9c-49c1-af0c-3047b1b9c57a",
+        "08b6b55d-3e60-46d9-a422-777d353bac0a": "2d11a2c9-cd12-481b-a039-d01c3a2f762a",
+        "516640f1-df7f-4746-b71a-0698e8ac29e3": "77451026-c24f-4231-b4de-8c161e0b3ca0",
+        "71137918-fad5-4e42-98b0-c0475e4a8258": "5475b56d-d446-4689-9cfa-5f92124b2bd8",
+        "327563ae-47b5-46bf-9bcb-640ff6cfc52d": "dc4628f3-de0a-4997-9f98-fc27c482b6f2",
+        "99b56931-1b5a-46e0-8c21-351dab9daa32": "2cd031ef-3115-457b-96df-400be8c64bb7",
+        "77e9a994-23b5-4d88-bb16-c36dd3c3f58e": "c946c3c3-2566-45d1-bb47-4e20b5c2c9b4"
+      }
+    },
+    {
+      "organization": "MLD Trust UAT",
+      "uuid_mappings": 139,
+      "files_processed": 47,
+      "files_updated": 18,
+      "total_replacements": 1631,
+      "updated_files": [
+        {
+          "file": "MLD Trust UAT/concepts.json",
+          "replacements": 727
+        },
+        {
+          "file": "MLD Trust UAT/forms/ANC Encounter.json",
+          "replacements": 172
+        },
+        {
+          "file": "MLD Trust UAT/forms/Birth Form.json",
+          "replacements": 47
+        },
+        {
+          "file": "MLD Trust UAT/forms/Child Enrolment.json",
+          "replacements": 2
+        },
+        {
+          "file": "MLD Trust UAT/forms/Child Exit.json",
+          "replacements": 15
+        },
+        {
+          "file": "MLD Trust UAT/forms/Child Gradation Screening.json",
+          "replacements": 4
+        },
+        {
+          "file": "MLD Trust UAT/forms/Child Monthly Gradation Form.json",
+          "replacements": 13
+        },
+        {
+          "file": "MLD Trust UAT/forms/Child PNC Encounter.json",
+          "replacements": 54
+        },
+        {
+          "file": "MLD Trust UAT/forms/Delivery Encounter.json",
+          "replacements": 20
+        },
+        {
+          "file": "MLD Trust UAT/forms/Hb Checkup Followup Encounter.json",
+          "replacements": 1
+        },
+        {
+          "file": "MLD Trust UAT/forms/Homeo Treatment Form: For Malnourished Children Encounter.json",
+          "replacements": 14
+        },
+        {
+          "file": "MLD Trust UAT/forms/Individual Registration.json",
+          "replacements": 20
+        },
+        {
+          "file": "MLD Trust UAT/forms/Malnutrition History Form by CHW Encounter.json",
+          "replacements": 384
+        },
+        {
+          "file": "MLD Trust UAT/forms/Malnutrition Program Exit.json",
+          "replacements": 18
+        },
+        {
+          "file": "MLD Trust UAT/forms/PNC.json",
+          "replacements": 101
+        },
+        {
+          "file": "MLD Trust UAT/forms/Pregnancy Enrolment.json",
+          "replacements": 20
+        },
+        {
+          "file": "MLD Trust UAT/forms/Pregnancy Exit.json",
+          "replacements": 18
+        },
+        {
+          "file": "MLD Trust UAT/organisationConfig.json",
+          "replacements": 1
+        }
+      ],
+      "uuid_mapping_details": {
+        "9139d435-2178-46d9-aea9-429597e533b2": "89d00da2-ae73-4d80-876c-64f20ec815f2",
+        "d132f768-9723-4d5d-bd2e-486844425856": "4cc96a24-c868-43ae-987b-33db701009e2",
+        "acdfdec1-e05b-4516-b4bd-8e72d2f30aab": "e7668654-1ac7-4b3f-ab8b-8c3011c8146e",
+        "40f5b5d7-5993-4c93-8a74-ddddece04f94": "0e6db8ec-0669-47db-84b1-b171a63a0267",
+        "310dc3fc-f99b-46d8-bb94-2a8adfa1e009": "98408506-1159-4245-ba94-5834be1ccd2e",
+        "bd0ebfd7-1384-49e5-8fbe-5db51c7683ea": "e9ce8718-ef32-4870-b3cb-b5e733fc115a",
+        "b60e9f46-45cd-49a3-8743-6892b3ab23c7": "aafae271-765c-4347-be3b-3fc1e00e63a1",
+        "e1a93649-faf5-4eec-ade0-fb77445e2605": "d7443a73-80b7-4320-9c45-6558595be70a",
+        "f200b88f-c35a-447e-8a1f-52c46ef2ec01": "29d29318-6b0c-4a2b-85e3-5392bd5a668f",
+        "f99ac279-ba2a-4f41-b215-9e7e68419b0f": "5d7ef1b8-3c9e-48dd-945f-268fb403eb2e",
+        "3642f51e-05fc-4e0b-bd4e-362bb622a162": "7b8829db-9a5a-4177-bab3-6f8e3bb3832c",
+        "5bb98bb0-7fec-48ec-bc92-401d2e5a99b3": "03dddd29-c1bb-4231-a17b-55445e247e7d",
+        "a39707db-d3c7-4fa1-b1c3-671ad45f1a42": "10885638-561a-42b6-8b24-8daa01864c89",
+        "d8e51174-d0e4-4f76-b617-edb451a4ffef": "9bf1e2d9-d688-4a3b-9d9a-8d0b927e8e4b",
+        "f5c7d3b0-8a8c-4083-9c76-82c96ae13f48": "c1a3e569-4f6d-486d-998a-3a9741ae610a",
+        "d2967098-e161-48e9-a658-c334411f932d": "3de68d67-09fc-4e98-9606-e342053c12de",
+        "9ffe8f17-9866-48c5-ad03-7b563b4b5385": "84235796-e1e2-4f6c-85ad-8fdee5d63edb",
+        "f824f68f-b8d1-412f-a540-4bec204a6f5f": "3d6fcc5e-fb31-4222-aa69-a02d43ff91cf",
+        "17fdae97-1c24-4620-8c77-2ea6e51641d9": "ed1bc0a6-3b15-41f1-832e-2a46aa0b5baa",
+        "253ce931-6dd9-4f6f-9138-63d8ae38daa6": "c8ab4338-17c4-49d0-ab9a-548594d6c74f",
+        "c858c2c7-fa92-4616-bbe3-05cfff0ae5f7": "18e96efd-355c-4324-a126-e5bbf12f3677",
+        "3d23e3e6-c538-4c57-adbb-b4c762f70a5c": "53b464ae-8af2-4974-9c91-caa9acd0cf6f",
+        "2920d457-972f-4e9b-9509-c128f4b373b1": "408ce177-eac2-4103-8b5e-3f8bc67bea2b",
+        "8ce392c4-fc15-4081-8ade-e2d372e98546": "2b8aa2d9-b25e-4bf5-a681-648a1cba9994",
+        "9dc633f1-2bce-46c6-b3e4-f3a33cd1ebb3": "cb14a474-cfcb-46cd-97c5-1237cf006dc9",
+        "2d6b6058-76a2-48c9-9165-1592a1f8c87b": "246df73a-07d8-4924-8cf9-787dea8278fe",
+        "ae3db422-8370-4acd-9987-32b7f813f3ef": "c241fa48-e011-4a32-8e57-03d350c80f37",
+        "74e92ef3-0186-4425-8322-e45c3bce9414": "d225cac9-f306-49ba-b9d3-3826c92995e6",
+        "e867f8b5-c8fe-4cb5-b1d8-87b61a2c4303": "0a194b1d-af77-4751-bbb6-44836c608bd9",
+        "7f861005-a0ae-404b-a48f-5334ff214fa4": "14db87d5-31f9-4e2f-a76d-eea27e2ee04d",
+        "83149ae6-547e-4545-b069-8a9534dff5f2": "bddfcbbf-b706-4e08-845e-cd64dd43752a",
+        "0b60d963-d3c3-4d5a-bbd1-ea8f57febfde": "9e999f88-abe5-4bd3-82ca-02712a7d1ba7",
+        "8bded523-e10b-46e0-9680-78cab736c0f4": "a8b4cb1b-ad5a-4afa-bbdb-364586cca0fc",
+        "133e4341-29fb-4e0b-b6a5-50673b92a4f1": "82fa0dbb-92f9-4ec2-9263-49054e64d909",
+        "56cc811f-319c-42b8-a53e-7a0fc8e8ce7a": "ab9596e4-04b6-48f2-9f4d-1c7a2c82dbf8",
+        "0d04e069-2568-44fb-b778-f8ad7d4bb6be": "c173abe0-9ed2-41bd-91c8-b46251c117e4",
+        "9e3eb0d6-95e4-4b9b-960a-2b6cc3eae5e7": "8cb6e1ec-37cf-4563-8ce9-30b943664182",
+        "658313e0-8428-4125-9046-2d97243f192d": "674f348f-5075-4c85-8bc2-9edfdee27505",
+        "10115074-4f01-4d08-b37d-504ebd4b4a12": "88af3c67-3828-4f4b-8993-1497a86bf2bf",
+        "ab7dab2b-5b3e-4ca4-ab30-59451706a184": "dd3cf085-5c98-4076-bb15-23105637d6b8",
+        "c510fa32-4374-4079-bc30-bb42cd297e6a": "f2fe2ab0-3153-4296-b056-527d6a32b4d2",
+        "f601a37e-e20b-4c63-8949-f968ff51b1e1": "062071e7-85a9-4da0-9d59-c27b00e53a60",
+        "e2ce4116-db7a-40a3-ade5-e6d67ab3a211": "a032ffce-c9f5-46f8-b89d-f82d5e91fc45",
+        "fb88e0d7-78eb-4527-b8e0-a077d6bc8301": "85c2944b-2f79-4b65-a739-2f4b6508d50d",
+        "7ff4a864-5f83-434c-8082-d5267657aa19": "92c9babb-e846-453e-939d-f8ff4741a6db",
+        "4606823d-51ce-4329-98ca-29a9f6cb7e11": "6b62a5d6-f0e1-415e-80ca-2a96cd62acd0",
+        "e50bfab1-32df-4a73-be8f-86cd9428d8ce": "3767fd62-be7e-4d39-b3ae-05e88d4f5c21",
+        "da315009-50e8-43a1-896c-45942913bc93": "e2eea196-c9cd-4915-a62c-9cd27b9b992f",
+        "149cceb6-5aa4-4faf-957a-30bd43fa2bb2": "7f13434a-f434-4731-8a61-46f4f14ff97c",
+        "0c18069e-5edb-4721-8ee8-4ab5b0984847": "e0b3af3d-3bb5-4673-8986-95034a5688a6",
+        "138783cf-aaa3-4d02-8f27-fb2684749bf9": "09e1b06f-26be-4f7a-8121-5dba3a11b684",
+        "f35a27bd-3d1d-480e-bb18-f47202e82ab5": "0b7f3334-f81e-4d84-a13d-b35011e34456",
+        "8fe74a20-547a-4302-9070-5940e36f798d": "b301aeb0-1375-49ad-b13c-ab9a7005a45c",
+        "8cea1de1-6107-4b62-9230-0887377f90db": "63a6ea1e-a9e5-4bc6-82cb-ddb7eb195886",
+        "3e0c0274-042a-447a-a5a4-2e389b30c05e": "17fa7d3c-1e02-48ec-b7f6-d6fd23b81ee2",
+        "00ac4587-d85d-46e8-8a81-448b95e868b0": "826cd288-57b7-492a-8100-ba4b1dd51f10",
+        "bbc5691f-f4b2-4a79-beb6-d4315e5381c7": "1d10118f-492a-4c49-87c7-032adffca5f2",
+        "e31f0e08-28c0-4588-b9f3-ecbe3276e16b": "7bca05b1-60ea-47ba-af02-c420aba316af",
+        "49b0319e-bb76-49d1-8963-bce7c98b3036": "dc2c23e9-19ad-471f-81d1-213069ccc975",
+        "e1bf33df-4930-4bb1-a04c-464cf8525072": "f9ecabbc-2df2-4bfc-a6fa-aa417c50e11b",
+        "b625bcff-f5cc-4286-a94e-9f08faded70b": "4085f165-ccb8-409b-9d6e-ea7755cf123e",
+        "06c9b43b-6cea-4586-b05d-db61c680cd86": "89d2230c-7c64-4959-8835-bef4667f8428",
+        "f9319bd3-de50-48df-873b-bdce97793855": "d883d5fe-e17d-4136-b989-089fa0295e34",
+        "a0b37116-27b7-44df-a7db-b78205fd9233": "82738fde-67ef-4ff8-975e-e3b439f63c6c",
+        "99daae36-551f-40df-be9c-d36f8b6a7d4f": "63398939-0a45-46ee-8d92-f01d55e96c1a",
+        "c3369d97-ca80-4bdb-9246-e6b5a8502db0": "dcd638eb-d508-44a2-802e-ab32cf21a0b5",
+        "0ebb67dd-b3cf-4adf-91e3-ebc5627cbcb6": "bb75a86c-05af-4b05-b699-860737d19e57",
+        "c3bc4d24-eb38-4542-b824-659ef1571e16": "17222632-3999-4292-8180-b89c4d1a8eaa",
+        "e3f21c7e-088e-4726-a346-434e35ed5339": "c7bfff2a-43f6-4547-a0ad-a6837f22688f",
+        "d6eadfb6-f99b-4f97-a10d-fb79645a5c12": "040a0f31-6ae8-46ec-a3ee-af895d42743b",
+        "79bbc375-384d-4461-be11-a4d186e5bb18": "df8c05e7-e3d4-4cc8-861c-86ec52076cc1",
+        "68e24fed-eb37-4783-a459-d00c85eab67a": "8b5390e0-bb10-438f-b57a-44afdc973d9c",
+        "6ae8b142-08f1-497f-8b4a-74d6fb442471": "352bb8a4-1569-492f-9a53-14e3b134c104",
+        "8b531f9c-c1f6-45b6-9852-972303a2fd22": "4416a93c-38e8-4bc9-b440-00fa79d04914",
+        "95aeb495-ee56-4a60-9266-1ba7d92266c3": "b258974d-d3d4-446a-a73d-bcef91ae2fb5",
+        "da45bc14-fe2f-426b-b5a6-ce56c2f2d330": "6870f229-cf95-4ad7-9ddc-06de90288467",
+        "0b90d0a7-4ef8-4d3e-ac4b-0acef647eadb": "2525839f-476f-4b18-bef1-0b9fe141d92e",
+        "05be7446-820a-41d2-b454-290caddfe146": "e3999b21-821c-4c6e-9953-156e70b9217c",
+        "d7377770-74df-4375-b1d4-83fbdee68209": "a37fd4c1-8f78-405b-aaf9-4e25691e78aa",
+        "f193a185-8417-48d2-a173-6038f754e09e": "47e93f5b-3bfb-4fb7-826f-278d8d0e04ce",
+        "c79b9349-b815-4760-b34f-a118d567170b": "662230dc-958b-434b-9d95-eaa6bd34bf12",
+        "6ce53f4c-3546-4a2f-804d-e4045f34938c": "70a046cd-827a-4d17-9b99-522e8539be20",
+        "921270b0-0a71-44bd-ac8d-f9867e2fca95": "0dee2973-eebe-4699-b676-b770fdd1c411",
+        "2dc75b30-1275-4785-bd96-bde0606324a8": "7038d549-4a3b-4600-b856-f6f3d123fbd8",
+        "2f935ac6-d2f4-41ac-b5ec-24d215ff2396": "475b4eba-f2ef-4d09-ac27-3913e0b23373",
+        "dc34abc9-6cc2-4433-b70a-0b461c3f6d1b": "d9a11515-31a8-40ee-a8f5-5a80842f065b",
+        "cff26eb9-ea98-435d-bdd0-3e7b8ec8bd1b": "632ed7b1-056e-4933-90e1-7204446f96aa",
+        "2ee26f5f-d778-4b1c-9a7b-1397646d125a": "17a3a7ec-b6ce-4eb6-b283-56306481a6ee",
+        "4b37055d-e3c6-4330-b972-7c49c10fa080": "fb079822-6338-46fe-9919-112686850e2d",
+        "b9e58846-c77a-42ad-83e1-5471795641db": "0168f841-617b-4579-bb7f-11d1a199b183",
+        "670f4d67-851d-4c6e-acd4-7c537715c908": "36525e7b-575f-4b34-aae8-9a031adb84eb",
+        "9f736852-35df-46ee-8c2c-bbb5e910b3a9": "4d476011-7fc4-432b-98c0-9f6f1847cf39",
+        "81b675d6-277b-46c8-9e9d-703d940c7f69": "e7b50c78-3d90-484d-a224-9887887780dc",
+        "4ebe1dab-db1e-42f7-9ffb-e2d796965e3f": "855fb739-19d8-418d-a8ae-c1da977b7fa9",
+        "283bc393-3405-4060-a216-9347c6948c96": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+        "e7e96197-e859-4eb0-b81d-7f2afb05ed27": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+        "e859eba9-c870-4f96-b620-dae6b23bd8ee": "05ea583c-51d2-412d-ad00-06c432ffe538",
+        "2da93781-2f8a-448b-8a6f-d99f4a783572": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+        "54fbd373-da17-4515-88ea-6795b24cdae3": "43e92896-7c04-418e-bdd4-4088d25a2cc0",
+        "2922ff81-8afb-4201-8c22-99415b2f401c": "8911ddfc-4d24-439f-a64b-9e8254deab3f",
+        "5dbc378c-d530-4cb6-a122-bb0307a4fc42": "f6dfd1af-9e4a-4dec-a530-bdb147c5edc0",
+        "5690e02e-6506-448a-aef7-ce8bd5fb47a4": "4c0c0b4e-e03d-4b7d-8849-c5e1683b4656",
+        "3df15550-80f2-46e1-b778-71a6f8ca1f10": "ae58f0e6-bccc-4203-9afa-d659822d8cd7",
+        "a7a88e30-5755-4d87-befc-81e575b3a1a1": "57b51d52-981f-4af2-b133-aeffa6d00757",
+        "afb8df37-b73a-430a-946c-10b104e5aa52": "285161e6-79ca-42f5-92a7-ed7086b56057",
+        "442d2bcb-c3f2-47bc-8b9d-584e21abff74": "4c3478cf-7804-420e-a905-1024add200aa",
+        "f722bd1d-57dd-49ce-b945-ea339b8f1e57": "e953c35c-da94-42b5-b3dc-f3fd5f0fb009",
+        "bf947105-34bc-4400-bc9e-c572235e9399": "9f815b72-4b4a-4210-a69f-a925d2baae1d",
+        "b2698983-9cab-4b04-9e2e-97fb1a0b5677": "04cb8455-9506-457a-becd-5c5973952e2e",
+        "0f8be49d-32de-4c30-aa10-b4185edd8331": "f68197ea-a8b0-4187-a816-234ebf2720ee",
+        "c00f165a-c5b3-4f00-9e67-69032b8fc676": "cc933b72-291f-41c3-a5c2-53cfc9966a63",
+        "34ed588d-7161-4511-8667-3295e4f23514": "ac4459e4-67f6-4ba6-be05-8c931bd87416",
+        "7236af4e-e95b-4969-bde6-ab5a2540862a": "70d617f9-3c14-4ec2-8d0f-97c837f6ab37",
+        "7a274a6c-9b5b-4a86-80ca-e859cc75993f": "3273b055-0222-44b6-b0a6-7d45fb4e1b33",
+        "e0051e4f-1bc5-4519-98a3-c9954a5b6917": "944f7234-07ae-4952-b6bd-fe8ff7152435",
+        "0037b8e4-cf59-4503-a957-88665680fb36": "e6b85a4c-04cf-4738-bbb4-1884d853f2e5",
+        "0451391e-2a82-4526-a1f3-68af95990f4b": "ab5e762d-c9ed-440e-8024-0310ef29c907",
+        "a54c0b27-bcf9-4090-9974-5e533ef850e0": "987a0eff-357d-433f-93a3-587093d955df",
+        "12644c3a-1f3e-4ec9-9690-c74581f1b3a3": "27614c97-4dda-456f-837e-d756a01402b0",
+        "a015046e-456a-49c0-81f2-b8c211439984": "cb4c954d-155d-44b8-8734-1f57c09499f8",
+        "f49a03cb-1937-4ead-b06f-f50d9c3727cc": "797c7923-1993-49d9-b759-1706aae62ae9",
+        "e7b32ebd-1eac-49a7-813e-0f2c68140ae0": "2b6d2e99-277b-4aa3-acd1-58742083b34f",
+        "4b63a772-31ad-497f-9ff3-3ac08935d3d5": "f7d6e756-60ec-4632-a09b-74710f2c704f",
+        "cfcde06c-ad84-4b31-bffa-de44ea8b5571": "68ecd7fb-87a3-466d-a5cc-48e8c659758c",
+        "d1f6fd65-d730-437f-beff-96438f9d8b80": "0fba245a-d9ba-4d9f-bba6-5a8825c9c1bf",
+        "dabed2df-f1ba-4224-af87-76e76fdd7723": "6bbb06a9-f820-481b-b558-79622c18a2ab",
+        "c6a600de-be4f-431b-a286-fab4e818c884": "74f986ee-faa5-40b1-baa8-78732761ce47",
+        "2fd5c730-fd05-459e-a150-3c6de554eadb": "4e6cdd7d-7ef3-493d-bb7a-c956722a772a",
+        "da5bf767-d9d8-4df3-b0d3-050384f2658b": "e6c6060e-6779-49ec-a13d-c1690f59c546",
+        "e6f80d44-abf7-48c3-9d12-cec9967417e5": "69d0acf1-c32b-4694-9bc2-874b5e7a44c8",
+        "cfe54d80-95a4-42a9-9a89-2e3609269a1a": "04d0248b-72c4-4d78-b4f1-3e3d9cc247b1",
+        "8440817b-e40a-4cc8-91dc-871f75c31994": "77451026-c24f-4231-b4de-8c161e0b3ca0",
+        "4ff50755-f8ec-489a-a92d-f67239b1bc1b": "8126ae79-28d5-4587-bca1-1c8f518b48f4",
+        "148fb61a-9d85-4876-b20f-50235c0d1d6e": "75b1656e-2777-4753-9612-ce03a766a5e1",
+        "87453f50-af98-4606-b211-d255fdca86ab": "18820da4-79bf-47a0-bbee-a848bb68fe4b",
+        "aa34fc29-7522-4f1a-b37a-d1318e5dcd95": "4be28be7-6117-4c14-b268-6f7ee8f5cbd4",
+        "ed406ace-7584-4e62-b956-564d05d8cd1d": "23b06d4e-eb02-46c4-9f10-eea53f7510c4",
+        "204e94a7-2464-4870-bc33-7f1335f3e288": "3a23f3cc-00a8-440e-98ae-2e2b5cad0e98",
+        "09149611-0d88-4cf2-9031-118240d02f8c": "04bb1773-c353-44a1-a68c-9b448e07ff70"
+      }
+    },
+    {
+      "organization": "Saaras Foundation UAT",
+      "uuid_mappings": 25,
+      "files_processed": 37,
+      "files_updated": 8,
+      "total_replacements": 127,
+      "updated_files": [
+        {
+          "file": "Saaras Foundation UAT/concepts.json",
+          "replacements": 65
+        },
+        {
+          "file": "Saaras Foundation UAT/encounterTypes.json",
+          "replacements": 1
+        },
+        {
+          "file": "Saaras Foundation UAT/forms/Cards & Schemes -1 (voided~10689).json",
+          "replacements": 4
+        },
+        {
+          "file": "Saaras Foundation UAT/forms/Cards & Schemes Encounter (voided~10616).json",
+          "replacements": 9
+        },
+        {
+          "file": "Saaras Foundation UAT/forms/Cards & Schemes.json",
+          "replacements": 5
+        },
+        {
+          "file": "Saaras Foundation UAT/forms/Household Registration.json",
+          "replacements": 22
+        },
+        {
+          "file": "Saaras Foundation UAT/forms/ICDS Encounter.json",
+          "replacements": 5
+        },
+        {
+          "file": "Saaras Foundation UAT/forms/Individual Registration.json",
+          "replacements": 16
+        }
+      ],
+      "uuid_mapping_details": {
+        "8a7a44fc-6f5c-45a4-9520-44acd6ca5ae6": "30d3e1cb-f50b-420e-b482-319d2cf9fc89",
+        "f78bf690-28b6-4ed1-8bbf-1c1be9ee74ae": "48daa405-dcdb-4706-9dbd-a54562012331",
+        "e45b6722-0165-4a40-ab5b-ec958cb14a0d": "dd3cf085-5c98-4076-bb15-23105637d6b8",
+        "da7eca76-ee38-4471-8fef-3892bde681a7": "e9f522d9-5692-4a98-bbd7-041376d44d9e",
+        "9683f607-64a9-444f-8f42-36d6db4ac2e7": "e2eea196-c9cd-4915-a62c-9cd27b9b992f",
+        "a91621fb-20f5-4ee7-ba39-f299b7006318": "7b855496-ae4f-453e-a6bb-a368258a7ad8",
+        "5ae3d8a6-6952-4137-9052-0e0da65a9b47": "cae99772-b389-4baf-849b-9c7c2b06c951",
+        "b098cebe-2c4c-4ba1-b05f-b986f0260992": "5f1f8a86-478b-4e7b-ae5e-ac7b207e65b8",
+        "64dc98d5-e594-4d91-8b7a-85bf65f99ebb": "a0a6accf-5c20-4342-937d-3e751f0d68cc",
+        "d55c2d0c-584d-41b1-a231-f23cb47d4f95": "1819bf5a-775c-4f28-af9e-650dbc5e0570",
+        "10201f44-f0ff-4342-a318-577f70cc9acc": "2525839f-476f-4b18-bef1-0b9fe141d92e",
+        "687c9fbe-96f6-48d3-a3dc-bb1f69580c6f": "f5d929d2-e615-4532-8a9c-d85fd6637743",
+        "1ba60f4f-79e2-4bb6-94d8-b06106708b14": "a9024722-cb0b-4bbc-835b-da8cde6d92c7",
+        "1936f5fb-43e7-4116-b9b8-362ae9e514af": "1e4f068d-24c0-4fd3-918e-743cd084c0c8",
+        "cd280983-3045-49f8-8770-d8767c55ae1d": "2e41ff7c-13ad-4bb3-964a-29f098691a7d",
+        "10d045f7-d260-4fe4-9941-d2d795d468a5": "e7b50c78-3d90-484d-a224-9887887780dc",
+        "6ad00a35-709f-4f4a-b860-29d503589897": "05ea583c-51d2-412d-ad00-06c432ffe538",
+        "67b5cfda-d9af-4ec6-b1ed-d2897e92c5fd": "86fd345d-4e27-4b3b-84de-4dce55cf394c",
+        "356da551-767d-46e5-8049-44b843c0fc00": "476a0b71-485b-4a0a-ba6f-4f3cf13568ca",
+        "639fa4c5-bee8-4eb9-9b5e-c11f5047b937": "c922c13c-1fa2-42dd-a7e8-d234b0324870",
+        "e7f44ea9-66dd-448b-b261-61dad48b15ff": "8ec9d5ed-e707-4493-a3eb-ece0ed564ab4",
+        "7fbda44b-b856-4891-8cda-da0fa1b316e0": "9e791139-2d68-45b3-81b6-78e8c3ba9662",
+        "72ff2af0-ad53-4daf-beae-239730d0eed2": "dc4628f3-de0a-4997-9f98-fc27c482b6f2",
+        "cb91eb41-cb6c-4d95-9643-3b581c17c683": "3f57e7d4-8339-486b-a335-e3e7d03d7848",
+        "2f93db8a-0e68-4f70-8921-b7028689839f": "04bb1773-c353-44a1-a68c-9b448e07ff70"
+      }
+    },
+    {
+      "organization": "cini",
+      "uuid_mappings": 38,
+      "files_processed": 92,
+      "files_updated": 52,
+      "total_replacements": 1714,
+      "updated_files": [
+        {
+          "file": "cini/concepts.json",
+          "replacements": 655
+        },
+        {
+          "file": "cini/forms/Action Item Follow-up.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/Action Item Registration.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/Activity Monthly Status Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Activity Monthly Status.json",
+          "replacements": 18
+        },
+        {
+          "file": "cini/forms/Activity Registration.json",
+          "replacements": 2
+        },
+        {
+          "file": "cini/forms/Anganwadi Monthly Records Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Anganwadi Monthly Records.json",
+          "replacements": 24
+        },
+        {
+          "file": "cini/forms/Anganwadi Observations Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Anganwadi Observations.json",
+          "replacements": 6
+        },
+        {
+          "file": "cini/forms/Anganwadi Profile Encounter Cancellation.json",
+          "replacements": 4
+        },
+        {
+          "file": "cini/forms/Anganwadi Profile.json",
+          "replacements": 42
+        },
+        {
+          "file": "cini/forms/Anganwadi Student Assessment.json",
+          "replacements": 9
+        },
+        {
+          "file": "cini/forms/Anganwadi Teacher Capacity Building Encounter.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/Annual Target Form.json",
+          "replacements": 2
+        },
+        {
+          "file": "cini/forms/Block Monthly Record Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Block Monthly Record.json",
+          "replacements": 178
+        },
+        {
+          "file": "cini/forms/Block level teachers capacity building form (voided~9023).json",
+          "replacements": 12
+        },
+        {
+          "file": "cini/forms/CC Action Item Follow-up Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/CRP_BRPs Capacity Building Form.json",
+          "replacements": 10
+        },
+        {
+          "file": "cini/forms/Classroom Observation Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Classroom Observation.json",
+          "replacements": 81
+        },
+        {
+          "file": "cini/forms/District Monthly Record Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/District Monthly Record.json",
+          "replacements": 18
+        },
+        {
+          "file": "cini/forms/District Team Capacity Building Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/District Team Capacity Building.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/FC Action Item Follow-up Encounter Cancellation.json",
+          "replacements": 2
+        },
+        {
+          "file": "cini/forms/FC Action Item Follow-up.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/Library Monthly Report Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Library Monthly Report.json",
+          "replacements": 21
+        },
+        {
+          "file": "cini/forms/Library Space and Collection - Library Profiling Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Library Space and Collection - Library Profiling.json",
+          "replacements": 107
+        },
+        {
+          "file": "cini/forms/Monthly School Monitoring Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Monthly School Monitoring.json",
+          "replacements": 46
+        },
+        {
+          "file": "cini/forms/Onsite Support To Teachers.json",
+          "replacements": 6
+        },
+        {
+          "file": "cini/forms/PTM Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/PTM.json",
+          "replacements": 13
+        },
+        {
+          "file": "cini/forms/SMC Observation.json",
+          "replacements": 4
+        },
+        {
+          "file": "cini/forms/SMC School Monitoring Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/SMC School Monitoring.json",
+          "replacements": 78
+        },
+        {
+          "file": "cini/forms/School Annual Form Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/School Annual Form.json",
+          "replacements": 149
+        },
+        {
+          "file": "cini/forms/School Student Assessment.json",
+          "replacements": 9
+        },
+        {
+          "file": "cini/forms/School Teacher Capacity Building Encounter.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/School Teacher Registration.json",
+          "replacements": 2
+        },
+        {
+          "file": "cini/forms/State Monthly Record Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/State Monthly Record.json",
+          "replacements": 3
+        },
+        {
+          "file": "cini/forms/Teachers Capacity Building Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Teachers Capacity Building.json",
+          "replacements": 17
+        },
+        {
+          "file": "cini/forms/Test enc (to be delete) (voided~9222).json",
+          "replacements": 147
+        },
+        {
+          "file": "cini/forms/Volunteer Monthly Report Encounter Cancellation.json",
+          "replacements": 1
+        },
+        {
+          "file": "cini/forms/Volunteer Monthly Report.json",
+          "replacements": 14
+        }
+      ],
+      "uuid_mapping_details": {
+        "34e3cb50-7ae5-4a84-9af8-813d390f76b9": "947f747e-5b28-4564-b372-6c991f5b7312",
+        "9139d435-2178-46d9-aea9-429597e533b2": "89d00da2-ae73-4d80-876c-64f20ec815f2",
+        "9e03172f-b53c-43e6-8db4-6b79befb183c": "7f0e1fbd-a1b9-4121-b630-dfec36a2dfd0",
+        "2a645912-b925-47c3-8807-3cfeb499b0f3": "72165544-dcef-4322-a07d-242a6e7771e0",
+        "3636ba93-47f1-4d72-9009-cd04301748bc": "9b141130-a1c7-4e3b-bc95-5b9b157f7160",
+        "b9eeebf4-2664-4b64-b3d2-28e6b08304d1": "4cc96a24-c868-43ae-987b-33db701009e2",
+        "23c178b9-136f-459d-9fc9-403af79c4673": "e7668654-1ac7-4b3f-ab8b-8c3011c8146e",
+        "33d6a5d2-1b53-4999-ba43-fa26e2a1993b": "0e6db8ec-0669-47db-84b1-b171a63a0267",
+        "64bde900-dda0-4b6f-ba39-897b5c17204b": "98408506-1159-4245-ba94-5834be1ccd2e",
+        "2c868a48-2e33-4738-87ab-fbff2f9a2418": "e9ce8718-ef32-4870-b3cb-b5e733fc115a",
+        "9c462654-8a24-4bf7-8314-cac091e217b4": "aafae271-765c-4347-be3b-3fc1e00e63a1",
+        "282da1d8-c50e-4826-bc4e-2e35437fc74d": "d7443a73-80b7-4320-9c45-6558595be70a",
+        "3bc4eab6-8bd0-4ef9-a01c-51951c9dfa0a": "29d29318-6b0c-4a2b-85e3-5392bd5a668f",
+        "0ef17d58-52d8-4206-8d3d-7808a8edc338": "bd97d01d-6501-470f-8e98-a75fd26dbbd1",
+        "c4c98d18-89c1-4513-91f4-b464a87907c6": "c8ab4338-17c4-49d0-ab9a-548594d6c74f",
+        "5e032aed-d29c-410b-85e3-c4d67aa911cd": "945dc6ea-f049-484a-b333-14acfe1de7e6",
+        "5a66fb62-a404-4ba9-af45-e717ec0e7507": "707ce84a-d2ea-4caf-a3d3-315e454515e2",
+        "b41c8092-180f-4c74-8f55-866e69fd9929": "09e1b06f-26be-4f7a-8121-5dba3a11b684",
+        "f4776dd9-dad1-438f-b186-6f2e9ee2dfcc": "483be0b2-b6ba-40e0-8bf7-91cb33c6e284",
+        "f5b12093-1f4f-4780-a32b-00f11dab5394": "cae99772-b389-4baf-849b-9c7c2b06c951",
+        "0f5b2892-3417-4d8d-ab04-27e3d11933a6": "17fa7d3c-1e02-48ec-b7f6-d6fd23b81ee2",
+        "0f5dced4-29e6-4017-9a5d-053bdcbe1314": "a68bbed0-bab5-4a81-b078-cce10ac22305",
+        "23bbe50f-665e-4f57-8889-151f0c92cc9b": "40bef883-0613-417c-a086-2acb83b52d40",
+        "6de3b13a-45d0-44ef-830f-3913a1131827": "8d6750d4-2d53-417f-ab5e-a0a6f58fb23d",
+        "f78a85d1-2a87-498a-b2ac-518777207c8a": "7038d549-4a3b-4600-b856-f6f3d123fbd8",
+        "dafe3dfc-fa7b-4377-a209-a79eb609db2c": "e7b50c78-3d90-484d-a224-9887887780dc",
+        "4f70d5a9-f502-4844-a870-5768f69603c5": "ebda5e05-a995-43ca-ad1a-30af3b937539",
+        "e4f77f89-043f-4fb4-948e-5d341b2d52a2": "e92925ed-4a15-40c0-a0a7-a21c965dad48",
+        "f70d3be4-1f20-4982-8a59-dd1d564da163": "05ea583c-51d2-412d-ad00-06c432ffe538",
+        "595531f9-f11b-4a3a-ba98-fab70b1ce00b": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+        "aecc9413-aad9-4758-860c-c339c244e82f": "fdad6445-316c-4cb7-a327-332e25469dc7",
+        "a35981a8-c0ed-4438-b6dd-3b7b9a4e3476": "b54ddb89-e686-4576-a5e2-5ac2999cd2c7",
+        "8ef6a068-d992-418c-b4b7-41248dad01c5": "8ec9d5ed-e707-4493-a3eb-ece0ed564ab4",
+        "3e0e8946-7d77-4bef-b502-9f0718956dd8": "a3519a96-350e-4da4-90d9-827c0ff15538",
+        "d45cd96e-217f-4215-95cb-d7257b417ce1": "dd076e03-68ae-4b53-adf6-641c69b9a518",
+        "1e595f46-09cc-4551-b09e-1e3322a093bc": "dea4f738-627b-41ec-aff6-21738187774f",
+        "74c565cd-63f3-487d-98db-01bd4d1d212a": "c7e8c66e-ba71-4d0c-b2c4-f2bcf2837413",
+        "874d4f0c-817f-4b79-8382-d5d5567ea958": "04bb1773-c353-44a1-a68c-9b448e07ff70"
+      }
+    },
+    {
+      "organization": "srijanprototype",
+      "uuid_mappings": 16,
+      "files_processed": 53,
+      "files_updated": 12,
+      "total_replacements": 77,
+      "updated_files": [
+        {
+          "file": "srijanprototype/concepts.json",
+          "replacements": 34
+        },
+        {
+          "file": "srijanprototype/forms/Associate Farmer Monitoring (voided~11563).json",
+          "replacements": 1
+        },
+        {
+          "file": "srijanprototype/forms/Associate Farmer Monitoring.json",
+          "replacements": 1
+        },
+        {
+          "file": "srijanprototype/forms/CSA Exit.json",
+          "replacements": 1
+        },
+        {
+          "file": "srijanprototype/forms/Family Baseline Encounter.json",
+          "replacements": 4
+        },
+        {
+          "file": "srijanprototype/forms/Family Registration (voided~11556).json",
+          "replacements": 2
+        },
+        {
+          "file": "srijanprototype/forms/Farmer Registration.json",
+          "replacements": 13
+        },
+        {
+          "file": "srijanprototype/forms/Horticulture Enrollment.json",
+          "replacements": 8
+        },
+        {
+          "file": "srijanprototype/forms/Intercrop.json",
+          "replacements": 3
+        },
+        {
+          "file": "srijanprototype/forms/Lead Farmer Monitoring.json",
+          "replacements": 1
+        },
+        {
+          "file": "srijanprototype/forms/Orchard Management.json",
+          "replacements": 3
+        },
+        {
+          "file": "srijanprototype/forms/Survival Rate.json",
+          "replacements": 6
+        }
+      ],
+      "uuid_mapping_details": {
+        "7fccb775-2e08-4ed3-addd-37be75fcd082": "2c9e97a7-93dc-42da-8a15-904eb2aa955b",
+        "8d6d039a-31e9-402d-b43a-af8a6cddb849": "72e29d86-d6f3-4e61-a6c4-a62428a72ed6",
+        "2799fdc8-3173-426d-b782-1730ff877a42": "979cb543-2ba5-4348-8971-d5fe34fefcf5",
+        "e15cafd9-4f3b-4630-8a44-30140544f4ff": "2b8aa2d9-b25e-4bf5-a681-648a1cba9994",
+        "d3d48146-840d-446c-8e07-a0b34289380a": "370dcc04-3a0e-4355-af78-2ae881e5dfff",
+        "7ba30eb7-e2e9-4660-a42d-95a54cfcdcbf": "a2b287ab-1a5e-42e3-9888-cc677277f163",
+        "950fd07b-0bb5-452d-ab08-4269e5c23281": "826cd288-57b7-492a-8100-ba4b1dd51f10",
+        "5e2992ff-f428-4471-862f-6a664b66bbb6": "5f45b9ee-9989-436f-9384-6a2ee82e41fc",
+        "ac169e86-e440-4ead-bfe7-1dd82d3a04a0": "3748dfda-a4d5-4d90-83a1-86f00e1a0a7a",
+        "7fa6d933-6f58-4e89-ae57-e9ad718ebedd": "f5d929d2-e615-4532-8a9c-d85fd6637743",
+        "f032d77c-cefc-4e4b-b83e-863d6274909f": "a9024722-cb0b-4bbc-835b-da8cde6d92c7",
+        "41af5b53-1c4a-49d5-96b0-a5e2051f691b": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+        "ba0d7fe2-339f-48ba-9708-1272334e3118": "438bd880-03f8-4f7d-a0d3-27010bd2b7d6",
+        "7ba29635-a2fe-4029-b3da-97a75f2a699d": "dc4628f3-de0a-4997-9f98-fc27c482b6f2",
+        "5dc3df97-005d-4b88-b8af-9010f07af467": "b43e14f9-7ab0-4202-a4d6-49799ce699b8",
+        "178ca8f5-6f8b-4fc3-aab3-e588cf6f08be": "3f57e7d4-8339-486b-a335-e3e7d03d7848"
+      }
+    }
+  ],
+  "validation_results": {
+    "Ashwini": [],
+    "Gram Seva Trust": [],
+    "JSCS": [],
+    "MLD Trust UAT": [],
+    "Saaras Foundation UAT": [],
+    "cini": [],
+    "srijanprototype": []
+  }
+}

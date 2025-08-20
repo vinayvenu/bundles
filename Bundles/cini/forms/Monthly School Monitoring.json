@@ -1,1297 +1,1609 @@
 {
-  "name" : "Monthly School Monitoring",
-  "uuid" : "6ca259c3-c12d-4c60-8f98-7aba5bc1318c",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "eb6e26c5-4311-43a3-a794-316f34593cb5",
-    "name" : "Basic Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "No times of school visit was done",
-      "uuid" : "78090d05-8d9a-4489-93aa-ba7f64c5c401",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "No times of school visit was done",
-        "uuid" : "1a9d98ea-6058-45f1-bf31-9fe7ea0346f9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Not done",
-          "uuid" : "2ff3359f-1e66-47c2-b135-b436583ef2d6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "1 times",
-          "uuid" : "92efb6ca-9d1b-445c-8920-248396d7ac03",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Above 5 times",
-          "uuid" : "fd916d53-ff9c-4cfe-b524-36e7c119876a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "4  times",
-          "uuid" : "6a80b9b2-6c93-4e04-a0e5-43be80f7ff0f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "2 times",
-          "uuid" : "7c68f7c1-0100-482d-9998-6b46bf4afd7b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "5 times",
-          "uuid" : "9f590b1d-a496-4e82-a044-498ecac8e9e5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "3 times",
-          "uuid" : "cb68ee52-0de7-4c2e-89ae-5050aad6bca2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n // let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n  //if(isOverdue ){\n  //  validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n//  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    } ],
-    "display" : "Basic Details",
-    "timed" : false
-  }, {
-    "uuid" : "e168cc64-2294-45c3-9605-532c48181f79",
-    "name" : "Print Rich Details",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Type of print rich",
-      "uuid" : "89be739f-2eb1-46f5-9dbe-229ced5c2c2c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Type of print rich",
-        "uuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "All of the above",
-          "uuid" : "ba1acdea-8174-4928-8b2e-40b7243c2215",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Wall Painting",
-          "uuid" : "23483de2-8ebd-4d6d-854a-132d01500681",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Handmade",
-          "uuid" : "6ea8c646-31fe-4cde-971d-3b2d096f809c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Not Available",
-          "uuid" : "3e4933ac-4a4f-49af-8526-bc4d618d86ea",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Printed",
-          "uuid" : "846598d3-1798-4531-85e6-00a2d8b8c4ee",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"ba1acdea-8174-4928-8b2e-40b7243c2215\").or.when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"ba1acdea-8174-4928-8b2e-40b7243c2215\").matches();\n  \n  const condition22 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  if(condition11 ) {\n    _.forEach([\"6ea8c646-31fe-4cde-971d-3b2d096f809c\",\"846598d3-1798-4531-85e6-00a2d8b8c4ee\",\"23483de2-8ebd-4d6d-854a-132d01500681\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition12 && condition22 ){\n    validationErrors.push(\"Can not select both\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "Handmade", "Printed", "Wall Painting" ],
-            "answerUuidsToSkip" : [ "6ea8c646-31fe-4cde-971d-3b2d096f809c", "846598d3-1798-4531-85e6-00a2d8b8c4ee", "23483de2-8ebd-4d6d-854a-132d01500681" ]
+  "name": "Monthly School Monitoring",
+  "uuid": "6ca259c3-c12d-4c60-8f98-7aba5bc1318c",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "eb6e26c5-4311-43a3-a794-316f34593cb5",
+      "name": "Basic Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "No times of school visit was done",
+          "uuid": "78090d05-8d9a-4489-93aa-ba7f64c5c401",
+          "keyValues": [],
+          "concept": {
+            "name": "No times of school visit was done",
+            "uuid": "1a9d98ea-6058-45f1-bf31-9fe7ea0346f9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Not done",
+                "uuid": "2ff3359f-1e66-47c2-b135-b436583ef2d6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "1 times",
+                "uuid": "92efb6ca-9d1b-445c-8920-248396d7ac03",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Above 5 times",
+                "uuid": "fd916d53-ff9c-4cfe-b524-36e7c119876a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "4  times",
+                "uuid": "6a80b9b2-6c93-4e04-a0e5-43be80f7ff0f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "2 times",
+                "uuid": "7c68f7c1-0100-482d-9998-6b46bf4afd7b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "5 times",
+                "uuid": "9f590b1d-a496-4e82-a044-498ecac8e9e5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "3 times",
+                "uuid": "cb68ee52-0de7-4c2e-89ae-5050aad6bca2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "skipAnswers"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n // let isOverdue = moment().isAfter(moment(encounter.maxVisitDateTime).add(7, 'days'));\n  \n  //if(isOverdue ){\n  //  validationErrors.push(\"Overdue forms cannot be filled, please cancel this form so that next due form can be scheduled\");  \n//  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        }
+      ],
+      "display": "Basic Details",
+      "timed": false
+    },
+    {
+      "uuid": "e168cc64-2294-45c3-9605-532c48181f79",
+      "name": "Print Rich Details",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Type of print rich",
+          "uuid": "89be739f-2eb1-46f5-9dbe-229ced5c2c2c",
+          "keyValues": [],
+          "concept": {
+            "name": "Type of print rich",
+            "uuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "All of the above",
+                "uuid": "ba1acdea-8174-4928-8b2e-40b7243c2215",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "All of the above" ],
-                "answerConceptUuids" : [ "ba1acdea-8174-4928-8b2e-40b7243c2215" ]
+              {
+                "name": "Wall Painting",
+                "uuid": "23483de2-8ebd-4d6d-854a-132d01500681",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            }, {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Handmade",
+                "uuid": "6ea8c646-31fe-4cde-971d-3b2d096f809c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Not Available" ],
-                "answerConceptUuids" : [ "3e4933ac-4a4f-49af-8526-bc4d618d86ea" ]
+              {
+                "name": "Not Available",
+                "uuid": "3e4933ac-4a4f-49af-8526-bc4d618d86ea",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "or"
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Can not select both"
+              {
+                "name": "Printed",
+                "uuid": "846598d3-1798-4531-85e6-00a2d8b8c4ee",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        } ],
-        "conditions" : [ {
-          "conjunction" : "and",
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
+          "displayOrder": 1.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"ba1acdea-8174-4928-8b2e-40b7243c2215\").or.when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"ba1acdea-8174-4928-8b2e-40b7243c2215\").matches();\n  \n  const condition22 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  if(condition11 ) {\n    _.forEach([\"6ea8c646-31fe-4cde-971d-3b2d096f809c\",\"846598d3-1798-4531-85e6-00a2d8b8c4ee\",\"23483de2-8ebd-4d6d-854a-132d01500681\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition12 && condition22 ){\n    validationErrors.push(\"Can not select both\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "Handmade",
+                      "Printed",
+                      "Wall Painting"
+                    ],
+                    "answerUuidsToSkip": [
+                      "6ea8c646-31fe-4cde-971d-3b2d096f809c",
+                      "846598d3-1798-4531-85e6-00a2d8b8c4ee",
+                      "23483de2-8ebd-4d6d-854a-132d01500681"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "All of the above"
+                          ],
+                          "answerConceptUuids": [
+                            "ba1acdea-8174-4928-8b2e-40b7243c2215"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      },
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Not Available"
+                          ],
+                          "answerConceptUuids": [
+                            "3e4933ac-4a4f-49af-8526-bc4d618d86ea"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "or"
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Can not select both"
+                  },
+                  "actionType": "validationError"
+                }
+              ],
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "All of the above"
+                          ],
+                          "answerConceptUuids": [
+                            "ba1acdea-8174-4928-8b2e-40b7243c2215"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Not Available"
+                          ],
+                          "answerConceptUuids": [
+                            "3e4933ac-4a4f-49af-8526-bc4d618d86ea"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Which grades are print rich environments available",
+          "uuid": "19e7d313-7309-49ff-9e81-2be5143cb3cc",
+          "keyValues": [],
+          "concept": {
+            "name": "Which grades are print rich environments available",
+            "uuid": "e435941a-ebbc-4db4-b003-855a97f36b7b",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "8",
+                "uuid": "d7443a73-80b7-4320-9c45-6558595be70a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "All of the above" ],
-                "answerConceptUuids" : [ "ba1acdea-8174-4928-8b2e-40b7243c2215" ]
+              {
+                "name": "9",
+                "uuid": "29d29318-6b0c-4a2b-85e3-5392bd5a668f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        }, {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
+              {
+                "name": "1",
+                "uuid": "89d00da2-ae73-4d80-876c-64f20ec815f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Not Available" ],
-                "answerConceptUuids" : [ "3e4933ac-4a4f-49af-8526-bc4d618d86ea" ]
+              {
+                "name": "3",
+                "uuid": "e7668654-1ac7-4b3f-ab8b-8c3011c8146e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Which grades are print rich environments available",
-      "uuid" : "19e7d313-7309-49ff-9e81-2be5143cb3cc",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Which grades are print rich environments available",
-        "uuid" : "e435941a-ebbc-4db4-b003-855a97f36b7b",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "8",
-          "uuid" : "282da1d8-c50e-4826-bc4e-2e35437fc74d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "9",
-          "uuid" : "3bc4eab6-8bd0-4ef9-a01c-51951c9dfa0a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "active" : true
-        }, {
-          "name" : "1",
-          "uuid" : "9139d435-2178-46d9-aea9-429597e533b2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "3",
-          "uuid" : "23c178b9-136f-459d-9fc9-403af79c4673",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "5",
-          "uuid" : "64bde900-dda0-4b6f-ba39-897b5c17204b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "7",
-          "uuid" : "9c462654-8a24-4bf7-8314-cac091e217b4",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "4",
-          "uuid" : "33d6a5d2-1b53-4999-ba43-fa26e2a1993b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "6",
-          "uuid" : "2c868a48-2e33-4738-87ab-fbff2f9a2418",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "2",
-          "uuid" : "b9eeebf4-2664-4b64-b3d2-28e6b08304d1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "MultiSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "hideFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
+              {
+                "name": "5",
+                "uuid": "98408506-1159-4245-ba94-5834be1ccd2e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Not Available" ],
-                "answerConceptUuids" : [ "3e4933ac-4a4f-49af-8526-bc4d618d86ea" ]
+              {
+                "name": "7",
+                "uuid": "aafae271-765c-4347-be3b-3fc1e00e63a1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Literacy Related Charts Available",
-      "uuid" : "4f1bcc44-e849-476b-8a20-8bd10f161ae1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Literacy Related Charts Available",
-        "uuid" : "c0a2a8f3-6654-4945-a8ba-865156c7f2e2",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "hideFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
+              {
+                "name": "4",
+                "uuid": "0e6db8ec-0669-47db-84b1-b171a63a0267",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Not Available" ],
-                "answerConceptUuids" : [ "3e4933ac-4a4f-49af-8526-bc4d618d86ea" ]
+              {
+                "name": "6",
+                "uuid": "e9ce8718-ef32-4870-b3cb-b5e733fc115a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Numeracy Related Charts Available",
-      "uuid" : "9c2c4d09-1070-4cf8-99fe-d28eb5106fb5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Numeracy Related Charts Available",
-        "uuid" : "37dc9e54-a05c-4df2-94ad-5216bb0c59b3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "hideFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Type of print rich",
-                "conceptUuid" : "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Not Available" ],
-                "answerConceptUuids" : [ "3e4933ac-4a4f-49af-8526-bc4d618d86ea" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "FLN Corner Available",
-      "uuid" : "bfb31d2f-994d-4b2a-afa5-458b5a504bb3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "FLN Corner Available",
-        "uuid" : "a65db90d-2015-4a44-8fad-910d5fa9ce5a",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Print Rich Details",
-    "timed" : false
-  }, {
-    "uuid" : "507836bc-3930-4c6f-b564-ae864df6a0fb",
-    "name" : "Kitchen Garden",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Is the seasonal kitchen garden available in the school ?",
-      "uuid" : "f2085342-89c2-4351-93a8-2ce3cf02f9ae",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Is the seasonal kitchen garden available in the school ?",
-        "uuid" : "2d3c1f76-a848-4de1-b730-0e3778d1598c",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Kitchen Garden",
-    "timed" : false
-  }, {
-    "uuid" : "c474bf62-0910-480d-8a20-b2b7ef886b9a",
-    "name" : "Balsansad Details",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "Is there a Balsansad?",
-      "uuid" : "c27fd085-2c25-4d50-bfd4-1886bfbb7897",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Is there a Balsansad?",
-        "uuid" : "52e79a9e-88ac-46b7-861a-3395f509c32a",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Orientation of Bal Sansad Done?",
-      "uuid" : "331ccc96-6ef7-4c10-b460-7b78acbc536e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Orientation of Bal Sansad Done?",
-        "uuid" : "dcde23b4-2bfa-4490-b475-c73145e13c3d",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"52e79a9e-88ac-46b7-861a-3395f509c32a\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Is there a Balsansad?",
-                "conceptUuid" : "52e79a9e-88ac-46b7-861a-3395f509c32a",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Number of Students Participated In Orientation",
-      "uuid" : "fc7c946f-3887-440e-b655-06dff9b3b275",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of Students Participated In Orientation",
-        "uuid" : "519e5b53-be2c-4ead-8acd-496750fefeae",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 99.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"dcde23b4-2bfa-4490-b475-c73145e13c3d\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"519e5b53-be2c-4ead-8acd-496750fefeae\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"519e5b53-be2c-4ead-8acd-496750fefeae\").greaterThan(50).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 50\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Orientation of Bal Sansad Done?",
-                "conceptUuid" : "dcde23b4-2bfa-4490-b475-c73145e13c3d",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+              {
+                "name": "2",
+                "uuid": "4cc96a24-c868-43ae-987b-33db701009e2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of Students Participated In Orientation",
-                "conceptUuid" : "519e5b53-be2c-4ead-8acd-496750fefeae",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 2.0,
+          "type": "MultiSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "hideFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Not Available"
+                          ],
+                          "answerConceptUuids": [
+                            "3e4933ac-4a4f-49af-8526-bc4d618d86ea"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Literacy Related Charts Available",
+          "uuid": "4f1bcc44-e849-476b-8a20-8bd10f161ae1",
+          "keyValues": [],
+          "concept": {
+            "name": "Literacy Related Charts Available",
+            "uuid": "c0a2a8f3-6654-4945-a8ba-865156c7f2e2",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
-              },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number can not exceed 50"
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of Students Participated In Orientation",
-                "conceptUuid" : "519e5b53-be2c-4ead-8acd-496750fefeae",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "hideFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Not Available"
+                          ],
+                          "answerConceptUuids": [
+                            "3e4933ac-4a4f-49af-8526-bc4d618d86ea"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Numeracy Related Charts Available",
+          "uuid": "9c2c4d09-1070-4cf8-99fe-d28eb5106fb5",
+          "keyValues": [],
+          "concept": {
+            "name": "Numeracy Related Charts Available",
+            "uuid": "37dc9e54-a05c-4df2-94ad-5216bb0c59b3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 50
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"0e241ecd-e46a-4b10-a718-8a1d08c5a331\").containsAnswerConceptName(\"3e4933ac-4a4f-49af-8526-bc4d618d86ea\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "hideFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Type of print rich",
+                          "conceptUuid": "0e241ecd-e46a-4b10-a718-8a1d08c5a331",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Not Available"
+                          ],
+                          "answerConceptUuids": [
+                            "3e4933ac-4a4f-49af-8526-bc4d618d86ea"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "FLN Corner Available",
+          "uuid": "bfb31d2f-994d-4b2a-afa5-458b5a504bb3",
+          "keyValues": [],
+          "concept": {
+            "name": "FLN Corner Available",
+            "uuid": "a65db90d-2015-4a44-8fad-910d5fa9ce5a",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "greaterThan"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Bal Sansad Meeting Happened?",
-      "uuid" : "fe42a120-2ac5-4da6-9758-e7cd2acddfcc",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Bal Sansad Meeting Happened?",
-        "uuid" : "b2a0f208-079d-4b2d-b93e-732f2e9b53fa",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "",
-      "mandatory" : true
-    }, {
-      "name" : "Number of Balsansad Members Participated In The Meeting",
-      "uuid" : "8a73934a-4320-41d2-b120-95b705fe082e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of Balsansad Members Participated In The Meeting",
-        "uuid" : "49ff797f-0644-4351-b196-65aaf0e2d005",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 99.0,
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2a0f208-079d-4b2d-b93e-732f2e9b53fa\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"49ff797f-0644-4351-b196-65aaf0e2d005\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"49ff797f-0644-4351-b196-65aaf0e2d005\").greaterThan(50).matches();\n  \n  visibility = condition11 ;\n  if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n  }\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 50\");  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Number of Action Items Completed/Closed From Previous Meeting",
-      "uuid" : "a9bb4c00-a495-443f-8eb0-9d3dff9c54f0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of Action Items Completed/Closed From Previous Meeting",
-        "uuid" : "a1476a5c-6ac1-47d0-af7e-583ca6cecd95",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 99.0,
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2a0f208-079d-4b2d-b93e-732f2e9b53fa\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a1476a5c-6ac1-47d0-af7e-583ca6cecd95\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a1476a5c-6ac1-47d0-af7e-583ca6cecd95\").greaterThan(50).matches();\n  \n  visibility = condition11 ;\n  \n  if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n  }\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 50\");  \n  }  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Details of action items from current meeting, if any",
-      "uuid" : "7f7ef935-7fff-4309-b07a-c37e0e4026a1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Details of action items from current meeting, if any",
-        "uuid" : "5163bd8f-4596-4935-bf79-31c01723f16e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2a0f208-079d-4b2d-b93e-732f2e9b53fa\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  const data = encounter.getObservationValue(\"Details of action items from current meeting, if any\");\n  \n  \n  if(data && (data.length > 500)){\n     validationErrors.push('Max words should not exceed 500');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : false
-    } ],
-    "display" : "Balsansad Details",
-    "timed" : false
-  }, {
-    "uuid" : "2af28d70-9e19-4eeb-87bb-9ae82570dcde",
-    "name" : "School Events Details",
-    "displayOrder" : 5.0,
-    "formElements" : [ {
-      "name" : "Library Day Conducted",
-      "uuid" : "262c451d-0a39-40ed-9089-5b0dd40896d5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Library Day Conducted",
-        "uuid" : "976c5956-9527-45f1-957d-2f142a3097d3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "No.of Participants",
-      "uuid" : "7d31db19-e80b-4a39-a017-a252a5e4aed1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "No.of Participants",
-        "uuid" : "967e6e47-6aac-4bd7-8078-b228d9479f89",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 99.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"976c5956-9527-45f1-957d-2f142a3097d3\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Library Day Conducted",
-                "conceptUuid" : "976c5956-9527-45f1-957d-2f142a3097d3",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Print Rich Details",
+      "timed": false
+    },
+    {
+      "uuid": "507836bc-3930-4c6f-b564-ae864df6a0fb",
+      "name": "Kitchen Garden",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Is the seasonal kitchen garden available in the school ?",
+          "uuid": "f2085342-89c2-4351-93a8-2ce3cf02f9ae",
+          "keyValues": [],
+          "concept": {
+            "name": "Is the seasonal kitchen garden available in the school ?",
+            "uuid": "2d3c1f76-a848-4de1-b730-0e3778d1598c",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Kitchen Garden",
+      "timed": false
+    },
+    {
+      "uuid": "c474bf62-0910-480d-8a20-b2b7ef886b9a",
+      "name": "Balsansad Details",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "Is there a Balsansad?",
+          "uuid": "c27fd085-2c25-4d50-bfd4-1886bfbb7897",
+          "keyValues": [],
+          "concept": {
+            "name": "Is there a Balsansad?",
+            "uuid": "52e79a9e-88ac-46b7-861a-3395f509c32a",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Report/Minutes Available",
-      "uuid" : "13cc0092-033d-4f3f-886b-021472b02025",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Report/Minutes Available",
-        "uuid" : "2e202ddb-bb6d-434c-b079-b49dd526206e",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"976c5956-9527-45f1-957d-2f142a3097d3\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Library Day Conducted",
-                "conceptUuid" : "976c5956-9527-45f1-957d-2f142a3097d3",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Orientation of Bal Sansad Done?",
+          "uuid": "331ccc96-6ef7-4c10-b460-7b78acbc536e",
+          "keyValues": [],
+          "concept": {
+            "name": "Orientation of Bal Sansad Done?",
+            "uuid": "dcde23b4-2bfa-4490-b475-c73145e13c3d",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"52e79a9e-88ac-46b7-861a-3395f509c32a\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Is there a Balsansad?",
+                          "conceptUuid": "52e79a9e-88ac-46b7-861a-3395f509c32a",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Number of Students Participated In Orientation",
+          "uuid": "fc7c946f-3887-440e-b655-06dff9b3b275",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of Students Participated In Orientation",
+            "uuid": "519e5b53-be2c-4ead-8acd-496750fefeae",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 99.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"dcde23b4-2bfa-4490-b475-c73145e13c3d\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"519e5b53-be2c-4ead-8acd-496750fefeae\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"519e5b53-be2c-4ead-8acd-496750fefeae\").greaterThan(50).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 50\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Orientation of Bal Sansad Done?",
+                          "conceptUuid": "dcde23b4-2bfa-4490-b475-c73145e13c3d",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of Students Participated In Orientation",
+                          "conceptUuid": "519e5b53-be2c-4ead-8acd-496750fefeae",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number can not exceed 50"
+                  },
+                  "actionType": "validationError"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of Students Participated In Orientation",
+                          "conceptUuid": "519e5b53-be2c-4ead-8acd-496750fefeae",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 50
+                        },
+                        "operator": "greaterThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Bal Sansad Meeting Happened?",
+          "uuid": "fe42a120-2ac5-4da6-9758-e7cd2acddfcc",
+          "keyValues": [],
+          "concept": {
+            "name": "Bal Sansad Meeting Happened?",
+            "uuid": "b2a0f208-079d-4b2d-b93e-732f2e9b53fa",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Science Day Conducted",
-      "uuid" : "1b50aa1b-c9be-4533-9387-faea509718b4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Science Day Conducted",
-        "uuid" : "642e9d24-0020-408e-9693-02c8466e3651",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "No.of Participants",
-      "uuid" : "9e08be7e-4ee6-4f08-995c-84ea1f89bbed",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "No.of Participants-science day",
-        "uuid" : "4179716a-8776-4a0e-a2c7-34156c04d9f6",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"642e9d24-0020-408e-9693-02c8466e3651\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"4179716a-8776-4a0e-a2c7-34156c04d9f6\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"4179716a-8776-4a0e-a2c7-34156c04d9f6\").greaterThan(999).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 999\");  \n}\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Report/Minutes Available",
-      "uuid" : "d89411ff-8c4a-40b6-a5af-c5d90a237f43",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Report/Minutes Available-science day",
-        "uuid" : "56e164d3-2290-4161-b67d-9415e47ca0cd",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"642e9d24-0020-408e-9693-02c8466e3651\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Science Day Conducted",
-                "conceptUuid" : "642e9d24-0020-408e-9693-02c8466e3651",
-                "conceptDataType" : "Coded"
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "",
+          "mandatory": true
+        },
+        {
+          "name": "Number of Balsansad Members Participated In The Meeting",
+          "uuid": "8a73934a-4320-41d2-b120-95b705fe082e",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of Balsansad Members Participated In The Meeting",
+            "uuid": "49ff797f-0644-4351-b196-65aaf0e2d005",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 99.0,
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2a0f208-079d-4b2d-b93e-732f2e9b53fa\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"49ff797f-0644-4351-b196-65aaf0e2d005\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"49ff797f-0644-4351-b196-65aaf0e2d005\").greaterThan(50).matches();\n  \n  visibility = condition11 ;\n  if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n  }\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 50\");  \n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Number of Action Items Completed/Closed From Previous Meeting",
+          "uuid": "a9bb4c00-a495-443f-8eb0-9d3dff9c54f0",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of Action Items Completed/Closed From Previous Meeting",
+            "uuid": "a1476a5c-6ac1-47d0-af7e-583ca6cecd95",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 99.0,
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2a0f208-079d-4b2d-b93e-732f2e9b53fa\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a1476a5c-6ac1-47d0-af7e-583ca6cecd95\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a1476a5c-6ac1-47d0-af7e-583ca6cecd95\").greaterThan(50).matches();\n  \n  visibility = condition11 ;\n  \n  if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n  }\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 50\");  \n  }  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Details of action items from current meeting, if any",
+          "uuid": "7f7ef935-7fff-4309-b07a-c37e0e4026a1",
+          "keyValues": [],
+          "concept": {
+            "name": "Details of action items from current meeting, if any",
+            "uuid": "5163bd8f-4596-4935-bf79-31c01723f16e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"b2a0f208-079d-4b2d-b93e-732f2e9b53fa\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  const data = encounter.getObservationValue(\"Details of action items from current meeting, if any\");\n  \n  \n  if(data && (data.length > 500)){\n     validationErrors.push('Max words should not exceed 500');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": false
+        }
+      ],
+      "display": "Balsansad Details",
+      "timed": false
+    },
+    {
+      "uuid": "2af28d70-9e19-4eeb-87bb-9ae82570dcde",
+      "name": "School Events Details",
+      "displayOrder": 5.0,
+      "formElements": [
+        {
+          "name": "Library Day Conducted",
+          "uuid": "262c451d-0a39-40ed-9089-5b0dd40896d5",
+          "keyValues": [],
+          "concept": {
+            "name": "Library Day Conducted",
+            "uuid": "976c5956-9527-45f1-957d-2f142a3097d3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "No.of Participants",
+          "uuid": "7d31db19-e80b-4a39-a017-a252a5e4aed1",
+          "keyValues": [],
+          "concept": {
+            "name": "No.of Participants",
+            "uuid": "967e6e47-6aac-4bd7-8078-b228d9479f89",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 99.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"976c5956-9527-45f1-957d-2f142a3097d3\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Library Day Conducted",
+                          "conceptUuid": "976c5956-9527-45f1-957d-2f142a3097d3",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Report/Minutes Available",
+          "uuid": "13cc0092-033d-4f3f-886b-021472b02025",
+          "keyValues": [],
+          "concept": {
+            "name": "Report/Minutes Available",
+            "uuid": "2e202ddb-bb6d-434c-b079-b49dd526206e",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "English Day Conducted",
-      "uuid" : "07935d7f-4875-49b3-9801-85c0eb2451fd",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "English Day Conducted",
-        "uuid" : "48002de9-6806-4064-9ef7-77245ce6b815",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "No.of Participants",
-      "uuid" : "235763ea-e7bd-4ef2-a954-1b836cd26c69",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "No.of Participants-english day",
-        "uuid" : "52f340fa-f272-40ae-9b42-cb31a25da78e",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"48002de9-6806-4064-9ef7-77245ce6b815\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"52f340fa-f272-40ae-9b42-cb31a25da78e\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"52f340fa-f272-40ae-9b42-cb31a25da78e\").greaterThan(999).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 999\");  \n}\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Report/Minutes Available",
-      "uuid" : "6882d66f-03cf-4484-ba61-5d47afbe9eb4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Report/Minutes Available-english day",
-        "uuid" : "e69bc79d-5d9e-4fea-99ef-98add24b5279",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"48002de9-6806-4064-9ef7-77245ce6b815\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "English Day Conducted",
-                "conceptUuid" : "48002de9-6806-4064-9ef7-77245ce6b815",
-                "conceptDataType" : "Coded"
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"976c5956-9527-45f1-957d-2f142a3097d3\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Library Day Conducted",
+                          "conceptUuid": "976c5956-9527-45f1-957d-2f142a3097d3",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Science Day Conducted",
+          "uuid": "1b50aa1b-c9be-4533-9387-faea509718b4",
+          "keyValues": [],
+          "concept": {
+            "name": "Science Day Conducted",
+            "uuid": "642e9d24-0020-408e-9693-02c8466e3651",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "No.of Participants",
+          "uuid": "9e08be7e-4ee6-4f08-995c-84ea1f89bbed",
+          "keyValues": [],
+          "concept": {
+            "name": "No.of Participants-science day",
+            "uuid": "4179716a-8776-4a0e-a2c7-34156c04d9f6",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"642e9d24-0020-408e-9693-02c8466e3651\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"4179716a-8776-4a0e-a2c7-34156c04d9f6\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"4179716a-8776-4a0e-a2c7-34156c04d9f6\").greaterThan(999).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 999\");  \n}\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Report/Minutes Available",
+          "uuid": "d89411ff-8c4a-40b6-a5af-c5d90a237f43",
+          "keyValues": [],
+          "concept": {
+            "name": "Report/Minutes Available-science day",
+            "uuid": "56e164d3-2290-4161-b67d-9415e47ca0cd",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    } ],
-    "display" : "School Events Details",
-    "timed" : false
-  }, {
-    "uuid" : "88460a71-b1d1-46ba-aec1-b7421cbe8f98",
-    "name" : "Student Details",
-    "displayOrder" : 6.0,
-    "formElements" : [ {
-      "name" : "Number of students enrolled(From class 1 to 8)",
-      "uuid" : "5d10a39b-cdfd-467f-ab66-b240e8b385b8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of students enrolled",
-        "uuid" : "4898a2a7-5330-400e-b21c-42869cd38c6f",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 1000.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Grade",
-      "uuid" : "1c4a325b-fd20-4a93-988f-fe7c84b6283f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Grade",
-        "uuid" : "8c1331d7-e7cd-4f15-9ef5-42e03873c9ac",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Grade 5",
-          "uuid" : "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Grade 4",
-          "uuid" : "90733988-4231-45d2-9115-1669dd13d1f2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Grade 1",
-          "uuid" : "92148814-2f09-414d-a966-ead4d4a19b4f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Grade 6",
-          "uuid" : "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Grade 8",
-          "uuid" : "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Grade 3",
-          "uuid" : "1606aca7-27a0-474f-ac63-a846018b411f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Grade 2",
-          "uuid" : "cb4d8377-103a-4d6d-9c45-7201283e5289",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Grade 7",
-          "uuid" : "8aeb612c-dca1-47f2-b568-127cb603aca3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const visitMonth = moment(encounter.earliestVisitDateTime).month();\n  console.log('visitMonth-------->',visitMonth);\n \n  \n        visibility = visitMonth == 2 || visitMonth == 5 || visitMonth == 8 || visitMonth == 11;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "display" : "Student Details",
-    "timed" : false
-  }, {
-    "uuid" : "460d2688-c524-4f07-abf9-9d6ef0702b9f",
-    "name" : "Out Of School Students",
-    "displayOrder" : 7.0,
-    "formElements" : [ {
-      "name" : "Number of out of school children",
-      "uuid" : "73aa284f-0128-4dcc-af8b-f4381d3e7cb1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of out of school children",
-        "uuid" : "7e0af13b-8778-4af7-9755-3cfd489cf9f7",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 99.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Number of out of school children enrolled",
-      "uuid" : "57e2d64c-aea8-4d81-bb3f-1aea947a22f9",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of out of school children enrolled",
-        "uuid" : "e06f407b-ff1a-4ee5-b379-dd9e6744e357",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 99.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Out Of School Students",
-    "timed" : false
-  }, {
-    "uuid" : "edf20ca9-7a29-4b13-a43d-3f3872524e13",
-    "name" : "Other Details",
-    "displayOrder" : 8.0,
-    "formElements" : [ {
-      "name" : "Laboratory available in school?",
-      "uuid" : "fd679a43-0e52-4d2c-bd62-da139efcb344",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Laboratory available in school",
-        "uuid" : "d80218a9-c0b1-4c87-b551-76d97bbc51f5",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Is the Laboratory functional?",
-      "uuid" : "d70e23d2-45ae-48d5-bf27-73d82f78a794",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Is the Laboratory functional",
-        "uuid" : "f4ae1b96-bf96-4da0-aaf3-7bf33b5b9595",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"d80218a9-c0b1-4c87-b551-76d97bbc51f5\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Laboratory available in school",
-                "conceptUuid" : "d80218a9-c0b1-4c87-b551-76d97bbc51f5",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"642e9d24-0020-408e-9693-02c8466e3651\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Science Day Conducted",
+                          "conceptUuid": "642e9d24-0020-408e-9693-02c8466e3651",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "English Day Conducted",
+          "uuid": "07935d7f-4875-49b3-9801-85c0eb2451fd",
+          "keyValues": [],
+          "concept": {
+            "name": "English Day Conducted",
+            "uuid": "48002de9-6806-4064-9ef7-77245ce6b815",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "No.of Participants",
+          "uuid": "235763ea-e7bd-4ef2-a954-1b836cd26c69",
+          "keyValues": [],
+          "concept": {
+            "name": "No.of Participants-english day",
+            "uuid": "52f340fa-f272-40ae-9b42-cb31a25da78e",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"48002de9-6806-4064-9ef7-77245ce6b815\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  const condition12 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"52f340fa-f272-40ae-9b42-cb31a25da78e\").lessThan(0).matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"52f340fa-f272-40ae-9b42-cb31a25da78e\").greaterThan(999).matches();\n  \n  visibility = condition11 ;\n    if(condition12 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n    if(condition13 ){\n    validationErrors.push(\"Number can not exceed 999\");  \n}\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Report/Minutes Available",
+          "uuid": "6882d66f-03cf-4484-ba61-5d47afbe9eb4",
+          "keyValues": [],
+          "concept": {
+            "name": "Report/Minutes Available-english day",
+            "uuid": "e69bc79d-5d9e-4fea-99ef-98add24b5279",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    } ],
-    "display" : "Other Details",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n\n    const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();\n      const data = encounter.individual.encounters.filter((enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).month() == nextDateMonth);\n      return data;\n    };\n    \n    const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n    const earliestDate = moment(visitDate).add(1, 'M').startOf('month').toDate();\n    const condition11 = scheduledOrCompletedEncountersOfType(\"Monthly School Monitoring\", earliestDate).length > 0;\n\n    if (!condition11) {\n      const maxDate = moment(earliestDate).add(25, 'd').toDate();\n      scheduleBuilder.add({\n        name: \"Monthly School Monitoring\",\n        encounterType: \"Monthly School Monitoring\",\n        earliestDate,\n        maxDate\n      });\n    }\n\n\n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"48002de9-6806-4064-9ef7-77245ce6b815\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "English Day Conducted",
+                          "conceptUuid": "48002de9-6806-4064-9ef7-77245ce6b815",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        }
+      ],
+      "display": "School Events Details",
+      "timed": false
+    },
+    {
+      "uuid": "88460a71-b1d1-46ba-aec1-b7421cbe8f98",
+      "name": "Student Details",
+      "displayOrder": 6.0,
+      "formElements": [
+        {
+          "name": "Number of students enrolled(From class 1 to 8)",
+          "uuid": "5d10a39b-cdfd-467f-ab66-b240e8b385b8",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of students enrolled",
+            "uuid": "4898a2a7-5330-400e-b21c-42869cd38c6f",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 1000.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Grade",
+          "uuid": "1c4a325b-fd20-4a93-988f-fe7c84b6283f",
+          "keyValues": [],
+          "concept": {
+            "name": "Grade",
+            "uuid": "8c1331d7-e7cd-4f15-9ef5-42e03873c9ac",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Grade 5",
+                "uuid": "8c6e6c81-d2cf-4eeb-ba5f-b63850a0263d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Grade 4",
+                "uuid": "90733988-4231-45d2-9115-1669dd13d1f2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Grade 1",
+                "uuid": "92148814-2f09-414d-a966-ead4d4a19b4f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Grade 6",
+                "uuid": "f0717b37-ddde-4cd3-a64b-b20d96ee5806",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Grade 8",
+                "uuid": "c8d0c3be-ed8b-410f-abf9-8deaece46f07",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Grade 3",
+                "uuid": "1606aca7-27a0-474f-ac63-a846018b411f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Grade 2",
+                "uuid": "cb4d8377-103a-4d6d-9c45-7201283e5289",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Grade 7",
+                "uuid": "8aeb612c-dca1-47f2-b568-127cb603aca3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const visitMonth = moment(encounter.earliestVisitDateTime).month();\n  console.log('visitMonth-------->',visitMonth);\n \n  \n        visibility = visitMonth == 2 || visitMonth == 5 || visitMonth == 8 || visitMonth == 11;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "display": "Student Details",
+      "timed": false
+    },
+    {
+      "uuid": "460d2688-c524-4f07-abf9-9d6ef0702b9f",
+      "name": "Out Of School Students",
+      "displayOrder": 7.0,
+      "formElements": [
+        {
+          "name": "Number of out of school children",
+          "uuid": "73aa284f-0128-4dcc-af8b-f4381d3e7cb1",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of out of school children",
+            "uuid": "7e0af13b-8778-4af7-9755-3cfd489cf9f7",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 99.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Number of out of school children enrolled",
+          "uuid": "57e2d64c-aea8-4d81-bb3f-1aea947a22f9",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of out of school children enrolled",
+            "uuid": "e06f407b-ff1a-4ee5-b379-dd9e6744e357",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 99.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Out Of School Students",
+      "timed": false
+    },
+    {
+      "uuid": "edf20ca9-7a29-4b13-a43d-3f3872524e13",
+      "name": "Other Details",
+      "displayOrder": 8.0,
+      "formElements": [
+        {
+          "name": "Laboratory available in school?",
+          "uuid": "fd679a43-0e52-4d2c-bd62-da139efcb344",
+          "keyValues": [],
+          "concept": {
+            "name": "Laboratory available in school",
+            "uuid": "d80218a9-c0b1-4c87-b551-76d97bbc51f5",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Is the Laboratory functional?",
+          "uuid": "d70e23d2-45ae-48d5-bf27-73d82f78a794",
+          "keyValues": [],
+          "concept": {
+            "name": "Is the Laboratory functional",
+            "uuid": "f4ae1b96-bf96-4da0-aaf3-7bf33b5b9595",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"d80218a9-c0b1-4c87-b551-76d97bbc51f5\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Laboratory available in school",
+                          "conceptUuid": "d80218a9-c0b1-4c87-b551-76d97bbc51f5",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        }
+      ],
+      "display": "Other Details",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({encounter});\n\n    const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n      const nextDateMonth = moment(nextVisitDate).month();\n      const nextDateYear = moment(nextVisitDate).year();\n      const data = encounter.individual.encounters.filter((enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        moment(enc.earliestVisitDateTime).year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).month() == nextDateMonth);\n      return data;\n    };\n    \n    const visitDate = encounter.earliestVisitDateTime || encounter.encounterDateTime;\n    const earliestDate = moment(visitDate).add(1, 'M').startOf('month').toDate();\n    const condition11 = scheduledOrCompletedEncountersOfType(\"Monthly School Monitoring\", earliestDate).length > 0;\n\n    if (!condition11) {\n      const maxDate = moment(earliestDate).add(25, 'd').toDate();\n      scheduleBuilder.add({\n        name: \"Monthly School Monitoring\",\n        encounterType: \"Monthly School Monitoring\",\n        earliestDate,\n        maxDate\n      });\n    }\n\n\n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const validationResults = [];\n  \n  if(encounter.earliestVisitDateTime > encounter.encounterDateTime){\n     validationResults.push(imports.common.createValidationError(\"Visit cannot be done earlier\"));  \n  }\n  \n  return validationResults;\n};",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

@@ -1,117 +1,142 @@
 {
-  "name" : "Anganwadi Profile Encounter Cancellation",
-  "uuid" : "a62c246c-a63e-4e6e-97d4-e5595fe006dd",
-  "formType" : "IndividualEncounterCancellation",
-  "formElementGroups" : [ {
-    "uuid" : "58e25c11-565b-4d73-af9c-bbfebebf07fe",
-    "name" : "Cancel",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Any Library activity happened?",
-      "uuid" : "517ed22a-4dd0-41ef-8cc3-59695b74b16a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any Library activity happened?",
-        "uuid" : "ac0cdc76-b1d4-41dd-9f2d-0d87c8d588a6",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Cancel Reason",
-      "uuid" : "11ae317b-3d2a-4210-b590-417305ca64e8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Cancel Reason",
-        "uuid" : "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Visit did not happen",
-          "uuid" : "135e5225-2f64-4d51-8ae3-28e122dc7bcd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const encounterReadyForCancellation = moment().isSameOrAfter(moment(encounter.earliestVisitDateTime));\n  \n  if(encounterReadyForCancellation == false) validationErrors.push(\"Future visits cannot be cancelled\");\n      \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Other Reason",
-      "uuid" : "317adf46-0e90-47d0-b444-be6466b64c09",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Other Reason",
-        "uuid" : "3e37bc6f-b723-414b-a068-63024ed14fe5",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInCancelEncounter(\"247c3a4d-a89c-473f-bf25-6e37cd2d47ee\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "cancelEncounter",
-                "conceptName" : "Cancel Reason",
-                "conceptUuid" : "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
-                "conceptDataType" : "Coded"
+  "name": "Anganwadi Profile Encounter Cancellation",
+  "uuid": "a62c246c-a63e-4e6e-97d4-e5595fe006dd",
+  "formType": "IndividualEncounterCancellation",
+  "formElementGroups": [
+    {
+      "uuid": "58e25c11-565b-4d73-af9c-bbfebebf07fe",
+      "name": "Cancel",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Any Library activity happened?",
+          "uuid": "517ed22a-4dd0-41ef-8cc3-59695b74b16a",
+          "keyValues": [],
+          "concept": {
+            "name": "Any Library activity happened?",
+            "uuid": "ac0cdc76-b1d4-41dd-9f2d-0d87c8d588a6",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Other" ],
-                "answerConceptUuids" : [ "f70d3be4-1f20-4982-8a59-dd1d564da163" ]
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Cancel Reason",
+          "uuid": "11ae317b-3d2a-4210-b590-417305ca64e8",
+          "keyValues": [],
+          "concept": {
+            "name": "Cancel Reason",
+            "uuid": "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Visit did not happen",
+                "uuid": "135e5225-2f64-4d51-8ae3-28e122dc7bcd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Cancel",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n  const individual = encounter.individual;\n  \n const getApril = (date) => {\n        const month = moment(date).month();\n        const year = moment(date).year()\n        if(month<3) return moment({year:year-1,month:3,day:1});\n        return moment({year:year,month:3,day:1});\n    }\n    const getOverdueDate=(earliestDate)=>{\n     const nextYear = moment(earliestDate).year() + 1;\n     const maxDate = moment().set({ year: nextYear, month: 2 }).endOf('month').subtract(6, 'H').toDate();\n     \n     return maxDate;\n    }\n\n  function isVisitAlreadyScheduled(encounterType, earliestDate) {\n    return individual.getEncounters().filter((enc) => \n        enc.encounterType.name === encounterType && \n        enc.voided === false &&\n        moment(enc.earliestVisitDateTime).startOf('day').isSame(earliestDate, 'day')\n      ).length > 0;\n  }\n\n\n  const nextVisitDate = getApril(moment(encounter.earliestVisitDateTime));\n  const earliestDate = nextVisitDate.add(6, 'H').add(1,'y').toDate();\n  \n  //const earliestDateForAnganwadiProfile = getNextApril(encounter.earliestVisitDateTime);\n  if(isVisitAlreadyScheduled(\"Anganwadi Profile\", nextVisitDate) == false){ \n    \n    \n    \n  const maxDate = getOverdueDate(earliestDate)\n    \n    scheduleBuilder.add({ \n      name: \"Anganwadi Profile\", \n      encounterType: \"Anganwadi Profile\", \n      earliestDate,\n      maxDate\n    });\n  }\n\n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const encounterReadyForCancellation = moment().isSameOrAfter(moment(encounter.earliestVisitDateTime));\n  \n  if(encounterReadyForCancellation == false) validationErrors.push(\"Future visits cannot be cancelled\");\n      \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Other Reason",
+          "uuid": "317adf46-0e90-47d0-b444-be6466b64c09",
+          "keyValues": [],
+          "concept": {
+            "name": "Other Reason",
+            "uuid": "3e37bc6f-b723-414b-a068-63024ed14fe5",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInCancelEncounter(\"247c3a4d-a89c-473f-bf25-6e37cd2d47ee\").containsAnswerConceptName(\"f70d3be4-1f20-4982-8a59-dd1d564da163\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "cancelEncounter",
+                          "conceptName": "Cancel Reason",
+                          "conceptUuid": "247c3a4d-a89c-473f-bf25-6e37cd2d47ee",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Other"
+                          ],
+                          "answerConceptUuids": [
+                            "05ea583c-51d2-412d-ad00-06c432ffe538"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Cancel",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "//SAMPLE RULE EXAMPLE\n\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n  const individual = encounter.individual;\n  \n const getApril = (date) => {\n        const month = moment(date).month();\n        const year = moment(date).year()\n        if(month<3) return moment({year:year-1,month:3,day:1});\n        return moment({year:year,month:3,day:1});\n    }\n    const getOverdueDate=(earliestDate)=>{\n     const nextYear = moment(earliestDate).year() + 1;\n     const maxDate = moment().set({ year: nextYear, month: 2 }).endOf('month').subtract(6, 'H').toDate();\n     \n     return maxDate;\n    }\n\n  function isVisitAlreadyScheduled(encounterType, earliestDate) {\n    return individual.getEncounters().filter((enc) => \n        enc.encounterType.name === encounterType && \n        enc.voided === false &&\n        moment(enc.earliestVisitDateTime).startOf('day').isSame(earliestDate, 'day')\n      ).length > 0;\n  }\n\n\n  const nextVisitDate = getApril(moment(encounter.earliestVisitDateTime));\n  const earliestDate = nextVisitDate.add(6, 'H').add(1,'y').toDate();\n  \n  //const earliestDateForAnganwadiProfile = getNextApril(encounter.earliestVisitDateTime);\n  if(isVisitAlreadyScheduled(\"Anganwadi Profile\", nextVisitDate) == false){ \n    \n    \n    \n  const maxDate = getOverdueDate(earliestDate)\n    \n    scheduleBuilder.add({ \n      name: \"Anganwadi Profile\", \n      encounterType: \"Anganwadi Profile\", \n      earliestDate,\n      maxDate\n    });\n  }\n\n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

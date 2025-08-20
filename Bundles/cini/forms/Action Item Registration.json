@@ -1,756 +1,1163 @@
 {
-  "name" : "Action Item Registration",
-  "uuid" : "2920dc29-14cd-4622-b5d6-981d1ef3909d",
-  "formType" : "IndividualProfile",
-  "formElementGroups" : [ {
-    "uuid" : "85bff8e7-6086-48de-87d8-22edba17300d",
-    "name" : "Action Item Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "School Name",
-      "uuid" : "9e28f72b-10ae-4f94-a312-48a7160768d8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "School Name",
-        "uuid" : "4ec6c14f-6614-4a2f-a958-7a31e4ac1806",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
-        } ]
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Issue Category",
-      "uuid" : "f405062a-edb0-4a74-a57e-cedf341615b0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Issue Category",
-        "uuid" : "2691666f-9e02-45a8-a411-212c65987381",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Teacher",
-          "uuid" : "74c565cd-63f3-487d-98db-01bd4d1d212a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Infrastructure/Facility",
-          "uuid" : "30e02701-77da-440c-a823-3a992b17282f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Child Rights",
-          "uuid" : "3593ee34-166e-4464-a24f-04f359ee8172",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Special Needs",
-          "uuid" : "b9d4dbe4-0101-4037-b8f2-4e3853306a7f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "No Action Item Observed",
-          "uuid" : "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Other Issues",
-          "uuid" : "77b8eada-7580-485e-911d-ef088b831591",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "Health & Nutrition",
-          "uuid" : "5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Learning",
-          "uuid" : "5bf19bc8-ea73-45e7-bab7-6ca64beb9857",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Type Of Issue",
-      "uuid" : "839a1ade-49fb-4d4f-9900-12298a13ca29",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Type Of Issue",
-        "uuid" : "5d53cda0-eb80-4bb8-811b-00eb4dafadb9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Teacher Need (More teacher requirements/High Student Teacher ratios)",
-          "uuid" : "7a921b65-db61-4837-addc-3f930ee34b6e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Discrimination In School",
-          "uuid" : "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Lack Of Trained Staff",
-          "uuid" : "cf2f1ffc-ce6d-433f-8127-280ea039be41",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 13.0,
-          "active" : true
-        }, {
-          "name" : "Information Technology related Learning",
-          "uuid" : "69d914c0-acc9-4257-b629-1526beddc6e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "active" : true
-        }, {
-          "name" : "Hygiene Affecting Student Health",
-          "uuid" : "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 12.0,
-          "active" : true
-        }, {
-          "name" : "Limited Extracurricular Activity",
-          "uuid" : "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate Facilities",
-          "uuid" : "f4abc3a0-27dc-4657-9ce2-3db89f3f2430",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 14.0,
-          "active" : true
-        }, {
-          "name" : "Shortage Of Textbook Or Learning Materials",
-          "uuid" : "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "First Aid/Emergency Medicine Related",
-          "uuid" : "73890421-050a-4433-a9af-ce38d4fe11ac",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 10.0,
-          "active" : true
-        }, {
-          "name" : "Mid-Day-Meal & Its Quality",
-          "uuid" : "a6107f8d-92c2-4808-a963-82f03e0bae60",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 11.0,
-          "active" : true
-        }, {
-          "name" : "Denial Of Admission",
-          "uuid" : "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "New Requirement (Building/classroom/toilet/playground)",
-          "uuid" : "da3db326-aaae-464a-856f-5bb02e6193b2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Maintenance (Building/classroom/toilet/playground)",
-          "uuid" : "dead877c-df73-4207-a5bb-0960b443ef1f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Others, Please Specify",
-          "uuid" : "daa2ce96-1a99-4356-a212-dca517664d81",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 15.0,
-          "active" : true
-        }, {
-          "name" : "Library Development",
-          "uuid" : "57af6745-d736-4188-8eba-65580ced1b2f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 9.0,
-          "active" : true
-        }, {
-          "name" : "Child Abuse or Harassment",
-          "uuid" : "cb749a96-88a1-4837-9d90-1cd12e50ce04",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"30e02701-77da-440c-a823-3a992b17282f\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"74c565cd-63f3-487d-98db-01bd4d1d212a\").matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"3593ee34-166e-4464-a24f-04f359ee8172\").matches();\n    \n  const condition14 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"5bf19bc8-ea73-45e7-bab7-6ca64beb9857\").matches();\n    \n  const condition15 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb\").matches();\n    \n  const condition16 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"b9d4dbe4-0101-4037-b8f2-4e3853306a7f\").matches();\n    \n  const condition17 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"77b8eada-7580-485e-911d-ef088b831591\").matches();\n    \n  const condition18 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac\").matches();\n  \n  if(condition11 ) {\n    _.forEach([\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition12 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\",\"daa2ce96-1a99-4356-a212-dca517664d81\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition13 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\",\"daa2ce96-1a99-4356-a212-dca517664d81\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition14 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition15 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition16 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition17 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    visibility = !(condition18 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "Teacher Need (More teacher requirements/High Student Teacher ratios)", "Denial Of Admission", "Discrimination In School", "Child Abuse or Harassment", "Shortage Of Textbook Or Learning Materials", "Limited Extracurricular Activity", "Information Technology related Learning", "Library Development", "First Aid/Emergency Medicine Related", "Mid-Day-Meal & Its Quality", "Hygiene Affecting Student Health", "Lack Of Trained Staff", "Inadequate Facilities" ],
-            "answerUuidsToSkip" : [ "7a921b65-db61-4837-addc-3f930ee34b6e", "1b541c66-d73b-4f49-b5e0-9f84152a1e14", "cf8da549-6aa2-4993-9efc-7a70c3fb3839", "cb749a96-88a1-4837-9d90-1cd12e50ce04", "afbf3424-a86c-4d89-aa3c-a96064db8ad0", "4417434f-b43d-4b7a-a8dc-c303f2b67d35", "69d914c0-acc9-4257-b629-1526beddc6e7", "57af6745-d736-4188-8eba-65580ced1b2f", "73890421-050a-4433-a9af-ce38d4fe11ac", "a6107f8d-92c2-4808-a963-82f03e0bae60", "6cdb8c82-fc9a-4f7b-9997-f6df375048ff", "cf2f1ffc-ce6d-433f-8127-280ea039be41", "f4abc3a0-27dc-4657-9ce2-3db89f3f2430" ]
+  "name": "Action Item Registration",
+  "uuid": "2920dc29-14cd-4622-b5d6-981d1ef3909d",
+  "formType": "IndividualProfile",
+  "formElementGroups": [
+    {
+      "uuid": "85bff8e7-6086-48de-87d8-22edba17300d",
+      "name": "Action Item Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "School Name",
+          "uuid": "9e28f72b-10ae-4f94-a312-48a7160768d8",
+          "keyValues": [],
+          "concept": {
+            "name": "School Name",
+            "uuid": "4ec6c14f-6614-4a2f-a958-7a31e4ac1806",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+              }
+            ]
           },
-          "actionType" : "skipAnswers"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Issue Category",
+          "uuid": "f405062a-edb0-4a74-a57e-cedf341615b0",
+          "keyValues": [],
+          "concept": {
+            "name": "Issue Category",
+            "uuid": "2691666f-9e02-45a8-a411-212c65987381",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Teacher",
+                "uuid": "c7e8c66e-ba71-4d0c-b2c4-f2bcf2837413",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Infrastructure/Facility" ],
-                "answerConceptUuids" : [ "30e02701-77da-440c-a823-3a992b17282f" ]
+              {
+                "name": "Infrastructure/Facility",
+                "uuid": "30e02701-77da-440c-a823-3a992b17282f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "New Requirement (Building/classroom/toilet/playground)", "Maintenance (Building/classroom/toilet/playground)", "Denial Of Admission", "Discrimination In School", "Child Abuse or Harassment", "Shortage Of Textbook Or Learning Materials", "Limited Extracurricular Activity", "Information Technology related Learning", "Library Development", "First Aid/Emergency Medicine Related", "Mid-Day-Meal & Its Quality", "Hygiene Affecting Student Health", "Lack Of Trained Staff", "Inadequate Facilities", "Others, Please Specify" ],
-            "answerUuidsToSkip" : [ "da3db326-aaae-464a-856f-5bb02e6193b2", "dead877c-df73-4207-a5bb-0960b443ef1f", "1b541c66-d73b-4f49-b5e0-9f84152a1e14", "cf8da549-6aa2-4993-9efc-7a70c3fb3839", "cb749a96-88a1-4837-9d90-1cd12e50ce04", "afbf3424-a86c-4d89-aa3c-a96064db8ad0", "4417434f-b43d-4b7a-a8dc-c303f2b67d35", "69d914c0-acc9-4257-b629-1526beddc6e7", "57af6745-d736-4188-8eba-65580ced1b2f", "73890421-050a-4433-a9af-ce38d4fe11ac", "a6107f8d-92c2-4808-a963-82f03e0bae60", "6cdb8c82-fc9a-4f7b-9997-f6df375048ff", "cf2f1ffc-ce6d-433f-8127-280ea039be41", "f4abc3a0-27dc-4657-9ce2-3db89f3f2430", "daa2ce96-1a99-4356-a212-dca517664d81" ]
+              {
+                "name": "Child Rights",
+                "uuid": "3593ee34-166e-4464-a24f-04f359ee8172",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Special Needs",
+                "uuid": "b9d4dbe4-0101-4037-b8f2-4e3853306a7f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "No Action Item Observed",
+                "uuid": "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Other Issues",
+                "uuid": "77b8eada-7580-485e-911d-ef088b831591",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "Health & Nutrition",
+                "uuid": "5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Learning",
+                "uuid": "5bf19bc8-ea73-45e7-bab7-6ca64beb9857",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "skipAnswers"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Type Of Issue",
+          "uuid": "839a1ade-49fb-4d4f-9900-12298a13ca29",
+          "keyValues": [],
+          "concept": {
+            "name": "Type Of Issue",
+            "uuid": "5d53cda0-eb80-4bb8-811b-00eb4dafadb9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                "uuid": "7a921b65-db61-4837-addc-3f930ee34b6e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Teacher" ],
-                "answerConceptUuids" : [ "74c565cd-63f3-487d-98db-01bd4d1d212a" ]
+              {
+                "name": "Discrimination In School",
+                "uuid": "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "New Requirement (Building/classroom/toilet/playground)", "Maintenance (Building/classroom/toilet/playground)", "Teacher Need (More teacher requirements/High Student Teacher ratios)", "Shortage Of Textbook Or Learning Materials", "Limited Extracurricular Activity", "Information Technology related Learning", "Library Development", "First Aid/Emergency Medicine Related", "Mid-Day-Meal & Its Quality", "Hygiene Affecting Student Health", "Lack Of Trained Staff", "Inadequate Facilities", "Others, Please Specify" ],
-            "answerUuidsToSkip" : [ "da3db326-aaae-464a-856f-5bb02e6193b2", "dead877c-df73-4207-a5bb-0960b443ef1f", "7a921b65-db61-4837-addc-3f930ee34b6e", "afbf3424-a86c-4d89-aa3c-a96064db8ad0", "4417434f-b43d-4b7a-a8dc-c303f2b67d35", "69d914c0-acc9-4257-b629-1526beddc6e7", "57af6745-d736-4188-8eba-65580ced1b2f", "73890421-050a-4433-a9af-ce38d4fe11ac", "a6107f8d-92c2-4808-a963-82f03e0bae60", "6cdb8c82-fc9a-4f7b-9997-f6df375048ff", "cf2f1ffc-ce6d-433f-8127-280ea039be41", "f4abc3a0-27dc-4657-9ce2-3db89f3f2430", "daa2ce96-1a99-4356-a212-dca517664d81" ]
+              {
+                "name": "Lack Of Trained Staff",
+                "uuid": "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                "dataType": "NA",
+                "answers": [],
+                "order": 13.0,
+                "active": true
+              },
+              {
+                "name": "Information Technology related Learning",
+                "uuid": "69d914c0-acc9-4257-b629-1526beddc6e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "active": true
+              },
+              {
+                "name": "Hygiene Affecting Student Health",
+                "uuid": "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+                "dataType": "NA",
+                "answers": [],
+                "order": 12.0,
+                "active": true
+              },
+              {
+                "name": "Limited Extracurricular Activity",
+                "uuid": "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate Facilities",
+                "uuid": "f4abc3a0-27dc-4657-9ce2-3db89f3f2430",
+                "dataType": "NA",
+                "answers": [],
+                "order": 14.0,
+                "active": true
+              },
+              {
+                "name": "Shortage Of Textbook Or Learning Materials",
+                "uuid": "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "First Aid/Emergency Medicine Related",
+                "uuid": "73890421-050a-4433-a9af-ce38d4fe11ac",
+                "dataType": "NA",
+                "answers": [],
+                "order": 10.0,
+                "active": true
+              },
+              {
+                "name": "Mid-Day-Meal & Its Quality",
+                "uuid": "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                "dataType": "NA",
+                "answers": [],
+                "order": 11.0,
+                "active": true
+              },
+              {
+                "name": "Denial Of Admission",
+                "uuid": "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "New Requirement (Building/classroom/toilet/playground)",
+                "uuid": "da3db326-aaae-464a-856f-5bb02e6193b2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Maintenance (Building/classroom/toilet/playground)",
+                "uuid": "dead877c-df73-4207-a5bb-0960b443ef1f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Others, Please Specify",
+                "uuid": "daa2ce96-1a99-4356-a212-dca517664d81",
+                "dataType": "NA",
+                "answers": [],
+                "order": 15.0,
+                "active": true
+              },
+              {
+                "name": "Library Development",
+                "uuid": "57af6745-d736-4188-8eba-65580ced1b2f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 9.0,
+                "active": true
+              },
+              {
+                "name": "Child Abuse or Harassment",
+                "uuid": "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "skipAnswers"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Child Rights" ],
-                "answerConceptUuids" : [ "3593ee34-166e-4464-a24f-04f359ee8172" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "New Requirement (Building/classroom/toilet/playground)", "Maintenance (Building/classroom/toilet/playground)", "Teacher Need (More teacher requirements/High Student Teacher ratios)", "Denial Of Admission", "Discrimination In School", "Child Abuse or Harassment", "First Aid/Emergency Medicine Related", "Mid-Day-Meal & Its Quality", "Hygiene Affecting Student Health", "Lack Of Trained Staff", "Inadequate Facilities" ],
-            "answerUuidsToSkip" : [ "da3db326-aaae-464a-856f-5bb02e6193b2", "dead877c-df73-4207-a5bb-0960b443ef1f", "7a921b65-db61-4837-addc-3f930ee34b6e", "1b541c66-d73b-4f49-b5e0-9f84152a1e14", "cf8da549-6aa2-4993-9efc-7a70c3fb3839", "cb749a96-88a1-4837-9d90-1cd12e50ce04", "73890421-050a-4433-a9af-ce38d4fe11ac", "a6107f8d-92c2-4808-a963-82f03e0bae60", "6cdb8c82-fc9a-4f7b-9997-f6df375048ff", "cf2f1ffc-ce6d-433f-8127-280ea039be41", "f4abc3a0-27dc-4657-9ce2-3db89f3f2430" ]
-          },
-          "actionType" : "skipAnswers"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Learning" ],
-                "answerConceptUuids" : [ "5bf19bc8-ea73-45e7-bab7-6ca64beb9857" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "New Requirement (Building/classroom/toilet/playground)", "Maintenance (Building/classroom/toilet/playground)", "Teacher Need (More teacher requirements/High Student Teacher ratios)", "Denial Of Admission", "Discrimination In School", "Child Abuse or Harassment", "Shortage Of Textbook Or Learning Materials", "Limited Extracurricular Activity", "Information Technology related Learning", "Library Development", "Lack Of Trained Staff", "Inadequate Facilities" ],
-            "answerUuidsToSkip" : [ "da3db326-aaae-464a-856f-5bb02e6193b2", "dead877c-df73-4207-a5bb-0960b443ef1f", "7a921b65-db61-4837-addc-3f930ee34b6e", "1b541c66-d73b-4f49-b5e0-9f84152a1e14", "cf8da549-6aa2-4993-9efc-7a70c3fb3839", "cb749a96-88a1-4837-9d90-1cd12e50ce04", "afbf3424-a86c-4d89-aa3c-a96064db8ad0", "4417434f-b43d-4b7a-a8dc-c303f2b67d35", "69d914c0-acc9-4257-b629-1526beddc6e7", "57af6745-d736-4188-8eba-65580ced1b2f", "cf2f1ffc-ce6d-433f-8127-280ea039be41", "f4abc3a0-27dc-4657-9ce2-3db89f3f2430" ]
-          },
-          "actionType" : "skipAnswers"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Health & Nutrition" ],
-                "answerConceptUuids" : [ "5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "New Requirement (Building/classroom/toilet/playground)", "Maintenance (Building/classroom/toilet/playground)", "Teacher Need (More teacher requirements/High Student Teacher ratios)", "Denial Of Admission", "Discrimination In School", "Child Abuse or Harassment", "Shortage Of Textbook Or Learning Materials", "Limited Extracurricular Activity", "Information Technology related Learning", "Library Development", "First Aid/Emergency Medicine Related", "Mid-Day-Meal & Its Quality", "Hygiene Affecting Student Health" ],
-            "answerUuidsToSkip" : [ "da3db326-aaae-464a-856f-5bb02e6193b2", "dead877c-df73-4207-a5bb-0960b443ef1f", "7a921b65-db61-4837-addc-3f930ee34b6e", "1b541c66-d73b-4f49-b5e0-9f84152a1e14", "cf8da549-6aa2-4993-9efc-7a70c3fb3839", "cb749a96-88a1-4837-9d90-1cd12e50ce04", "afbf3424-a86c-4d89-aa3c-a96064db8ad0", "4417434f-b43d-4b7a-a8dc-c303f2b67d35", "69d914c0-acc9-4257-b629-1526beddc6e7", "57af6745-d736-4188-8eba-65580ced1b2f", "73890421-050a-4433-a9af-ce38d4fe11ac", "a6107f8d-92c2-4808-a963-82f03e0bae60", "6cdb8c82-fc9a-4f7b-9997-f6df375048ff" ]
-          },
-          "actionType" : "skipAnswers"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Special Needs" ],
-                "answerConceptUuids" : [ "b9d4dbe4-0101-4037-b8f2-4e3853306a7f" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "details" : {
-            "answersToSkip" : [ "New Requirement (Building/classroom/toilet/playground)", "Maintenance (Building/classroom/toilet/playground)", "Teacher Need (More teacher requirements/High Student Teacher ratios)", "Denial Of Admission", "Discrimination In School", "Child Abuse or Harassment", "Shortage Of Textbook Or Learning Materials", "Limited Extracurricular Activity", "Information Technology related Learning", "Library Development", "First Aid/Emergency Medicine Related", "Mid-Day-Meal & Its Quality", "Hygiene Affecting Student Health", "Lack Of Trained Staff", "Inadequate Facilities" ],
-            "answerUuidsToSkip" : [ "da3db326-aaae-464a-856f-5bb02e6193b2", "dead877c-df73-4207-a5bb-0960b443ef1f", "7a921b65-db61-4837-addc-3f930ee34b6e", "1b541c66-d73b-4f49-b5e0-9f84152a1e14", "cf8da549-6aa2-4993-9efc-7a70c3fb3839", "cb749a96-88a1-4837-9d90-1cd12e50ce04", "afbf3424-a86c-4d89-aa3c-a96064db8ad0", "4417434f-b43d-4b7a-a8dc-c303f2b67d35", "69d914c0-acc9-4257-b629-1526beddc6e7", "57af6745-d736-4188-8eba-65580ced1b2f", "73890421-050a-4433-a9af-ce38d4fe11ac", "a6107f8d-92c2-4808-a963-82f03e0bae60", "6cdb8c82-fc9a-4f7b-9997-f6df375048ff", "cf2f1ffc-ce6d-433f-8127-280ea039be41", "f4abc3a0-27dc-4657-9ce2-3db89f3f2430" ]
-          },
-          "actionType" : "skipAnswers"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Other Issues" ],
-                "answerConceptUuids" : [ "77b8eada-7580-485e-911d-ef088b831591" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      }, {
-        "actions" : [ {
-          "actionType" : "hideFormElement"
-        } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "No Action Item Observed" ],
-                "answerConceptUuids" : [ "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Action Item Description",
-      "uuid" : "150bf8bd-fa19-4b3a-8b61-55002fa64b9e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Action Item Description",
-        "uuid" : "3501e62f-2c96-437b-b870-3311357bd90f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "hideFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Issue Category",
-                "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "No Grievance Observed" ],
-                "answerConceptUuids" : [ "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    } ],
-    "display" : "Action Item Details",
-    "timed" : false
-  }, {
-    "uuid" : "0d0f35c8-9a8a-4cfc-892e-c7d4980895d2",
-    "name" : "Action Item Management Details",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Action Item to be managed by",
-      "uuid" : "767a300d-56cc-49ab-bbec-ded82792479f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Action Item managed by",
-        "uuid" : "7ea54c7a-c857-4c7b-b403-e81bfaa762e1",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "SMC",
-          "uuid" : "68b83744-9928-4025-b8f5-5830c65847e4",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "SMC CG",
-          "uuid" : "2f5aa711-c0ec-479b-a870-1a7e0b9882f6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Owner Name",
-      "uuid" : "817f617f-1933-47fc-8ac0-1ded9a4b9920",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Owner Name",
-        "uuid" : "0f4e4364-bda5-4e3f-b958-5c970a27209c",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "Owner Designation",
-      "uuid" : "54beec33-501d-4911-a38e-48d892ebb134",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Owner Designation",
-        "uuid" : "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Teacher",
-          "uuid" : "74c565cd-63f3-487d-98db-01bd4d1d212a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "SMC Changemakers Group",
-          "uuid" : "160c15d6-cca5-416b-8435-8fd7881d4524",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Any Other, please specify",
-          "uuid" : "09c33d10-3603-44a7-be76-0aaf57b8bdd6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "Students/Balsansad",
-          "uuid" : "430450dc-5460-4eb3-ae5c-958ccb2519bd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "SMC Members",
-          "uuid" : "a8c7febe-f609-4418-b88c-0c7f03ea7dda",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Department, please specify",
-          "uuid" : "bdc2c513-16af-472c-92c6-a0b073d89208",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Head Master (HM)",
-          "uuid" : "1f3e11fb-8415-4832-a77c-61d791addfde",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Department - please specify",
-      "uuid" : "89cfc2c6-fb6a-4cf3-8e88-017925e041c6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Department - please specify",
-        "uuid" : "492b3ec6-a925-47cd-9690-d4bac9e8a67d",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName(\"bdc2c513-16af-472c-92c6-a0b073d89208\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Owner Designation",
-                "conceptUuid" : "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Department, please specify" ],
-                "answerConceptUuids" : [ "bdc2c513-16af-472c-92c6-a0b073d89208" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Any Other, please specify",
-      "uuid" : "3cbb28a9-5651-4c27-898e-6362bcbdb884",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any Other please specify",
-        "uuid" : "d683d686-d91b-44fc-a197-41cad913c930",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName(\"09c33d10-3603-44a7-be76-0aaf57b8bdd6\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Owner Designation",
-                "conceptUuid" : "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Any Other, please specify" ],
-                "answerConceptUuids" : [ "09c33d10-3603-44a7-be76-0aaf57b8bdd6" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Any Other - please specify",
-      "uuid" : "9855aa35-cd44-4811-9630-710d5a7355a3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Any Other - please specify (voided~218808)",
-        "uuid" : "6b60493d-ecb7-47b3-a019-b7800d0093e2",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "voided" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName().matches();\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Owner Designation",
-                "conceptUuid" : "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept"
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Follow Up Date",
-      "uuid" : "a68814ab-3064-483b-9f92-edfa71c4ecde",
-      "keyValues" : [ {
-        "key" : "durationOptions",
-        "value" : [ "years" ]
-      } ],
-      "concept" : {
-        "name" : "Follow Up Date",
-        "uuid" : "89939e7d-ead8-4ed9-997f-8f1223df7634",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isFollowUpDateDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"89939e7d-ead8-4ed9-997f-8f1223df7634\").defined.matches();\n  \n  if(isFollowUpDateDefined){\n    const followUpDate = moment(individual.getObservationValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).startOf('day');\n    const currentDate = moment().startOf('day');\n    if(followUpDate.isBefore(currentDate)){\n      validationErrors.push('Follow up date cannot be a past date');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "registration",
-              "conceptName" : "Issue Category",
-              "conceptUuid" : "2691666f-9e02-45a8-a411-212c65987381",
-              "conceptDataType" : "Coded"
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"30e02701-77da-440c-a823-3a992b17282f\").matches();\n    \n  const condition12 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"74c565cd-63f3-487d-98db-01bd4d1d212a\").matches();\n    \n  const condition13 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"3593ee34-166e-4464-a24f-04f359ee8172\").matches();\n    \n  const condition14 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"5bf19bc8-ea73-45e7-bab7-6ca64beb9857\").matches();\n    \n  const condition15 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb\").matches();\n    \n  const condition16 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"b9d4dbe4-0101-4037-b8f2-4e3853306a7f\").matches();\n    \n  const condition17 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"77b8eada-7580-485e-911d-ef088b831591\").matches();\n    \n  const condition18 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac\").matches();\n  \n  if(condition11 ) {\n    _.forEach([\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition12 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\",\"daa2ce96-1a99-4356-a212-dca517664d81\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition13 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\",\"daa2ce96-1a99-4356-a212-dca517664d81\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition14 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition15 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition16 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    if(condition17 ) {\n    _.forEach([\"da3db326-aaae-464a-856f-5bb02e6193b2\",\"dead877c-df73-4207-a5bb-0960b443ef1f\",\"7a921b65-db61-4837-addc-3f930ee34b6e\",\"1b541c66-d73b-4f49-b5e0-9f84152a1e14\",\"cf8da549-6aa2-4993-9efc-7a70c3fb3839\",\"cb749a96-88a1-4837-9d90-1cd12e50ce04\",\"afbf3424-a86c-4d89-aa3c-a96064db8ad0\",\"4417434f-b43d-4b7a-a8dc-c303f2b67d35\",\"69d914c0-acc9-4257-b629-1526beddc6e7\",\"57af6745-d736-4188-8eba-65580ced1b2f\",\"73890421-050a-4433-a9af-ce38d4fe11ac\",\"a6107f8d-92c2-4808-a963-82f03e0bae60\",\"6cdb8c82-fc9a-4f7b-9997-f6df375048ff\",\"cf2f1ffc-ce6d-433f-8127-280ea039be41\",\"f4abc3a0-27dc-4657-9ce2-3db89f3f2430\"], (answer) => {\n        const answerToSkip = formElement.getAnswerWithConceptUuid(answer);\n        if (answerToSkip) answersToSkip.push(answerToSkip);\n    });\n};\n    visibility = !(condition18 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                      "Denial Of Admission",
+                      "Discrimination In School",
+                      "Child Abuse or Harassment",
+                      "Shortage Of Textbook Or Learning Materials",
+                      "Limited Extracurricular Activity",
+                      "Information Technology related Learning",
+                      "Library Development",
+                      "First Aid/Emergency Medicine Related",
+                      "Mid-Day-Meal & Its Quality",
+                      "Hygiene Affecting Student Health",
+                      "Lack Of Trained Staff",
+                      "Inadequate Facilities"
+                    ],
+                    "answerUuidsToSkip": [
+                      "7a921b65-db61-4837-addc-3f930ee34b6e",
+                      "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                      "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                      "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                      "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                      "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                      "69d914c0-acc9-4257-b629-1526beddc6e7",
+                      "57af6745-d736-4188-8eba-65580ced1b2f",
+                      "73890421-050a-4433-a9af-ce38d4fe11ac",
+                      "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                      "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+                      "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                      "f4abc3a0-27dc-4657-9ce2-3db89f3f2430"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Infrastructure/Facility"
+                          ],
+                          "answerConceptUuids": [
+                            "30e02701-77da-440c-a823-3a992b17282f"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "No Grievance Observed" ],
-              "answerConceptUuids" : [ "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac" ]
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "New Requirement (Building/classroom/toilet/playground)",
+                      "Maintenance (Building/classroom/toilet/playground)",
+                      "Denial Of Admission",
+                      "Discrimination In School",
+                      "Child Abuse or Harassment",
+                      "Shortage Of Textbook Or Learning Materials",
+                      "Limited Extracurricular Activity",
+                      "Information Technology related Learning",
+                      "Library Development",
+                      "First Aid/Emergency Medicine Related",
+                      "Mid-Day-Meal & Its Quality",
+                      "Hygiene Affecting Student Health",
+                      "Lack Of Trained Staff",
+                      "Inadequate Facilities",
+                      "Others, Please Specify"
+                    ],
+                    "answerUuidsToSkip": [
+                      "da3db326-aaae-464a-856f-5bb02e6193b2",
+                      "dead877c-df73-4207-a5bb-0960b443ef1f",
+                      "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                      "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                      "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                      "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                      "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                      "69d914c0-acc9-4257-b629-1526beddc6e7",
+                      "57af6745-d736-4188-8eba-65580ced1b2f",
+                      "73890421-050a-4433-a9af-ce38d4fe11ac",
+                      "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                      "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+                      "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                      "f4abc3a0-27dc-4657-9ce2-3db89f3f2430",
+                      "daa2ce96-1a99-4356-a212-dca517664d81"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Teacher"
+                          ],
+                          "answerConceptUuids": [
+                            "c7e8c66e-ba71-4d0c-b2c4-f2bcf2837413"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
-            "operator" : "containsAnswerConceptName"
-          } ]
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "New Requirement (Building/classroom/toilet/playground)",
+                      "Maintenance (Building/classroom/toilet/playground)",
+                      "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                      "Shortage Of Textbook Or Learning Materials",
+                      "Limited Extracurricular Activity",
+                      "Information Technology related Learning",
+                      "Library Development",
+                      "First Aid/Emergency Medicine Related",
+                      "Mid-Day-Meal & Its Quality",
+                      "Hygiene Affecting Student Health",
+                      "Lack Of Trained Staff",
+                      "Inadequate Facilities",
+                      "Others, Please Specify"
+                    ],
+                    "answerUuidsToSkip": [
+                      "da3db326-aaae-464a-856f-5bb02e6193b2",
+                      "dead877c-df73-4207-a5bb-0960b443ef1f",
+                      "7a921b65-db61-4837-addc-3f930ee34b6e",
+                      "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                      "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                      "69d914c0-acc9-4257-b629-1526beddc6e7",
+                      "57af6745-d736-4188-8eba-65580ced1b2f",
+                      "73890421-050a-4433-a9af-ce38d4fe11ac",
+                      "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                      "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+                      "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                      "f4abc3a0-27dc-4657-9ce2-3db89f3f2430",
+                      "daa2ce96-1a99-4356-a212-dca517664d81"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Child Rights"
+                          ],
+                          "answerConceptUuids": [
+                            "3593ee34-166e-4464-a24f-04f359ee8172"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "New Requirement (Building/classroom/toilet/playground)",
+                      "Maintenance (Building/classroom/toilet/playground)",
+                      "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                      "Denial Of Admission",
+                      "Discrimination In School",
+                      "Child Abuse or Harassment",
+                      "First Aid/Emergency Medicine Related",
+                      "Mid-Day-Meal & Its Quality",
+                      "Hygiene Affecting Student Health",
+                      "Lack Of Trained Staff",
+                      "Inadequate Facilities"
+                    ],
+                    "answerUuidsToSkip": [
+                      "da3db326-aaae-464a-856f-5bb02e6193b2",
+                      "dead877c-df73-4207-a5bb-0960b443ef1f",
+                      "7a921b65-db61-4837-addc-3f930ee34b6e",
+                      "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                      "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                      "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                      "73890421-050a-4433-a9af-ce38d4fe11ac",
+                      "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                      "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+                      "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                      "f4abc3a0-27dc-4657-9ce2-3db89f3f2430"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Learning"
+                          ],
+                          "answerConceptUuids": [
+                            "5bf19bc8-ea73-45e7-bab7-6ca64beb9857"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "New Requirement (Building/classroom/toilet/playground)",
+                      "Maintenance (Building/classroom/toilet/playground)",
+                      "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                      "Denial Of Admission",
+                      "Discrimination In School",
+                      "Child Abuse or Harassment",
+                      "Shortage Of Textbook Or Learning Materials",
+                      "Limited Extracurricular Activity",
+                      "Information Technology related Learning",
+                      "Library Development",
+                      "Lack Of Trained Staff",
+                      "Inadequate Facilities"
+                    ],
+                    "answerUuidsToSkip": [
+                      "da3db326-aaae-464a-856f-5bb02e6193b2",
+                      "dead877c-df73-4207-a5bb-0960b443ef1f",
+                      "7a921b65-db61-4837-addc-3f930ee34b6e",
+                      "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                      "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                      "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                      "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                      "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                      "69d914c0-acc9-4257-b629-1526beddc6e7",
+                      "57af6745-d736-4188-8eba-65580ced1b2f",
+                      "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                      "f4abc3a0-27dc-4657-9ce2-3db89f3f2430"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Health & Nutrition"
+                          ],
+                          "answerConceptUuids": [
+                            "5671d2d0-3a6c-4698-b5c6-6b4a1f3a3fbb"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "New Requirement (Building/classroom/toilet/playground)",
+                      "Maintenance (Building/classroom/toilet/playground)",
+                      "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                      "Denial Of Admission",
+                      "Discrimination In School",
+                      "Child Abuse or Harassment",
+                      "Shortage Of Textbook Or Learning Materials",
+                      "Limited Extracurricular Activity",
+                      "Information Technology related Learning",
+                      "Library Development",
+                      "First Aid/Emergency Medicine Related",
+                      "Mid-Day-Meal & Its Quality",
+                      "Hygiene Affecting Student Health"
+                    ],
+                    "answerUuidsToSkip": [
+                      "da3db326-aaae-464a-856f-5bb02e6193b2",
+                      "dead877c-df73-4207-a5bb-0960b443ef1f",
+                      "7a921b65-db61-4837-addc-3f930ee34b6e",
+                      "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                      "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                      "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                      "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                      "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                      "69d914c0-acc9-4257-b629-1526beddc6e7",
+                      "57af6745-d736-4188-8eba-65580ced1b2f",
+                      "73890421-050a-4433-a9af-ce38d4fe11ac",
+                      "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                      "6cdb8c82-fc9a-4f7b-9997-f6df375048ff"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Special Needs"
+                          ],
+                          "answerConceptUuids": [
+                            "b9d4dbe4-0101-4037-b8f2-4e3853306a7f"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "details": {
+                    "answersToSkip": [
+                      "New Requirement (Building/classroom/toilet/playground)",
+                      "Maintenance (Building/classroom/toilet/playground)",
+                      "Teacher Need (More teacher requirements/High Student Teacher ratios)",
+                      "Denial Of Admission",
+                      "Discrimination In School",
+                      "Child Abuse or Harassment",
+                      "Shortage Of Textbook Or Learning Materials",
+                      "Limited Extracurricular Activity",
+                      "Information Technology related Learning",
+                      "Library Development",
+                      "First Aid/Emergency Medicine Related",
+                      "Mid-Day-Meal & Its Quality",
+                      "Hygiene Affecting Student Health",
+                      "Lack Of Trained Staff",
+                      "Inadequate Facilities"
+                    ],
+                    "answerUuidsToSkip": [
+                      "da3db326-aaae-464a-856f-5bb02e6193b2",
+                      "dead877c-df73-4207-a5bb-0960b443ef1f",
+                      "7a921b65-db61-4837-addc-3f930ee34b6e",
+                      "1b541c66-d73b-4f49-b5e0-9f84152a1e14",
+                      "cf8da549-6aa2-4993-9efc-7a70c3fb3839",
+                      "cb749a96-88a1-4837-9d90-1cd12e50ce04",
+                      "afbf3424-a86c-4d89-aa3c-a96064db8ad0",
+                      "4417434f-b43d-4b7a-a8dc-c303f2b67d35",
+                      "69d914c0-acc9-4257-b629-1526beddc6e7",
+                      "57af6745-d736-4188-8eba-65580ced1b2f",
+                      "73890421-050a-4433-a9af-ce38d4fe11ac",
+                      "a6107f8d-92c2-4808-a963-82f03e0bae60",
+                      "6cdb8c82-fc9a-4f7b-9997-f6df375048ff",
+                      "cf2f1ffc-ce6d-433f-8127-280ea039be41",
+                      "f4abc3a0-27dc-4657-9ce2-3db89f3f2430"
+                    ]
+                  },
+                  "actionType": "skipAnswers"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Other Issues"
+                          ],
+                          "answerConceptUuids": [
+                            "77b8eada-7580-485e-911d-ef088b831591"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "actionType": "hideFormElement"
+                }
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "No Action Item Observed"
+                          ],
+                          "answerConceptUuids": [
+                            "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Action Item Description",
+          "uuid": "150bf8bd-fa19-4b3a-8b61-55002fa64b9e",
+          "keyValues": [],
+          "concept": {
+            "name": "Action Item Description",
+            "uuid": "3501e62f-2c96-437b-b870-3311357bd90f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac\").matches();\n  \n  visibility = !(condition11 );\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "hideFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Issue Category",
+                          "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "No Grievance Observed"
+                          ],
+                          "answerConceptUuids": [
+                            "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Action Item Management Details",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({individual});\n  \n  const isGrievanceFollowUpEncounterAlreadyPresent = individual.getEncounters().filter(encounter => \n      (encounter.name === 'FC Action Item Follow Up for Field Coordinator' || encounter.name === 'Action Item Follow Up for Cluster Coordinator (CC)') && encounter.encounterDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const isGrievanceFollowUpForFCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'FC Action Item Follow Up for Field Coordinator' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const isGrievanceFollowUpForCCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'FC Action Item Follow Up for Field Coordinator' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual}).when.valueInRegistration(\"89939e7d-ead8-4ed9-997f-8f1223df7634\").defined.matches();\n    \n  if(condition11 && !isGrievanceFollowUpEncounterAlreadyPresent){\n    if(individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') === 'SMC' && !isGrievanceFollowUpForCCAlreadyScheduled) {\n      const earliestDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(0, 'days').toDate();\n      const maxDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(1, 'days').toDate();\n      scheduleBuilder.add({name: \"FC Action Item Follow Up for Field Coordinator\", encounterType: \"FC Action Item Follow Up for Field Coordinator\", earliestDate, maxDate});  \n    }\n    else if(individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') !== 'SMC' && !isGrievanceFollowUpForFCAlreadyScheduled) {\n      const earliestDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(0, 'days').toDate();\n      const maxDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(1, 'days').toDate();\n      scheduleBuilder.add({name: \"Action Item Follow Up for Cluster Coordinator (CC)\", encounterType: \"Action Item Follow Up for Cluster Coordinator (CC)\", earliestDate, maxDate});  \n    }\n  }\n  \n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const validationResults = [];\n  \n  const isGrievanceFollowUpForFCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'Action Item Follow Up for Field Coordinator (FC)' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const isGrievanceFollowUpForCCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'Action Item Follow Up for Cluster Coordinator (CC)' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  if (individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') === 'SMC' && isGrievanceFollowUpForCCAlreadyScheduled) {\n    validationResults.push(imports.common.createValidationError('Please ensure to cancel the \"Action Item Follow Up for Field Coordinator (FC)\" visit before scheduling the \"Action Item Follow Up for Cluster Coordinator (CC)\" visit'));\n  }\n  \n  if (individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') === 'SMC CG' && isGrievanceFollowUpForFCAlreadyScheduled) {\n    validationResults.push(imports.common.createValidationError('Please ensure to cancel the \"Action Item Follow Up for Cluster Coordinator (CC)\" visit before scheduling the \"Action Item Follow Up for Field Coordinator (FC)\" visit'));\n  }\n  return validationResults;\n};",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+      ],
+      "display": "Action Item Details",
+      "timed": false
+    },
+    {
+      "uuid": "0d0f35c8-9a8a-4cfc-892e-c7d4980895d2",
+      "name": "Action Item Management Details",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Action Item to be managed by",
+          "uuid": "767a300d-56cc-49ab-bbec-ded82792479f",
+          "keyValues": [],
+          "concept": {
+            "name": "Action Item managed by",
+            "uuid": "7ea54c7a-c857-4c7b-b403-e81bfaa762e1",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "SMC",
+                "uuid": "68b83744-9928-4025-b8f5-5830c65847e4",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "SMC CG",
+                "uuid": "2f5aa711-c0ec-479b-a870-1a7e0b9882f6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Owner Name",
+          "uuid": "817f617f-1933-47fc-8ac0-1ded9a4b9920",
+          "keyValues": [],
+          "concept": {
+            "name": "Owner Name",
+            "uuid": "0f4e4364-bda5-4e3f-b958-5c970a27209c",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "Owner Designation",
+          "uuid": "54beec33-501d-4911-a38e-48d892ebb134",
+          "keyValues": [],
+          "concept": {
+            "name": "Owner Designation",
+            "uuid": "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Teacher",
+                "uuid": "c7e8c66e-ba71-4d0c-b2c4-f2bcf2837413",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "SMC Changemakers Group",
+                "uuid": "160c15d6-cca5-416b-8435-8fd7881d4524",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Any Other, please specify",
+                "uuid": "09c33d10-3603-44a7-be76-0aaf57b8bdd6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "Students/Balsansad",
+                "uuid": "430450dc-5460-4eb3-ae5c-958ccb2519bd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "SMC Members",
+                "uuid": "a8c7febe-f609-4418-b88c-0c7f03ea7dda",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Department, please specify",
+                "uuid": "bdc2c513-16af-472c-92c6-a0b073d89208",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Head Master (HM)",
+                "uuid": "1f3e11fb-8415-4832-a77c-61d791addfde",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Department - please specify",
+          "uuid": "89cfc2c6-fb6a-4cf3-8e88-017925e041c6",
+          "keyValues": [],
+          "concept": {
+            "name": "Department - please specify",
+            "uuid": "492b3ec6-a925-47cd-9690-d4bac9e8a67d",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName(\"bdc2c513-16af-472c-92c6-a0b073d89208\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Owner Designation",
+                          "conceptUuid": "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Department, please specify"
+                          ],
+                          "answerConceptUuids": [
+                            "bdc2c513-16af-472c-92c6-a0b073d89208"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Any Other, please specify",
+          "uuid": "3cbb28a9-5651-4c27-898e-6362bcbdb884",
+          "keyValues": [],
+          "concept": {
+            "name": "Any Other please specify",
+            "uuid": "d683d686-d91b-44fc-a197-41cad913c930",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName(\"09c33d10-3603-44a7-be76-0aaf57b8bdd6\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Owner Designation",
+                          "conceptUuid": "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Any Other, please specify"
+                          ],
+                          "answerConceptUuids": [
+                            "09c33d10-3603-44a7-be76-0aaf57b8bdd6"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Any Other - please specify",
+          "uuid": "9855aa35-cd44-4811-9630-710d5a7355a3",
+          "keyValues": [],
+          "concept": {
+            "name": "Any Other - please specify (voided~218808)",
+            "uuid": "6b60493d-ecb7-47b3-a019-b7800d0093e2",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "voided": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"5c5d21b8-a097-4c69-9e4b-8291597bfb69\").containsAnswerConceptName().matches();\n  \n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Owner Designation",
+                          "conceptUuid": "5c5d21b8-a097-4c69-9e4b-8291597bfb69",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept"
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Follow Up Date",
+          "uuid": "a68814ab-3064-483b-9f92-edfa71c4ecde",
+          "keyValues": [
+            {
+              "key": "durationOptions",
+              "value": [
+                "years"
+              ]
+            }
+          ],
+          "concept": {
+            "name": "Follow Up Date",
+            "uuid": "89939e7d-ead8-4ed9-997f-8f1223df7634",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isFollowUpDateDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"89939e7d-ead8-4ed9-997f-8f1223df7634\").defined.matches();\n  \n  if(isFollowUpDateDefined){\n    const followUpDate = moment(individual.getObservationValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).startOf('day');\n    const currentDate = moment().startOf('day');\n    if(followUpDate.isBefore(currentDate)){\n      validationErrors.push('Follow up date cannot be a past date');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2691666f-9e02-45a8-a411-212c65987381\").containsAnswerConceptName(\"9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "registration",
+                      "conceptName": "Issue Category",
+                      "conceptUuid": "2691666f-9e02-45a8-a411-212c65987381",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "No Grievance Observed"
+                      ],
+                      "answerConceptUuids": [
+                        "9d6fd3b0-e3cc-47f2-a3d9-76540f86c8ac"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Action Item Management Details",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "\"use strict\";\n({ params, imports }) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({individual});\n  \n  const isGrievanceFollowUpEncounterAlreadyPresent = individual.getEncounters().filter(encounter => \n      (encounter.name === 'FC Action Item Follow Up for Field Coordinator' || encounter.name === 'Action Item Follow Up for Cluster Coordinator (CC)') && encounter.encounterDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const isGrievanceFollowUpForFCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'FC Action Item Follow Up for Field Coordinator' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const isGrievanceFollowUpForCCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'FC Action Item Follow Up for Field Coordinator' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual}).when.valueInRegistration(\"89939e7d-ead8-4ed9-997f-8f1223df7634\").defined.matches();\n    \n  if(condition11 && !isGrievanceFollowUpEncounterAlreadyPresent){\n    if(individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') === 'SMC' && !isGrievanceFollowUpForCCAlreadyScheduled) {\n      const earliestDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(0, 'days').toDate();\n      const maxDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(1, 'days').toDate();\n      scheduleBuilder.add({name: \"FC Action Item Follow Up for Field Coordinator\", encounterType: \"FC Action Item Follow Up for Field Coordinator\", earliestDate, maxDate});  \n    }\n    else if(individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') !== 'SMC' && !isGrievanceFollowUpForFCAlreadyScheduled) {\n      const earliestDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(0, 'days').toDate();\n      const maxDate = moment(individual.getObservationReadableValue('89939e7d-ead8-4ed9-997f-8f1223df7634')).add(6,'H').add(1, 'days').toDate();\n      scheduleBuilder.add({name: \"Action Item Follow Up for Cluster Coordinator (CC)\", encounterType: \"Action Item Follow Up for Cluster Coordinator (CC)\", earliestDate, maxDate});  \n    }\n  }\n  \n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const validationResults = [];\n  \n  const isGrievanceFollowUpForFCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'Action Item Follow Up for Field Coordinator (FC)' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  const isGrievanceFollowUpForCCAlreadyScheduled = individual.getEncounters().filter(encounter => \n      encounter.name === 'Action Item Follow Up for Cluster Coordinator (CC)' && encounter.earliestVisitDateTime && !encounter.cancelDateTime\n  ).length > 0;\n  \n  if (individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') === 'SMC' && isGrievanceFollowUpForCCAlreadyScheduled) {\n    validationResults.push(imports.common.createValidationError('Please ensure to cancel the \"Action Item Follow Up for Field Coordinator (FC)\" visit before scheduling the \"Action Item Follow Up for Cluster Coordinator (CC)\" visit'));\n  }\n  \n  if (individual.getObservationReadableValue('7ea54c7a-c857-4c7b-b403-e81bfaa762e1') === 'SMC CG' && isGrievanceFollowUpForFCAlreadyScheduled) {\n    validationResults.push(imports.common.createValidationError('Please ensure to cancel the \"Action Item Follow Up for Cluster Coordinator (CC)\" visit before scheduling the \"Action Item Follow Up for Field Coordinator (FC)\" visit'));\n  }\n  return validationResults;\n};",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

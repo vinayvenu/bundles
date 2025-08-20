@@ -1,388 +1,479 @@
 {
-  "name" : "Orchard Management",
-  "uuid" : "0b066016-e6c7-4936-aefb-fe17a57199de",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "81af59b4-b65c-4bf2-a85b-99c025cdde02",
-    "name" : "Basics",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Date of Visit",
-      "uuid" : "37e47e8c-fe1a-4994-a696-3fb1537cdd41",
-      "keyValues" : [ {
-        "key" : "datePickerMode",
-        "value" : "calendar"
-      }, {
-        "key" : "durationOptions",
-        "value" : [ "years", "months", "days" ]
-      } ],
-      "concept" : {
-        "name" : "Date of Visit",
-        "uuid" : "7ba30eb7-e2e9-4660-a42d-95a54cfcdcbf",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Which Practices Have you adopted",
-      "uuid" : "2d011ba1-8603-4b63-93c9-2200f40f9f35",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Which Practices Have you adopted",
-        "uuid" : "b0238e39-a8ef-421f-9c78-56992655abed",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Nutrition management Practices",
-          "uuid" : "45c2f40f-333e-4756-9e2b-d3ba7acf6721",
-          "dataType" : "Coded",
-          "answers" : [ {
-            "name" : "B",
-            "uuid" : "585462ab-97e3-4a79-8638-b26d21bc1c9e",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 1.0,
-            "active" : true
-          }, {
-            "name" : "C",
-            "uuid" : "ef4cbc46-5790-40a6-9da6-89057c0d7fdc",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 2.0,
-            "active" : true
-          }, {
-            "name" : "A",
-            "uuid" : "1d5d2734-2b63-456a-bfd0-099b92f27017",
-            "dataType" : "NA",
-            "answers" : [ ],
-            "order" : 0.0,
-            "active" : true
-          } ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Pest Management",
-          "uuid" : "07729542-0e74-4f71-b74c-1fa4cde23c29",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Canopy Management",
-          "uuid" : "70b80188-043e-4a0c-971f-16a6f89a2a95",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Basics",
-    "timed" : false
-  }, {
-    "uuid" : "c4f62a3d-15b6-4dd0-b824-bde400b9ed92",
-    "name" : "Canopy Management",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "In Which Plant have you did Canopy Management",
-      "uuid" : "005939da-8db1-412b-9d75-a80151c6bcfa",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "In Which Plant have you did Canopy Management",
-        "uuid" : "910a4660-d8ad-4d68-a80c-c3d322c98c53",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Lemon",
-          "uuid" : "9b930b80-67d6-43d4-ac48-83978a32f12d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Amla",
-          "uuid" : "fafe06ae-37bf-477b-bf10-419765907c66",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Guava",
-          "uuid" : "5e2992ff-f428-4471-862f-6a664b66bbb6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Mango",
-          "uuid" : "ac169e86-e440-4ead-bfe7-1dd82d3a04a0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0238e39-a8ef-421f-9c78-56992655abed\").containsAnswerConceptName(\"70b80188-043e-4a0c-971f-16a6f89a2a95\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Which Practices Have you adopted",
-              "conceptUuid" : "b0238e39-a8ef-421f-9c78-56992655abed",
-              "conceptDataType" : "Coded"
+  "name": "Orchard Management",
+  "uuid": "0b066016-e6c7-4936-aefb-fe17a57199de",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "81af59b4-b65c-4bf2-a85b-99c025cdde02",
+      "name": "Basics",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Date of Visit",
+          "uuid": "37e47e8c-fe1a-4994-a696-3fb1537cdd41",
+          "keyValues": [
+            {
+              "key": "datePickerMode",
+              "value": "calendar"
             },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Canopy Management" ],
-              "answerConceptUuids" : [ "70b80188-043e-4a0c-971f-16a6f89a2a95" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+            {
+              "key": "durationOptions",
+              "value": [
+                "years",
+                "months",
+                "days"
+              ]
+            }
+          ],
+          "concept": {
+            "name": "Date of Visit",
+            "uuid": "a2b287ab-1a5e-42e3-9888-cc677277f163",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Which Practices Have you adopted",
+          "uuid": "2d011ba1-8603-4b63-93c9-2200f40f9f35",
+          "keyValues": [],
+          "concept": {
+            "name": "Which Practices Have you adopted",
+            "uuid": "b0238e39-a8ef-421f-9c78-56992655abed",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Nutrition management Practices",
+                "uuid": "45c2f40f-333e-4756-9e2b-d3ba7acf6721",
+                "dataType": "Coded",
+                "answers": [
+                  {
+                    "name": "B",
+                    "uuid": "585462ab-97e3-4a79-8638-b26d21bc1c9e",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 1.0,
+                    "active": true
+                  },
+                  {
+                    "name": "C",
+                    "uuid": "ef4cbc46-5790-40a6-9da6-89057c0d7fdc",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 2.0,
+                    "active": true
+                  },
+                  {
+                    "name": "A",
+                    "uuid": "1d5d2734-2b63-456a-bfd0-099b92f27017",
+                    "dataType": "NA",
+                    "answers": [],
+                    "order": 0.0,
+                    "active": true
+                  }
+                ],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Pest Management",
+                "uuid": "07729542-0e74-4f71-b74c-1fa4cde23c29",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Canopy Management",
+                "uuid": "70b80188-043e-4a0c-971f-16a6f89a2a95",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "MultiSelect",
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Canopy Management",
-    "timed" : false
-  }, {
-    "uuid" : "394cfb48-a10d-4026-aa64-7be173b54f5e",
-    "name" : "Nutrition Management",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Year",
-      "uuid" : "e5cbaaed-98a5-4ac4-8fea-1c93b3fb4e6b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "year",
-        "uuid" : "1321897a-6d53-4b3e-993f-5ffce6827e90",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "1st",
-          "uuid" : "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "2nd",
-          "uuid" : "a9680646-53f5-4ecc-9d53-15055d491a69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "4th",
-          "uuid" : "eff8e112-af15-414f-8cf3-897115dbff09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "3rd",
-          "uuid" : "8b82be71-3add-47be-bf85-f1c38d44447a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "year",
-      "uuid" : "99ca2770-687d-4769-bb92-92c289f12d23",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "year",
-        "uuid" : "1321897a-6d53-4b3e-993f-5ffce6827e90",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "1st",
-          "uuid" : "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "2nd",
-          "uuid" : "a9680646-53f5-4ecc-9d53-15055d491a69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "4th",
-          "uuid" : "eff8e112-af15-414f-8cf3-897115dbff09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "3rd",
-          "uuid" : "8b82be71-3add-47be-bf85-f1c38d44447a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "Name of the Manure Used",
-      "uuid" : "6de0b9fe-731a-45c8-a32f-377eb5f3e3e6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Name of the Manure Used",
-        "uuid" : "80918f25-28c7-4f4d-b5ef-074edbf9cccd",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0238e39-a8ef-421f-9c78-56992655abed\").containsAnswerConceptName(\"a93449cb-0d93-4bdb-8f94-ad72398a2cbc\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Which Practices Have you adopted",
-              "conceptUuid" : "b0238e39-a8ef-421f-9c78-56992655abed",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Nutrition Management" ],
-              "answerConceptUuids" : [ "a93449cb-0d93-4bdb-8f94-ad72398a2cbc" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+      ],
+      "display": "Basics",
+      "timed": false
+    },
+    {
+      "uuid": "c4f62a3d-15b6-4dd0-b824-bde400b9ed92",
+      "name": "Canopy Management",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "In Which Plant have you did Canopy Management",
+          "uuid": "005939da-8db1-412b-9d75-a80151c6bcfa",
+          "keyValues": [],
+          "concept": {
+            "name": "In Which Plant have you did Canopy Management",
+            "uuid": "910a4660-d8ad-4d68-a80c-c3d322c98c53",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Lemon",
+                "uuid": "9b930b80-67d6-43d4-ac48-83978a32f12d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Amla",
+                "uuid": "fafe06ae-37bf-477b-bf10-419765907c66",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Guava",
+                "uuid": "5f45b9ee-9989-436f-9384-6a2ee82e41fc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Mango",
+                "uuid": "3748dfda-a4d5-4d90-83a1-86f00e1a0a7a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "MultiSelect",
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Nutrition Management",
-    "timed" : false
-  }, {
-    "uuid" : "cdcddc0d-04a3-4dd4-87bb-27cb97f2039f",
-    "name" : "Pest Management",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "Year",
-      "uuid" : "ec93a3f3-6756-4c2d-a0e7-a4c0013973a9",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "YEAR",
-        "uuid" : "bd7d0b48-1504-4714-8e15-f1fb106e10b1",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "2nd",
-          "uuid" : "a9680646-53f5-4ecc-9d53-15055d491a69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "1st",
-          "uuid" : "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "3rd",
-          "uuid" : "8b82be71-3add-47be-bf85-f1c38d44447a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "4th",
-          "uuid" : "eff8e112-af15-414f-8cf3-897115dbff09",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "Pest or Symptoms Name",
-      "uuid" : "6551a295-5b36-4544-b7e4-2e9f15a13d26",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Pest or Symptoms Name",
-        "uuid" : "005f757b-1e5b-494e-9ee0-6d5be36f72f7",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0238e39-a8ef-421f-9c78-56992655abed\").containsAnswerConceptName(\"07729542-0e74-4f71-b74c-1fa4cde23c29\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Which Practices Have you adopted",
-              "conceptUuid" : "b0238e39-a8ef-421f-9c78-56992655abed",
-              "conceptDataType" : "Coded"
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0238e39-a8ef-421f-9c78-56992655abed\").containsAnswerConceptName(\"70b80188-043e-4a0c-971f-16a6f89a2a95\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
             },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Pest Management" ],
-              "answerConceptUuids" : [ "07729542-0e74-4f71-b74c-1fa4cde23c29" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Which Practices Have you adopted",
+                      "conceptUuid": "b0238e39-a8ef-421f-9c78-56992655abed",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Canopy Management"
+                      ],
+                      "answerConceptUuids": [
+                        "70b80188-043e-4a0c-971f-16a6f89a2a95"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
         }
-      } ]
-    } ],
-    "display" : "Pest Management",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+      ],
+      "display": "Canopy Management",
+      "timed": false
+    },
+    {
+      "uuid": "394cfb48-a10d-4026-aa64-7be173b54f5e",
+      "name": "Nutrition Management",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Year",
+          "uuid": "e5cbaaed-98a5-4ac4-8fea-1c93b3fb4e6b",
+          "keyValues": [],
+          "concept": {
+            "name": "year",
+            "uuid": "1321897a-6d53-4b3e-993f-5ffce6827e90",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "1st",
+                "uuid": "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "2nd",
+                "uuid": "a9680646-53f5-4ecc-9d53-15055d491a69",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "4th",
+                "uuid": "eff8e112-af15-414f-8cf3-897115dbff09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "3rd",
+                "uuid": "8b82be71-3add-47be-bf85-f1c38d44447a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "year",
+          "uuid": "99ca2770-687d-4769-bb92-92c289f12d23",
+          "keyValues": [],
+          "concept": {
+            "name": "year",
+            "uuid": "1321897a-6d53-4b3e-993f-5ffce6827e90",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "1st",
+                "uuid": "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "2nd",
+                "uuid": "a9680646-53f5-4ecc-9d53-15055d491a69",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "4th",
+                "uuid": "eff8e112-af15-414f-8cf3-897115dbff09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "3rd",
+                "uuid": "8b82be71-3add-47be-bf85-f1c38d44447a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "Name of the Manure Used",
+          "uuid": "6de0b9fe-731a-45c8-a32f-377eb5f3e3e6",
+          "keyValues": [],
+          "concept": {
+            "name": "Name of the Manure Used",
+            "uuid": "80918f25-28c7-4f4d-b5ef-074edbf9cccd",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0238e39-a8ef-421f-9c78-56992655abed\").containsAnswerConceptName(\"a93449cb-0d93-4bdb-8f94-ad72398a2cbc\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Which Practices Have you adopted",
+                      "conceptUuid": "b0238e39-a8ef-421f-9c78-56992655abed",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Nutrition Management"
+                      ],
+                      "answerConceptUuids": [
+                        "a93449cb-0d93-4bdb-8f94-ad72398a2cbc"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Nutrition Management",
+      "timed": false
+    },
+    {
+      "uuid": "cdcddc0d-04a3-4dd4-87bb-27cb97f2039f",
+      "name": "Pest Management",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "Year",
+          "uuid": "ec93a3f3-6756-4c2d-a0e7-a4c0013973a9",
+          "keyValues": [],
+          "concept": {
+            "name": "YEAR",
+            "uuid": "bd7d0b48-1504-4714-8e15-f1fb106e10b1",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "2nd",
+                "uuid": "a9680646-53f5-4ecc-9d53-15055d491a69",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "1st",
+                "uuid": "d14396f8-a6ac-4875-aaed-a9d8ef04e239",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "3rd",
+                "uuid": "8b82be71-3add-47be-bf85-f1c38d44447a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "4th",
+                "uuid": "eff8e112-af15-414f-8cf3-897115dbff09",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "Pest or Symptoms Name",
+          "uuid": "6551a295-5b36-4544-b7e4-2e9f15a13d26",
+          "keyValues": [],
+          "concept": {
+            "name": "Pest or Symptoms Name",
+            "uuid": "005f757b-1e5b-494e-9ee0-6d5be36f72f7",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"b0238e39-a8ef-421f-9c78-56992655abed\").containsAnswerConceptName(\"07729542-0e74-4f71-b74c-1fa4cde23c29\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Which Practices Have you adopted",
+                      "conceptUuid": "b0238e39-a8ef-421f-9c78-56992655abed",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Pest Management"
+                      ],
+                      "answerConceptUuids": [
+                        "07729542-0e74-4f71-b74c-1fa4cde23c29"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Pest Management",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

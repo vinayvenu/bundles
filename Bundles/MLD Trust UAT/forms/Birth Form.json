@@ -1,1360 +1,1683 @@
 {
-  "name" : "Birth Form",
-  "uuid" : "c2b5613f-23bc-48cd-8f09-c880ad8f64a6",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "4e283eb9-4d34-48c4-b761-92f63434c620",
-    "name" : "Birth Form Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Do you want to cancel Birth Form?",
-      "uuid" : "6333b026-14b8-4ae9-942d-16e1f2b67888",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Do you want to cancel Birth Form?",
-        "uuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const hasThisQuestionAlreadyAnswered = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").defined.matches();\n    \n    if(!hasThisQuestionAlreadyAnswered){\n        value = \"No\";\n    }\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Reason for Birth Form Cancellation",
-      "uuid" : "00debf98-6b8b-4cb5-9f53-414895a3f64a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Reason for Birth Form Cancellation",
-        "uuid" : "48f61462-436c-4768-b209-f9dac34b75b9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Birth details not available",
-          "uuid" : "ad333e27-a055-491b-a4f2-2c62831d8100",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Child Death",
-          "uuid" : "71be5a4c-1a44-466e-8e28-b7c3a54ff1c3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Do you want to cancel Birth Form?",
-                "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-                "conceptDataType" : "Coded"
+  "name": "Birth Form",
+  "uuid": "c2b5613f-23bc-48cd-8f09-c880ad8f64a6",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "4e283eb9-4d34-48c4-b761-92f63434c620",
+      "name": "Birth Form Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Do you want to cancel Birth Form?",
+          "uuid": "6333b026-14b8-4ae9-942d-16e1f2b67888",
+          "keyValues": [],
+          "concept": {
+            "name": "Do you want to cancel Birth Form?",
+            "uuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Yes" ],
-                "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Please specify other reason for birth form cancellation",
-      "uuid" : "46acae06-5745-4fce-9e9b-09ccbfd9d4af",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Please specify other reason for birth form cancellation",
-        "uuid" : "2e0864f1-9b8e-4023-8d80-bb139ee0a6fb",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"48f61462-436c-4768-b209-f9dac34b75b9\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Reason for Birth Form Cancellation",
-                "conceptUuid" : "48f61462-436c-4768-b209-f9dac34b75b9",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Other" ],
-                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    } ],
-    "display" : "Birth Form Details",
-    "timed" : false
-  }, {
-    "uuid" : "4815ff1e-0d1a-45dd-abfc-9677748e7323",
-    "name" : "Birth Details",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Birth Type",
-      "uuid" : "e2650d98-12aa-4854-a90a-cda77a289130",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Birth Type",
-        "uuid" : "a0f33803-6ca1-4130-94c8-859adc845ea9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Assisted with forceps or cup",
-          "uuid" : "1591f9bd-5026-41be-a150-3b2b876f495f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "LSCS",
-          "uuid" : "6ce53f4c-3546-4a2f-804d-e4045f34938c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Birth Gestation Period",
-      "uuid" : "7afb6282-a41b-4e6b-a944-a9cf73d28e3e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Birth Gestation Period",
-        "uuid" : "2bb79ac5-463b-4940-aa70-5c1b5cfd2045",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Less than 32 weeks",
-          "uuid" : "066a76ab-bfdb-4d7f-a75c-e920f73390e9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Full Term",
-          "uuid" : "3950b93a-018b-4da9-8145-98f96c3c8683",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Less than 37 weeks",
-          "uuid" : "330d0fcc-3967-4d30-8406-aff9c6c807f3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
-        }
-      } ]
-    } ],
-    "display" : "Birth Details",
-    "timed" : false
-  }, {
-    "uuid" : "44843261-6773-4ddb-b974-ba5d64136699",
-    "name" : "Vitals",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Weight",
-      "uuid" : "ed899bc5-230a-4264-bc97-7f1f7f15a5a3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Weight",
-        "uuid" : "148fb61a-9d85-4876-b20f-50235c0d1d6e",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 300.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"148fb61a-9d85-4876-b20f-50235c0d1d6e\").greaterThan(5).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Weight should be between 0 to 5 Kgs\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Weight should be between 0 to 5 Kgs"
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Weight",
-                "conceptUuid" : "148fb61a-9d85-4876-b20f-50235c0d1d6e",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const hasThisQuestionAlreadyAnswered = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").defined.matches();\n    \n    if(!hasThisQuestionAlreadyAnswered){\n        value = \"No\";\n    }\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Reason for Birth Form Cancellation",
+          "uuid": "00debf98-6b8b-4cb5-9f53-414895a3f64a",
+          "keyValues": [],
+          "concept": {
+            "name": "Reason for Birth Form Cancellation",
+            "uuid": "48f61462-436c-4768-b209-f9dac34b75b9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Birth details not available",
+                "uuid": "ad333e27-a055-491b-a4f2-2c62831d8100",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 5
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "greaterThan"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Height",
-      "uuid" : "c9032ade-686d-4076-87eb-c4ab7625cf25",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Height",
-        "uuid" : "f9319bd3-de50-48df-873b-bdce97793855",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 250.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    }, {
-      "name" : "Hb",
-      "uuid" : "6ff4a18b-3870-4345-bc7d-3fa8a3e00927",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Hb Birth Form",
-        "uuid" : "84ce3b91-0164-4e1f-834e-507aa63db9f4",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 20.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+              {
+                "name": "Child Death",
+                "uuid": "71be5a4c-1a44-466e-8e28-b7c3a54ff1c3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Do you want to cancel Birth Form?",
+                          "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Yes"
+                          ],
+                          "answerConceptUuids": [
+                            "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Please specify other reason for birth form cancellation",
+          "uuid": "46acae06-5745-4fce-9e9b-09ccbfd9d4af",
+          "keyValues": [],
+          "concept": {
+            "name": "Please specify other reason for birth form cancellation",
+            "uuid": "2e0864f1-9b8e-4023-8d80-bb139ee0a6fb",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"48f61462-436c-4768-b209-f9dac34b75b9\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Reason for Birth Form Cancellation",
+                          "conceptUuid": "48f61462-436c-4768-b209-f9dac34b75b9",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Other"
+                          ],
+                          "answerConceptUuids": [
+                            "05ea583c-51d2-412d-ad00-06c432ffe538"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Vitals",
-    "timed" : false
-  }, {
-    "uuid" : "d4e9a52b-5aa0-408c-9782-4573d9f63a20",
-    "name" : "Craniofacial and Congenital Anomalies",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "Head Size",
-      "uuid" : "50b68c49-c3b3-407e-9a76-98bc488cca3d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Head Size",
-        "uuid" : "2fddc3fb-41b2-4030-abc2-01e29dac1b92",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Big",
-          "uuid" : "63aadedb-be59-4712-a0b2-0db28b47da22",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Average",
-          "uuid" : "253ce931-6dd9-4f6f-9138-63d8ae38daa6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Small",
-          "uuid" : "87beb69f-2dc7-4400-95ac-cfeb052bd18a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Ear",
-      "uuid" : "8503450d-f06f-4e58-9d8f-383be3a5b9bd",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Ear",
-        "uuid" : "e91ba5ed-83cd-4276-b884-4824e2de5b33",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Birth Defects",
-          "uuid" : "2920d457-972f-4e9b-9509-c128f4b373b1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Ear related Birth Defects, please specify",
-      "uuid" : "e0482846-2374-4fd9-aa7c-1a4a6cdc2c0c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Ear related Birth Defects, please specify",
-        "uuid" : "73732609-83d3-488c-b2ba-8452a136072d",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"e91ba5ed-83cd-4276-b884-4824e2de5b33\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Ear",
-                "conceptUuid" : "e91ba5ed-83cd-4276-b884-4824e2de5b33",
-                "conceptDataType" : "Coded"
+      ],
+      "display": "Birth Form Details",
+      "timed": false
+    },
+    {
+      "uuid": "4815ff1e-0d1a-45dd-abfc-9677748e7323",
+      "name": "Birth Details",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Birth Type",
+          "uuid": "e2650d98-12aa-4854-a90a-cda77a289130",
+          "keyValues": [],
+          "concept": {
+            "name": "Birth Type",
+            "uuid": "a0f33803-6ca1-4130-94c8-859adc845ea9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Assisted with forceps or cup",
+                "uuid": "1591f9bd-5026-41be-a150-3b2b876f495f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Birth Defects" ],
-                "answerConceptUuids" : [ "2920d457-972f-4e9b-9509-c128f4b373b1" ]
+              {
+                "name": "LSCS",
+                "uuid": "70a046cd-827a-4d17-9b99-522e8539be20",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : false
-    }, {
-      "name" : "Nose",
-      "uuid" : "782790f3-ae7a-4191-a7b6-925b6295c895",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Nose",
-        "uuid" : "1bb815e5-8fe7-4769-b989-fdebcd238686",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Birth Defects",
-          "uuid" : "2920d457-972f-4e9b-9509-c128f4b373b1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Nose related Birth Defects, please specify",
-      "uuid" : "41d87736-ab51-4b57-999e-f931b3252f87",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Nose related Birth Defects, please specify",
-        "uuid" : "aa2d63d3-4569-44e5-8220-713f465c1231",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1bb815e5-8fe7-4769-b989-fdebcd238686\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Nose",
-                "conceptUuid" : "1bb815e5-8fe7-4769-b989-fdebcd238686",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Birth Gestation Period",
+          "uuid": "7afb6282-a41b-4e6b-a944-a9cf73d28e3e",
+          "keyValues": [],
+          "concept": {
+            "name": "Birth Gestation Period",
+            "uuid": "2bb79ac5-463b-4940-aa70-5c1b5cfd2045",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Less than 32 weeks",
+                "uuid": "066a76ab-bfdb-4d7f-a75c-e920f73390e9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Birth Defects" ],
-                "answerConceptUuids" : [ "2920d457-972f-4e9b-9509-c128f4b373b1" ]
+              {
+                "name": "Full Term",
+                "uuid": "3950b93a-018b-4da9-8145-98f96c3c8683",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : false
-    }, {
-      "name" : "Eyes",
-      "uuid" : "fee58e6c-1f3b-4cef-be2e-f6266597f847",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Eyes",
-        "uuid" : "7ff4a864-5f83-434c-8082-d5267657aa19",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Birth Defects",
-          "uuid" : "2920d457-972f-4e9b-9509-c128f4b373b1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Eyes related Birth Defects, please specify",
-      "uuid" : "ec067731-39f0-4618-b6e6-c2f620d3a524",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Eyes related Birth Defects, please specify",
-        "uuid" : "9c3a0f47-bf07-4167-a3d8-78ee65b04d97",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"7ff4a864-5f83-434c-8082-d5267657aa19\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Eyes",
-                "conceptUuid" : "7ff4a864-5f83-434c-8082-d5267657aa19",
-                "conceptDataType" : "Coded"
-              },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Birth Defects" ],
-                "answerConceptUuids" : [ "2920d457-972f-4e9b-9509-c128f4b373b1" ]
-              },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : false
-    }, {
-      "name" : "Lips",
-      "uuid" : "b99c029c-b870-4501-86d1-f86925ea8159",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Lips",
-        "uuid" : "a0f68373-12ea-4fda-b26b-df7ba4cc1ff3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Cleft",
-          "uuid" : "0fd90bf0-b7d0-492f-ac32-083cd6d63217",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Palate",
-      "uuid" : "357acce0-90f6-46da-977c-2fca2814e0d5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Palate",
-        "uuid" : "4a29be5d-9239-4ed2-a89e-795299ee9510",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Cleft",
-          "uuid" : "0fd90bf0-b7d0-492f-ac32-083cd6d63217",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Opening of the anus",
-      "uuid" : "7c657e53-a5c3-46ad-a31b-bb10f60a5905",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Opening of the rectum",
-        "uuid" : "41356ac9-ac8c-4c46-9ea2-25856dba14d8",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Narrow",
-          "uuid" : "214b69f1-4400-431f-89f2-b22b23e50960",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Closed",
-          "uuid" : "a8c69141-9b5a-445e-be7b-9c7867703ace",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+              {
+                "name": "Less than 37 weeks",
+                "uuid": "330d0fcc-3967-4d30-8406-aff9c6c807f3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": false
         }
-      } ]
-    } ],
-    "display" : "Craniofacial and Congenital Anomalies",
-    "timed" : false
-  }, {
-    "uuid" : "6f82a82c-110a-49cb-90ed-0351c60ccf5a",
-    "name" : "Genital Related Details",
-    "displayOrder" : 5.0,
-    "formElements" : [ {
-      "name" : "Male Genital",
-      "uuid" : "9463ca82-03ce-43dc-8caa-79799ad13c0b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Male Genital",
-        "uuid" : "8ab3b580-b5f3-4b1f-ab19-18daf046d8f9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Testicles descended",
-          "uuid" : "8ba7f14d-34bf-4ac2-9971-6125d2942fc7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Testicles Undescended",
-          "uuid" : "9f770b21-c02e-4ad6-ac21-07bb250d5a50",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Undescended",
-          "uuid" : "93aba220-e3aa-43ce-9688-c2965ec3545a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.gender.equals(\"Male\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "gender"
-              },
-              "rhs" : {
-                "type" : "value",
-                "value" : "Male"
-              },
-              "operator" : "equals"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Female Genital, Discharge?",
-      "uuid" : "5387a131-98eb-4fb1-803d-6393c6b8ef22",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Female Genital, Discharge?",
-        "uuid" : "75ae0791-557f-495a-a55b-594313e7f5db",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.gender.equals(\"Female\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "gender"
-              },
-              "rhs" : {
-                "type" : "value",
-                "value" : "Female"
-              },
-              "operator" : "equals"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : false
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
             },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
         }
-      } ]
-    } ],
-    "display" : "Genital Related Details",
-    "timed" : false
-  }, {
-    "uuid" : "fec77a57-7f32-4a5f-b68f-ceead2a9e606",
-    "name" : "Mouth Related Details",
-    "displayOrder" : 6.0,
-    "formElements" : [ {
-      "name" : "Tip of the Tongue",
-      "uuid" : "7230e5db-98df-4642-b71a-5d571f714afa",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Tip of the Tongue",
-        "uuid" : "1235fb53-f4af-4cd6-a26f-7f5bcc9a927e",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Round",
-          "uuid" : "9d6b95ac-82a6-4086-8138-8734cc43578c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Split",
-          "uuid" : "57e50391-a152-48fb-81a9-9261d6f8db17",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Tongue Tie",
-      "uuid" : "c19b23eb-51fa-4b78-be9c-9cc8b1b27e74",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Tongue Tie",
-        "uuid" : "31fbb608-94aa-41be-bae2-b3cdae072d91",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Teeth",
-      "uuid" : "39e573ff-5bae-4f94-a900-6063a69f487b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teeth",
-        "uuid" : "c8e6a03c-dc78-47dc-be4b-3419d27d2191",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Present",
-          "uuid" : "a7a88e30-5755-4d87-befc-81e575b3a1a1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Absent",
-          "uuid" : "a39707db-d3c7-4fa1-b1c3-671ad45f1a42",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+      ],
+      "display": "Birth Details",
+      "timed": false
+    },
+    {
+      "uuid": "44843261-6773-4ddb-b974-ba5d64136699",
+      "name": "Vitals",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Weight",
+          "uuid": "ed899bc5-230a-4264-bc97-7f1f7f15a5a3",
+          "keyValues": [],
+          "concept": {
+            "name": "Weight",
+            "uuid": "75b1656e-2777-4753-9612-ce03a766a5e1",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 300.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"148fb61a-9d85-4876-b20f-50235c0d1d6e\").greaterThan(5).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Weight should be between 0 to 5 Kgs\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Weight should be between 0 to 5 Kgs"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Weight",
+                          "conceptUuid": "75b1656e-2777-4753-9612-ce03a766a5e1",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 5
+                        },
+                        "operator": "greaterThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Height",
+          "uuid": "c9032ade-686d-4076-87eb-c4ab7625cf25",
+          "keyValues": [],
+          "concept": {
+            "name": "Height",
+            "uuid": "d883d5fe-e17d-4136-b989-089fa0295e34",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 250.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        },
+        {
+          "name": "Hb",
+          "uuid": "6ff4a18b-3870-4345-bc7d-3fa8a3e00927",
+          "keyValues": [],
+          "concept": {
+            "name": "Hb Birth Form",
+            "uuid": "84ce3b91-0164-4e1f-834e-507aa63db9f4",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 20.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": false
         }
-      } ]
-    } ],
-    "display" : "Mouth Related Details",
-    "timed" : false
-  }, {
-    "uuid" : "3abafe0c-0e7e-406c-97ac-f55b7c02cc29",
-    "name" : "Neck & Spine Details",
-    "displayOrder" : 7.0,
-    "formElements" : [ {
-      "name" : "Shape of the Back Spine",
-      "uuid" : "b0422079-232e-4a42-8c09-e52379a55b90",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Shape of the Back Spine",
-        "uuid" : "bf26d586-8672-4455-94f9-dcf1a1e5fbd2",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Bent",
-          "uuid" : "85bc34b1-574e-4e05-8333-e94f743cdd39",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Neck",
-      "uuid" : "a4d4ac67-ce19-4bcd-9ddf-15a503cb6c36",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Neck",
-        "uuid" : "3396e72b-2b58-4ea1-aadf-3e121d71bd08",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "unique" : true,
-          "active" : true
-        }, {
-          "name" : "Swelling",
-          "uuid" : "e7b32ebd-1eac-49a7-813e-0f2c68140ae0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Short",
-          "uuid" : "0661b1eb-c97d-45b7-b5d2-0e7d0672a03b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Cried immediately after birth",
-      "uuid" : "98cda666-e314-4cf5-b1ae-84dc73f5cf3f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Delayed cry after birth",
-        "uuid" : "49a7857f-3cba-477c-be3a-b1b81c593a86",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
             },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
         }
-      } ]
-    } ],
-    "display" : "Neck & Spine Details",
-    "timed" : false
-  }, {
-    "uuid" : "a1180c27-9cda-4815-b74a-81b02e806a17",
-    "name" : "Breast Feeding Detail",
-    "displayOrder" : 8.0,
-    "formElements" : [ {
-      "name" : "Breast feed within 1 hour",
-      "uuid" : "d89bc793-0257-4b95-a410-e671fabe8904",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Breast feed within 1 hour",
-        "uuid" : "6d87c91c-de2b-4d75-85d2-c901b0deb698",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Delayed cry after birth",
-      "uuid" : "3003b0c2-9783-41a2-b4dd-434a2a61acbc",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Delayed cry after birth",
-        "uuid" : "49a7857f-3cba-477c-be3a-b1b81c593a86",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "hideFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Do you want to cancel Birth Form?",
-              "conceptUuid" : "33a9a011-1d25-41fb-90d3-c51ced1867a3",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "09149611-0d88-4cf2-9031-118240d02f8c" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+      ],
+      "display": "Vitals",
+      "timed": false
+    },
+    {
+      "uuid": "d4e9a52b-5aa0-408c-9782-4573d9f63a20",
+      "name": "Craniofacial and Congenital Anomalies",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "Head Size",
+          "uuid": "50b68c49-c3b3-407e-9a76-98bc488cca3d",
+          "keyValues": [],
+          "concept": {
+            "name": "Head Size",
+            "uuid": "2fddc3fb-41b2-4030-abc2-01e29dac1b92",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Big",
+                "uuid": "63aadedb-be59-4712-a0b2-0db28b47da22",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Average",
+                "uuid": "c8ab4338-17c4-49d0-ab9a-548594d6c74f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Small",
+                "uuid": "87beb69f-2dc7-4400-95ac-cfeb052bd18a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Ear",
+          "uuid": "8503450d-f06f-4e58-9d8f-383be3a5b9bd",
+          "keyValues": [],
+          "concept": {
+            "name": "Ear",
+            "uuid": "e91ba5ed-83cd-4276-b884-4824e2de5b33",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Birth Defects",
+                "uuid": "408ce177-eac2-4103-8b5e-3f8bc67bea2b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Ear related Birth Defects, please specify",
+          "uuid": "e0482846-2374-4fd9-aa7c-1a4a6cdc2c0c",
+          "keyValues": [],
+          "concept": {
+            "name": "Ear related Birth Defects, please specify",
+            "uuid": "73732609-83d3-488c-b2ba-8452a136072d",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"e91ba5ed-83cd-4276-b884-4824e2de5b33\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Ear",
+                          "conceptUuid": "e91ba5ed-83cd-4276-b884-4824e2de5b33",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Birth Defects"
+                          ],
+                          "answerConceptUuids": [
+                            "408ce177-eac2-4103-8b5e-3f8bc67bea2b"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": false
+        },
+        {
+          "name": "Nose",
+          "uuid": "782790f3-ae7a-4191-a7b6-925b6295c895",
+          "keyValues": [],
+          "concept": {
+            "name": "Nose",
+            "uuid": "1bb815e5-8fe7-4769-b989-fdebcd238686",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Birth Defects",
+                "uuid": "408ce177-eac2-4103-8b5e-3f8bc67bea2b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Nose related Birth Defects, please specify",
+          "uuid": "41d87736-ab51-4b57-999e-f931b3252f87",
+          "keyValues": [],
+          "concept": {
+            "name": "Nose related Birth Defects, please specify",
+            "uuid": "aa2d63d3-4569-44e5-8220-713f465c1231",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"1bb815e5-8fe7-4769-b989-fdebcd238686\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Nose",
+                          "conceptUuid": "1bb815e5-8fe7-4769-b989-fdebcd238686",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Birth Defects"
+                          ],
+                          "answerConceptUuids": [
+                            "408ce177-eac2-4103-8b5e-3f8bc67bea2b"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": false
+        },
+        {
+          "name": "Eyes",
+          "uuid": "fee58e6c-1f3b-4cef-be2e-f6266597f847",
+          "keyValues": [],
+          "concept": {
+            "name": "Eyes",
+            "uuid": "92c9babb-e846-453e-939d-f8ff4741a6db",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Birth Defects",
+                "uuid": "408ce177-eac2-4103-8b5e-3f8bc67bea2b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Eyes related Birth Defects, please specify",
+          "uuid": "ec067731-39f0-4618-b6e6-c2f620d3a524",
+          "keyValues": [],
+          "concept": {
+            "name": "Eyes related Birth Defects, please specify",
+            "uuid": "9c3a0f47-bf07-4167-a3d8-78ee65b04d97",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"7ff4a864-5f83-434c-8082-d5267657aa19\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Eyes",
+                          "conceptUuid": "92c9babb-e846-453e-939d-f8ff4741a6db",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Birth Defects"
+                          ],
+                          "answerConceptUuids": [
+                            "408ce177-eac2-4103-8b5e-3f8bc67bea2b"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": false
+        },
+        {
+          "name": "Lips",
+          "uuid": "b99c029c-b870-4501-86d1-f86925ea8159",
+          "keyValues": [],
+          "concept": {
+            "name": "Lips",
+            "uuid": "a0f68373-12ea-4fda-b26b-df7ba4cc1ff3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Cleft",
+                "uuid": "0fd90bf0-b7d0-492f-ac32-083cd6d63217",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Palate",
+          "uuid": "357acce0-90f6-46da-977c-2fca2814e0d5",
+          "keyValues": [],
+          "concept": {
+            "name": "Palate",
+            "uuid": "4a29be5d-9239-4ed2-a89e-795299ee9510",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Cleft",
+                "uuid": "0fd90bf0-b7d0-492f-ac32-083cd6d63217",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Opening of the anus",
+          "uuid": "7c657e53-a5c3-46ad-a31b-bb10f60a5905",
+          "keyValues": [],
+          "concept": {
+            "name": "Opening of the rectum",
+            "uuid": "41356ac9-ac8c-4c46-9ea2-25856dba14d8",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Narrow",
+                "uuid": "214b69f1-4400-431f-89f2-b22b23e50960",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Closed",
+                "uuid": "a8c69141-9b5a-445e-be7b-9c7867703ace",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Breast Feeding Detail",
-    "timed" : false
-  } ],
-  "decisionRule" : "\"use strict\";\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    const moment = imports.moment;\n    const _ = imports.lodash;\n    const individualService = params.services.individualService;\n    let mother = null;\n    let ancEncounters = [];\n    let latestAnc = null;\n\n    function getMatchingConditions(conditionList) { \n        return conditionList\n            .filter(condition => condition.conditionRule)\n            .map(condition => condition.value);\n    }\n    const individual = programEncounter.programEnrolment.individual;\n    const lowestAddressLevel = individual.lowestAddressLevel;\n\n    const motherUUID = individual.getObservationValue(\"670f4d67-851d-4c6e-acd4-7c537715c908\");\n    if(motherUUID){\n        mother = individualService.getSubjectByUUID(motherUUID)\n    }\n    if(mother){\n        let pregnancyEnrolments = mother.enrolments;\n        let requiredEnrolment = null;\n        for (const enrolment of pregnancyEnrolments) {\n            let deliveryEncounter = enrolment.getEncountersOfType(\"Delivery\");\n            if(deliveryEncounter.length == 0){\n                continue;\n            } \n            else {\n                deliveryEncounter = deliveryEncounter[0];\n            }\n\n            const deliveryDate = moment(deliveryEncounter.getObservationValue(\"76d5d509-ca1b-45b7-863f-536d5f65d06f\")).startOf('day'); \n            const childDOB = moment(individual.dateOfBirth).startOf('day');\n            const differenceInDays = deliveryDate.diff(childDOB, 'days');\n            if(differenceInDays <= 2 &&  differenceInDays >= -2){\n                requiredEnrolment = enrolment;\n                break;\n            }\n        }\n        \n\n        if(requiredEnrolment){\n            ancEncounters = requiredEnrolment.getEncountersOfType(\"ANC\");\n            if(ancEncounters.length > 0){\n                latestAnc = ancEncounters[0];\n            }\n        }\n    }\n        \n \n    const highRiskConditionList = [\n        {\n            value: \"Head Size: Small or Big\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"2fddc3fb-41b2-4030-abc2-01e29dac1b92\").containsAnyAnswerConceptName(\"87beb69f-2dc7-4400-95ac-cfeb052bd18a\",\"63aadedb-be59-4712-a0b2-0db28b47da22\").matches()\n        },\n        {\n            value: \"Birth Weight less than 1.5 kg\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"148fb61a-9d85-4876-b20f-50235c0d1d6e\").lessThan(1.5).matches()\n        },\n        {\n            value: \"Gestation age less than 32 weeks\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"2bb79ac5-463b-4940-aa70-5c1b5cfd2045\").containsAnswerConceptName(\"066a76ab-bfdb-4d7f-a75c-e920f73390e9\").matches()\n        },\n        {\n            value: \"Did not cry immediately after birth\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"49a7857f-3cba-477c-be3a-b1b81c593a86\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches()\n        },\n        {\n            value: \"Birth Defect: Ear\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"e91ba5ed-83cd-4276-b884-4824e2de5b33\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches()\n        },\n        {\n            value: \"Birth Defect: Eyes\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"7ff4a864-5f83-434c-8082-d5267657aa19\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches()\n        },\n        {\n            value: \"Birth Defect: Lips\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"a0f68373-12ea-4fda-b26b-df7ba4cc1ff3\").containsAnswerConceptName(\"0fd90bf0-b7d0-492f-ac32-083cd6d63217\").matches()\n        },\n        {\n            value: \"Birth Defect: Nose\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"1bb815e5-8fe7-4769-b989-fdebcd238686\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches()\n        },\n        {\n            value: \"Palate: Cleft\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"4a29be5d-9239-4ed2-a89e-795299ee9510\").containsAnswerConceptName(\"0fd90bf0-b7d0-492f-ac32-083cd6d63217\").matches()\n        },\n        {\n            value: \"Anal Opening: Narrow or Absent\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"41356ac9-ac8c-4c46-9ea2-25856dba14d8\").containsAnyAnswerConceptName(\"214b69f1-4400-431f-89f2-b22b23e50960\",\"a8c69141-9b5a-445e-be7b-9c7867703ace\").matches()\n        },\n        {\n            value: \"Testicles Undescended\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"8ab3b580-b5f3-4b1f-ab19-18daf046d8f9\").containsAnswerConceptName(\"9f770b21-c02e-4ad6-ac21-07bb250d5a50\").matches()\n        },\n        {\n            value: \"Curved backbone\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"bf26d586-8672-4455-94f9-dcf1a1e5fbd2\").containsAnswerConceptName(\"85bc34b1-574e-4e05-8333-e94f743cdd39\").matches()\n        },\n        {\n            value: \"Short or Swollen Neck\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"3396e72b-2b58-4ea1-aadf-3e121d71bd08\").containsAnyAnswerConceptName(\"0661b1eb-c97d-45b7-b5d2-0e7d0672a03b\",\"e7b32ebd-1eac-49a7-813e-0f2c68140ae0\").matches()\n        }\n    ]\n\n    let motherHighRiskConditionList = [\n        {\n            value:  \"Mother's Chronic Disease: HIV\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"f0025d4d-9798-4b21-bcb6-d685e78ade4e\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Tuberculosis\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"e54866ed-cac2-4109-b426-bb2e2737e289\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Syphilis\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"358b7cb1-cafd-47c0-8e1b-7351b57269fc\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Leprosy\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"aad0bfaa-a2bf-4d9b-aa99-84b8302b2dde\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Hepatitis B\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"367db94f-1704-4df3-b15f-437217c5f881\") == 'Yes'\n        },\n        {\n            value: \"Mother's Temperature is greater than or equal to 100 F\",\n            conditionRule: ancEncounters.some((anc)=> anc.getObservationValue(\"3f9dca2f-f1f5-4cec-a46a-9fdc2b39a442\") >= 100)\n        }\n    ]\n        \n    const highRiskValues = getMatchingConditions(highRiskConditionList);\n    const motherHighRiskValues = getMatchingConditions(motherHighRiskConditionList);\n    \n    const height = programEncounter.getObservationValue(\"Height\");\n    const weight = programEncounter.getObservationValue(\"Weight\");\n    const asOnDate = programEncounter.encounterDateTime;\n    const individual = programEncounter.programEnrolment.individual;\n    const age = programEncounter.programEnrolment.individual.getAgeInMonths();\n    \n    const getGradeforZscore = (zScore) => {\n        let grade;\n        if (zScore <= -3) {\n            grade = 3;\n        } else if (zScore > -3 && zScore < -2) {\n            grade = 2;\n        } else if (zScore >= -2) {\n            grade = 1;\n        }\n        return grade;\n    };\n    \n    const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n    /*Weight for age*/\n    const zScoreGradeStatusMappingWeightForAge = {\n      '1': 'Green',\n      '2': 'Yellow',\n      '3': 'Red'\n    };\n    \n    const wfaGrade = getGradeforZscore(zScoresForChild.wfa);\n    const wfaStatus = zScoreGradeStatusMappingWeightForAge[wfaGrade];\n    const wfaZScore= zScoresForChild.wfa;\n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Weight for Age)\", value: wfaZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Colour (Weight for Age)\", value: wfaStatus});  \n    \n    /*Weight for age*/\n    \n    /*Height for age*/\n    const zScoreGradeStatusMappingHeightForAge = {\n      '1': 'Normal Height',\n      '2': 'Stunted',\n      '3': 'Severely Stunted'\n    };\n\n    const hfaGrade = getGradeforZscore(zScoresForChild.hfa);\n    const hfaZScore = zScoresForChild.hfa;\n    const hfaStatus = zScoreGradeStatusMappingHeightForAge[hfaGrade];\n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Height for Age)\", value: hfaZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Category (Height for Age)\", value: hfaStatus});  \n    /*Height for age*/\n    \n    \n    /*Weight for height*/\n    const zScoreGradeStatusMappingWeightForHeight = {\n      '1': 'Normal',\n      '2': 'Moderate Wasting',\n      '3': 'Severe Wasting'\n    };\n    \n    const wfhGrade = getGradeforZscore(zScoresForChild.wfh);\n    const wfhStatus = zScoreGradeStatusMappingWeightForHeight[wfhGrade];\n    const wfhZScore = zScoresForChild.wfh;\n    \n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Weight for Height)\", value: wfhZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Category (Weight for Height)\", value: wfhStatus});  \n    /*Weight for height*/\n    \n    enrolmentDecisions.push({name: \"High risk condition for child\", value: highRiskValues}); \n    encounterDecisions.push({name: \"High risk condition for child\", value: highRiskValues}); \n    encounterDecisions.push({name: \"Child at High Risk due to mother's high risk condition\", value: motherHighRiskValues}); \n\n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n   \n    return decisions;\n};",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ {
-    "name" : "Child at High Risk due to mother's high risk condition",
-    "uuid" : "c665033d-b172-4c1d-be72-c4161afea912",
-    "dataType" : "Coded",
-    "answers" : [ {
-      "name" : "Mother's Temperature is greater than or equal to 100 F",
-      "uuid" : "182d32dd-80d8-451a-858a-1bfeefc02e60",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 5.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Mother's Chronic Disease: Syphilis",
-      "uuid" : "608215e9-f0d8-4672-9495-a2d0138f49e0",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 2.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Mother's Chronic Disease: Hepatitis B",
-      "uuid" : "edaeeec9-caa5-4fe0-930a-a9ac670ccd08",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 4.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Mother's Chronic Disease: Leprosy",
-      "uuid" : "d5de9004-2161-4311-ac59-9c93845d5e97",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 3.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Mother's Chronic Disease: HIV",
-      "uuid" : "381c07c5-1f89-4657-b9ec-66de5af68bc5",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 0.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Mother's Chronic Disease: Tuberculosis",
-      "uuid" : "b7db4453-42a4-443d-b437-07044a8ac819",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 1.0,
-      "abnormal" : true,
-      "active" : true
-    } ],
-    "active" : true,
-    "keyValues" : [ ]
-  }, {
-    "name" : "High risk condition for child",
-    "uuid" : "c3aa61b5-7010-4790-bc57-fea57b5d1129",
-    "dataType" : "Coded",
-    "answers" : [ {
-      "name" : "Head Size: Small or Big",
-      "uuid" : "12aec86d-fcba-46aa-bad1-77f55578d323",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 0.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Curved backbone",
-      "uuid" : "64dc0363-9a2a-43f4-b8d6-b1ec1a7ed6e2",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 12.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Short or Swollen Neck",
-      "uuid" : "0972f1b0-16e4-4cb3-9d49-7dcaed038b3b",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 13.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Birth Defect: Nose",
-      "uuid" : "9f18f318-c523-4ae2-a382-c323514693c6",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 8.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Anal Opening: Narrow or Absent",
-      "uuid" : "a6155ad9-4912-4adf-8c6c-cd560bdd11b8",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 10.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Birth Defect: Ear",
-      "uuid" : "5f9eddbb-9d98-495d-81be-758f880ea608",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 5.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Low Birth Weight",
-      "uuid" : "fd9a3809-fa03-43bb-a8b5-4f64ae9f4309",
-      "dataType" : "Numeric",
-      "answers" : [ ],
-      "order" : 2.0,
-      "lowAbsolute" : 0.0,
-      "highAbsolute" : 100.0,
-      "abnormal" : true,
-      "active" : true,
-      "keyValues" : [ ]
-    }, {
-      "name" : "Gestation age less than 32 weeks",
-      "uuid" : "581690a9-374d-44f0-9032-1b84fc16bf51",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 3.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Descended Testicles",
-      "uuid" : "7e195ae0-e55f-4585-b643-fc1c107575ef",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 11.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Birth Defect: Eyes",
-      "uuid" : "51e3731c-b6e1-4751-a04b-0f4e161ebcc9",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 6.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Birth Defect: Lips",
-      "uuid" : "b1e51f28-bd19-4b6f-ba55-54af7c079d39",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 7.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Birth Weight less than 1.5 kg",
-      "uuid" : "ac616a97-f544-4866-98ff-820be9807bb2",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 1.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Did not cry immediately after birth",
-      "uuid" : "9639509f-8daa-4435-94fe-2ede963f1306",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 4.0,
-      "abnormal" : true,
-      "active" : true
-    }, {
-      "name" : "Palate: Cleft",
-      "uuid" : "1a944a43-5d2c-4d73-b4a3-0b50b004d06b",
-      "dataType" : "NA",
-      "answers" : [ ],
-      "order" : 9.0,
-      "abnormal" : true,
-      "active" : true
-    } ],
-    "active" : true,
-    "keyValues" : [ ]
-  } ]
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Craniofacial and Congenital Anomalies",
+      "timed": false
+    },
+    {
+      "uuid": "6f82a82c-110a-49cb-90ed-0351c60ccf5a",
+      "name": "Genital Related Details",
+      "displayOrder": 5.0,
+      "formElements": [
+        {
+          "name": "Male Genital",
+          "uuid": "9463ca82-03ce-43dc-8caa-79799ad13c0b",
+          "keyValues": [],
+          "concept": {
+            "name": "Male Genital",
+            "uuid": "8ab3b580-b5f3-4b1f-ab19-18daf046d8f9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Testicles descended",
+                "uuid": "8ba7f14d-34bf-4ac2-9971-6125d2942fc7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Testicles Undescended",
+                "uuid": "9f770b21-c02e-4ad6-ac21-07bb250d5a50",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Undescended",
+                "uuid": "93aba220-e3aa-43ce-9688-c2965ec3545a",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.gender.equals(\"Male\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "gender"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": "Male"
+                        },
+                        "operator": "equals"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Female Genital, Discharge?",
+          "uuid": "5387a131-98eb-4fb1-803d-6393c6b8ef22",
+          "keyValues": [],
+          "concept": {
+            "name": "Female Genital, Discharge?",
+            "uuid": "75ae0791-557f-495a-a55b-594313e7f5db",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.gender.equals(\"Female\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "gender"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": "Female"
+                        },
+                        "operator": "equals"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": false
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Genital Related Details",
+      "timed": false
+    },
+    {
+      "uuid": "fec77a57-7f32-4a5f-b68f-ceead2a9e606",
+      "name": "Mouth Related Details",
+      "displayOrder": 6.0,
+      "formElements": [
+        {
+          "name": "Tip of the Tongue",
+          "uuid": "7230e5db-98df-4642-b71a-5d571f714afa",
+          "keyValues": [],
+          "concept": {
+            "name": "Tip of the Tongue",
+            "uuid": "1235fb53-f4af-4cd6-a26f-7f5bcc9a927e",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Round",
+                "uuid": "9d6b95ac-82a6-4086-8138-8734cc43578c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Split",
+                "uuid": "57e50391-a152-48fb-81a9-9261d6f8db17",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Tongue Tie",
+          "uuid": "c19b23eb-51fa-4b78-be9c-9cc8b1b27e74",
+          "keyValues": [],
+          "concept": {
+            "name": "Tongue Tie",
+            "uuid": "31fbb608-94aa-41be-bae2-b3cdae072d91",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Teeth",
+          "uuid": "39e573ff-5bae-4f94-a900-6063a69f487b",
+          "keyValues": [],
+          "concept": {
+            "name": "Teeth",
+            "uuid": "c8e6a03c-dc78-47dc-be4b-3419d27d2191",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Present",
+                "uuid": "57b51d52-981f-4af2-b133-aeffa6d00757",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Absent",
+                "uuid": "10885638-561a-42b6-8b24-8daa01864c89",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Mouth Related Details",
+      "timed": false
+    },
+    {
+      "uuid": "3abafe0c-0e7e-406c-97ac-f55b7c02cc29",
+      "name": "Neck & Spine Details",
+      "displayOrder": 7.0,
+      "formElements": [
+        {
+          "name": "Shape of the Back Spine",
+          "uuid": "b0422079-232e-4a42-8c09-e52379a55b90",
+          "keyValues": [],
+          "concept": {
+            "name": "Shape of the Back Spine",
+            "uuid": "bf26d586-8672-4455-94f9-dcf1a1e5fbd2",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Bent",
+                "uuid": "85bc34b1-574e-4e05-8333-e94f743cdd39",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Neck",
+          "uuid": "a4d4ac67-ce19-4bcd-9ddf-15a503cb6c36",
+          "keyValues": [],
+          "concept": {
+            "name": "Neck",
+            "uuid": "3396e72b-2b58-4ea1-aadf-3e121d71bd08",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "unique": true,
+                "active": true
+              },
+              {
+                "name": "Swelling",
+                "uuid": "2b6d2e99-277b-4aa3-acd1-58742083b34f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Short",
+                "uuid": "0661b1eb-c97d-45b7-b5d2-0e7d0672a03b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Cried immediately after birth",
+          "uuid": "98cda666-e314-4cf5-b1ae-84dc73f5cf3f",
+          "keyValues": [],
+          "concept": {
+            "name": "Delayed cry after birth",
+            "uuid": "49a7857f-3cba-477c-be3a-b1b81c593a86",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Neck & Spine Details",
+      "timed": false
+    },
+    {
+      "uuid": "a1180c27-9cda-4815-b74a-81b02e806a17",
+      "name": "Breast Feeding Detail",
+      "displayOrder": 8.0,
+      "formElements": [
+        {
+          "name": "Breast feed within 1 hour",
+          "uuid": "d89bc793-0257-4b95-a410-e671fabe8904",
+          "keyValues": [],
+          "concept": {
+            "name": "Breast feed within 1 hour",
+            "uuid": "6d87c91c-de2b-4d75-85d2-c901b0deb698",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Delayed cry after birth",
+          "uuid": "3003b0c2-9783-41a2-b4dd-434a2a61acbc",
+          "keyValues": [],
+          "concept": {
+            "name": "Delayed cry after birth",
+            "uuid": "49a7857f-3cba-477c-be3a-b1b81c593a86",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"33a9a011-1d25-41fb-90d3-c51ced1867a3\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches();\n  \n        visibility = !(condition11 );\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "hideFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Do you want to cancel Birth Form?",
+                      "conceptUuid": "33a9a011-1d25-41fb-90d3-c51ced1867a3",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Breast Feeding Detail",
+      "timed": false
+    }
+  ],
+  "decisionRule": "\"use strict\";\n({params, imports}) => {\n    const programEncounter = params.entity;\n    const decisions = params.decisions;\n    const enrolmentDecisions = [];\n    const encounterDecisions = [];\n    const registrationDecisions = [];\n    const moment = imports.moment;\n    const _ = imports.lodash;\n    const individualService = params.services.individualService;\n    let mother = null;\n    let ancEncounters = [];\n    let latestAnc = null;\n\n    function getMatchingConditions(conditionList) { \n        return conditionList\n            .filter(condition => condition.conditionRule)\n            .map(condition => condition.value);\n    }\n    const individual = programEncounter.programEnrolment.individual;\n    const lowestAddressLevel = individual.lowestAddressLevel;\n\n    const motherUUID = individual.getObservationValue(\"670f4d67-851d-4c6e-acd4-7c537715c908\");\n    if(motherUUID){\n        mother = individualService.getSubjectByUUID(motherUUID)\n    }\n    if(mother){\n        let pregnancyEnrolments = mother.enrolments;\n        let requiredEnrolment = null;\n        for (const enrolment of pregnancyEnrolments) {\n            let deliveryEncounter = enrolment.getEncountersOfType(\"Delivery\");\n            if(deliveryEncounter.length == 0){\n                continue;\n            } \n            else {\n                deliveryEncounter = deliveryEncounter[0];\n            }\n\n            const deliveryDate = moment(deliveryEncounter.getObservationValue(\"76d5d509-ca1b-45b7-863f-536d5f65d06f\")).startOf('day'); \n            const childDOB = moment(individual.dateOfBirth).startOf('day');\n            const differenceInDays = deliveryDate.diff(childDOB, 'days');\n            if(differenceInDays <= 2 &&  differenceInDays >= -2){\n                requiredEnrolment = enrolment;\n                break;\n            }\n        }\n        \n\n        if(requiredEnrolment){\n            ancEncounters = requiredEnrolment.getEncountersOfType(\"ANC\");\n            if(ancEncounters.length > 0){\n                latestAnc = ancEncounters[0];\n            }\n        }\n    }\n        \n \n    const highRiskConditionList = [\n        {\n            value: \"Head Size: Small or Big\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"2fddc3fb-41b2-4030-abc2-01e29dac1b92\").containsAnyAnswerConceptName(\"87beb69f-2dc7-4400-95ac-cfeb052bd18a\",\"63aadedb-be59-4712-a0b2-0db28b47da22\").matches()\n        },\n        {\n            value: \"Birth Weight less than 1.5 kg\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"148fb61a-9d85-4876-b20f-50235c0d1d6e\").lessThan(1.5).matches()\n        },\n        {\n            value: \"Gestation age less than 32 weeks\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"2bb79ac5-463b-4940-aa70-5c1b5cfd2045\").containsAnswerConceptName(\"066a76ab-bfdb-4d7f-a75c-e920f73390e9\").matches()\n        },\n        {\n            value: \"Did not cry immediately after birth\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"49a7857f-3cba-477c-be3a-b1b81c593a86\").containsAnswerConceptName(\"09149611-0d88-4cf2-9031-118240d02f8c\").matches()\n        },\n        {\n            value: \"Birth Defect: Ear\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"e91ba5ed-83cd-4276-b884-4824e2de5b33\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches()\n        },\n        {\n            value: \"Birth Defect: Eyes\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"7ff4a864-5f83-434c-8082-d5267657aa19\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches()\n        },\n        {\n            value: \"Birth Defect: Lips\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"a0f68373-12ea-4fda-b26b-df7ba4cc1ff3\").containsAnswerConceptName(\"0fd90bf0-b7d0-492f-ac32-083cd6d63217\").matches()\n        },\n        {\n            value: \"Birth Defect: Nose\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"1bb815e5-8fe7-4769-b989-fdebcd238686\").containsAnswerConceptName(\"2920d457-972f-4e9b-9509-c128f4b373b1\").matches()\n        },\n        {\n            value: \"Palate: Cleft\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"4a29be5d-9239-4ed2-a89e-795299ee9510\").containsAnswerConceptName(\"0fd90bf0-b7d0-492f-ac32-083cd6d63217\").matches()\n        },\n        {\n            value: \"Anal Opening: Narrow or Absent\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"41356ac9-ac8c-4c46-9ea2-25856dba14d8\").containsAnyAnswerConceptName(\"214b69f1-4400-431f-89f2-b22b23e50960\",\"a8c69141-9b5a-445e-be7b-9c7867703ace\").matches()\n        },\n        {\n            value: \"Testicles Undescended\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"8ab3b580-b5f3-4b1f-ab19-18daf046d8f9\").containsAnswerConceptName(\"9f770b21-c02e-4ad6-ac21-07bb250d5a50\").matches()\n        },\n        {\n            value: \"Curved backbone\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"bf26d586-8672-4455-94f9-dcf1a1e5fbd2\").containsAnswerConceptName(\"85bc34b1-574e-4e05-8333-e94f743cdd39\").matches()\n        },\n        {\n            value: \"Short or Swollen Neck\",\n            conditionRule: new imports.rulesConfig.RuleCondition({programEncounter}).when.valueInEncounter(\"3396e72b-2b58-4ea1-aadf-3e121d71bd08\").containsAnyAnswerConceptName(\"0661b1eb-c97d-45b7-b5d2-0e7d0672a03b\",\"e7b32ebd-1eac-49a7-813e-0f2c68140ae0\").matches()\n        }\n    ]\n\n    let motherHighRiskConditionList = [\n        {\n            value:  \"Mother's Chronic Disease: HIV\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"f0025d4d-9798-4b21-bcb6-d685e78ade4e\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Tuberculosis\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"e54866ed-cac2-4109-b426-bb2e2737e289\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Syphilis\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"358b7cb1-cafd-47c0-8e1b-7351b57269fc\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Leprosy\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"aad0bfaa-a2bf-4d9b-aa99-84b8302b2dde\") == 'Yes'\n        },\n        {\n            value: \"Mother's Chronic Disease: Hepatitis B\",\n            conditionRule: latestAnc && latestAnc.getObservationReadableValue(\"367db94f-1704-4df3-b15f-437217c5f881\") == 'Yes'\n        },\n        {\n            value: \"Mother's Temperature is greater than or equal to 100 F\",\n            conditionRule: ancEncounters.some((anc)=> anc.getObservationValue(\"3f9dca2f-f1f5-4cec-a46a-9fdc2b39a442\") >= 100)\n        }\n    ]\n        \n    const highRiskValues = getMatchingConditions(highRiskConditionList);\n    const motherHighRiskValues = getMatchingConditions(motherHighRiskConditionList);\n    \n    const height = programEncounter.getObservationValue(\"Height\");\n    const weight = programEncounter.getObservationValue(\"Weight\");\n    const asOnDate = programEncounter.encounterDateTime;\n    const individual = programEncounter.programEnrolment.individual;\n    const age = programEncounter.programEnrolment.individual.getAgeInMonths();\n    \n    const getGradeforZscore = (zScore) => {\n        let grade;\n        if (zScore <= -3) {\n            grade = 3;\n        } else if (zScore > -3 && zScore < -2) {\n            grade = 2;\n        } else if (zScore >= -2) {\n            grade = 1;\n        }\n        return grade;\n    };\n    \n    const zScoresForChild = ruleServiceLibraryInterfaceForSharingModules.common.getZScore(individual, asOnDate, weight, height);\n  \n    /*Weight for age*/\n    const zScoreGradeStatusMappingWeightForAge = {\n      '1': 'Green',\n      '2': 'Yellow',\n      '3': 'Red'\n    };\n    \n    const wfaGrade = getGradeforZscore(zScoresForChild.wfa);\n    const wfaStatus = zScoreGradeStatusMappingWeightForAge[wfaGrade];\n    const wfaZScore= zScoresForChild.wfa;\n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Weight for Age)\", value: wfaZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Colour (Weight for Age)\", value: wfaStatus});  \n    \n    /*Weight for age*/\n    \n    /*Height for age*/\n    const zScoreGradeStatusMappingHeightForAge = {\n      '1': 'Normal Height',\n      '2': 'Stunted',\n      '3': 'Severely Stunted'\n    };\n\n    const hfaGrade = getGradeforZscore(zScoresForChild.hfa);\n    const hfaZScore = zScoresForChild.hfa;\n    const hfaStatus = zScoreGradeStatusMappingHeightForAge[hfaGrade];\n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Height for Age)\", value: hfaZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Category (Height for Age)\", value: hfaStatus});  \n    /*Height for age*/\n    \n    \n    /*Weight for height*/\n    const zScoreGradeStatusMappingWeightForHeight = {\n      '1': 'Normal',\n      '2': 'Moderate Wasting',\n      '3': 'Severe Wasting'\n    };\n    \n    const wfhGrade = getGradeforZscore(zScoresForChild.wfh);\n    const wfhStatus = zScoreGradeStatusMappingWeightForHeight[wfhGrade];\n    const wfhZScore = zScoresForChild.wfh;\n    \n    \n    encounterDecisions.push({name: \"Z-Score Gradation Value (Weight for Height)\", value: wfhZScore});\n    encounterDecisions.push({name: \"Z-Score Gradation Category (Weight for Height)\", value: wfhStatus});  \n    /*Weight for height*/\n    \n    enrolmentDecisions.push({name: \"High risk condition for child\", value: highRiskValues}); \n    encounterDecisions.push({name: \"High risk condition for child\", value: highRiskValues}); \n    encounterDecisions.push({name: \"Child at High Risk due to mother's high risk condition\", value: motherHighRiskValues}); \n\n    decisions.enrolmentDecisions.push(...enrolmentDecisions);\n    decisions.encounterDecisions.push(...encounterDecisions);\n   \n    return decisions;\n};",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": [
+    {
+      "name": "Child at High Risk due to mother's high risk condition",
+      "uuid": "c665033d-b172-4c1d-be72-c4161afea912",
+      "dataType": "Coded",
+      "answers": [
+        {
+          "name": "Mother's Temperature is greater than or equal to 100 F",
+          "uuid": "182d32dd-80d8-451a-858a-1bfeefc02e60",
+          "dataType": "NA",
+          "answers": [],
+          "order": 5.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Mother's Chronic Disease: Syphilis",
+          "uuid": "608215e9-f0d8-4672-9495-a2d0138f49e0",
+          "dataType": "NA",
+          "answers": [],
+          "order": 2.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Mother's Chronic Disease: Hepatitis B",
+          "uuid": "edaeeec9-caa5-4fe0-930a-a9ac670ccd08",
+          "dataType": "NA",
+          "answers": [],
+          "order": 4.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Mother's Chronic Disease: Leprosy",
+          "uuid": "d5de9004-2161-4311-ac59-9c93845d5e97",
+          "dataType": "NA",
+          "answers": [],
+          "order": 3.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Mother's Chronic Disease: HIV",
+          "uuid": "381c07c5-1f89-4657-b9ec-66de5af68bc5",
+          "dataType": "NA",
+          "answers": [],
+          "order": 0.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Mother's Chronic Disease: Tuberculosis",
+          "uuid": "b7db4453-42a4-443d-b437-07044a8ac819",
+          "dataType": "NA",
+          "answers": [],
+          "order": 1.0,
+          "abnormal": true,
+          "active": true
+        }
+      ],
+      "active": true,
+      "keyValues": []
+    },
+    {
+      "name": "High risk condition for child",
+      "uuid": "c3aa61b5-7010-4790-bc57-fea57b5d1129",
+      "dataType": "Coded",
+      "answers": [
+        {
+          "name": "Head Size: Small or Big",
+          "uuid": "12aec86d-fcba-46aa-bad1-77f55578d323",
+          "dataType": "NA",
+          "answers": [],
+          "order": 0.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Curved backbone",
+          "uuid": "64dc0363-9a2a-43f4-b8d6-b1ec1a7ed6e2",
+          "dataType": "NA",
+          "answers": [],
+          "order": 12.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Short or Swollen Neck",
+          "uuid": "0972f1b0-16e4-4cb3-9d49-7dcaed038b3b",
+          "dataType": "NA",
+          "answers": [],
+          "order": 13.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Birth Defect: Nose",
+          "uuid": "9f18f318-c523-4ae2-a382-c323514693c6",
+          "dataType": "NA",
+          "answers": [],
+          "order": 8.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Anal Opening: Narrow or Absent",
+          "uuid": "a6155ad9-4912-4adf-8c6c-cd560bdd11b8",
+          "dataType": "NA",
+          "answers": [],
+          "order": 10.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Birth Defect: Ear",
+          "uuid": "5f9eddbb-9d98-495d-81be-758f880ea608",
+          "dataType": "NA",
+          "answers": [],
+          "order": 5.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Low Birth Weight",
+          "uuid": "fd9a3809-fa03-43bb-a8b5-4f64ae9f4309",
+          "dataType": "Numeric",
+          "answers": [],
+          "order": 2.0,
+          "lowAbsolute": 0.0,
+          "highAbsolute": 100.0,
+          "abnormal": true,
+          "active": true,
+          "keyValues": []
+        },
+        {
+          "name": "Gestation age less than 32 weeks",
+          "uuid": "581690a9-374d-44f0-9032-1b84fc16bf51",
+          "dataType": "NA",
+          "answers": [],
+          "order": 3.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Descended Testicles",
+          "uuid": "7e195ae0-e55f-4585-b643-fc1c107575ef",
+          "dataType": "NA",
+          "answers": [],
+          "order": 11.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Birth Defect: Eyes",
+          "uuid": "51e3731c-b6e1-4751-a04b-0f4e161ebcc9",
+          "dataType": "NA",
+          "answers": [],
+          "order": 6.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Birth Defect: Lips",
+          "uuid": "b1e51f28-bd19-4b6f-ba55-54af7c079d39",
+          "dataType": "NA",
+          "answers": [],
+          "order": 7.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Birth Weight less than 1.5 kg",
+          "uuid": "ac616a97-f544-4866-98ff-820be9807bb2",
+          "dataType": "NA",
+          "answers": [],
+          "order": 1.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Did not cry immediately after birth",
+          "uuid": "9639509f-8daa-4435-94fe-2ede963f1306",
+          "dataType": "NA",
+          "answers": [],
+          "order": 4.0,
+          "abnormal": true,
+          "active": true
+        },
+        {
+          "name": "Palate: Cleft",
+          "uuid": "1a944a43-5d2c-4d73-b4a3-0b50b004d06b",
+          "dataType": "NA",
+          "answers": [],
+          "order": 9.0,
+          "abnormal": true,
+          "active": true
+        }
+      ],
+      "active": true,
+      "keyValues": []
+    }
+  ]
 }

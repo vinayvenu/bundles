@@ -1,1652 +1,1911 @@
 {
-  "name" : "SMC Observation",
-  "uuid" : "fdc57e05-1b4c-4cf6-a4e1-470494c1f80a",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "0764893b-a5e6-43aa-8189-44a018891fcd",
-    "name" : "School Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "School Name",
-      "uuid" : "b362085c-0f68-455e-989c-597e21a19079",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "School",
-        "uuid" : "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
-        } ]
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n  \n  const schoolTeacherSubjects = individualService.getSubjectsInLocation(encounter.individual.lowestAddressLevel, 'School');\n  if(schoolTeacherSubjects.length){\n    \n    answersToShow = _.map(schoolTeacherSubjects, ({uuid}) => uuid);\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No schools were found within the selected cluster.');\n    \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Select the date on which this form was filled",
-      "uuid" : "cf239cdd-ebc9-49a2-9eaa-48617c71a00e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Select the date on which this form was filled",
-        "uuid" : "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                return enc.encounterType.name === \"SMC Observation\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "School Details",
-    "timed" : false
-  }, {
-    "uuid" : "6e744fb5-ca39-4c6d-9c3b-534813fc05f2",
-    "name" : "Preparation for effectiveness",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Did the Facilitator arrived on time to school for the meeting?",
-      "uuid" : "3aead1b8-2036-4b63-9859-a7e0ff5e2a11",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator arrived on time to school for the meeting?",
-        "uuid" : "31ac2ecf-5753-46c0-b217-5e63a65e641f",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Facilitator arrived to school 15 minutes before scheduled meeting time?",
-      "uuid" : "0893efe9-0773-4898-b47a-9d005f94043b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Facilitator arrived to school 15 minutes before scheduled meeting time?",
-        "uuid" : "e84874da-8b28-45c9-bba0-c02499355910",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator welcomed participants to the meeting appropriately?",
-      "uuid" : "daebb1be-3d9c-44e5-8ec0-7c216ccada67",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator welcomed participants to the meeting appropriately?",
-        "uuid" : "762e1a92-857c-4c6a-98e7-5c770f2d258b",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator carried materials/instruments relevant for meeting? (Chalk, Pen, Chart, Agenda Circular etc)",
-      "uuid" : "ae96748a-6ffd-449a-bb13-26b1c9ddab5d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator carried materials/instruments relevant for meeting?",
-        "uuid" : "b092510f-37c1-44d5-a813-59dc381ad237",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator came fully prepared with all the relevant materials/instruments.",
-          "uuid" : "323a8e0c-48a7-4156-8c3d-05b42e3794d1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator brought some of the required materials/instruments",
-          "uuid" : "b2223901-b0db-4060-b4ad-66aac8c5cad4",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not bring/provide the necessary materials",
-          "uuid" : "4edf7326-8717-4d87-8bb0-ab5c9c8eb7dd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Was the Facilitator's familiarity with meeting agenda when guiding/facilitating",
-      "uuid" : "dde6a28b-e6fc-45b4-9f08-715d732f6791",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Was the Facilitator's familiarity with meeting agenda when guiding/facilitating",
-        "uuid" : "e92aa8c5-954b-4633-9fc4-17682ae9e3bd",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "% of time facilitator spoke during the meeting",
-      "uuid" : "fe5f5978-cb77-44a6-a16c-f83d4cc9f4e1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "time facilitator spoke during the meeting",
-        "uuid" : "cae42dcf-a16c-4164-8b3f-f0885f799253",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Balanced Guidance (11% to 25%): The facilitator speaks occasionally to guide, while participants lead the conversation",
-          "uuid" : "d1416d77-2320-4923-9746-0d46c628a94f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Facilitator's Perspective (76% -to 100%): Mostly monologue of the facilitator and no/less opportunity for the members to speak",
-          "uuid" : "c219d923-f054-4dba-b2af-7a0bf17bdafb",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Shared Interaction (26 to 51%): The facilitator engaged in discussions with participants and collaboratively exchanging ideas",
-          "uuid" : "4a1075db-9e29-42e8-88d6-17502d707ffa",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Facilitator Centric (51% to 75%): The facilitator's speaking time dominated, potentially hindering the participant engagement",
-          "uuid" : "3e7a6c6c-c4e4-41ca-8e5f-c69d42de4431",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Participant Focused (0% to 10%): The facilitator's speaking time is very minimal",
-          "uuid" : "a4cef29b-e3fb-43c6-93a8-6878cf04afed",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator use black board/Chart/Projector/IEC material or any other relevant materials to communicate concept better?",
-      "uuid" : "52566ff3-6382-40b2-8899-57a43bd0124a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilator communication",
-        "uuid" : "e5dbee04-82a8-485a-ba95-d143eab384c3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator effectively used variety of visual aids and relevant materials",
-          "uuid" : "28909dc2-a616-4651-bcd8-9e176ea80931",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not use black board/chart/any visual aid or relevant materials",
-          "uuid" : "831f03f1-0ed6-4f32-ae2b-bc544f99c23e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator made some use of visual aids/black board. charts and or relevant materials",
-          "uuid" : "91f39e33-9a79-4f7b-a3d7-b3143d9e88b9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator communicated objectives of the meeting agenda with clarity?",
-      "uuid" : "5e176910-07d9-4000-9fdc-086cf68e0f37",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilator communicated objective",
-        "uuid" : "eba3a03f-bb2c-4b6a-ba7f-840c90aa46a7",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not effectively communicate the objectives of the meeting agenda",
-          "uuid" : "c08784cd-5343-4281-a87e-5d2331332877",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator provided some clarity regarding the objectives of the meeting agenda",
-          "uuid" : "dd0f0fe1-16d3-40ef-a43d-6927b6f05a61",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator effectively and clearly communicated the objectives of the meeting agenda",
-          "uuid" : "36c2ef52-6e08-4780-93af-a2e099fc2ffe",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator communicate in the relevant local language and conveyed important message to all ?",
-      "uuid" : "1849f5b8-d835-429b-97d0-c4ef888aca50",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilator communicate local language",
-        "uuid" : "04c53375-2bcf-4bc1-b723-4a7b4d825c53",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator primarily used a language not understood by the participants",
-          "uuid" : "e8d7fd7b-3e92-41f6-af7a-f030f2910930",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator consistently communicated in the relevant local language",
-          "uuid" : "9a3ab3b9-b65f-4b52-b144-26a923fca00b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator occasionally used the relevant local language",
-          "uuid" : "090e8676-f5cf-43cf-9707-5818e73eec32",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "SMC parent members (including, but not limited to, chairperson/voice chairperson) leading the SMC meeting with expected form.",
-      "uuid" : "ad7ec5f6-d740-41ef-ab98-16f395d8f910",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "smc parent members",
-        "uuid" : "94bf73cc-20c4-437c-8b43-ad11ab139a26",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: More than 50% of the meeting was led/navigated by SMC parent members",
-          "uuid" : "bef9a6da-d6ea-46fb-a008-5269d9c142a6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The meeting was primarily led/navigated by the non-parent SMC members",
-          "uuid" : "1f99ef9e-fd3b-4b6b-90f6-e1fd8b0c70c0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: 50% of the meeting was led/navigated by the parent members",
-          "uuid" : "85636aa4-dbba-4165-a612-743af6132ee1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator ensured all agenda were taken for discussion and discussed appropriately?",
-      "uuid" : "8d4a2c53-df15-459f-a022-f540f01cdc92",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilitator agenda discussed",
-        "uuid" : "9bac927a-237a-4f23-bd60-3d461991fa25",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent (91%-100%): The facilitator effectively ensured that all agenda items were taken for discussion and discussed appropriately",
-          "uuid" : "6f243557-d398-443d-bb81-85c3ffa75727",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate (Less than 60%): The facilitator did not effectively ensure that all agenda items were addressed and discussed appropriately",
-          "uuid" : "7c183267-666a-4b7d-9ce5-04c4787a1f80",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory(61%-90%): The facilitator made an effort to cover most agenda items, but lacked appropriate attention",
-          "uuid" : "378a9dee-35be-4c57-894b-aaae6f09af16",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "How effectively did the facilitator manage time during the meeting?",
-      "uuid" : "02c06717-9d9e-4848-b2ab-077d2828ad6d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "How effectively did the facilitator manage time during the meeting?",
-        "uuid" : "bc738ff6-bc01-401d-bd88-678ce8a71e03",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: The facilitator managed time reasonably well",
-          "uuid" : "a4514cea-abbd-4880-82e4-1f0715af4939",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: Facilitator did not manage time well, leading to significant delays",
-          "uuid" : "d7959e2f-efda-43c0-a533-7856ad8f5efd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator managed time excellently",
-          "uuid" : "024f38e7-99f2-41b4-a1e8-43ef2195025e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 12.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator encourages participants to speak and contribute to the discussions?",
-      "uuid" : "68ca5da1-89a1-4a03-851e-f83adb253cfb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilitator encourages participants",
-        "uuid" : "88184f1c-65ce-472c-86a6-0c0dd80881f8",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator made constant efforts to encouraged people",
-          "uuid" : "6b78609c-ba96-4fe5-bcbf-c2760fbc8496",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator made some efforts to encourage but it has not reflected much",
-          "uuid" : "e8802fef-b2c6-4569-9a3c-5c1ee17bb0aa",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not encourage participants to speak or contribute more",
-          "uuid" : "49159cf7-bb91-4d29-b1e0-f5634bbea096",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 13.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator encourages participants to ask questions in the meeting?",
-      "uuid" : "d37eacf1-6db6-488e-8920-586eb9625d1d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator encourages participants to ask questions in the meeting?",
-        "uuid" : "b912ab9f-277f-4fcb-9fc8-48d799282737",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator made constant efforts to make participants to ask questions.",
-          "uuid" : "1425be4f-9e7b-4d67-93bc-ce4ea2b27d61",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not encourage participants to ask questions in the meeting",
-          "uuid" : "3ba84c0c-fab0-4728-a9af-7d1ec9309a22",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator made some efforts to encourage participants to ask questions but he/she could have done better.",
-          "uuid" : "e367d890-1ac0-413b-a61a-e80f434546a5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 14.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator responds to what participants share without judgement?",
-      "uuid" : "bc616031-418c-467b-b6b1-554d383a2a4a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator responds to what participants share without judgement?",
-        "uuid" : "75684622-00e0-43ae-8a8c-4f330177e563",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: The facilitator responds in a generally neutral manner, but there is occasional instances of judgemental or biases",
-          "uuid" : "1ba778ab-3969-41d4-a2de-763b46449dc1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator constantly responds to what participants share without judgement, creating a safe and open atmosphere",
-          "uuid" : "9a05def5-4db4-418b-bf73-ffcc0fee3581",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator responds to participants contributions with judgement, criticism, or biases",
-          "uuid" : "a8b95a64-da27-46b9-ac7c-090411cebeb9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 15.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
-      "uuid" : "e50204e6-4078-4047-9788-15b7b1a54411",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
-        "uuid" : "d5f3f006-d75f-44f9-9974-2dc0bf580d97",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Inadequate: The facilitator rarely pauses or allows participants sufficient time to respond",
-          "uuid" : "3df5e472-1e38-47d8-85f1-6983a033c2fc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator consistently pauses and give ample time for participants to responds before sharing own thoughts",
-          "uuid" : "666a77bd-e246-4e97-9f12-019b85717cfe",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator makes some effort to pause and provide participants with time to respond",
-          "uuid" : "3c194060-9d7c-4412-b902-58bc737275e3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 16.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator calls out norms when they are broken in the meeting?",
-      "uuid" : "12bb26a7-1b4d-4567-b5f0-3e6d9d33df27",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator calls out norms when they are broken in the meeting?",
-        "uuid" : "29a1aeda-0d67-4738-8759-1204e13a4ae0",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: Facilitator make some amount of efforts to ensure meeting norms are followed",
-          "uuid" : "9e3a9952-fd2a-4bec-b534-dfa0c1eb78fd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: Facilitator made appropriate efforts to resolve when norms are broken",
-          "uuid" : "cd564db9-d29a-4e67-91bc-6c6f13c0510c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: Facilitator did not make efforts to ensure norms are followed",
-          "uuid" : "2d48ac40-0e22-4e55-bf03-c06e72a0d204",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 17.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator address the participants calmly and with respect?",
-      "uuid" : "894ff8a2-f248-42b2-91e6-adb2cd885e19",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator address the participants calmly and with respect?",
-        "uuid" : "449aa3f7-4267-493f-8bfb-9376494ad6eb",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: Facilitator generally address the participants with respect, but some occasional lapses in tone and demeanour",
-          "uuid" : "c58072d4-597f-4078-9e66-c02f7a07ed70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator address the participants in a disrespectful or rude manner",
-          "uuid" : "5f055d5e-9457-461a-9cd3-fd12836a73e1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator consistently addresses participants calmly and with high level of respect",
-          "uuid" : "e66484cb-76b3-4efd-bb85-bb839ce2a650",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 18.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Did the Participants converse with each other while meeting is happening?",
-      "uuid" : "51f26870-06e3-4f74-83c1-424d7cbdb8c6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Participants converse with each other while meeting is happening?",
-        "uuid" : "1832d5dd-6624-4b8e-84f5-22d6793e83f9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Medium: 21-40% participants talk each other while meeting is happening",
-          "uuid" : "74757d88-9bd2-4eda-83e8-bd087357bb0d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Low: 0-20% of  participants talk each other while meeting is happening",
-          "uuid" : "4b621dc0-c187-4852-878b-1d1dd6e62b26",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "High: 41-100% participants talk each other while meeting is happening",
-          "uuid" : "0d5d75f7-6749-41d3-8310-3e8fa50df72d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 19.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Were Committee members receptive to each other's viewpoints and suggestions?",
-      "uuid" : "a7122554-2c37-47c0-ad83-d4eb595a6ab4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Were Committee members receptive to each other's viewpoints and suggestions?",
-        "uuid" : "7abb03ce-02cb-4459-98bb-26823b661ea1",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: Committee members show some receptivity to each other's viewpoints and suggestions",
-          "uuid" : "a6060c26-8d59-4d81-94ab-7abc3c00f1cf",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: Committee members are generally not receptive to each other's viewpoints and suggestions",
-          "uuid" : "6775316a-84a8-4a83-aeff-e1778233a296",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: Committee members are highly receptive to each other's viewpoints and suggestions",
-          "uuid" : "88d4956c-0afd-4a51-bdf3-c775d56e843f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 20.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Number of unique SMC members shared unique opinion to the group",
-      "uuid" : "5d6e2e12-094d-46ee-86bb-73e2d5758015",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of unique SMC members shared unique opinion to the group",
-        "uuid" : "39813dca-78ce-47e3-a4b5-83706526026d",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 21.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"39813dca-78ce-47e3-a4b5-83706526026d\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+  "name": "SMC Observation",
+  "uuid": "fdc57e05-1b4c-4cf6-a4e1-470494c1f80a",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "0764893b-a5e6-43aa-8189-44a018891fcd",
+      "name": "School Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "School Name",
+          "uuid": "b362085c-0f68-455e-989c-597e21a19079",
+          "keyValues": [],
+          "concept": {
+            "name": "School",
+            "uuid": "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+              }
+            ]
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of unique SMC members shared unique opinion to the group",
-                "conceptUuid" : "39813dca-78ce-47e3-a4b5-83706526026d",
-                "conceptDataType" : "Numeric"
-              },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
-              },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Number of committee members raised questions or sought clarifications",
-      "uuid" : "c99b8cee-ff19-4306-8012-497088af390f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of committee members raised questions or sought clarifications",
-        "uuid" : "34c3a763-853b-4b09-9ef1-3412b9d71b71",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 22.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"34c3a763-853b-4b09-9ef1-3412b9d71b71\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n  \n  const schoolTeacherSubjects = individualService.getSubjectsInLocation(encounter.individual.lowestAddressLevel, 'School');\n  if(schoolTeacherSubjects.length){\n    \n    answersToShow = _.map(schoolTeacherSubjects, ({uuid}) => uuid);\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No schools were found within the selected cluster.');\n    \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Select the date on which this form was filled",
+          "uuid": "cf239cdd-ebc9-49a2-9eaa-48617c71a00e",
+          "keyValues": [],
+          "concept": {
+            "name": "Select the date on which this form was filled",
+            "uuid": "8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of committee members raised questions or sought clarifications",
-                "conceptUuid" : "34c3a763-853b-4b09-9ef1-3412b9d71b71",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = true;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n    \n    const isDateDefined = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\").defined.matches();\n\n    if (isDateDefined) {\n        const selectedDate = moment(encounter.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n        const currentDate = moment(); \n        \n        if (selectedDate.isAfter(currentDate, 'day')) {\n            validationErrors.push(\"Date cannot be after the current date\");\n        } \n        else {\n            const currentEncUUID = encounter.uuid;\n            const encounterAlreadyFilled = encounter.individual.getEncounters(true).some((enc) => {\n                const selectedEncDate = moment(enc.getObservationReadableValue(\"8c68ee2e-73c8-42bd-9252-a15d2c9e2ecb\"));\n                return enc.encounterType.name === \"SMC Observation\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && selectedDate.isSame(selectedEncDate, 'month'); \n            });\n            if(encounterAlreadyFilled) {\n                validationErrors.push(\"This form is already filled for this month\");\n            }\n        }\n    }\n  \n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "School Details",
+      "timed": false
+    },
+    {
+      "uuid": "6e744fb5-ca39-4c6d-9c3b-534813fc05f2",
+      "name": "Preparation for effectiveness",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Did the Facilitator arrived on time to school for the meeting?",
+          "uuid": "3aead1b8-2036-4b63-9859-a7e0ff5e2a11",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator arrived on time to school for the meeting?",
+            "uuid": "31ac2ecf-5753-46c0-b217-5e63a65e641f",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
-              },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Number of unique SMC member consistently silent or less engaged during the discussions",
-      "uuid" : "c12c4a07-5036-4a36-95be-e844a5779993",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of unique SMC member consistently silent or less engaged during the discussions",
-        "uuid" : "eea9f253-170a-48f0-a8a1-6bad52a90b22",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 23.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Number of unique agenda shared by SMC members as their own",
-      "uuid" : "7aebbe48-ff6f-4486-aeaf-5de033d7358c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of unique agenda shared by SMC members as their own",
-        "uuid" : "82ce90a7-b408-4b87-940d-a5454b745f49",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 24.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"82ce90a7-b408-4b87-940d-a5454b745f49\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of unique agenda shared by SMC members as their own",
-                "conceptUuid" : "82ce90a7-b408-4b87-940d-a5454b745f49",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Facilitator arrived to school 15 minutes before scheduled meeting time?",
+          "uuid": "0893efe9-0773-4898-b47a-9d005f94043b",
+          "keyValues": [],
+          "concept": {
+            "name": "Facilitator arrived to school 15 minutes before scheduled meeting time?",
+            "uuid": "e84874da-8b28-45c9-bba0-c02499355910",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
-              },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Number of unique SMC members came to own activity responsibilities voluntarily",
-      "uuid" : "df979b74-318b-4f90-8f1b-cfe272420966",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of unique SMC members came to own activity responsibilities voluntarily",
-        "uuid" : "a4a7773b-f7fe-4a3c-98fc-b224e9051195",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 25.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a4a7773b-f7fe-4a3c-98fc-b224e9051195\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of unique SMC members came to own activity responsibilities voluntarily",
-                "conceptUuid" : "a4a7773b-f7fe-4a3c-98fc-b224e9051195",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator welcomed participants to the meeting appropriately?",
+          "uuid": "daebb1be-3d9c-44e5-8ec0-7c216ccada67",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator welcomed participants to the meeting appropriately?",
+            "uuid": "762e1a92-857c-4c6a-98e7-5c770f2d258b",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Preparation for effectiveness",
-    "timed" : false
-  }, {
-    "uuid" : "c0065bf6-cb31-4201-b71b-5c0356309c99",
-    "name" : "Meeting Facilitation Quality",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "% of time facilitator spoke during the meeting",
-      "uuid" : "7382fd84-1a01-483d-99d1-ec0d023b8a7e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "time facilitator spoke during the meeting",
-        "uuid" : "cae42dcf-a16c-4164-8b3f-f0885f799253",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Balanced Guidance (11% to 25%): The facilitator speaks occasionally to guide, while participants lead the conversation",
-          "uuid" : "d1416d77-2320-4923-9746-0d46c628a94f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Facilitator's Perspective (76% -to 100%): Mostly monologue of the facilitator and no/less opportunity for the members to speak",
-          "uuid" : "c219d923-f054-4dba-b2af-7a0bf17bdafb",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Shared Interaction (26 to 51%): The facilitator engaged in discussions with participants and collaboratively exchanging ideas",
-          "uuid" : "4a1075db-9e29-42e8-88d6-17502d707ffa",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Facilitator Centric (51% to 75%): The facilitator's speaking time dominated, potentially hindering the participant engagement",
-          "uuid" : "3e7a6c6c-c4e4-41ca-8e5f-c69d42de4431",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Participant Focused (0% to 10%): The facilitator's speaking time is very minimal",
-          "uuid" : "a4cef29b-e3fb-43c6-93a8-6878cf04afed",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator use black board/Chart/Projector/IEC material or any other relevant materials to communicate concept better?",
-      "uuid" : "dcab3860-a0c9-4abc-b436-d0c378d00950",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilator communication",
-        "uuid" : "e5dbee04-82a8-485a-ba95-d143eab384c3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator effectively used variety of visual aids and relevant materials",
-          "uuid" : "28909dc2-a616-4651-bcd8-9e176ea80931",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not use black board/chart/any visual aid or relevant materials",
-          "uuid" : "831f03f1-0ed6-4f32-ae2b-bc544f99c23e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator made some use of visual aids/black board. charts and or relevant materials",
-          "uuid" : "91f39e33-9a79-4f7b-a3d7-b3143d9e88b9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator communicate in the relevant local language and conveyed important message to all ?",
-      "uuid" : "bb03ea97-8061-4428-9b32-10bf9c4fbb43",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilator communicate local language",
-        "uuid" : "04c53375-2bcf-4bc1-b723-4a7b4d825c53",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
-          "uuid" : "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator primarily used a language not understood by the participants",
-          "uuid" : "e8d7fd7b-3e92-41f6-af7a-f030f2910930",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator consistently communicated in the relevant local language",
-          "uuid" : "9a3ab3b9-b65f-4b52-b144-26a923fca00b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
-          "uuid" : "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
-          "uuid" : "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator occasionally used the relevant local language",
-          "uuid" : "090e8676-f5cf-43cf-9707-5818e73eec32",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "SMC parent members (including, but not limited to, chairperson/voice chairperson) leading the SMC meeting with expected form.",
-      "uuid" : "8ce59b1e-550a-4a04-8b7b-80d90ccd6895",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "smc parent members",
-        "uuid" : "94bf73cc-20c4-437c-8b43-ad11ab139a26",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: More than 50% of the meeting was led/navigated by SMC parent members",
-          "uuid" : "bef9a6da-d6ea-46fb-a008-5269d9c142a6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The meeting was primarily led/navigated by the non-parent SMC members",
-          "uuid" : "1f99ef9e-fd3b-4b6b-90f6-e1fd8b0c70c0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: 50% of the meeting was led/navigated by the parent members",
-          "uuid" : "85636aa4-dbba-4165-a612-743af6132ee1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator ensured all agenda were taken for discussion and discussed appropriately?",
-      "uuid" : "c7cd8bb7-7b57-4f99-9877-3d01694f3826",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilitator agenda discussed",
-        "uuid" : "9bac927a-237a-4f23-bd60-3d461991fa25",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent (91%-100%): The facilitator effectively ensured that all agenda items were taken for discussion and discussed appropriately",
-          "uuid" : "6f243557-d398-443d-bb81-85c3ffa75727",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate (Less than 60%): The facilitator did not effectively ensure that all agenda items were addressed and discussed appropriately",
-          "uuid" : "7c183267-666a-4b7d-9ce5-04c4787a1f80",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory(61%-90%): The facilitator made an effort to cover most agenda items, but lacked appropriate attention",
-          "uuid" : "378a9dee-35be-4c57-894b-aaae6f09af16",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Meeting Facilitation Quality",
-    "timed" : false
-  }, {
-    "uuid" : "2103b559-614d-49ef-b5b4-0180fa93bbea",
-    "name" : "Encouragement & Inclusion",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "Did the Facilitator encourages participants to speak and contribute to the discussions?",
-      "uuid" : "b50f4ebe-f698-4367-88c0-9bce439e1616",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "facilitator encourages participants",
-        "uuid" : "88184f1c-65ce-472c-86a6-0c0dd80881f8",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator made constant efforts to encouraged people",
-          "uuid" : "6b78609c-ba96-4fe5-bcbf-c2760fbc8496",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator made some efforts to encourage but it has not reflected much",
-          "uuid" : "e8802fef-b2c6-4569-9a3c-5c1ee17bb0aa",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not encourage participants to speak or contribute more",
-          "uuid" : "49159cf7-bb91-4d29-b1e0-f5634bbea096",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator encourages participants to ask questions in the meeting?",
-      "uuid" : "a1253a08-73e3-4017-89bd-63927e71c914",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator encourages participants to ask questions in the meeting?",
-        "uuid" : "b912ab9f-277f-4fcb-9fc8-48d799282737",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Excellent: The facilitator made constant efforts to make participants to ask questions.",
-          "uuid" : "1425be4f-9e7b-4d67-93bc-ce4ea2b27d61",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator did not encourage participants to ask questions in the meeting",
-          "uuid" : "3ba84c0c-fab0-4728-a9af-7d1ec9309a22",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator made some efforts to encourage participants to ask questions but he/she could have done better.",
-          "uuid" : "e367d890-1ac0-413b-a61a-e80f434546a5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator responds to what participants share without judgement?",
-      "uuid" : "726efad8-ecb3-4df0-9bc9-7bf6b0f41bb5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator responds to what participants share without judgement?",
-        "uuid" : "75684622-00e0-43ae-8a8c-4f330177e563",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: The facilitator responds in a generally neutral manner, but there is occasional instances of judgemental or biases",
-          "uuid" : "1ba778ab-3969-41d4-a2de-763b46449dc1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator constantly responds to what participants share without judgement, creating a safe and open atmosphere",
-          "uuid" : "9a05def5-4db4-418b-bf73-ffcc0fee3581",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator responds to participants contributions with judgement, criticism, or biases",
-          "uuid" : "a8b95a64-da27-46b9-ac7c-090411cebeb9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
-      "uuid" : "12e85ba5-8896-426b-b4de-8ac12bad3f19",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
-        "uuid" : "d5f3f006-d75f-44f9-9974-2dc0bf580d97",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Inadequate: The facilitator rarely pauses or allows participants sufficient time to respond",
-          "uuid" : "3df5e472-1e38-47d8-85f1-6983a033c2fc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator consistently pauses and give ample time for participants to responds before sharing own thoughts",
-          "uuid" : "666a77bd-e246-4e97-9f12-019b85717cfe",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Satisfactory: The facilitator makes some effort to pause and provide participants with time to respond",
-          "uuid" : "3c194060-9d7c-4412-b902-58bc737275e3",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Encouragement & Inclusion",
-    "timed" : false
-  }, {
-    "uuid" : "17e32130-d6f6-43e6-972b-a8a7b72427b7",
-    "name" : "Meeting Culture",
-    "displayOrder" : 5.0,
-    "formElements" : [ {
-      "name" : "Did the Facilitator address the participants calmly and with respect?",
-      "uuid" : "fc22f880-9335-4d9e-a6e0-7ec0ee69ee9e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Facilitator address the participants calmly and with respect?",
-        "uuid" : "449aa3f7-4267-493f-8bfb-9376494ad6eb",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: Facilitator generally address the participants with respect, but some occasional lapses in tone and demeanour",
-          "uuid" : "c58072d4-597f-4078-9e66-c02f7a07ed70",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: The facilitator address the participants in a disrespectful or rude manner",
-          "uuid" : "5f055d5e-9457-461a-9cd3-fd12836a73e1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: The facilitator consistently addresses participants calmly and with high level of respect",
-          "uuid" : "e66484cb-76b3-4efd-bb85-bb839ce2a650",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did the Participants converse with each other while meeting is happening?",
-      "uuid" : "5c40ce44-fa41-4b9c-9b04-1dc89fff329a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did the Participants converse with each other while meeting is happening?",
-        "uuid" : "1832d5dd-6624-4b8e-84f5-22d6793e83f9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Medium: 21-40% participants talk each other while meeting is happening",
-          "uuid" : "74757d88-9bd2-4eda-83e8-bd087357bb0d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Low: 0-20% of  participants talk each other while meeting is happening",
-          "uuid" : "4b621dc0-c187-4852-878b-1d1dd6e62b26",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "High: 41-100% participants talk each other while meeting is happening",
-          "uuid" : "0d5d75f7-6749-41d3-8310-3e8fa50df72d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Were Committee members receptive to each other's viewpoints and suggestions?",
-      "uuid" : "188e96c2-0a91-44c7-9e06-1c2ea36e9f6e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Were Committee members receptive to each other's viewpoints and suggestions?",
-        "uuid" : "7abb03ce-02cb-4459-98bb-26823b661ea1",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Satisfactory: Committee members show some receptivity to each other's viewpoints and suggestions",
-          "uuid" : "a6060c26-8d59-4d81-94ab-7abc3c00f1cf",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Inadequate: Committee members are generally not receptive to each other's viewpoints and suggestions",
-          "uuid" : "6775316a-84a8-4a83-aeff-e1778233a296",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Excellent: Committee members are highly receptive to each other's viewpoints and suggestions",
-          "uuid" : "88d4956c-0afd-4a51-bdf3-c775d56e843f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Meeting Culture",
-    "timed" : false
-  }, {
-    "uuid" : "1d633080-6a9a-4dd2-baba-16c6867558d9",
-    "name" : "Participation & Engagement",
-    "displayOrder" : 6.0,
-    "formElements" : [ {
-      "name" : "Number of unique SMC members shared unique opinion to the group",
-      "uuid" : "fdb82769-5357-4822-a828-0389d4301eda",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of unique SMC members shared unique opinion to the group",
-        "uuid" : "39813dca-78ce-47e3-a4b5-83706526026d",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"39813dca-78ce-47e3-a4b5-83706526026d\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of unique SMC members shared unique opinion to the group",
-                "conceptUuid" : "39813dca-78ce-47e3-a4b5-83706526026d",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator carried materials/instruments relevant for meeting? (Chalk, Pen, Chart, Agenda Circular etc)",
+          "uuid": "ae96748a-6ffd-449a-bb13-26b1c9ddab5d",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator carried materials/instruments relevant for meeting?",
+            "uuid": "b092510f-37c1-44d5-a813-59dc381ad237",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator came fully prepared with all the relevant materials/instruments.",
+                "uuid": "323a8e0c-48a7-4156-8c3d-05b42e3794d1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Number of committee members raised questions or sought clarifications",
-      "uuid" : "ea344819-e394-4fe0-9c72-d0ed7654a34b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of committee members raised questions or sought clarifications",
-        "uuid" : "34c3a763-853b-4b09-9ef1-3412b9d71b71",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"34c3a763-853b-4b09-9ef1-3412b9d71b71\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "details" : {
-            "validationError" : "Number cannot be Negative"
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator brought some of the required materials/instruments",
+                "uuid": "b2223901-b0db-4060-b4ad-66aac8c5cad4",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not bring/provide the necessary materials",
+                "uuid": "4edf7326-8717-4d87-8bb0-ab5c9c8eb7dd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
           },
-          "actionType" : "validationError"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Number of committee members raised questions or sought clarifications",
-                "conceptUuid" : "34c3a763-853b-4b09-9ef1-3412b9d71b71",
-                "conceptDataType" : "Numeric"
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Was the Facilitator's familiarity with meeting agenda when guiding/facilitating",
+          "uuid": "dde6a28b-e6fc-45b4-9f08-715d732f6791",
+          "keyValues": [],
+          "concept": {
+            "name": "Was the Facilitator's familiarity with meeting agenda when guiding/facilitating",
+            "uuid": "e92aa8c5-954b-4633-9fc4-17682ae9e3bd",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "value",
-                "value" : 0
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "operator" : "lessThan"
-            } ]
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Number of unique SMC member consistently silent or less engaged during the discussions",
-      "uuid" : "9441cb62-e4ba-42ea-b1a1-501c49ba5a51",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of unique SMC member consistently silent or less engaged during the discussions",
-        "uuid" : "eea9f253-170a-48f0-a8a1-6bad52a90b22",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Participation & Engagement",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const validationResults = [];\n\n    let currentEncDate = moment(encounter.encounterDateTime); // Ensure it's a moment object\n    let currentEncUUID = encounter.uuid;\n\n    let encounterAlreadyFilled = encounter.individual.getEncounters(true).some(enc => {\n        if (!enc || !enc.encounterDateTime) return false;  // Skip undefined encounters or encounters without a date\n\n        let encDate = moment(enc.encounterDateTime);  // Convert encounter date to a moment object\n\n        return enc.encounterType.name === \"SMC Observation\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && encDate.isSame(currentEncDate, 'month');\n    });\n\n\n    if (encounterAlreadyFilled) {\n        validationResults.push(imports.common.createValidationError(\"This form is already filled for this month\"));\n    }\n\n    return validationResults;\n};\n",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "% of time facilitator spoke during the meeting",
+          "uuid": "fe5f5978-cb77-44a6-a16c-f83d4cc9f4e1",
+          "keyValues": [],
+          "concept": {
+            "name": "time facilitator spoke during the meeting",
+            "uuid": "cae42dcf-a16c-4164-8b3f-f0885f799253",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Balanced Guidance (11% to 25%): The facilitator speaks occasionally to guide, while participants lead the conversation",
+                "uuid": "d1416d77-2320-4923-9746-0d46c628a94f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Facilitator's Perspective (76% -to 100%): Mostly monologue of the facilitator and no/less opportunity for the members to speak",
+                "uuid": "c219d923-f054-4dba-b2af-7a0bf17bdafb",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Shared Interaction (26 to 51%): The facilitator engaged in discussions with participants and collaboratively exchanging ideas",
+                "uuid": "4a1075db-9e29-42e8-88d6-17502d707ffa",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Facilitator Centric (51% to 75%): The facilitator's speaking time dominated, potentially hindering the participant engagement",
+                "uuid": "3e7a6c6c-c4e4-41ca-8e5f-c69d42de4431",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Participant Focused (0% to 10%): The facilitator's speaking time is very minimal",
+                "uuid": "a4cef29b-e3fb-43c6-93a8-6878cf04afed",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator use black board/Chart/Projector/IEC material or any other relevant materials to communicate concept better?",
+          "uuid": "52566ff3-6382-40b2-8899-57a43bd0124a",
+          "keyValues": [],
+          "concept": {
+            "name": "facilator communication",
+            "uuid": "e5dbee04-82a8-485a-ba95-d143eab384c3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator effectively used variety of visual aids and relevant materials",
+                "uuid": "28909dc2-a616-4651-bcd8-9e176ea80931",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not use black board/chart/any visual aid or relevant materials",
+                "uuid": "831f03f1-0ed6-4f32-ae2b-bc544f99c23e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator made some use of visual aids/black board. charts and or relevant materials",
+                "uuid": "91f39e33-9a79-4f7b-a3d7-b3143d9e88b9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator communicated objectives of the meeting agenda with clarity?",
+          "uuid": "5e176910-07d9-4000-9fdc-086cf68e0f37",
+          "keyValues": [],
+          "concept": {
+            "name": "facilator communicated objective",
+            "uuid": "eba3a03f-bb2c-4b6a-ba7f-840c90aa46a7",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not effectively communicate the objectives of the meeting agenda",
+                "uuid": "c08784cd-5343-4281-a87e-5d2331332877",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator provided some clarity regarding the objectives of the meeting agenda",
+                "uuid": "dd0f0fe1-16d3-40ef-a43d-6927b6f05a61",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator effectively and clearly communicated the objectives of the meeting agenda",
+                "uuid": "36c2ef52-6e08-4780-93af-a2e099fc2ffe",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator communicate in the relevant local language and conveyed important message to all ?",
+          "uuid": "1849f5b8-d835-429b-97d0-c4ef888aca50",
+          "keyValues": [],
+          "concept": {
+            "name": "facilator communicate local language",
+            "uuid": "04c53375-2bcf-4bc1-b723-4a7b4d825c53",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator primarily used a language not understood by the participants",
+                "uuid": "e8d7fd7b-3e92-41f6-af7a-f030f2910930",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator consistently communicated in the relevant local language",
+                "uuid": "9a3ab3b9-b65f-4b52-b144-26a923fca00b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator occasionally used the relevant local language",
+                "uuid": "090e8676-f5cf-43cf-9707-5818e73eec32",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "SMC parent members (including, but not limited to, chairperson/voice chairperson) leading the SMC meeting with expected form.",
+          "uuid": "ad7ec5f6-d740-41ef-ab98-16f395d8f910",
+          "keyValues": [],
+          "concept": {
+            "name": "smc parent members",
+            "uuid": "94bf73cc-20c4-437c-8b43-ad11ab139a26",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: More than 50% of the meeting was led/navigated by SMC parent members",
+                "uuid": "bef9a6da-d6ea-46fb-a008-5269d9c142a6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The meeting was primarily led/navigated by the non-parent SMC members",
+                "uuid": "1f99ef9e-fd3b-4b6b-90f6-e1fd8b0c70c0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: 50% of the meeting was led/navigated by the parent members",
+                "uuid": "85636aa4-dbba-4165-a612-743af6132ee1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator ensured all agenda were taken for discussion and discussed appropriately?",
+          "uuid": "8d4a2c53-df15-459f-a022-f540f01cdc92",
+          "keyValues": [],
+          "concept": {
+            "name": "facilitator agenda discussed",
+            "uuid": "9bac927a-237a-4f23-bd60-3d461991fa25",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent (91%-100%): The facilitator effectively ensured that all agenda items were taken for discussion and discussed appropriately",
+                "uuid": "6f243557-d398-443d-bb81-85c3ffa75727",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate (Less than 60%): The facilitator did not effectively ensure that all agenda items were addressed and discussed appropriately",
+                "uuid": "7c183267-666a-4b7d-9ce5-04c4787a1f80",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory(61%-90%): The facilitator made an effort to cover most agenda items, but lacked appropriate attention",
+                "uuid": "378a9dee-35be-4c57-894b-aaae6f09af16",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "How effectively did the facilitator manage time during the meeting?",
+          "uuid": "02c06717-9d9e-4848-b2ab-077d2828ad6d",
+          "keyValues": [],
+          "concept": {
+            "name": "How effectively did the facilitator manage time during the meeting?",
+            "uuid": "bc738ff6-bc01-401d-bd88-678ce8a71e03",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: The facilitator managed time reasonably well",
+                "uuid": "a4514cea-abbd-4880-82e4-1f0715af4939",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: Facilitator did not manage time well, leading to significant delays",
+                "uuid": "d7959e2f-efda-43c0-a533-7856ad8f5efd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator managed time excellently",
+                "uuid": "024f38e7-99f2-41b4-a1e8-43ef2195025e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 12.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator encourages participants to speak and contribute to the discussions?",
+          "uuid": "68ca5da1-89a1-4a03-851e-f83adb253cfb",
+          "keyValues": [],
+          "concept": {
+            "name": "facilitator encourages participants",
+            "uuid": "88184f1c-65ce-472c-86a6-0c0dd80881f8",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator made constant efforts to encouraged people",
+                "uuid": "6b78609c-ba96-4fe5-bcbf-c2760fbc8496",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator made some efforts to encourage but it has not reflected much",
+                "uuid": "e8802fef-b2c6-4569-9a3c-5c1ee17bb0aa",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not encourage participants to speak or contribute more",
+                "uuid": "49159cf7-bb91-4d29-b1e0-f5634bbea096",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 13.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator encourages participants to ask questions in the meeting?",
+          "uuid": "d37eacf1-6db6-488e-8920-586eb9625d1d",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator encourages participants to ask questions in the meeting?",
+            "uuid": "b912ab9f-277f-4fcb-9fc8-48d799282737",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator made constant efforts to make participants to ask questions.",
+                "uuid": "1425be4f-9e7b-4d67-93bc-ce4ea2b27d61",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not encourage participants to ask questions in the meeting",
+                "uuid": "3ba84c0c-fab0-4728-a9af-7d1ec9309a22",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator made some efforts to encourage participants to ask questions but he/she could have done better.",
+                "uuid": "e367d890-1ac0-413b-a61a-e80f434546a5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 14.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator responds to what participants share without judgement?",
+          "uuid": "bc616031-418c-467b-b6b1-554d383a2a4a",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator responds to what participants share without judgement?",
+            "uuid": "75684622-00e0-43ae-8a8c-4f330177e563",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: The facilitator responds in a generally neutral manner, but there is occasional instances of judgemental or biases",
+                "uuid": "1ba778ab-3969-41d4-a2de-763b46449dc1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator constantly responds to what participants share without judgement, creating a safe and open atmosphere",
+                "uuid": "9a05def5-4db4-418b-bf73-ffcc0fee3581",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator responds to participants contributions with judgement, criticism, or biases",
+                "uuid": "a8b95a64-da27-46b9-ac7c-090411cebeb9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 15.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
+          "uuid": "e50204e6-4078-4047-9788-15b7b1a54411",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
+            "uuid": "d5f3f006-d75f-44f9-9974-2dc0bf580d97",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Inadequate: The facilitator rarely pauses or allows participants sufficient time to respond",
+                "uuid": "3df5e472-1e38-47d8-85f1-6983a033c2fc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator consistently pauses and give ample time for participants to responds before sharing own thoughts",
+                "uuid": "666a77bd-e246-4e97-9f12-019b85717cfe",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator makes some effort to pause and provide participants with time to respond",
+                "uuid": "3c194060-9d7c-4412-b902-58bc737275e3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 16.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator calls out norms when they are broken in the meeting?",
+          "uuid": "12bb26a7-1b4d-4567-b5f0-3e6d9d33df27",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator calls out norms when they are broken in the meeting?",
+            "uuid": "29a1aeda-0d67-4738-8759-1204e13a4ae0",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: Facilitator make some amount of efforts to ensure meeting norms are followed",
+                "uuid": "9e3a9952-fd2a-4bec-b534-dfa0c1eb78fd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: Facilitator made appropriate efforts to resolve when norms are broken",
+                "uuid": "cd564db9-d29a-4e67-91bc-6c6f13c0510c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: Facilitator did not make efforts to ensure norms are followed",
+                "uuid": "2d48ac40-0e22-4e55-bf03-c06e72a0d204",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 17.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator address the participants calmly and with respect?",
+          "uuid": "894ff8a2-f248-42b2-91e6-adb2cd885e19",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator address the participants calmly and with respect?",
+            "uuid": "449aa3f7-4267-493f-8bfb-9376494ad6eb",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: Facilitator generally address the participants with respect, but some occasional lapses in tone and demeanour",
+                "uuid": "c58072d4-597f-4078-9e66-c02f7a07ed70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator address the participants in a disrespectful or rude manner",
+                "uuid": "5f055d5e-9457-461a-9cd3-fd12836a73e1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator consistently addresses participants calmly and with high level of respect",
+                "uuid": "e66484cb-76b3-4efd-bb85-bb839ce2a650",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 18.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Did the Participants converse with each other while meeting is happening?",
+          "uuid": "51f26870-06e3-4f74-83c1-424d7cbdb8c6",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Participants converse with each other while meeting is happening?",
+            "uuid": "1832d5dd-6624-4b8e-84f5-22d6793e83f9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Medium: 21-40% participants talk each other while meeting is happening",
+                "uuid": "74757d88-9bd2-4eda-83e8-bd087357bb0d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Low: 0-20% of  participants talk each other while meeting is happening",
+                "uuid": "4b621dc0-c187-4852-878b-1d1dd6e62b26",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "High: 41-100% participants talk each other while meeting is happening",
+                "uuid": "0d5d75f7-6749-41d3-8310-3e8fa50df72d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 19.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Were Committee members receptive to each other's viewpoints and suggestions?",
+          "uuid": "a7122554-2c37-47c0-ad83-d4eb595a6ab4",
+          "keyValues": [],
+          "concept": {
+            "name": "Were Committee members receptive to each other's viewpoints and suggestions?",
+            "uuid": "7abb03ce-02cb-4459-98bb-26823b661ea1",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: Committee members show some receptivity to each other's viewpoints and suggestions",
+                "uuid": "a6060c26-8d59-4d81-94ab-7abc3c00f1cf",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: Committee members are generally not receptive to each other's viewpoints and suggestions",
+                "uuid": "6775316a-84a8-4a83-aeff-e1778233a296",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: Committee members are highly receptive to each other's viewpoints and suggestions",
+                "uuid": "88d4956c-0afd-4a51-bdf3-c775d56e843f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 20.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Number of unique SMC members shared unique opinion to the group",
+          "uuid": "5d6e2e12-094d-46ee-86bb-73e2d5758015",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of unique SMC members shared unique opinion to the group",
+            "uuid": "39813dca-78ce-47e3-a4b5-83706526026d",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 21.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"39813dca-78ce-47e3-a4b5-83706526026d\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of unique SMC members shared unique opinion to the group",
+                          "conceptUuid": "39813dca-78ce-47e3-a4b5-83706526026d",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Number of committee members raised questions or sought clarifications",
+          "uuid": "c99b8cee-ff19-4306-8012-497088af390f",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of committee members raised questions or sought clarifications",
+            "uuid": "34c3a763-853b-4b09-9ef1-3412b9d71b71",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 22.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"34c3a763-853b-4b09-9ef1-3412b9d71b71\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of committee members raised questions or sought clarifications",
+                          "conceptUuid": "34c3a763-853b-4b09-9ef1-3412b9d71b71",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Number of unique SMC member consistently silent or less engaged during the discussions",
+          "uuid": "c12c4a07-5036-4a36-95be-e844a5779993",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of unique SMC member consistently silent or less engaged during the discussions",
+            "uuid": "eea9f253-170a-48f0-a8a1-6bad52a90b22",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 23.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Number of unique agenda shared by SMC members as their own",
+          "uuid": "7aebbe48-ff6f-4486-aeaf-5de033d7358c",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of unique agenda shared by SMC members as their own",
+            "uuid": "82ce90a7-b408-4b87-940d-a5454b745f49",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 24.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"82ce90a7-b408-4b87-940d-a5454b745f49\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of unique agenda shared by SMC members as their own",
+                          "conceptUuid": "82ce90a7-b408-4b87-940d-a5454b745f49",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Number of unique SMC members came to own activity responsibilities voluntarily",
+          "uuid": "df979b74-318b-4f90-8f1b-cfe272420966",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of unique SMC members came to own activity responsibilities voluntarily",
+            "uuid": "a4a7773b-f7fe-4a3c-98fc-b224e9051195",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 25.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"a4a7773b-f7fe-4a3c-98fc-b224e9051195\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of unique SMC members came to own activity responsibilities voluntarily",
+                          "conceptUuid": "a4a7773b-f7fe-4a3c-98fc-b224e9051195",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Preparation for effectiveness",
+      "timed": false
+    },
+    {
+      "uuid": "c0065bf6-cb31-4201-b71b-5c0356309c99",
+      "name": "Meeting Facilitation Quality",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "% of time facilitator spoke during the meeting",
+          "uuid": "7382fd84-1a01-483d-99d1-ec0d023b8a7e",
+          "keyValues": [],
+          "concept": {
+            "name": "time facilitator spoke during the meeting",
+            "uuid": "cae42dcf-a16c-4164-8b3f-f0885f799253",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Balanced Guidance (11% to 25%): The facilitator speaks occasionally to guide, while participants lead the conversation",
+                "uuid": "d1416d77-2320-4923-9746-0d46c628a94f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Facilitator's Perspective (76% -to 100%): Mostly monologue of the facilitator and no/less opportunity for the members to speak",
+                "uuid": "c219d923-f054-4dba-b2af-7a0bf17bdafb",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Shared Interaction (26 to 51%): The facilitator engaged in discussions with participants and collaboratively exchanging ideas",
+                "uuid": "4a1075db-9e29-42e8-88d6-17502d707ffa",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Facilitator Centric (51% to 75%): The facilitator's speaking time dominated, potentially hindering the participant engagement",
+                "uuid": "3e7a6c6c-c4e4-41ca-8e5f-c69d42de4431",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Participant Focused (0% to 10%): The facilitator's speaking time is very minimal",
+                "uuid": "a4cef29b-e3fb-43c6-93a8-6878cf04afed",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator use black board/Chart/Projector/IEC material or any other relevant materials to communicate concept better?",
+          "uuid": "dcab3860-a0c9-4abc-b436-d0c378d00950",
+          "keyValues": [],
+          "concept": {
+            "name": "facilator communication",
+            "uuid": "e5dbee04-82a8-485a-ba95-d143eab384c3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator effectively used variety of visual aids and relevant materials",
+                "uuid": "28909dc2-a616-4651-bcd8-9e176ea80931",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not use black board/chart/any visual aid or relevant materials",
+                "uuid": "831f03f1-0ed6-4f32-ae2b-bc544f99c23e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator made some use of visual aids/black board. charts and or relevant materials",
+                "uuid": "91f39e33-9a79-4f7b-a3d7-b3143d9e88b9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator communicate in the relevant local language and conveyed important message to all ?",
+          "uuid": "bb03ea97-8061-4428-9b32-10bf9c4fbb43",
+          "keyValues": [],
+          "concept": {
+            "name": "facilator communicate local language",
+            "uuid": "04c53375-2bcf-4bc1-b723-4a7b4d825c53",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Inadequate: The facilitator appeared unfamiliar with meeting agenda",
+                "uuid": "cb8fd494-4d6f-4f0b-b436-4ecbc1c6eec2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator primarily used a language not understood by the participants",
+                "uuid": "e8d7fd7b-3e92-41f6-af7a-f030f2910930",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator consistently communicated in the relevant local language",
+                "uuid": "9a3ab3b9-b65f-4b52-b144-26a923fca00b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator displayed a thorough understanding of the meeting agenda",
+                "uuid": "e818d691-a123-4d4f-96e1-d8f2d5bb22e7",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator demonstrated some level of familiarity with the meeting agenda",
+                "uuid": "f884ebfd-a932-47a3-8510-9ea9b9e10e5c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator occasionally used the relevant local language",
+                "uuid": "090e8676-f5cf-43cf-9707-5818e73eec32",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "SMC parent members (including, but not limited to, chairperson/voice chairperson) leading the SMC meeting with expected form.",
+          "uuid": "8ce59b1e-550a-4a04-8b7b-80d90ccd6895",
+          "keyValues": [],
+          "concept": {
+            "name": "smc parent members",
+            "uuid": "94bf73cc-20c4-437c-8b43-ad11ab139a26",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: More than 50% of the meeting was led/navigated by SMC parent members",
+                "uuid": "bef9a6da-d6ea-46fb-a008-5269d9c142a6",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The meeting was primarily led/navigated by the non-parent SMC members",
+                "uuid": "1f99ef9e-fd3b-4b6b-90f6-e1fd8b0c70c0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: 50% of the meeting was led/navigated by the parent members",
+                "uuid": "85636aa4-dbba-4165-a612-743af6132ee1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator ensured all agenda were taken for discussion and discussed appropriately?",
+          "uuid": "c7cd8bb7-7b57-4f99-9877-3d01694f3826",
+          "keyValues": [],
+          "concept": {
+            "name": "facilitator agenda discussed",
+            "uuid": "9bac927a-237a-4f23-bd60-3d461991fa25",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent (91%-100%): The facilitator effectively ensured that all agenda items were taken for discussion and discussed appropriately",
+                "uuid": "6f243557-d398-443d-bb81-85c3ffa75727",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate (Less than 60%): The facilitator did not effectively ensure that all agenda items were addressed and discussed appropriately",
+                "uuid": "7c183267-666a-4b7d-9ce5-04c4787a1f80",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory(61%-90%): The facilitator made an effort to cover most agenda items, but lacked appropriate attention",
+                "uuid": "378a9dee-35be-4c57-894b-aaae6f09af16",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Meeting Facilitation Quality",
+      "timed": false
+    },
+    {
+      "uuid": "2103b559-614d-49ef-b5b4-0180fa93bbea",
+      "name": "Encouragement & Inclusion",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "Did the Facilitator encourages participants to speak and contribute to the discussions?",
+          "uuid": "b50f4ebe-f698-4367-88c0-9bce439e1616",
+          "keyValues": [],
+          "concept": {
+            "name": "facilitator encourages participants",
+            "uuid": "88184f1c-65ce-472c-86a6-0c0dd80881f8",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator made constant efforts to encouraged people",
+                "uuid": "6b78609c-ba96-4fe5-bcbf-c2760fbc8496",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator made some efforts to encourage but it has not reflected much",
+                "uuid": "e8802fef-b2c6-4569-9a3c-5c1ee17bb0aa",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not encourage participants to speak or contribute more",
+                "uuid": "49159cf7-bb91-4d29-b1e0-f5634bbea096",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator encourages participants to ask questions in the meeting?",
+          "uuid": "a1253a08-73e3-4017-89bd-63927e71c914",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator encourages participants to ask questions in the meeting?",
+            "uuid": "b912ab9f-277f-4fcb-9fc8-48d799282737",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Excellent: The facilitator made constant efforts to make participants to ask questions.",
+                "uuid": "1425be4f-9e7b-4d67-93bc-ce4ea2b27d61",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator did not encourage participants to ask questions in the meeting",
+                "uuid": "3ba84c0c-fab0-4728-a9af-7d1ec9309a22",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator made some efforts to encourage participants to ask questions but he/she could have done better.",
+                "uuid": "e367d890-1ac0-413b-a61a-e80f434546a5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator responds to what participants share without judgement?",
+          "uuid": "726efad8-ecb3-4df0-9bc9-7bf6b0f41bb5",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator responds to what participants share without judgement?",
+            "uuid": "75684622-00e0-43ae-8a8c-4f330177e563",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: The facilitator responds in a generally neutral manner, but there is occasional instances of judgemental or biases",
+                "uuid": "1ba778ab-3969-41d4-a2de-763b46449dc1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator constantly responds to what participants share without judgement, creating a safe and open atmosphere",
+                "uuid": "9a05def5-4db4-418b-bf73-ffcc0fee3581",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator responds to participants contributions with judgement, criticism, or biases",
+                "uuid": "a8b95a64-da27-46b9-ac7c-090411cebeb9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
+          "uuid": "12e85ba5-8896-426b-b4de-8ac12bad3f19",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator pauses/gives enough time for participants to respond before sharing own thoughts/response or moving on from the participant?",
+            "uuid": "d5f3f006-d75f-44f9-9974-2dc0bf580d97",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Inadequate: The facilitator rarely pauses or allows participants sufficient time to respond",
+                "uuid": "3df5e472-1e38-47d8-85f1-6983a033c2fc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator consistently pauses and give ample time for participants to responds before sharing own thoughts",
+                "uuid": "666a77bd-e246-4e97-9f12-019b85717cfe",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Satisfactory: The facilitator makes some effort to pause and provide participants with time to respond",
+                "uuid": "3c194060-9d7c-4412-b902-58bc737275e3",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Encouragement & Inclusion",
+      "timed": false
+    },
+    {
+      "uuid": "17e32130-d6f6-43e6-972b-a8a7b72427b7",
+      "name": "Meeting Culture",
+      "displayOrder": 5.0,
+      "formElements": [
+        {
+          "name": "Did the Facilitator address the participants calmly and with respect?",
+          "uuid": "fc22f880-9335-4d9e-a6e0-7ec0ee69ee9e",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Facilitator address the participants calmly and with respect?",
+            "uuid": "449aa3f7-4267-493f-8bfb-9376494ad6eb",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: Facilitator generally address the participants with respect, but some occasional lapses in tone and demeanour",
+                "uuid": "c58072d4-597f-4078-9e66-c02f7a07ed70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: The facilitator address the participants in a disrespectful or rude manner",
+                "uuid": "5f055d5e-9457-461a-9cd3-fd12836a73e1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: The facilitator consistently addresses participants calmly and with high level of respect",
+                "uuid": "e66484cb-76b3-4efd-bb85-bb839ce2a650",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did the Participants converse with each other while meeting is happening?",
+          "uuid": "5c40ce44-fa41-4b9c-9b04-1dc89fff329a",
+          "keyValues": [],
+          "concept": {
+            "name": "Did the Participants converse with each other while meeting is happening?",
+            "uuid": "1832d5dd-6624-4b8e-84f5-22d6793e83f9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Medium: 21-40% participants talk each other while meeting is happening",
+                "uuid": "74757d88-9bd2-4eda-83e8-bd087357bb0d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Low: 0-20% of  participants talk each other while meeting is happening",
+                "uuid": "4b621dc0-c187-4852-878b-1d1dd6e62b26",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "High: 41-100% participants talk each other while meeting is happening",
+                "uuid": "0d5d75f7-6749-41d3-8310-3e8fa50df72d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Were Committee members receptive to each other's viewpoints and suggestions?",
+          "uuid": "188e96c2-0a91-44c7-9e06-1c2ea36e9f6e",
+          "keyValues": [],
+          "concept": {
+            "name": "Were Committee members receptive to each other's viewpoints and suggestions?",
+            "uuid": "7abb03ce-02cb-4459-98bb-26823b661ea1",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Satisfactory: Committee members show some receptivity to each other's viewpoints and suggestions",
+                "uuid": "a6060c26-8d59-4d81-94ab-7abc3c00f1cf",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Inadequate: Committee members are generally not receptive to each other's viewpoints and suggestions",
+                "uuid": "6775316a-84a8-4a83-aeff-e1778233a296",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Excellent: Committee members are highly receptive to each other's viewpoints and suggestions",
+                "uuid": "88d4956c-0afd-4a51-bdf3-c775d56e843f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Meeting Culture",
+      "timed": false
+    },
+    {
+      "uuid": "1d633080-6a9a-4dd2-baba-16c6867558d9",
+      "name": "Participation & Engagement",
+      "displayOrder": 6.0,
+      "formElements": [
+        {
+          "name": "Number of unique SMC members shared unique opinion to the group",
+          "uuid": "fdb82769-5357-4822-a828-0389d4301eda",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of unique SMC members shared unique opinion to the group",
+            "uuid": "39813dca-78ce-47e3-a4b5-83706526026d",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"39813dca-78ce-47e3-a4b5-83706526026d\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of unique SMC members shared unique opinion to the group",
+                          "conceptUuid": "39813dca-78ce-47e3-a4b5-83706526026d",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Number of committee members raised questions or sought clarifications",
+          "uuid": "ea344819-e394-4fe0-9c72-d0ed7654a34b",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of committee members raised questions or sought clarifications",
+            "uuid": "34c3a763-853b-4b09-9ef1-3412b9d71b71",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"34c3a763-853b-4b09-9ef1-3412b9d71b71\").lessThan(0).matches();\n  \n  if(condition11 ){\n    validationErrors.push(\"Number cannot be Negative\");  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "details": {
+                    "validationError": "Number cannot be Negative"
+                  },
+                  "actionType": "validationError"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Number of committee members raised questions or sought clarifications",
+                          "conceptUuid": "34c3a763-853b-4b09-9ef1-3412b9d71b71",
+                          "conceptDataType": "Numeric"
+                        },
+                        "rhs": {
+                          "type": "value",
+                          "value": 0
+                        },
+                        "operator": "lessThan"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Number of unique SMC member consistently silent or less engaged during the discussions",
+          "uuid": "9441cb62-e4ba-42ea-b1a1-501c49ba5a51",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of unique SMC member consistently silent or less engaged during the discussions",
+            "uuid": "eea9f253-170a-48f0-a8a1-6bad52a90b22",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Participation & Engagement",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const validationResults = [];\n\n    let currentEncDate = moment(encounter.encounterDateTime); // Ensure it's a moment object\n    let currentEncUUID = encounter.uuid;\n\n    let encounterAlreadyFilled = encounter.individual.getEncounters(true).some(enc => {\n        if (!enc || !enc.encounterDateTime) return false;  // Skip undefined encounters or encounters without a date\n\n        let encDate = moment(enc.encounterDateTime);  // Convert encounter date to a moment object\n\n        return enc.encounterType.name === \"SMC Observation\" && enc.encounterDateTime != null && enc.uuid !== currentEncUUID && encDate.isSame(currentEncDate, 'month');\n    });\n\n\n    if (encounterAlreadyFilled) {\n        validationResults.push(imports.common.createValidationError(\"This form is already filled for this month\"));\n    }\n\n    return validationResults;\n};\n",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

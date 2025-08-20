@@ -1,1595 +1,1699 @@
 {
-  "name" : "Annual Target Form",
-  "uuid" : "ddb2bcdf-82cf-4a06-b8aa-3d9d851da1c7",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "ab19a6fc-120d-4819-82e2-bf80bcd4c3c3",
-    "name" : "Basic Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "State",
-      "uuid" : "cce15954-604b-4c4f-8e67-51aed02275eb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "State",
-        "uuid" : "1e595f46-09cc-4551-b09e-1e3322a093bc",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Odisha",
-          "uuid" : "5202b142-f4db-47ff-b275-13e5ee4d1183",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Jharkhand",
-          "uuid" : "6de3b13a-45d0-44ef-830f-3913a1131827",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Applicable Start Date",
-      "uuid" : "c266e48e-fb5e-4f30-a5ea-2f7236961884",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Applicable Start Date",
-        "uuid" : "6e6fb8ec-b4b0-4138-bca0-3c6cb71c37fe",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  console.log(\"lineage:::\", encounter.individual.lowestAddressLevel.titleLineage)\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({encounter, formElement});\n  //read the value of form element using encounter.getObservationValue(CONCEPT_NAME);\n  const formElementValue1 = \"1\";\n  const formElementValue2 = \"1\";\n  //form element will be shown only when below condition is true\n  const showCondition = formElementValue1 === formElementValue2;\n  statusBuilder.show().whenItem(showCondition).is.truthy;\n  //for form element validation error\n  if(!showCondition){\n  statusBuilder.validationError(\"Values are not equal\");\n  }\n  return statusBuilder.build();\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Applicable End Date",
-      "uuid" : "2f02c682-9bb6-42c9-9a33-e26bbf007b7e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Applicable End Date",
-        "uuid" : "cfb4bf94-80e0-47bf-a456-62553a8c981b",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Financial Year",
-      "uuid" : "83ab2a40-52de-4af1-8a2e-6a46663e39d9",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Financial Year",
-        "uuid" : "aa682652-bc6b-4296-9e93-6ec10096bee2",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"6e6fb8ec-b4b0-4138-bca0-3c6cb71c37fe\").defined.matches();\n  \n  \n const getCurrentFinancialYear=(selectedApplicationDate)=> {\n  var fiscalyear = \"\";\n  var applicationDate = new Date(selectedApplicationDate);\n  if ((applicationDate.getMonth() + 1) <= 3) {\n    fiscalyear = (applicationDate.getFullYear() - 1) + \"-\" + applicationDate.getFullYear()\n  } else {\n    fiscalyear = applicationDate.getFullYear() + \"-\" + (applicationDate.getFullYear() + 1)\n  }\n  return fiscalyear\n}\n  \n  if(condition11 ){\n  let selectedApplicationDate = encounter.getObservationReadableValue(\"6e6fb8ec-b4b0-4138-bca0-3c6cb71c37fe\");\n    value = getCurrentFinancialYear(selectedApplicationDate);  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "District",
-      "uuid" : "7aa5c980-f3c1-4b5e-a215-28d3ae7e145e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "District",
-        "uuid" : "3c01fdf3-bc8a-46fa-b083-d56d4bbaea66",
-        "dataType" : "Location",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "isWithinCatchment",
-          "value" : false
-        }, {
-          "key" : "lowestAddressLevelTypeUUIDs",
-          "value" : [ "726cee75-02c4-4d58-8a71-cbbbb0d2d050" ]
-        }, {
-          "key" : "highestAddressLevelTypeUUID",
-          "value" : "b071e6a2-0872-46ca-8e49-b408aacb2d16"
-        } ]
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Basic Details",
-    "timed" : false
-  }, {
-    "uuid" : "363fc7c8-f784-4ba8-8cc5-47b9a182d997",
-    "name" : "KPI Indicators",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "FLN, Science and ECE programme conducted across schools and AWs",
-      "uuid" : "db09bb49-809a-4477-bcec-8cb676401370",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "FLN Remedial program conducted across schools",
-        "uuid" : "a29ec505-df29-44cc-916c-a683858434ac",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
-      "uuid" : "5bf66ca9-e83c-46ad-a20d-bdfde422d510",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers HMs  undergoing professional development training course",
-        "uuid" : "f6cb4b5d-ddfc-4421-afed-8320d3cf3963",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Students outreach (grade 1-8)",
-      "uuid" : "ded22ac2-801c-41c5-a48d-834da1f6d003",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Students outreach grade 1-8",
-        "uuid" : "29d9ae9f-129a-4515-acd8-6bb426563afe",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Functional libraries in schools/communities (Intensive)",
-      "uuid" : "d6225c5c-868f-43fb-b0a4-b63d9b1304cc",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Functional libraries in schools communities Intensive",
-        "uuid" : "d9f4b26e-6245-460b-b140-bb7d51940db8",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Functional libraries in schools/communities (Extensive)",
-      "uuid" : "e08ba5c0-46ff-4274-84d8-50e3317737b6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Functional libraries in schools/communities (Extensive)",
-        "uuid" : "0df6b676-db52-4ea7-b07e-df04c2c6bbff",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Functional SMCs (Intensive) - Percentage",
-      "uuid" : "66a5f263-503f-44e1-8089-991be5168fe6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Functional SMCs Intensive Percentage",
-        "uuid" : "981fdb0b-220d-4a15-be07-a52643844e31",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Teachers demonstrating changed classroom practices-Intensive - Percentage",
-      "uuid" : "05b53132-488e-4b3e-938d-4a9c8980512e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers demonstrating changed classroom practices Intensive Percentage",
-        "uuid" : "a961cd6f-e008-4ab8-8a6b-9b3b1f25be3b",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Teachers demonstrating changed classroom practices (Extensive) - Percentage",
-      "uuid" : "0a7d0868-57b6-409a-bf10-b7ae2aaeb44f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers demonstrating changed classroom practices extensive Percentage",
-        "uuid" : "c72cd8cd-9a3c-40e5-9fbe-a38fc2557ecc",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve FLN (applicable to all children from grade 3 to 5-Intensive - Percentage",
-      "uuid" : "795c0b76-ebca-4380-af44-476228a85bfd",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve FLN applicable to all children from grade 3 to 5 Intensive Percentage",
-        "uuid" : "89be081f-c524-4cf6-9573-ec03e23ff98f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve FLN (for children from grade 3 onwards) (Extensive) - Percentage",
-      "uuid" : "45166685-98c7-4e93-8c8e-bfe28d449589",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve FLN for children from grade 3 onwards Extensive  Percentage",
-        "uuid" : "6941a66c-d810-40d7-8ea1-b96f342e4eec",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 5 competency in intervention areas/subjects (applicable for grade 6 to 8 children)-Intensive - Percentage",
-      "uuid" : "075bb4dc-0044-4231-bf60-74d7bc396a59",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 5 competency in intervention areas subjects applicable for grade 6 to 8 children Intensive Percentage",
-        "uuid" : "de8d33f8-5374-4803-b414-41c804a3fbfd",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "rule" : "",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 5 competency in intervention subjects (all children from grade 6 onwards)(Extensive) - Percentage",
-      "uuid" : "35eef6ac-0171-4a59-9489-4dfb084ed995",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 5 competency in intervention subjects all children from grade 6 onwards Extensive Percentage",
-        "uuid" : "495cf025-532c-45a6-968b-cf120ec92aee",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 12.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 8 competency by grade 8 (applicable for grade 8 children) - Percentage",
-      "uuid" : "4cecdb98-fb94-4120-bf47-23a0da162fe3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 8 competency by grade 8 applicable for grade 8 children Percentage",
-        "uuid" : "71a3ff31-27a3-48ec-b670-e700076c22ae",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 13.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Identify Out of School Children (OoSC enrolled (Non MIS))- Percentage",
-      "uuid" : "80956042-4c7d-4cce-adb0-0a36b8745368",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "OoSC enrolled non MIS Percentage",
-        "uuid" : "763ed16a-d59b-4824-be4d-57a98c15132f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 14.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Teacher Educators/ CRP/PEEO/ARPs undergoing professional development trainings (courses/trainings/workshops) (NON MIS)",
-      "uuid" : "fe402905-7374-4127-8389-b80996e4abba",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teacher Educators CRP PEEO ARPs undergoing professional development trainings courses trainings workshops NON MIS",
-        "uuid" : "f84fee98-450a-4148-8348-f5bef9cafc88",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 15.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Inputs provided to students on ECE,FLN and Science (grade ECE-8)",
-      "uuid" : "e9ae96bd-6f34-4e0c-a4d1-8f4cc7e4ab19",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Inputs provided to students on ECE FLN and Science grade ECE-8",
-        "uuid" : "b309888c-b87a-4128-a744-354a3c950187",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 16.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 6 level competency in elementary science acitivities (Intensive)- Percentage",
-      "uuid" : "8621e438-8651-4482-8fcb-0b1f3adfb892",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 6 level competency in elementary science activities Intensive Percentage",
-        "uuid" : "31be9d9c-3fef-45b7-b5fc-332a48eded84",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 17.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 6 level competency in elementary science acitivities (Extensive)- Percentage",
-      "uuid" : "667fcc3a-e7c8-4fd4-9f96-1a8a5684f4ad",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 6 level competency in elementary science activities Extensive Percentage",
-        "uuid" : "99ac284c-c0b9-466b-8249-e031d45c157a",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 18.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "5+ age children in AWs displaying school readiness (Intensive) - Percentage",
-      "uuid" : "6c8d56b1-44fd-4912-b2bf-a5237b9dd9e3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "5plus age children in AWs displaying school readiness Intensive Percentage",
-        "uuid" : "4625695b-c7e6-4121-9d3e-7b3270601027",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 19.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "5+ age children in AWs displaying school readiness (Extensive) - Percentage",
-      "uuid" : "636631bb-11b2-4f82-a49d-953c86b83bfe",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "5plus age children in AWs displaying school readiness Extensive Percentage",
-        "uuid" : "a5d48d94-82a5-4acf-8cf7-f01f3a11d15b",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 20.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "mandatory" : true
-    } ],
-    "rule" : "",
-    "display" : "KPI Indicators",
-    "timed" : false
-  }, {
-    "uuid" : "f9d3af73-eefd-4c40-bb2d-774d6dd50256",
-    "name" : "AWP Indicators - Jharkhand",
-    "displayOrder" : 3.0,
-    "formElements" : [ {
-      "name" : "Districts reached",
-      "uuid" : "c629b6c1-6964-4941-a515-0275a4966d74",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Districts reached",
-        "uuid" : "b2e8680d-85c8-4af2-98e2-c11f40c74dad",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Blocks reached",
-      "uuid" : "f55ea8d9-c8c6-48ed-95ee-9a783121510c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Blocks reached",
-        "uuid" : "aacfe1d9-5ada-49fe-bdf6-7c6e9ac8ca03",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Resource rich and functional BRCs",
-      "uuid" : "6f2668b5-8005-41a4-9327-bd6d187cd67f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Resource rich and functional BRCs",
-        "uuid" : "580e402a-cdca-49b0-9c57-2cdbe4489dae",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Develop 25 Anganwadies ( Made Print Rich)",
-      "uuid" : "b99cd334-fd2c-4cd1-9917-2e8809331dd2",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Develop 25 Anganwadies ( Made Print Rich)",
-        "uuid" : "579a2fe5-c7a2-44db-8b72-21477c315293",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Training of 25 Anganwadi workers",
-      "uuid" : "ee347b2f-ea4d-4dd3-be70-84e17e815e7c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training of 25 Anganwadi workers",
-        "uuid" : "d0f9e3d5-26ad-4076-9eb4-fc805bec4aa6",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Identify Out of School Children",
-      "uuid" : "2b221735-b4fd-4eb7-a751-d09595c0b3df",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Identify Out of School Children",
-        "uuid" : "e859b0a3-db6c-4829-bb5b-caaede6ed7e0",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Onsite Support to teachers (System Strengthening)",
-      "uuid" : "3384bbba-a353-46d5-98d3-fc473e172987",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Onsite Support to teachers (System Strengthening)",
-        "uuid" : "ae97a67c-83ed-49a4-a43c-4e15a0ca8350",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Training/workshop of team members - No. of member",
-      "uuid" : "34e7d77a-45cf-4ebe-8c6f-1bcea80f5c4d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training/workshop of team members No. of member",
-        "uuid" : "3bcdb611-de24-4d92-ba6f-dae3f7931f63",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Training/workshop of team members - No. of days",
-      "uuid" : "9a83b0de-1517-4d03-bdbb-cf0bfa7ec750",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training/workshop of team members No. of days",
-        "uuid" : "18c3bd2d-317b-46f4-a71d-8c347d8e0ca7",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Training of SMCs at school and block level",
-      "uuid" : "9f5fd83e-89d3-4aec-bc6d-e8f891560287",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training of SMCs at school and block level",
-        "uuid" : "dacde7aa-71dd-44c3-baa8-aa1ece923ed8",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Meeting of SMCs at school and block level",
-      "uuid" : "62cf694b-57cd-4e68-89cc-b11bd7e2f579",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Meeting of SMCs at school and block level",
-        "uuid" : "24db36ec-13bc-496f-b0d7-a8ab1dd10947",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Training with SMC members from Extensive Schools",
-      "uuid" : "71a13d54-a11a-45f0-a158-eb795c876258",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training with SMC members from Extensive Schools",
-        "uuid" : "225a518d-f2ed-4210-af13-11551d7f415f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 12.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Quarterly meeting with SMC changemakers",
-      "uuid" : "3e43348b-8211-49fd-a980-c7a3f0c72e4b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Quarterly meeting with SMC changemakers",
-        "uuid" : "04340bdf-187a-4c08-af69-b697646e799f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 13.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n\n        let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n if(lineage){\n visibility=lineage.includes(\"JHARKHAND\");\n }\n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "display" : "AWP Indicators - Jharkhand",
-    "voided" : true,
-    "timed" : false
-  }, {
-    "uuid" : "2ea0f3f6-3222-419f-a3b7-f5227d045108",
-    "name" : "KPI Indicators - Odisha",
-    "displayOrder" : 4.0,
-    "formElements" : [ {
-      "name" : "FLN, Science and ECE programme conducted across schools and AWs",
-      "uuid" : "c7f91cbf-54ee-4c51-a39f-53fbce383b44",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "FLN, Science and ECE programme conducted across schools and AWs",
-        "uuid" : "b93e7807-9a88-4987-a1c5-e27b348edd59",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Teachers/AWWs undergoing professional development training",
-      "uuid" : "d6ddaabe-f80a-4ec5-a14a-235eabbd08d3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers AWWs undergoing professional development training",
-        "uuid" : "503692ba-fc81-422b-8748-365141267416",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Inputs provided to students on ECE,FLN and Science (grade ECE-8)",
-      "uuid" : "532b6080-fe64-4d51-b28e-e101ce4ca37b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Inputs provided to students on ECE FLN and Science grade ECE-8",
-        "uuid" : "b309888c-b87a-4128-a744-354a3c950187",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Functional libraries in schools/communities",
-      "uuid" : "8329a930-e147-4f59-bc0e-bd87842d8161",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Functional libraries in schools communities",
-        "uuid" : "996ce51e-ab8a-4684-be71-1443c149c9dd",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Functional SMCs - Percentage",
-      "uuid" : "3ee82e5f-a37f-4cda-83b0-fa08c324d1f2",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Functional SMCs Percentage",
-        "uuid" : "6bf87193-060c-40ed-acc1-c795ec21c22e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "OoSC enrolled (Non MIS) - Percentage",
-      "uuid" : "8a9bc42a-c12e-4026-90f3-16eee8186cd4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "OoSC enrolled Non MIS Percentage",
-        "uuid" : "5a01e833-0a59-4731-a70b-d7d4430d816d",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Teachers demonstrating changed classroom practices ( Intensive) - Percentage",
-      "uuid" : "f2fd1fed-cfa2-4444-bf67-3a2f3565f54a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers demonstrating changed classroom practices Intensive  Percentage",
-        "uuid" : "f4564efe-f547-444d-ab5a-eaba82715ade",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Teachers demonstrating changed classroom practices( Extensive) - Percentage",
-      "uuid" : "26339940-8aa5-4b7b-9d40-fd883db9f3b5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers demonstrating changed classroom practices Extensive Percentage",
-        "uuid" : "eca1a8e8-e02a-4731-949e-4d06ffcb6507",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve FLN (for children from grade 3 onwards) ( Intensive) - Percentage",
-      "uuid" : "d652f57b-e6a9-402f-9846-75e8e0679363",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve FLN for children from grade 3 onwards Intensive Percentage",
-        "uuid" : "360b594a-5f2b-4308-a963-274d8b2b6e8a",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve FLN (for children from grade 3 onwards) (Extensive) - Percentage",
-      "uuid" : "e2dba979-1fd4-4d02-8597-802fc1408608",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve FLN for children from grade 3 onwards Extensive Percentage",
-        "uuid" : "b9ddcf53-af6a-42d8-8ce9-dfcf51fe4ea9",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 6 level competency in elementary science activities (Intensive)- Percentage",
-      "uuid" : "5d0c859e-b642-430d-a890-d9f4840a8a89",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 6 level competency in elementary science activities Intensive Percentage",
-        "uuid" : "31be9d9c-3fef-45b7-b5fc-332a48eded84",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Children achieve grade 6 level competency in elementary science activities (Extensive)- Percentage",
-      "uuid" : "56002112-28ed-4339-95ad-1063ab44ce03",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Children achieve grade 6 level competency in elementary science activities Extensive Percentage",
-        "uuid" : "99ac284c-c0b9-466b-8249-e031d45c157a",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 12.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Teacher Educators/CRPs/ARCs/AW Supervisors undergoing professional development training (Non MIS)",
-      "uuid" : "78822c2b-8dc3-4284-b903-102fc236efb1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teacher Educators CRPs ARCs AW Supervisors undergoing professional development training Non MIS",
-        "uuid" : "46c28c99-f66c-41dd-b2b3-9fc1ed05f3db",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 13.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "5+ age children in AWs displaying school readiness (Intensive) - Percentage",
-      "uuid" : "110a6cce-d578-4fff-a51c-c29d98acd2a0",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "5plus age children in AWs displaying school readiness Intensive Percentage",
-        "uuid" : "4625695b-c7e6-4121-9d3e-7b3270601027",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 14.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "5+ age children in AWs displaying school readiness (Extensive) - Percentage",
-      "uuid" : "1ff22733-7f12-451f-a4cf-147f98a608bb",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "5plus age children in AWs displaying school readiness Extensive Percentage",
-        "uuid" : "a5d48d94-82a5-4acf-8cf7-f01f3a11d15b",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 15.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^([0-9]|[1-9][0-9]|100)$",
-        "descriptionKey" : "Expect percentage, range(1-100)"
-      },
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n\n        let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n if(lineage){\n visibility=lineage.includes(\"ODISHA\");\n }\n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "display" : "KPI Indicators - Odisha",
-    "voided" : true,
-    "timed" : false
-  }, {
-    "uuid" : "e4dbb308-7c64-423b-9ef4-2343bc48e768",
-    "name" : "AWP Indicators",
-    "displayOrder" : 5.0,
-    "formElements" : [ {
-      "name" : "Onsite support provided in schools",
-      "uuid" : "89b3d98d-6070-427d-89c8-5fb35606d994",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Onsite support provided in schools",
-        "uuid" : "5bdf2258-9c50-468b-942e-4028008990a5",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "FLN training to teachers (Intensive Schools)",
-      "uuid" : "84ec93d6-c8e0-4663-b822-062a43e8fbe9",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "FLN training to teachers Intensive Schools",
-        "uuid" : "3ac5feb9-7af9-4c5f-9250-342e6102a294",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "FLN training to teachers (Extensive Schools)",
-      "uuid" : "d5d4011d-c891-4653-ad61-85e9396c2762",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "FLN training to teachers Extensive Schools",
-        "uuid" : "4c1f7d08-064b-4358-b3ad-4185fcef5fd4",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Training to Anganwadi workers (Intensive)",
-      "uuid" : "49628a68-ef54-4a14-b7bd-3fd8e4a131f1",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training to Anganwadi workers Intensive",
-        "uuid" : "5a133ba0-2003-4ede-9e46-e9adcbad7565",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Training to Anganwadi workers (Extensive)",
-      "uuid" : "0b02e965-507f-4180-ac49-db4454d7f33f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training to Anganwadi workers Extensive",
-        "uuid" : "77affb3e-82cb-43ba-b5c9-8f409c08aaf5",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "2 days Training of Teachers on Library (Intensive) Schools)",
-      "uuid" : "9c04d43f-56ef-4df4-92b6-4dfb8316472f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "2 days Training of Teachers on Library Intensive Schools",
-        "uuid" : "fcfc291e-d235-417f-ba43-663bf53c2088",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "1 day Training to Anganwadi workers on Library (Intensive)",
-      "uuid" : "0725d391-38cd-400c-9aca-09d6328fff9a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "1 day Training to Anganwadi workers on Library Intensive",
-        "uuid" : "b94b44df-f29b-475a-b359-def53436f8b0",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "SMC trainings of Intensive Schools (After new SMC formation)",
-      "uuid" : "11ce928e-989e-4aa5-beb8-5f67cbde97cd",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "SMC trainings of Intensive Schools After new SMC formation",
-        "uuid" : "2e3084d0-2d81-4f80-a383-484aab24fd25",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Quarterly Assessment of Children (Census of intensive children)- schools",
-      "uuid" : "20da6cd0-ab6e-41ea-a15c-ca0cc6e77d00",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Schools - Quarterly Assessment of Children Census of intensive children",
-        "uuid" : "de9e886a-bd43-4a2f-86ee-7086bf5d4ee5",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Quarterly Assessment of Children (Census of intensive children)-anagnawdi centres",
-      "uuid" : "4c392124-0099-4546-8a82-692daa6722f2",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Anagnawdi Centres - Quarterly Assessment of Children Census of intensive children",
-        "uuid" : "e6cbbf0c-87d7-419c-bf37-f30c97c5b78f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Library development (intensive schools)",
-      "uuid" : "c6af782e-b481-43c1-b533-cad882334f7e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Library development intensive schools",
-        "uuid" : "73c26d4f-1606-4284-868b-39689699ace0",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Library development (extensive schools)",
-      "uuid" : "03dc429c-2311-4275-b8fb-e09395d43c88",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Library development extensive schools",
-        "uuid" : "bf3bd131-0bb3-4351-8dca-c5947d0a21c2",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 12.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Library development (intensive anganwadis)",
-      "uuid" : "8f20e0fd-0499-41f5-bc0d-e49716603bab",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Library development intensive anganwadis",
-        "uuid" : "84d9041a-0e4e-4114-be63-9f851bf70f5f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 13.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Training of AWW Supervisors",
-      "uuid" : "5f17aaf2-acb3-4431-b24f-dd0cfea4d113",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training of AWW Supervisors",
-        "uuid" : "13bbf808-b0a2-4fdd-8064-373693dc858c",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 14.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Training with SMC members from Extensive Schools",
-      "uuid" : "27d55deb-01a4-435d-867b-f5cd59ea01a8",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "SMC training of 2 core team members from Extensive Schools",
-        "uuid" : "31e98a8e-898c-486b-ad74-53f5805924a1",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 15.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Training of SMCs at school and block level  Intensive Schools",
-      "uuid" : "2a9d546a-1db9-4906-a881-c00a300c4e2e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training of SMCs at school and block level  Intensive Schools",
-        "uuid" : "c56a62db-e93e-44e6-b492-5128c3b5043d",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 16.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Number of Anaganwadis in which Mother's Meeting",
-      "uuid" : "0eb67315-2f56-4c25-8f78-63fe50612719",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Number of Anaganwadis in which Mother's Meeting",
-        "uuid" : "fa0351c1-9166-40f0-aa9b-c21ce6a39ba4",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 17.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Districts reached",
-      "uuid" : "8daa7385-0401-4490-8595-223678ac5f2c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Districts reached",
-        "uuid" : "b2e8680d-85c8-4af2-98e2-c11f40c74dad",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 18.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Activities by Blocks (Blocks reached)",
-      "uuid" : "8cf18469-6754-46aa-bb58-46c5a9830cec",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Activities by Blocks (Blocks reached)",
-        "uuid" : "e5baf556-346b-4dba-a197-8ff9bf6c0c4c",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 19.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Resource rich and functional BRCs  (ARC development )",
-      "uuid" : "18eaf428-711a-47cf-804a-e20aadea6376",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Resource rich and functional BRCs  (ARC development )",
-        "uuid" : "dd59eedd-c72d-4a49-81ee-a348f18f346e",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 20.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Develop 25 Anganwadies ( Made Print Rich)",
-      "uuid" : "d90ac9a4-a23b-431b-94aa-a1a990ba5b8b",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Develop 25 Anganwadies ( Made Print Rich)",
-        "uuid" : "579a2fe5-c7a2-44db-8b72-21477c315293",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 21.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Capacity building of team: Training/workshop of team members - No. of member",
-      "uuid" : "f3e98c77-f52c-4079-abe9-4c3e8ac5d46d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Capacity building of team: Training/workshop of team members - No. of member",
-        "uuid" : "48f801c9-8b87-45d5-870a-2fa060c0e73f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 22.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Capacity building of team: Training/workshop of team members - No. of days",
-      "uuid" : "13fd1286-3f94-439a-91db-bc79e275a526",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Capacity building of team: Training/workshop of team members - No. of days",
-        "uuid" : "e0fa3618-6839-4bf0-ac72-4a6dd4bc55b9",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 23.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Meeting of SMCs at school and block level",
-      "uuid" : "15982253-d5c7-4785-a702-e4434d3d282e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Meeting of SMCs at school and block level",
-        "uuid" : "24db36ec-13bc-496f-b0d7-a8ab1dd10947",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 24.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Quarterly meeting with SMC changemakers",
-      "uuid" : "7d1c0d62-8213-4801-ba9a-936fb5c1f009",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Quarterly meeting with SMC changemakers",
-        "uuid" : "04340bdf-187a-4c08-af69-b697646e799f",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 25.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "Identify Out of School Children Enrolled",
-      "uuid" : "b811ae4d-f787-4361-8771-a6ecae956e9a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Identify Out of School Children Enrolled",
-        "uuid" : "b95163c6-5ba4-4367-b3c9-f59f2f569278",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 26.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "mandatory" : true
-    }, {
-      "name" : "ARC development",
-      "uuid" : "8b487ce1-2ff2-4e26-95d1-17cac1851446",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "ARC development",
-        "uuid" : "959f4463-5f35-45c4-a614-c98e668a7117",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 27.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Capacity building of team",
-      "uuid" : "5c33be00-8e27-40e7-9d7c-e453d6c3d2a9",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Capacity building of team",
-        "uuid" : "f633a529-e148-448b-992d-5e4cba021e19",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 28.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Mother's Meeting",
-      "uuid" : "390f4848-c1db-4e97-b32f-0e3c6e06b10a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Mothers Meeting",
-        "uuid" : "9f456a7d-1e2c-4795-9bea-bd023766e307",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 29.0,
-      "type" : "SingleSelect",
-      "validFormat" : {
-        "regex" : "^[0-9]{0,6}$",
-        "descriptionKey" : "Expect numeric value and max 6 digits"
-      },
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "rule" : "",
-    "display" : "AWP Indicators",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+  "name": "Annual Target Form",
+  "uuid": "ddb2bcdf-82cf-4a06-b8aa-3d9d851da1c7",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "ab19a6fc-120d-4819-82e2-bf80bcd4c3c3",
+      "name": "Basic Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "State",
+          "uuid": "cce15954-604b-4c4f-8e67-51aed02275eb",
+          "keyValues": [],
+          "concept": {
+            "name": "State",
+            "uuid": "dea4f738-627b-41ec-aff6-21738187774f",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Odisha",
+                "uuid": "5202b142-f4db-47ff-b275-13e5ee4d1183",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Jharkhand",
+                "uuid": "8d6750d4-2d53-417f-ab5e-a0a6f58fb23d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Applicable Start Date",
+          "uuid": "c266e48e-fb5e-4f30-a5ea-2f7236961884",
+          "keyValues": [],
+          "concept": {
+            "name": "Applicable Start Date",
+            "uuid": "6e6fb8ec-b4b0-4138-bca0-3c6cb71c37fe",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "//SAMPLE RULE EXAMPLE\n'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  console.log(\"lineage:::\", encounter.individual.lowestAddressLevel.titleLineage)\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({encounter, formElement});\n  //read the value of form element using encounter.getObservationValue(CONCEPT_NAME);\n  const formElementValue1 = \"1\";\n  const formElementValue2 = \"1\";\n  //form element will be shown only when below condition is true\n  const showCondition = formElementValue1 === formElementValue2;\n  statusBuilder.show().whenItem(showCondition).is.truthy;\n  //for form element validation error\n  if(!showCondition){\n  statusBuilder.validationError(\"Values are not equal\");\n  }\n  return statusBuilder.build();\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Applicable End Date",
+          "uuid": "2f02c682-9bb6-42c9-9a33-e26bbf007b7e",
+          "keyValues": [],
+          "concept": {
+            "name": "Applicable End Date",
+            "uuid": "cfb4bf94-80e0-47bf-a456-62553a8c981b",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Financial Year",
+          "uuid": "83ab2a40-52de-4af1-8a2e-6a46663e39d9",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Financial Year",
+            "uuid": "aa682652-bc6b-4296-9e93-6ec10096bee2",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"6e6fb8ec-b4b0-4138-bca0-3c6cb71c37fe\").defined.matches();\n  \n  \n const getCurrentFinancialYear=(selectedApplicationDate)=> {\n  var fiscalyear = \"\";\n  var applicationDate = new Date(selectedApplicationDate);\n  if ((applicationDate.getMonth() + 1) <= 3) {\n    fiscalyear = (applicationDate.getFullYear() - 1) + \"-\" + applicationDate.getFullYear()\n  } else {\n    fiscalyear = applicationDate.getFullYear() + \"-\" + (applicationDate.getFullYear() + 1)\n  }\n  return fiscalyear\n}\n  \n  if(condition11 ){\n  let selectedApplicationDate = encounter.getObservationReadableValue(\"6e6fb8ec-b4b0-4138-bca0-3c6cb71c37fe\");\n    value = getCurrentFinancialYear(selectedApplicationDate);  \n}\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "District",
+          "uuid": "7aa5c980-f3c1-4b5e-a215-28d3ae7e145e",
+          "keyValues": [],
+          "concept": {
+            "name": "District",
+            "uuid": "3c01fdf3-bc8a-46fa-b083-d56d4bbaea66",
+            "dataType": "Location",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "isWithinCatchment",
+                "value": false
+              },
+              {
+                "key": "lowestAddressLevelTypeUUIDs",
+                "value": [
+                  "726cee75-02c4-4d58-8a71-cbbbb0d2d050"
+                ]
+              },
+              {
+                "key": "highestAddressLevelTypeUUID",
+                "value": "b071e6a2-0872-46ca-8e49-b408aacb2d16"
+              }
+            ]
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Basic Details",
+      "timed": false
+    },
+    {
+      "uuid": "363fc7c8-f784-4ba8-8cc5-47b9a182d997",
+      "name": "KPI Indicators",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "FLN, Science and ECE programme conducted across schools and AWs",
+          "uuid": "db09bb49-809a-4477-bcec-8cb676401370",
+          "keyValues": [],
+          "concept": {
+            "name": "FLN Remedial program conducted across schools",
+            "uuid": "a29ec505-df29-44cc-916c-a683858434ac",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+          "uuid": "5bf66ca9-e83c-46ad-a20d-bdfde422d510",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers HMs  undergoing professional development training course",
+            "uuid": "f6cb4b5d-ddfc-4421-afed-8320d3cf3963",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Students outreach (grade 1-8)",
+          "uuid": "ded22ac2-801c-41c5-a48d-834da1f6d003",
+          "keyValues": [],
+          "concept": {
+            "name": "Students outreach grade 1-8",
+            "uuid": "29d9ae9f-129a-4515-acd8-6bb426563afe",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Functional libraries in schools/communities (Intensive)",
+          "uuid": "d6225c5c-868f-43fb-b0a4-b63d9b1304cc",
+          "keyValues": [],
+          "concept": {
+            "name": "Functional libraries in schools communities Intensive",
+            "uuid": "d9f4b26e-6245-460b-b140-bb7d51940db8",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Functional libraries in schools/communities (Extensive)",
+          "uuid": "e08ba5c0-46ff-4274-84d8-50e3317737b6",
+          "keyValues": [],
+          "concept": {
+            "name": "Functional libraries in schools/communities (Extensive)",
+            "uuid": "0df6b676-db52-4ea7-b07e-df04c2c6bbff",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Functional SMCs (Intensive) - Percentage",
+          "uuid": "66a5f263-503f-44e1-8089-991be5168fe6",
+          "keyValues": [],
+          "concept": {
+            "name": "Functional SMCs Intensive Percentage",
+            "uuid": "981fdb0b-220d-4a15-be07-a52643844e31",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Teachers demonstrating changed classroom practices-Intensive - Percentage",
+          "uuid": "05b53132-488e-4b3e-938d-4a9c8980512e",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers demonstrating changed classroom practices Intensive Percentage",
+            "uuid": "a961cd6f-e008-4ab8-8a6b-9b3b1f25be3b",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Teachers demonstrating changed classroom practices (Extensive) - Percentage",
+          "uuid": "0a7d0868-57b6-409a-bf10-b7ae2aaeb44f",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers demonstrating changed classroom practices extensive Percentage",
+            "uuid": "c72cd8cd-9a3c-40e5-9fbe-a38fc2557ecc",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve FLN (applicable to all children from grade 3 to 5-Intensive - Percentage",
+          "uuid": "795c0b76-ebca-4380-af44-476228a85bfd",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve FLN applicable to all children from grade 3 to 5 Intensive Percentage",
+            "uuid": "89be081f-c524-4cf6-9573-ec03e23ff98f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve FLN (for children from grade 3 onwards) (Extensive) - Percentage",
+          "uuid": "45166685-98c7-4e93-8c8e-bfe28d449589",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve FLN for children from grade 3 onwards Extensive  Percentage",
+            "uuid": "6941a66c-d810-40d7-8ea1-b96f342e4eec",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 5 competency in intervention areas/subjects (applicable for grade 6 to 8 children)-Intensive - Percentage",
+          "uuid": "075bb4dc-0044-4231-bf60-74d7bc396a59",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 5 competency in intervention areas subjects applicable for grade 6 to 8 children Intensive Percentage",
+            "uuid": "de8d33f8-5374-4803-b414-41c804a3fbfd",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "rule": "",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 5 competency in intervention subjects (all children from grade 6 onwards)(Extensive) - Percentage",
+          "uuid": "35eef6ac-0171-4a59-9489-4dfb084ed995",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 5 competency in intervention subjects all children from grade 6 onwards Extensive Percentage",
+            "uuid": "495cf025-532c-45a6-968b-cf120ec92aee",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 12.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 8 competency by grade 8 (applicable for grade 8 children) - Percentage",
+          "uuid": "4cecdb98-fb94-4120-bf47-23a0da162fe3",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 8 competency by grade 8 applicable for grade 8 children Percentage",
+            "uuid": "71a3ff31-27a3-48ec-b670-e700076c22ae",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 13.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Identify Out of School Children (OoSC enrolled (Non MIS))- Percentage",
+          "uuid": "80956042-4c7d-4cce-adb0-0a36b8745368",
+          "keyValues": [],
+          "concept": {
+            "name": "OoSC enrolled non MIS Percentage",
+            "uuid": "763ed16a-d59b-4824-be4d-57a98c15132f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 14.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Teacher Educators/ CRP/PEEO/ARPs undergoing professional development trainings (courses/trainings/workshops) (NON MIS)",
+          "uuid": "fe402905-7374-4127-8389-b80996e4abba",
+          "keyValues": [],
+          "concept": {
+            "name": "Teacher Educators CRP PEEO ARPs undergoing professional development trainings courses trainings workshops NON MIS",
+            "uuid": "f84fee98-450a-4148-8348-f5bef9cafc88",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 15.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Inputs provided to students on ECE,FLN and Science (grade ECE-8)",
+          "uuid": "e9ae96bd-6f34-4e0c-a4d1-8f4cc7e4ab19",
+          "keyValues": [],
+          "concept": {
+            "name": "Inputs provided to students on ECE FLN and Science grade ECE-8",
+            "uuid": "b309888c-b87a-4128-a744-354a3c950187",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 16.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 6 level competency in elementary science acitivities (Intensive)- Percentage",
+          "uuid": "8621e438-8651-4482-8fcb-0b1f3adfb892",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 6 level competency in elementary science activities Intensive Percentage",
+            "uuid": "31be9d9c-3fef-45b7-b5fc-332a48eded84",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 17.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 6 level competency in elementary science acitivities (Extensive)- Percentage",
+          "uuid": "667fcc3a-e7c8-4fd4-9f96-1a8a5684f4ad",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 6 level competency in elementary science activities Extensive Percentage",
+            "uuid": "99ac284c-c0b9-466b-8249-e031d45c157a",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 18.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "5+ age children in AWs displaying school readiness (Intensive) - Percentage",
+          "uuid": "6c8d56b1-44fd-4912-b2bf-a5237b9dd9e3",
+          "keyValues": [],
+          "concept": {
+            "name": "5plus age children in AWs displaying school readiness Intensive Percentage",
+            "uuid": "4625695b-c7e6-4121-9d3e-7b3270601027",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 19.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "5+ age children in AWs displaying school readiness (Extensive) - Percentage",
+          "uuid": "636631bb-11b2-4f82-a49d-953c86b83bfe",
+          "keyValues": [],
+          "concept": {
+            "name": "5plus age children in AWs displaying school readiness Extensive Percentage",
+            "uuid": "a5d48d94-82a5-4acf-8cf7-f01f3a11d15b",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 20.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "mandatory": true
+        }
+      ],
+      "rule": "",
+      "display": "KPI Indicators",
+      "timed": false
+    },
+    {
+      "uuid": "f9d3af73-eefd-4c40-bb2d-774d6dd50256",
+      "name": "AWP Indicators - Jharkhand",
+      "displayOrder": 3.0,
+      "formElements": [
+        {
+          "name": "Districts reached",
+          "uuid": "c629b6c1-6964-4941-a515-0275a4966d74",
+          "keyValues": [],
+          "concept": {
+            "name": "Districts reached",
+            "uuid": "b2e8680d-85c8-4af2-98e2-c11f40c74dad",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Blocks reached",
+          "uuid": "f55ea8d9-c8c6-48ed-95ee-9a783121510c",
+          "keyValues": [],
+          "concept": {
+            "name": "Blocks reached",
+            "uuid": "aacfe1d9-5ada-49fe-bdf6-7c6e9ac8ca03",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Resource rich and functional BRCs",
+          "uuid": "6f2668b5-8005-41a4-9327-bd6d187cd67f",
+          "keyValues": [],
+          "concept": {
+            "name": "Resource rich and functional BRCs",
+            "uuid": "580e402a-cdca-49b0-9c57-2cdbe4489dae",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Develop 25 Anganwadies ( Made Print Rich)",
+          "uuid": "b99cd334-fd2c-4cd1-9917-2e8809331dd2",
+          "keyValues": [],
+          "concept": {
+            "name": "Develop 25 Anganwadies ( Made Print Rich)",
+            "uuid": "579a2fe5-c7a2-44db-8b72-21477c315293",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Training of 25 Anganwadi workers",
+          "uuid": "ee347b2f-ea4d-4dd3-be70-84e17e815e7c",
+          "keyValues": [],
+          "concept": {
+            "name": "Training of 25 Anganwadi workers",
+            "uuid": "d0f9e3d5-26ad-4076-9eb4-fc805bec4aa6",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Identify Out of School Children",
+          "uuid": "2b221735-b4fd-4eb7-a751-d09595c0b3df",
+          "keyValues": [],
+          "concept": {
+            "name": "Identify Out of School Children",
+            "uuid": "e859b0a3-db6c-4829-bb5b-caaede6ed7e0",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Onsite Support to teachers (System Strengthening)",
+          "uuid": "3384bbba-a353-46d5-98d3-fc473e172987",
+          "keyValues": [],
+          "concept": {
+            "name": "Onsite Support to teachers (System Strengthening)",
+            "uuid": "ae97a67c-83ed-49a4-a43c-4e15a0ca8350",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Training/workshop of team members - No. of member",
+          "uuid": "34e7d77a-45cf-4ebe-8c6f-1bcea80f5c4d",
+          "keyValues": [],
+          "concept": {
+            "name": "Training/workshop of team members No. of member",
+            "uuid": "3bcdb611-de24-4d92-ba6f-dae3f7931f63",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Training/workshop of team members - No. of days",
+          "uuid": "9a83b0de-1517-4d03-bdbb-cf0bfa7ec750",
+          "keyValues": [],
+          "concept": {
+            "name": "Training/workshop of team members No. of days",
+            "uuid": "18c3bd2d-317b-46f4-a71d-8c347d8e0ca7",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Training of SMCs at school and block level",
+          "uuid": "9f5fd83e-89d3-4aec-bc6d-e8f891560287",
+          "keyValues": [],
+          "concept": {
+            "name": "Training of SMCs at school and block level",
+            "uuid": "dacde7aa-71dd-44c3-baa8-aa1ece923ed8",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Meeting of SMCs at school and block level",
+          "uuid": "62cf694b-57cd-4e68-89cc-b11bd7e2f579",
+          "keyValues": [],
+          "concept": {
+            "name": "Meeting of SMCs at school and block level",
+            "uuid": "24db36ec-13bc-496f-b0d7-a8ab1dd10947",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Training with SMC members from Extensive Schools",
+          "uuid": "71a13d54-a11a-45f0-a158-eb795c876258",
+          "keyValues": [],
+          "concept": {
+            "name": "Training with SMC members from Extensive Schools",
+            "uuid": "225a518d-f2ed-4210-af13-11551d7f415f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 12.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Quarterly meeting with SMC changemakers",
+          "uuid": "3e43348b-8211-49fd-a980-c7a3f0c72e4b",
+          "keyValues": [],
+          "concept": {
+            "name": "Quarterly meeting with SMC changemakers",
+            "uuid": "04340bdf-187a-4c08-af69-b697646e799f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 13.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n\n        let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n if(lineage){\n visibility=lineage.includes(\"JHARKHAND\");\n }\n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "display": "AWP Indicators - Jharkhand",
+      "voided": true,
+      "timed": false
+    },
+    {
+      "uuid": "2ea0f3f6-3222-419f-a3b7-f5227d045108",
+      "name": "KPI Indicators - Odisha",
+      "displayOrder": 4.0,
+      "formElements": [
+        {
+          "name": "FLN, Science and ECE programme conducted across schools and AWs",
+          "uuid": "c7f91cbf-54ee-4c51-a39f-53fbce383b44",
+          "keyValues": [],
+          "concept": {
+            "name": "FLN, Science and ECE programme conducted across schools and AWs",
+            "uuid": "b93e7807-9a88-4987-a1c5-e27b348edd59",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Teachers/AWWs undergoing professional development training",
+          "uuid": "d6ddaabe-f80a-4ec5-a14a-235eabbd08d3",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers AWWs undergoing professional development training",
+            "uuid": "503692ba-fc81-422b-8748-365141267416",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Inputs provided to students on ECE,FLN and Science (grade ECE-8)",
+          "uuid": "532b6080-fe64-4d51-b28e-e101ce4ca37b",
+          "keyValues": [],
+          "concept": {
+            "name": "Inputs provided to students on ECE FLN and Science grade ECE-8",
+            "uuid": "b309888c-b87a-4128-a744-354a3c950187",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Functional libraries in schools/communities",
+          "uuid": "8329a930-e147-4f59-bc0e-bd87842d8161",
+          "keyValues": [],
+          "concept": {
+            "name": "Functional libraries in schools communities",
+            "uuid": "996ce51e-ab8a-4684-be71-1443c149c9dd",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Functional SMCs - Percentage",
+          "uuid": "3ee82e5f-a37f-4cda-83b0-fa08c324d1f2",
+          "keyValues": [],
+          "concept": {
+            "name": "Functional SMCs Percentage",
+            "uuid": "6bf87193-060c-40ed-acc1-c795ec21c22e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "OoSC enrolled (Non MIS) - Percentage",
+          "uuid": "8a9bc42a-c12e-4026-90f3-16eee8186cd4",
+          "keyValues": [],
+          "concept": {
+            "name": "OoSC enrolled Non MIS Percentage",
+            "uuid": "5a01e833-0a59-4731-a70b-d7d4430d816d",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Teachers demonstrating changed classroom practices ( Intensive) - Percentage",
+          "uuid": "f2fd1fed-cfa2-4444-bf67-3a2f3565f54a",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers demonstrating changed classroom practices Intensive  Percentage",
+            "uuid": "f4564efe-f547-444d-ab5a-eaba82715ade",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Teachers demonstrating changed classroom practices( Extensive) - Percentage",
+          "uuid": "26339940-8aa5-4b7b-9d40-fd883db9f3b5",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers demonstrating changed classroom practices Extensive Percentage",
+            "uuid": "eca1a8e8-e02a-4731-949e-4d06ffcb6507",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve FLN (for children from grade 3 onwards) ( Intensive) - Percentage",
+          "uuid": "d652f57b-e6a9-402f-9846-75e8e0679363",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve FLN for children from grade 3 onwards Intensive Percentage",
+            "uuid": "360b594a-5f2b-4308-a963-274d8b2b6e8a",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve FLN (for children from grade 3 onwards) (Extensive) - Percentage",
+          "uuid": "e2dba979-1fd4-4d02-8597-802fc1408608",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve FLN for children from grade 3 onwards Extensive Percentage",
+            "uuid": "b9ddcf53-af6a-42d8-8ce9-dfcf51fe4ea9",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 6 level competency in elementary science activities (Intensive)- Percentage",
+          "uuid": "5d0c859e-b642-430d-a890-d9f4840a8a89",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 6 level competency in elementary science activities Intensive Percentage",
+            "uuid": "31be9d9c-3fef-45b7-b5fc-332a48eded84",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Children achieve grade 6 level competency in elementary science activities (Extensive)- Percentage",
+          "uuid": "56002112-28ed-4339-95ad-1063ab44ce03",
+          "keyValues": [],
+          "concept": {
+            "name": "Children achieve grade 6 level competency in elementary science activities Extensive Percentage",
+            "uuid": "99ac284c-c0b9-466b-8249-e031d45c157a",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 12.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Teacher Educators/CRPs/ARCs/AW Supervisors undergoing professional development training (Non MIS)",
+          "uuid": "78822c2b-8dc3-4284-b903-102fc236efb1",
+          "keyValues": [],
+          "concept": {
+            "name": "Teacher Educators CRPs ARCs AW Supervisors undergoing professional development training Non MIS",
+            "uuid": "46c28c99-f66c-41dd-b2b3-9fc1ed05f3db",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 13.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "5+ age children in AWs displaying school readiness (Intensive) - Percentage",
+          "uuid": "110a6cce-d578-4fff-a51c-c29d98acd2a0",
+          "keyValues": [],
+          "concept": {
+            "name": "5plus age children in AWs displaying school readiness Intensive Percentage",
+            "uuid": "4625695b-c7e6-4121-9d3e-7b3270601027",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 14.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "5+ age children in AWs displaying school readiness (Extensive) - Percentage",
+          "uuid": "1ff22733-7f12-451f-a4cf-147f98a608bb",
+          "keyValues": [],
+          "concept": {
+            "name": "5plus age children in AWs displaying school readiness Extensive Percentage",
+            "uuid": "a5d48d94-82a5-4acf-8cf7-f01f3a11d15b",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 15.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^([0-9]|[1-9][0-9]|100)$",
+            "descriptionKey": "Expect percentage, range(1-100)"
+          },
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n\n        let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n if(lineage){\n visibility=lineage.includes(\"ODISHA\");\n }\n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "display": "KPI Indicators - Odisha",
+      "voided": true,
+      "timed": false
+    },
+    {
+      "uuid": "e4dbb308-7c64-423b-9ef4-2343bc48e768",
+      "name": "AWP Indicators",
+      "displayOrder": 5.0,
+      "formElements": [
+        {
+          "name": "Onsite support provided in schools",
+          "uuid": "89b3d98d-6070-427d-89c8-5fb35606d994",
+          "keyValues": [],
+          "concept": {
+            "name": "Onsite support provided in schools",
+            "uuid": "5bdf2258-9c50-468b-942e-4028008990a5",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "FLN training to teachers (Intensive Schools)",
+          "uuid": "84ec93d6-c8e0-4663-b822-062a43e8fbe9",
+          "keyValues": [],
+          "concept": {
+            "name": "FLN training to teachers Intensive Schools",
+            "uuid": "3ac5feb9-7af9-4c5f-9250-342e6102a294",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "FLN training to teachers (Extensive Schools)",
+          "uuid": "d5d4011d-c891-4653-ad61-85e9396c2762",
+          "keyValues": [],
+          "concept": {
+            "name": "FLN training to teachers Extensive Schools",
+            "uuid": "4c1f7d08-064b-4358-b3ad-4185fcef5fd4",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Training to Anganwadi workers (Intensive)",
+          "uuid": "49628a68-ef54-4a14-b7bd-3fd8e4a131f1",
+          "keyValues": [],
+          "concept": {
+            "name": "Training to Anganwadi workers Intensive",
+            "uuid": "5a133ba0-2003-4ede-9e46-e9adcbad7565",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Training to Anganwadi workers (Extensive)",
+          "uuid": "0b02e965-507f-4180-ac49-db4454d7f33f",
+          "keyValues": [],
+          "concept": {
+            "name": "Training to Anganwadi workers Extensive",
+            "uuid": "77affb3e-82cb-43ba-b5c9-8f409c08aaf5",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "2 days Training of Teachers on Library (Intensive) Schools)",
+          "uuid": "9c04d43f-56ef-4df4-92b6-4dfb8316472f",
+          "keyValues": [],
+          "concept": {
+            "name": "2 days Training of Teachers on Library Intensive Schools",
+            "uuid": "fcfc291e-d235-417f-ba43-663bf53c2088",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "1 day Training to Anganwadi workers on Library (Intensive)",
+          "uuid": "0725d391-38cd-400c-9aca-09d6328fff9a",
+          "keyValues": [],
+          "concept": {
+            "name": "1 day Training to Anganwadi workers on Library Intensive",
+            "uuid": "b94b44df-f29b-475a-b359-def53436f8b0",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "SMC trainings of Intensive Schools (After new SMC formation)",
+          "uuid": "11ce928e-989e-4aa5-beb8-5f67cbde97cd",
+          "keyValues": [],
+          "concept": {
+            "name": "SMC trainings of Intensive Schools After new SMC formation",
+            "uuid": "2e3084d0-2d81-4f80-a383-484aab24fd25",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Quarterly Assessment of Children (Census of intensive children)- schools",
+          "uuid": "20da6cd0-ab6e-41ea-a15c-ca0cc6e77d00",
+          "keyValues": [],
+          "concept": {
+            "name": "Schools - Quarterly Assessment of Children Census of intensive children",
+            "uuid": "de9e886a-bd43-4a2f-86ee-7086bf5d4ee5",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Quarterly Assessment of Children (Census of intensive children)-anagnawdi centres",
+          "uuid": "4c392124-0099-4546-8a82-692daa6722f2",
+          "keyValues": [],
+          "concept": {
+            "name": "Anagnawdi Centres - Quarterly Assessment of Children Census of intensive children",
+            "uuid": "e6cbbf0c-87d7-419c-bf37-f30c97c5b78f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Library development (intensive schools)",
+          "uuid": "c6af782e-b481-43c1-b533-cad882334f7e",
+          "keyValues": [],
+          "concept": {
+            "name": "Library development intensive schools",
+            "uuid": "73c26d4f-1606-4284-868b-39689699ace0",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Library development (extensive schools)",
+          "uuid": "03dc429c-2311-4275-b8fb-e09395d43c88",
+          "keyValues": [],
+          "concept": {
+            "name": "Library development extensive schools",
+            "uuid": "bf3bd131-0bb3-4351-8dca-c5947d0a21c2",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 12.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Library development (intensive anganwadis)",
+          "uuid": "8f20e0fd-0499-41f5-bc0d-e49716603bab",
+          "keyValues": [],
+          "concept": {
+            "name": "Library development intensive anganwadis",
+            "uuid": "84d9041a-0e4e-4114-be63-9f851bf70f5f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 13.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Training of AWW Supervisors",
+          "uuid": "5f17aaf2-acb3-4431-b24f-dd0cfea4d113",
+          "keyValues": [],
+          "concept": {
+            "name": "Training of AWW Supervisors",
+            "uuid": "13bbf808-b0a2-4fdd-8064-373693dc858c",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 14.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Training with SMC members from Extensive Schools",
+          "uuid": "27d55deb-01a4-435d-867b-f5cd59ea01a8",
+          "keyValues": [],
+          "concept": {
+            "name": "SMC training of 2 core team members from Extensive Schools",
+            "uuid": "31e98a8e-898c-486b-ad74-53f5805924a1",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 15.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Training of SMCs at school and block level  Intensive Schools",
+          "uuid": "2a9d546a-1db9-4906-a881-c00a300c4e2e",
+          "keyValues": [],
+          "concept": {
+            "name": "Training of SMCs at school and block level  Intensive Schools",
+            "uuid": "c56a62db-e93e-44e6-b492-5128c3b5043d",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 16.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Number of Anaganwadis in which Mother's Meeting",
+          "uuid": "0eb67315-2f56-4c25-8f78-63fe50612719",
+          "keyValues": [],
+          "concept": {
+            "name": "Number of Anaganwadis in which Mother's Meeting",
+            "uuid": "fa0351c1-9166-40f0-aa9b-c21ce6a39ba4",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 17.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"ODISHA\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Districts reached",
+          "uuid": "8daa7385-0401-4490-8595-223678ac5f2c",
+          "keyValues": [],
+          "concept": {
+            "name": "Districts reached",
+            "uuid": "b2e8680d-85c8-4af2-98e2-c11f40c74dad",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 18.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Activities by Blocks (Blocks reached)",
+          "uuid": "8cf18469-6754-46aa-bb58-46c5a9830cec",
+          "keyValues": [],
+          "concept": {
+            "name": "Activities by Blocks (Blocks reached)",
+            "uuid": "e5baf556-346b-4dba-a197-8ff9bf6c0c4c",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 19.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Resource rich and functional BRCs  (ARC development )",
+          "uuid": "18eaf428-711a-47cf-804a-e20aadea6376",
+          "keyValues": [],
+          "concept": {
+            "name": "Resource rich and functional BRCs  (ARC development )",
+            "uuid": "dd59eedd-c72d-4a49-81ee-a348f18f346e",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 20.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Develop 25 Anganwadies ( Made Print Rich)",
+          "uuid": "d90ac9a4-a23b-431b-94aa-a1a990ba5b8b",
+          "keyValues": [],
+          "concept": {
+            "name": "Develop 25 Anganwadies ( Made Print Rich)",
+            "uuid": "579a2fe5-c7a2-44db-8b72-21477c315293",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 21.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Capacity building of team: Training/workshop of team members - No. of member",
+          "uuid": "f3e98c77-f52c-4079-abe9-4c3e8ac5d46d",
+          "keyValues": [],
+          "concept": {
+            "name": "Capacity building of team: Training/workshop of team members - No. of member",
+            "uuid": "48f801c9-8b87-45d5-870a-2fa060c0e73f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 22.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Capacity building of team: Training/workshop of team members - No. of days",
+          "uuid": "13fd1286-3f94-439a-91db-bc79e275a526",
+          "keyValues": [],
+          "concept": {
+            "name": "Capacity building of team: Training/workshop of team members - No. of days",
+            "uuid": "e0fa3618-6839-4bf0-ac72-4a6dd4bc55b9",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 23.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Meeting of SMCs at school and block level",
+          "uuid": "15982253-d5c7-4785-a702-e4434d3d282e",
+          "keyValues": [],
+          "concept": {
+            "name": "Meeting of SMCs at school and block level",
+            "uuid": "24db36ec-13bc-496f-b0d7-a8ab1dd10947",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 24.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Quarterly meeting with SMC changemakers",
+          "uuid": "7d1c0d62-8213-4801-ba9a-936fb5c1f009",
+          "keyValues": [],
+          "concept": {
+            "name": "Quarterly meeting with SMC changemakers",
+            "uuid": "04340bdf-187a-4c08-af69-b697646e799f",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 25.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let lineage=encounter.individual.lowestAddressLevel.titleLineage;\n \n   if(lineage){\n     visibility=lineage.includes(\"JHARKHAND\");\n     }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "Identify Out of School Children Enrolled",
+          "uuid": "b811ae4d-f787-4361-8771-a6ecae956e9a",
+          "keyValues": [],
+          "concept": {
+            "name": "Identify Out of School Children Enrolled",
+            "uuid": "b95163c6-5ba4-4367-b3c9-f59f2f569278",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 26.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "mandatory": true
+        },
+        {
+          "name": "ARC development",
+          "uuid": "8b487ce1-2ff2-4e26-95d1-17cac1851446",
+          "keyValues": [],
+          "concept": {
+            "name": "ARC development",
+            "uuid": "959f4463-5f35-45c4-a614-c98e668a7117",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 27.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Capacity building of team",
+          "uuid": "5c33be00-8e27-40e7-9d7c-e453d6c3d2a9",
+          "keyValues": [],
+          "concept": {
+            "name": "Capacity building of team",
+            "uuid": "f633a529-e148-448b-992d-5e4cba021e19",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 28.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Mother's Meeting",
+          "uuid": "390f4848-c1db-4e97-b32f-0e3c6e06b10a",
+          "keyValues": [],
+          "concept": {
+            "name": "Mothers Meeting",
+            "uuid": "9f456a7d-1e2c-4795-9bea-bd023766e307",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 29.0,
+          "type": "SingleSelect",
+          "validFormat": {
+            "regex": "^[0-9]{0,6}$",
+            "descriptionKey": "Expect numeric value and max 6 digits"
+          },
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "rule": "",
+      "display": "AWP Indicators",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

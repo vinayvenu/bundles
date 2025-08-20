@@ -1,122 +1,141 @@
 {
-  "name" : "Child Gradation Screening",
-  "uuid" : "ee402bf9-0de5-4932-88b4-db92168dfa24",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "0a09fe7f-31d5-4fd6-8fc6-aec5450b47fe",
-    "name" : "Screening Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Height",
-      "uuid" : "a16dee51-4f55-43e6-aeb7-186b2efdaf86",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Height",
-        "uuid" : "f9319bd3-de50-48df-873b-bdce97793855",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 250.0,
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let heightMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    heightMonthGrade = monthGradationEncounter.getObservationValue('f9319bd3-de50-48df-873b-bdce97793855');\n    value = heightMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Weight",
-      "uuid" : "9fe2a05d-0135-48f6-a501-c547dff822b6",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Weight",
-        "uuid" : "148fb61a-9d85-4876-b20f-50235c0d1d6e",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 1.0,
-        "highAbsolute" : 300.0,
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let weightMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    weightMonthGrade = monthGradationEncounter.getObservationValue('148fb61a-9d85-4876-b20f-50235c0d1d6e');\n    value = weightMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Weight Percentile",
-      "uuid" : "654438a2-4bc3-4389-ab51-bb39513b1d1b",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Weight percentile",
-        "uuid" : "3b03765e-6abf-421e-b2f2-e233bbf4989c",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let weightPercentileMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    weightPercentileMonthGrade = monthGradationEncounter.getObservationValue('3b03765e-6abf-421e-b2f2-e233bbf4989c');\n    value = weightPercentileMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Height Percentile",
-      "uuid" : "6fe85332-d833-42c1-886c-d5ddcacae5b1",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Height percentile",
-        "uuid" : "45eaf53d-670a-4a70-afec-522ee410911f",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.ageInYears.greaterThanOrEqualTo(1).matches();\n  \n  visibility = condition11 ;\n  let heightPercentileMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    heightPercentileMonthGrade = monthGradationEncounter.getObservationValue('45eaf53d-670a-4a70-afec-522ee410911f');\n    value = heightPercentileMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Malnutrition Screening Required",
-      "uuid" : "212deaaa-202c-4456-8249-97c2e45a1709",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Malnutrition Screening Required",
-        "uuid" : "e57e0d12-3ccb-4d21-a6a5-a76aeeec2647",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    } ],
-    "display" : "Screening Details",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+  "name": "Child Gradation Screening",
+  "uuid": "ee402bf9-0de5-4932-88b4-db92168dfa24",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "0a09fe7f-31d5-4fd6-8fc6-aec5450b47fe",
+      "name": "Screening Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Height",
+          "uuid": "a16dee51-4f55-43e6-aeb7-186b2efdaf86",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Height",
+            "uuid": "d883d5fe-e17d-4136-b989-089fa0295e34",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 250.0,
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let heightMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    heightMonthGrade = monthGradationEncounter.getObservationValue('f9319bd3-de50-48df-873b-bdce97793855');\n    value = heightMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Weight",
+          "uuid": "9fe2a05d-0135-48f6-a501-c547dff822b6",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Weight",
+            "uuid": "75b1656e-2777-4753-9612-ce03a766a5e1",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 1.0,
+            "highAbsolute": 300.0,
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let weightMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    weightMonthGrade = monthGradationEncounter.getObservationValue('148fb61a-9d85-4876-b20f-50235c0d1d6e');\n    value = weightMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Weight Percentile",
+          "uuid": "654438a2-4bc3-4389-ab51-bb39513b1d1b",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Weight percentile",
+            "uuid": "3b03765e-6abf-421e-b2f2-e233bbf4989c",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  let weightPercentileMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    weightPercentileMonthGrade = monthGradationEncounter.getObservationValue('3b03765e-6abf-421e-b2f2-e233bbf4989c');\n    value = weightPercentileMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Height Percentile",
+          "uuid": "6fe85332-d833-42c1-886c-d5ddcacae5b1",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Height percentile",
+            "uuid": "45eaf53d-670a-4a70-afec-522ee410911f",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.ageInYears.greaterThanOrEqualTo(1).matches();\n  \n  visibility = condition11 ;\n  let heightPercentileMonthGrade = null;\n  let monthGradationEncounter = programEncounter.programEnrolment.getEncountersOfType('Child Monthly Gradation Form');\n  if(monthGradationEncounter && monthGradationEncounter.length > 0){\n    monthGradationEncounter = monthGradationEncounter[0];\n    heightPercentileMonthGrade = monthGradationEncounter.getObservationValue('45eaf53d-670a-4a70-afec-522ee410911f');\n    value = heightPercentileMonthGrade;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Malnutrition Screening Required",
+          "uuid": "212deaaa-202c-4456-8249-97c2e45a1709",
+          "keyValues": [],
+          "concept": {
+            "name": "Malnutrition Screening Required",
+            "uuid": "e57e0d12-3ccb-4d21-a6a5-a76aeeec2647",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        }
+      ],
+      "display": "Screening Details",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

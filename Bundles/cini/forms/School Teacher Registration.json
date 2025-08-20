@@ -1,401 +1,471 @@
 {
-  "name" : "School Teacher Registration",
-  "uuid" : "079825ff-5d90-481e-b327-3cb1ca8409d0",
-  "formType" : "IndividualProfile",
-  "formElementGroups" : [ {
-    "uuid" : "a62a3725-37ab-46b2-8506-ef28b2fa714f",
-    "name" : "Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Teacher Registered Of",
-      "uuid" : "b489520f-05e5-4bdc-b5ec-401d8834a556",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teacher Registered Of",
-        "uuid" : "e99b56e8-b3fe-4cf3-a576-ca27b78ef4d9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Anganwadi",
-          "uuid" : "950484a1-805d-4b57-b877-834a7a2ce935",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "School",
-          "uuid" : "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
-          "dataType" : "Subject",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true,
-          "keyValues" : [ {
-            "key" : "subjectTypeUUID",
-            "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
-          } ]
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Cluster temp",
-      "uuid" : "361ce430-c167-4d87-8628-abb83a5bc08d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Cluster temp",
-        "uuid" : "bac5c767-51be-43fb-ba30-8d3ab68d6a46",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n  \n  consoe.log('\\n\\nlowestAddressLevel--->', lowestAddressLevel);\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n    //visibility = true;\n    value = lowestAddressLevel.name;\n  }\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
-      "voided" : true,
-      "mandatory" : false
-    }, {
-      "name" : "School",
-      "uuid" : "f746332f-8a33-4b47-ad52-76032a8c58cc",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "School",
-        "uuid" : "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "8c0d3de4-f138-4161-98d6-5c470c4d7611"
-        } ]
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n    //visibility = true;\n    const schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School');\n    if(schoolSubjects.length){\n      \n      answersToShow = _.map(schoolSubjects, ({uuid}) => uuid);\n    }\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No schools were found within the selected cluster.');\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "School Type",
-      "uuid" : "73e414a4-890c-416f-8210-134750c7e755",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "School Type",
-        "uuid" : "6d082cc1-c03a-4deb-b2dc-dbac8d885f2d",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "EXTENSIVE",
-          "uuid" : "833ba180-308d-41c0-9dfd-ca0ecb6255a0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "INTENSIVE",
-          "uuid" : "57ff8d7e-d944-4d65-8a58-761e2f9ef7db",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  console.log('\\n\\nindividual---->', individual)\n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationReadableValue('6d082cc1-c03a-4deb-b2dc-dbac8d885f2d');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "DISE code of school",
-      "uuid" : "8e901b67-1404-4205-b330-374b3bdbd5de",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "School DISE code",
-        "uuid" : "05b59967-faf5-4d20-851e-cbdf381fa768",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    \n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationValue('05b59967-faf5-4d20-851e-cbdf381fa768');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "School Teacher's Designation",
-      "uuid" : "5ab5a182-920b-4cb2-bc1a-261cf697e384",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Designation",
-        "uuid" : "30a90cd5-428f-4866-941b-33ec3f011ab3",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Assistant Teacher",
-          "uuid" : "7ddbe8e3-a361-4f78-9ecb-1a31d9058399",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 9.0,
-          "active" : true
-        }, {
-          "name" : "Para Teacher",
-          "uuid" : "d07c8be6-4a51-4a5e-9ed6-26e3d5de0159",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 7.0,
-          "active" : true
-        }, {
-          "name" : "Head Master",
-          "uuid" : "916c05e7-a68e-46b6-b779-6b4887a43758",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "f70d3be4-1f20-4982-8a59-dd1d564da163",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 6.0,
-          "active" : true
-        }, {
-          "name" : "Other, please specify (voided~217386)",
-          "uuid" : "ee1e1f15-d27e-42de-bf7a-72c741e3dc9e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true,
-          "voided" : true
-        }, {
-          "name" : "Gana Sikhyaka",
-          "uuid" : "ed5da408-c5f0-450f-aabd-6e1ea41e8827",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 10.0,
-          "active" : true
-        }, {
-          "name" : "Teacher",
-          "uuid" : "74c565cd-63f3-487d-98db-01bd4d1d212a",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Headmaster In-charge",
-          "uuid" : "148266d1-2c14-43f1-85ec-03f271ce738d",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Junior Teacher",
-          "uuid" : "8fb7c696-c5c8-4d68-bdb3-f4d32d636b7e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 8.0,
-          "active" : true
-        }, {
-          "name" : "Government Teacher",
-          "uuid" : "2df03d98-dd03-49c9-a7a0-32b9dbf09fad",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Headmaster",
-          "uuid" : "91b7b4a8-2d6e-48d3-900c-b78b40b237b2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = false;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n\n    visibility = condition11 ;\n\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "DISE code of school",
-      "uuid" : "2f1dcd17-1b64-493b-8b91-37188087ee66",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "School DISE code",
-        "uuid" : "05b59967-faf5-4d20-851e-cbdf381fa768",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 7.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    \n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationValue('05b59967-faf5-4d20-851e-cbdf381fa768');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "DISE code of school",
-      "uuid" : "89fa687e-eeb2-4541-aabc-a977924affea",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "DISE code",
-        "uuid" : "41ad6f64-9bb0-45c9-9f15-c3ec443e5db3",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "SingleSelect",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Anganwadi Name",
-      "uuid" : "963748c0-0d16-4cb2-8e7f-643d57551f2f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Anganwadi Name",
-        "uuid" : "2a491381-b8aa-4a8b-9a60-900afad1f91a",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32"
-        } ]
-      },
-      "displayOrder" : 9.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"e99b56e8-b3fe-4cf3-a576-ca27b78ef4d9\").containsAnswerConceptName(\"950484a1-805d-4b57-b877-834a7a2ce935\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "registration",
-                "conceptName" : "Teacher Registered Of",
-                "conceptUuid" : "e99b56e8-b3fe-4cf3-a576-ca27b78ef4d9",
-                "conceptDataType" : "Coded"
+  "name": "School Teacher Registration",
+  "uuid": "079825ff-5d90-481e-b327-3cb1ca8409d0",
+  "formType": "IndividualProfile",
+  "formElementGroups": [
+    {
+      "uuid": "a62a3725-37ab-46b2-8506-ef28b2fa714f",
+      "name": "Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Teacher Registered Of",
+          "uuid": "b489520f-05e5-4bdc-b5ec-401d8834a556",
+          "keyValues": [],
+          "concept": {
+            "name": "Teacher Registered Of",
+            "uuid": "e99b56e8-b3fe-4cf3-a576-ca27b78ef4d9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Anganwadi",
+                "uuid": "950484a1-805d-4b57-b877-834a7a2ce935",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Anganwadi" ],
-                "answerConceptUuids" : [ "950484a1-805d-4b57-b877-834a7a2ce935" ]
+              {
+                "name": "School",
+                "uuid": "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
+                "dataType": "Subject",
+                "answers": [],
+                "order": 0.0,
+                "active": true,
+                "keyValues": [
+                  {
+                    "key": "subjectTypeUUID",
+                    "value": "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+                  }
+                ]
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Cluster temp",
+          "uuid": "361ce430-c167-4d87-8628-abb83a5bc08d",
+          "keyValues": [],
+          "concept": {
+            "name": "Cluster temp",
+            "uuid": "bac5c767-51be-43fb-ba30-8d3ab68d6a46",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n  \n  consoe.log('\\n\\nlowestAddressLevel--->', lowestAddressLevel);\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n    //visibility = true;\n    value = lowestAddressLevel.name;\n  }\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+          "voided": true,
+          "mandatory": false
+        },
+        {
+          "name": "School",
+          "uuid": "f746332f-8a33-4b47-ad52-76032a8c58cc",
+          "keyValues": [],
+          "concept": {
+            "name": "School",
+            "uuid": "05bd9c26-b73c-45fe-beaa-1deb1b6242bc",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "8c0d3de4-f138-4161-98d6-5c470c4d7611"
+              }
+            ]
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const statusBuilder = new imports.rulesConfig.FormElementStatusBuilder({individual, formElement});\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let answersToShow = [];\n  let validationErrors = [];\n\n  const lowestAddressLevel = individual.lowestAddressLevel;\n\n  if(lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n    //visibility = true;\n    const schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School');\n    if(schoolSubjects.length){\n      \n      answersToShow = _.map(schoolSubjects, ({uuid}) => uuid);\n    }\n  }\n  \n  if(answersToShow.length == 0) validationErrors.push('No schools were found within the selected cluster.');\n  /*\n  else{\n    visibility = false;\n  }\n  */\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors, answersToShow);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "School Type",
+          "uuid": "73e414a4-890c-416f-8210-134750c7e755",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "School Type",
+            "uuid": "6d082cc1-c03a-4deb-b2dc-dbac8d885f2d",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "EXTENSIVE",
+                "uuid": "833ba180-308d-41c0-9dfd-ca0ecb6255a0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ]
-          }
-        } ]
-      } ],
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Anganwadi Type",
-      "uuid" : "7a6e43bd-e4a6-41c9-b6ba-1ea64e828710",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "Anganwadi Type",
-        "uuid" : "daf3d5e5-f35e-4576-9a70-7ccf6b908efc",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "EXTENSIVE",
-          "uuid" : "833ba180-308d-41c0-9dfd-ca0ecb6255a0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "INTENSIVE",
-          "uuid" : "57ff8d7e-d944-4d65-8a58-761e2f9ef7db",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 10.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isAnganwadiDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2a491381-b8aa-4a8b-9a60-900afad1f91a\").defined.matches();\n  \n  visibility = isAnganwadiDefined ;\n\n  if(isAnganwadiDefined){  \n\n    let lowestAddressLevel = individual.lowestAddressLevel;\n    if(lowestAddressLevel){\n\n      const selectedAnganwadi = individual.getObservationValue('2a491381-b8aa-4a8b-9a60-900afad1f91a');\n      \n      console.log('\\n\\nindividualService----->', individualService);\n      console.log('individual----->', individual);\n      console.log('selectedAnganwadi----->', selectedAnganwadi);\n      console.log('lowestAddressLevel---->', individual.lowestAddressLevel);\n\n      if(lowestAddressLevel.getParent().type == 'Block') lowestAddressLevel = lowestAddressLevel.getParent();\n      \n      const anganwadiSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'Anganwadi').filter(anganwadi => anganwadi.uuid === selectedAnganwadi);\n      \n      if(anganwadiSubjects) value = anganwadiSubjects[0].getObservationReadableValue('daf3d5e5-f35e-4576-9a70-7ccf6b908efc');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    }, {
-      "name" : "Anganwadi Teacher's Designation",
-      "uuid" : "3b362507-7c6d-4554-8209-5daad6fc647e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teacher Designation",
-        "uuid" : "f8aac153-ead7-4eaf-aeed-ccfdd6830080",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "AWH",
-          "uuid" : "09a18c9f-b7e5-46d5-be31-c962fab9a8f0",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "AWW",
-          "uuid" : "6faa57bc-23c6-42fe-88a9-5578493d6c41",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 11.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isAnganwadiDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2a491381-b8aa-4a8b-9a60-900afad1f91a\").defined.matches();\n  \n  visibility = isAnganwadiDefined ;\n /*\n  if(isAnganwadiDefined){  \n\n    const selectedAnganwadi = individual.getObservationValue('2a491381-b8aa-4a8b-9a60-900afad1f91a');\n    \n    const anganwadiSubjects = individualService.getSubjectsInLocation(individual.lowestAddressLevel, 'Anganwadi').filter(anganwadi => anganwadi.uuid === selectedAnganwadi);\n    \n    //const anganwadiSubjects = individualService.getSubjectByUUID(selectedAnganwadi);    \n\n    if(anganwadiSubjects) value = anganwadiSubjects[0].getObservationReadableValue('f8aac153-ead7-4eaf-aeed-ccfdd6830080');\n  }\n*/\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "rule" : "",
-    "display" : "Details",
-    "timed" : false
-  }, {
-    "uuid" : "064530d1-1ed9-4332-b886-fe0c56ef9a6b",
-    "name" : "Details 2",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "DISE code of school",
-      "uuid" : "ff6b95dd-5fcd-4906-8359-1e5b3433c624",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "School DISE code",
-        "uuid" : "05b59967-faf5-4d20-851e-cbdf381fa768",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ ]
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    \n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationValue('05b59967-faf5-4d20-851e-cbdf381fa768');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Details 2",
-    "voided" : true,
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "INTENSIVE",
+                "uuid": "57ff8d7e-d944-4d65-8a58-761e2f9ef7db",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  console.log('\\n\\nindividual---->', individual)\n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationReadableValue('6d082cc1-c03a-4deb-b2dc-dbac8d885f2d');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "DISE code of school",
+          "uuid": "8e901b67-1404-4205-b330-374b3bdbd5de",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "School DISE code",
+            "uuid": "05b59967-faf5-4d20-851e-cbdf381fa768",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    \n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationValue('05b59967-faf5-4d20-851e-cbdf381fa768');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "School Teacher's Designation",
+          "uuid": "5ab5a182-920b-4cb2-bc1a-261cf697e384",
+          "keyValues": [],
+          "concept": {
+            "name": "Designation",
+            "uuid": "30a90cd5-428f-4866-941b-33ec3f011ab3",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Assistant Teacher",
+                "uuid": "7ddbe8e3-a361-4f78-9ecb-1a31d9058399",
+                "dataType": "NA",
+                "answers": [],
+                "order": 9.0,
+                "active": true
+              },
+              {
+                "name": "Para Teacher",
+                "uuid": "d07c8be6-4a51-4a5e-9ed6-26e3d5de0159",
+                "dataType": "NA",
+                "answers": [],
+                "order": 7.0,
+                "active": true
+              },
+              {
+                "name": "Head Master",
+                "uuid": "916c05e7-a68e-46b6-b779-6b4887a43758",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 6.0,
+                "active": true
+              },
+              {
+                "name": "Other, please specify (voided~217386)",
+                "uuid": "ee1e1f15-d27e-42de-bf7a-72c741e3dc9e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true,
+                "voided": true
+              },
+              {
+                "name": "Gana Sikhyaka",
+                "uuid": "ed5da408-c5f0-450f-aabd-6e1ea41e8827",
+                "dataType": "NA",
+                "answers": [],
+                "order": 10.0,
+                "active": true
+              },
+              {
+                "name": "Teacher",
+                "uuid": "c7e8c66e-ba71-4d0c-b2c4-f2bcf2837413",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Headmaster In-charge",
+                "uuid": "148266d1-2c14-43f1-85ec-03f271ce738d",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Junior Teacher",
+                "uuid": "8fb7c696-c5c8-4d68-bdb3-f4d32d636b7e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 8.0,
+                "active": true
+              },
+              {
+                "name": "Government Teacher",
+                "uuid": "2df03d98-dd03-49c9-a7a0-32b9dbf09fad",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Headmaster",
+                "uuid": "91b7b4a8-2d6e-48d3-900c-b78b40b237b2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n    const individual = params.entity;\n    const moment = imports.moment;\n    const formElement = params.formElement;\n    const _ = imports.lodash;\n    let visibility = false;\n    let value = null;\n    let answersToSkip = [];\n    let validationErrors = [];\n\n    const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n\n    visibility = condition11 ;\n\n    return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "DISE code of school",
+          "uuid": "2f1dcd17-1b64-493b-8b91-37188087ee66",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "School DISE code",
+            "uuid": "05b59967-faf5-4d20-851e-cbdf381fa768",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 7.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    \n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationValue('05b59967-faf5-4d20-851e-cbdf381fa768');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "DISE code of school",
+          "uuid": "89fa687e-eeb2-4541-aabc-a977924affea",
+          "keyValues": [],
+          "concept": {
+            "name": "DISE code",
+            "uuid": "41ad6f64-9bb0-45c9-9f15-c3ec443e5db3",
+            "dataType": "Numeric",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "SingleSelect",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Anganwadi Name",
+          "uuid": "963748c0-0d16-4cb2-8e7f-643d57551f2f",
+          "keyValues": [],
+          "concept": {
+            "name": "Anganwadi Name",
+            "uuid": "2a491381-b8aa-4a8b-9a60-900afad1f91a",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "a75e5aec-c25e-4c46-9ac1-5535a2e6ee32"
+              }
+            ]
+          },
+          "displayOrder": 9.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"e99b56e8-b3fe-4cf3-a576-ca27b78ef4d9\").containsAnswerConceptName(\"950484a1-805d-4b57-b877-834a7a2ce935\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "registration",
+                          "conceptName": "Teacher Registered Of",
+                          "conceptUuid": "e99b56e8-b3fe-4cf3-a576-ca27b78ef4d9",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Anganwadi"
+                          ],
+                          "answerConceptUuids": [
+                            "950484a1-805d-4b57-b877-834a7a2ce935"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Anganwadi Type",
+          "uuid": "7a6e43bd-e4a6-41c9-b6ba-1ea64e828710",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "Anganwadi Type",
+            "uuid": "daf3d5e5-f35e-4576-9a70-7ccf6b908efc",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "EXTENSIVE",
+                "uuid": "833ba180-308d-41c0-9dfd-ca0ecb6255a0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "INTENSIVE",
+                "uuid": "57ff8d7e-d944-4d65-8a58-761e2f9ef7db",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 10.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const individualService = params.services.individualService;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isAnganwadiDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2a491381-b8aa-4a8b-9a60-900afad1f91a\").defined.matches();\n  \n  visibility = isAnganwadiDefined ;\n\n  if(isAnganwadiDefined){  \n\n    let lowestAddressLevel = individual.lowestAddressLevel;\n    if(lowestAddressLevel){\n\n      const selectedAnganwadi = individual.getObservationValue('2a491381-b8aa-4a8b-9a60-900afad1f91a');\n      \n      console.log('\\n\\nindividualService----->', individualService);\n      console.log('individual----->', individual);\n      console.log('selectedAnganwadi----->', selectedAnganwadi);\n      console.log('lowestAddressLevel---->', individual.lowestAddressLevel);\n\n      if(lowestAddressLevel.getParent().type == 'Block') lowestAddressLevel = lowestAddressLevel.getParent();\n      \n      const anganwadiSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'Anganwadi').filter(anganwadi => anganwadi.uuid === selectedAnganwadi);\n      \n      if(anganwadiSubjects) value = anganwadiSubjects[0].getObservationReadableValue('daf3d5e5-f35e-4576-9a70-7ccf6b908efc');\n    }\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        },
+        {
+          "name": "Anganwadi Teacher's Designation",
+          "uuid": "3b362507-7c6d-4554-8209-5daad6fc647e",
+          "keyValues": [],
+          "concept": {
+            "name": "Teacher Designation",
+            "uuid": "f8aac153-ead7-4eaf-aeed-ccfdd6830080",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "AWH",
+                "uuid": "09a18c9f-b7e5-46d5-be31-c962fab9a8f0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "AWW",
+                "uuid": "6faa57bc-23c6-42fe-88a9-5578493d6c41",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 11.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isAnganwadiDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"2a491381-b8aa-4a8b-9a60-900afad1f91a\").defined.matches();\n  \n  visibility = isAnganwadiDefined ;\n /*\n  if(isAnganwadiDefined){  \n\n    const selectedAnganwadi = individual.getObservationValue('2a491381-b8aa-4a8b-9a60-900afad1f91a');\n    \n    const anganwadiSubjects = individualService.getSubjectsInLocation(individual.lowestAddressLevel, 'Anganwadi').filter(anganwadi => anganwadi.uuid === selectedAnganwadi);\n    \n    //const anganwadiSubjects = individualService.getSubjectByUUID(selectedAnganwadi);    \n\n    if(anganwadiSubjects) value = anganwadiSubjects[0].getObservationReadableValue('f8aac153-ead7-4eaf-aeed-ccfdd6830080');\n  }\n*/\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "rule": "",
+      "display": "Details",
+      "timed": false
+    },
+    {
+      "uuid": "064530d1-1ed9-4332-b886-fe0c56ef9a6b",
+      "name": "Details 2",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "DISE code of school",
+          "uuid": "ff6b95dd-5fcd-4906-8359-1e5b3433c624",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "School DISE code",
+            "uuid": "05b59967-faf5-4d20-851e-cbdf381fa768",
+            "dataType": "Text",
+            "answers": [],
+            "active": true,
+            "keyValues": []
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const individual = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  const individualService = params.services.individualService;\n  let visibility = false;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const isSchoolDefined = new imports.rulesConfig.RuleCondition({individual, formElement}).when.valueInRegistration(\"05bd9c26-b73c-45fe-beaa-1deb1b6242bc\").defined.matches();\n  \n  visibility = isSchoolDefined ;\n  \n  const lowestAddressLevel = individual.lowestAddressLevel;\n  if(isSchoolDefined && lowestAddressLevel && lowestAddressLevel.type == 'Cluster'){\n\n    const selectedSchool = individual.getObservationValue('05bd9c26-b73c-45fe-beaa-1deb1b6242bc');\n    \n    let schoolSubjects = individualService.getSubjectsInLocation(lowestAddressLevel, 'School')\n    \n    if(schoolSubjects.length) schoolSubjects = schoolSubjects.filter(school => school.uuid === selectedSchool);\n    \n    if(schoolSubjects.length) value = schoolSubjects[0].getObservationValue('05b59967-faf5-4d20-851e-cbdf381fa768');\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "voided": true,
+          "mandatory": true
+        }
+      ],
+      "display": "Details 2",
+      "voided": true,
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

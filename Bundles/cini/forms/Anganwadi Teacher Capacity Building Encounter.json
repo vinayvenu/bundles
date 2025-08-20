@@ -1,358 +1,421 @@
 {
-  "name" : "Anganwadi Teacher Capacity Building Encounter",
-  "uuid" : "95432276-223c-4845-8d04-689766b83fe1",
-  "formType" : "Encounter",
-  "formElementGroups" : [ {
-    "uuid" : "d264ebc8-1128-45e5-a259-8ea098c55348",
-    "name" : "Basic Information",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
-      "uuid" : "6b0e81a2-effd-451e-b3d8-f2f0f0d19073",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
-        "uuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "dafe3dfc-fa7b-4377-a209-a79eb609db2c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "874d4f0c-817f-4b79-8382-d5d5567ea958",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Anganwadi Teachers Name",
-      "uuid" : "2b2d0727-1554-42b6-bc13-dc3574afa44e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Anganwadi Teacher Name",
-        "uuid" : "044b0155-7351-4798-af9c-373d38134ac0",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016"
-        } ]
-      },
-      "displayOrder" : 2.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Anganwadi Teachers Name",
-      "uuid" : "37af09c9-7839-4aa4-a41f-0e20736d7ad9",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Anganwadi Teachers Name",
-        "uuid" : "ce6ca595-123c-4edf-b1ed-05c68fd4646f",
-        "dataType" : "Subject",
-        "answers" : [ ],
-        "active" : true,
-        "keyValues" : [ {
-          "key" : "subjectTypeUUID",
-          "value" : "85b4bc35-5435-46e0-9d0f-37fde6eb2016"
-        } ]
-      },
-      "displayOrder" : 3.0,
-      "type" : "MultiSelect",
-      "voided" : true,
-      "mandatory" : true
-    } ],
-    "display" : "Basic Information",
-    "timed" : false
-  }, {
-    "uuid" : "0c6ba77c-2991-4d2b-a094-069c3625c35f",
-    "name" : "Teacher Training Details",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "At which Level?",
-      "uuid" : "d7cba7a6-e8d2-4849-a179-4a7d8e6aa96e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "At which Level?",
-        "uuid" : "82062c0d-cd45-4d80-aebc-bfd2e667e2c9",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "BRC Level",
-          "uuid" : "44d415a8-539a-43f6-a2c9-4ec47fcd4712",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "None of the above",
-          "uuid" : "9f999a1a-72de-43de-b8b5-c429015c6663",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "CRC Level",
-          "uuid" : "93ac5486-104d-4a56-b89a-2b76c41d4700",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "District Level",
-          "uuid" : "d28f2895-181b-46ba-ab98-fe5deb093e58",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Training Hours",
-      "uuid" : "96010b39-7e99-435c-9858-0829c99840ee",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Training hours",
-        "uuid" : "491ae4b7-1ddd-4bfb-a1b8-23740928d99c",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "4 hours",
-          "uuid" : "dce579b3-afbc-40e6-9e67-b9db7c3aaec1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "2 hours",
-          "uuid" : "251fd930-ad38-4b01-a13f-8b45e3d50d4e",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Above 4 hours",
-          "uuid" : "aa314d5e-e8ab-449e-a1f2-1bc9f09bc8d5",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "No. of Days",
-      "uuid" : "9c420647-e92a-4169-a37c-03906a06c88e",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "No. of Days",
-        "uuid" : "d1c0b5e3-dec4-4ebb-b492-1ab9872c881c",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "5 days and above",
-          "uuid" : "d8af94b4-1773-4b57-bb23-b50e23755fd2",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "3 days",
-          "uuid" : "b3841ebd-1f26-474d-9574-58d7bb4c9f6f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "1 day",
-          "uuid" : "63e26b7c-baed-4bd3-8a09-6fa947a4a856",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "2 days",
-          "uuid" : "8ce7b1cd-95ab-468b-a446-f3ff8c5a722f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "4 days",
-          "uuid" : "975af8e3-dfc2-40b7-bb5d-099640cc3ec8",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Topics of Capacity Building",
-      "uuid" : "ef70cb0f-76c7-4cc5-be14-dcd0a97d073c",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Topics of Capacity Building",
-        "uuid" : "9ea16729-b67b-4208-8edb-4be7c6cabfcd",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Evidence of Teacher Capacity Building",
-      "uuid" : "9a4b8057-a780-4098-83bc-a909803c24e6",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Evidence of Teacher Capacity Building",
-        "uuid" : "caa373fb-790c-41a3-b34e-7e8a95ed6772",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Report",
-          "uuid" : "9ec49824-f90c-45ce-9f7b-2faf134e1638",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Minutes of Meeting",
-          "uuid" : "b1ef6c76-4391-4d63-a5bc-1004d72a04df",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Letter of Permission",
-          "uuid" : "14f07d60-cb4d-46c6-8c27-b7435604525b",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Photgraph of the Training",
-          "uuid" : "add0adb7-803b-4ed3-b7cd-4822b25a03c9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Not Available",
-          "uuid" : "3e4933ac-4a4f-49af-8526-bc4d618d86ea",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "No. of Teachers/HMs undergoing /AWW/AWWH Professional Development Training/Course",
-      "uuid" : "524f4786-a19d-4de6-a014-d3d24b0f5fc5",
-      "keyValues" : [ {
-        "key" : "editable",
-        "value" : false
-      } ],
-      "concept" : {
-        "name" : "No. of teachers/HMs undergoing Professional Development Training/Course",
-        "uuid" : "0cf9845b-9e5d-49c4-affc-e2356a4c5f8f",
-        "dataType" : "Numeric",
-        "answers" : [ ],
-        "lowAbsolute" : 0.0,
-        "highAbsolute" : 1000.0,
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  let total = 0;\n  let anganwadiTeacher = encounter.getObservationReadableValue(\"Anganwadi Teacher Name\");\n  let schoolTeacher = encounter.getObservationReadableValue(\"Teacher name\");\n  \n  if(anganwadiTeacher){\n    total += anganwadiTeacher.length;\n  }\n  \n  if(schoolTeacher){\n    total += schoolTeacher.length;\n  }\n  \n  if(visibility){\n    value = total;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "List of Teachers/AWW undergoing professional development trainings",
-      "uuid" : "76e6de02-0abe-493d-bbb0-aa519043eb11",
-      "keyValues" : [ {
-        "key" : "allowedMaxSize",
-        "value" : 1
-      } ],
-      "concept" : {
-        "name" : "List of Teachers/AWW undergoing professional development trainings",
-        "uuid" : "754fad82-bcb3-4beb-b34e-b42de1e3d067",
-        "dataType" : "File",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 7.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    }, {
-      "name" : "List of Schools /Aganwadi Workers from where teachers undergoing professional development",
-      "uuid" : "14b1c9b1-9efe-4d0f-8e0e-29d27df7aadc",
-      "keyValues" : [ {
-        "key" : "allowedMaxSize",
-        "value" : 1
-      } ],
-      "concept" : {
-        "name" : "List of Schools /Aganwadi Workers from where teachers undergoing professional development",
-        "uuid" : "2a9f2cef-2023-4829-a9f0-ab61e5f09095",
-        "dataType" : "File",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 8.0,
-      "type" : "MultiSelect",
-      "mandatory" : true
-    } ],
-    "rule" : "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
-    "declarativeRule" : [ {
-      "actions" : [ {
-        "actionType" : "showFormElementGroup"
-      }, { } ],
-      "conditions" : [ {
-        "compoundRule" : {
-          "rules" : [ {
-            "lhs" : {
-              "type" : "concept",
-              "scope" : "encounter",
-              "conceptName" : "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
-              "conceptUuid" : "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
-              "conceptDataType" : "Coded"
-            },
-            "rhs" : {
-              "type" : "answerConcept",
-              "answerConceptNames" : [ "Yes" ],
-              "answerConceptUuids" : [ "874d4f0c-817f-4b79-8382-d5d5567ea958" ]
-            },
-            "operator" : "containsAnswerConceptName"
-          } ]
+  "name": "Anganwadi Teacher Capacity Building Encounter",
+  "uuid": "95432276-223c-4845-8d04-689766b83fe1",
+  "formType": "Encounter",
+  "formElementGroups": [
+    {
+      "uuid": "d264ebc8-1128-45e5-a259-8ea098c55348",
+      "name": "Basic Information",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+          "uuid": "6b0e81a2-effd-451e-b3d8-f2f0f0d19073",
+          "keyValues": [],
+          "concept": {
+            "name": "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+            "uuid": "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Anganwadi Teachers Name",
+          "uuid": "2b2d0727-1554-42b6-bc13-dc3574afa44e",
+          "keyValues": [],
+          "concept": {
+            "name": "Anganwadi Teacher Name",
+            "uuid": "044b0155-7351-4798-af9c-373d38134ac0",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "85b4bc35-5435-46e0-9d0f-37fde6eb2016"
+              }
+            ]
+          },
+          "displayOrder": 2.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Anganwadi Teachers Name",
+          "uuid": "37af09c9-7839-4aa4-a41f-0e20736d7ad9",
+          "keyValues": [],
+          "concept": {
+            "name": "Anganwadi Teachers Name",
+            "uuid": "ce6ca595-123c-4edf-b1ed-05c68fd4646f",
+            "dataType": "Subject",
+            "answers": [],
+            "active": true,
+            "keyValues": [
+              {
+                "key": "subjectTypeUUID",
+                "value": "85b4bc35-5435-46e0-9d0f-37fde6eb2016"
+              }
+            ]
+          },
+          "displayOrder": 3.0,
+          "type": "MultiSelect",
+          "voided": true,
+          "mandatory": true
         }
-      } ]
-    } ],
-    "display" : "Teacher Training Details",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n\n  // Add new visit schedule object to scheduleBuilder\n  const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n    const nextDateMonth = moment(nextVisitDate).add(6, 'hours').month();\n    const nextDateYear = moment(nextVisitDate).add(6, 'hours').year();\n    const data = encounter.individual.encounters.filter(\n      (enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        enc.cancelDateTime == null &&\n        moment(enc.earliestVisitDateTime).add(6, 'hours').year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).add(6, 'hours').month() == nextDateMonth\n    );\n    return data;\n  };\n\n  const msm_date = moment(encounter.earliestVisitDateTime)\n    .add(6, 'hours')\n    .add(1, 'months')\n    .startOf('month')\n    .add(6, 'hours')\n    .toDate();\n  const condition11 = scheduledOrCompletedEncountersOfType(\n    \"Anganwadi Teacher Capacity Building\",\n    msm_date\n  ).length > 0;\n\n  if (!condition11) {\n    const earliestDate = msm_date;\n    const maxDate = moment(earliestDate).add(25, \"d\").toDate();\n    scheduleBuilder.add({\n      name: \"Anganwadi Teacher Capacity Building\",\n      encounterType: \"Anganwadi Teacher Capacity Building\",\n      earliestDate,\n      maxDate\n    });\n  }\n\n  return scheduleBuilder.getAll();\n};",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+      ],
+      "display": "Basic Information",
+      "timed": false
+    },
+    {
+      "uuid": "0c6ba77c-2991-4d2b-a094-069c3625c35f",
+      "name": "Teacher Training Details",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "At which Level?",
+          "uuid": "d7cba7a6-e8d2-4849-a179-4a7d8e6aa96e",
+          "keyValues": [],
+          "concept": {
+            "name": "At which Level?",
+            "uuid": "82062c0d-cd45-4d80-aebc-bfd2e667e2c9",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "BRC Level",
+                "uuid": "44d415a8-539a-43f6-a2c9-4ec47fcd4712",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "None of the above",
+                "uuid": "9f999a1a-72de-43de-b8b5-c429015c6663",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "CRC Level",
+                "uuid": "93ac5486-104d-4a56-b89a-2b76c41d4700",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "District Level",
+                "uuid": "d28f2895-181b-46ba-ab98-fe5deb093e58",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Training Hours",
+          "uuid": "96010b39-7e99-435c-9858-0829c99840ee",
+          "keyValues": [],
+          "concept": {
+            "name": "Training hours",
+            "uuid": "491ae4b7-1ddd-4bfb-a1b8-23740928d99c",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "4 hours",
+                "uuid": "dce579b3-afbc-40e6-9e67-b9db7c3aaec1",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "2 hours",
+                "uuid": "251fd930-ad38-4b01-a13f-8b45e3d50d4e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Above 4 hours",
+                "uuid": "aa314d5e-e8ab-449e-a1f2-1bc9f09bc8d5",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "No. of Days",
+          "uuid": "9c420647-e92a-4169-a37c-03906a06c88e",
+          "keyValues": [],
+          "concept": {
+            "name": "No. of Days",
+            "uuid": "d1c0b5e3-dec4-4ebb-b492-1ab9872c881c",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "5 days and above",
+                "uuid": "d8af94b4-1773-4b57-bb23-b50e23755fd2",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "3 days",
+                "uuid": "b3841ebd-1f26-474d-9574-58d7bb4c9f6f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "1 day",
+                "uuid": "63e26b7c-baed-4bd3-8a09-6fa947a4a856",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "2 days",
+                "uuid": "8ce7b1cd-95ab-468b-a446-f3ff8c5a722f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "4 days",
+                "uuid": "975af8e3-dfc2-40b7-bb5d-099640cc3ec8",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Topics of Capacity Building",
+          "uuid": "ef70cb0f-76c7-4cc5-be14-dcd0a97d073c",
+          "keyValues": [],
+          "concept": {
+            "name": "Topics of Capacity Building",
+            "uuid": "9ea16729-b67b-4208-8edb-4be7c6cabfcd",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Evidence of Teacher Capacity Building",
+          "uuid": "9a4b8057-a780-4098-83bc-a909803c24e6",
+          "keyValues": [],
+          "concept": {
+            "name": "Evidence of Teacher Capacity Building",
+            "uuid": "caa373fb-790c-41a3-b34e-7e8a95ed6772",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Report",
+                "uuid": "9ec49824-f90c-45ce-9f7b-2faf134e1638",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Minutes of Meeting",
+                "uuid": "b1ef6c76-4391-4d63-a5bc-1004d72a04df",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Letter of Permission",
+                "uuid": "14f07d60-cb4d-46c6-8c27-b7435604525b",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Photgraph of the Training",
+                "uuid": "add0adb7-803b-4ed3-b7cd-4822b25a03c9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Not Available",
+                "uuid": "3e4933ac-4a4f-49af-8526-bc4d618d86ea",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "No. of Teachers/HMs undergoing /AWW/AWWH Professional Development Training/Course",
+          "uuid": "524f4786-a19d-4de6-a014-d3d24b0f5fc5",
+          "keyValues": [
+            {
+              "key": "editable",
+              "value": false
+            }
+          ],
+          "concept": {
+            "name": "No. of teachers/HMs undergoing Professional Development Training/Course",
+            "uuid": "0cf9845b-9e5d-49c4-affc-e2356a4c5f8f",
+            "dataType": "Numeric",
+            "answers": [],
+            "lowAbsolute": 0.0,
+            "highAbsolute": 1000.0,
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n  visibility = condition11 ;\n  \n  let total = 0;\n  let anganwadiTeacher = encounter.getObservationReadableValue(\"Anganwadi Teacher Name\");\n  let schoolTeacher = encounter.getObservationReadableValue(\"Teacher name\");\n  \n  if(anganwadiTeacher){\n    total += anganwadiTeacher.length;\n  }\n  \n  if(schoolTeacher){\n    total += schoolTeacher.length;\n  }\n  \n  if(visibility){\n    value = total;\n  }\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "List of Teachers/AWW undergoing professional development trainings",
+          "uuid": "76e6de02-0abe-493d-bbb0-aa519043eb11",
+          "keyValues": [
+            {
+              "key": "allowedMaxSize",
+              "value": 1
+            }
+          ],
+          "concept": {
+            "name": "List of Teachers/AWW undergoing professional development trainings",
+            "uuid": "754fad82-bcb3-4beb-b34e-b42de1e3d067",
+            "dataType": "File",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 7.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        },
+        {
+          "name": "List of Schools /Aganwadi Workers from where teachers undergoing professional development",
+          "uuid": "14b1c9b1-9efe-4d0f-8e0e-29d27df7aadc",
+          "keyValues": [
+            {
+              "key": "allowedMaxSize",
+              "value": 1
+            }
+          ],
+          "concept": {
+            "name": "List of Schools /Aganwadi Workers from where teachers undergoing professional development",
+            "uuid": "2a9f2cef-2023-4829-a9f0-ab61e5f09095",
+            "dataType": "File",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 8.0,
+          "type": "MultiSelect",
+          "mandatory": true
+        }
+      ],
+      "rule": "'use strict';\n({params, imports}) => {\n    const encounter = params.entity;\n    const moment = imports.moment;\n    const formElementGroup = params.formElementGroup;\n    const _ = imports.lodash;\n    let visibility = true;\n    return formElementGroup.formElements.map((formElement) => {\n        \n  const condition11 = new imports.rulesConfig.RuleCondition({encounter, formElement}).when.valueInEncounter(\"c4a7ec58-1050-4668-a755-58cdd8b1b0cc\").containsAnswerConceptName(\"874d4f0c-817f-4b79-8382-d5d5567ea958\").matches();\n  \n        visibility = condition11 ;\n  \n        return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, null);\n    });\n};",
+      "declarativeRule": [
+        {
+          "actions": [
+            {
+              "actionType": "showFormElementGroup"
+            },
+            {}
+          ],
+          "conditions": [
+            {
+              "compoundRule": {
+                "rules": [
+                  {
+                    "lhs": {
+                      "type": "concept",
+                      "scope": "encounter",
+                      "conceptName": "Teachers/Head Masters (HMs)/AWW Undergoing Professional Development Training/ Course?",
+                      "conceptUuid": "c4a7ec58-1050-4668-a755-58cdd8b1b0cc",
+                      "conceptDataType": "Coded"
+                    },
+                    "rhs": {
+                      "type": "answerConcept",
+                      "answerConceptNames": [
+                        "Yes"
+                      ],
+                      "answerConceptUuids": [
+                        "04bb1773-c353-44a1-a68c-9b448e07ff70"
+                      ]
+                    },
+                    "operator": "containsAnswerConceptName"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "display": "Teacher Training Details",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "\"use strict\";\n({ params, imports }) => {\n  const encounter = params.entity;\n  const moment = imports.moment;\n  const scheduleBuilder = new imports.rulesConfig.VisitScheduleBuilder({\n    encounter\n  });\n\n  // Add new visit schedule object to scheduleBuilder\n  const scheduledOrCompletedEncountersOfType = (type, nextVisitDate) => {\n    const nextDateMonth = moment(nextVisitDate).add(6, 'hours').month();\n    const nextDateYear = moment(nextVisitDate).add(6, 'hours').year();\n    const data = encounter.individual.encounters.filter(\n      (enc) =>\n        enc.encounterType.name === type &&\n        enc.voided == false &&\n        enc.cancelDateTime == null &&\n        moment(enc.earliestVisitDateTime).add(6, 'hours').year() == nextDateYear &&\n        moment(enc.earliestVisitDateTime).add(6, 'hours').month() == nextDateMonth\n    );\n    return data;\n  };\n\n  const msm_date = moment(encounter.earliestVisitDateTime)\n    .add(6, 'hours')\n    .add(1, 'months')\n    .startOf('month')\n    .add(6, 'hours')\n    .toDate();\n  const condition11 = scheduledOrCompletedEncountersOfType(\n    \"Anganwadi Teacher Capacity Building\",\n    msm_date\n  ).length > 0;\n\n  if (!condition11) {\n    const earliestDate = msm_date;\n    const maxDate = moment(earliestDate).add(25, \"d\").toDate();\n    scheduleBuilder.add({\n      name: \"Anganwadi Teacher Capacity Building\",\n      encounterType: \"Anganwadi Teacher Capacity Building\",\n      earliestDate,\n      maxDate\n    });\n  }\n\n  return scheduleBuilder.getAll();\n};",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }

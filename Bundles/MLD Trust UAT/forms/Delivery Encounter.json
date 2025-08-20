@@ -1,405 +1,489 @@
 {
-  "name" : "Delivery Encounter",
-  "uuid" : "006837f0-f011-49da-b1dc-917f737da2fa",
-  "formType" : "ProgramEncounter",
-  "formElementGroups" : [ {
-    "uuid" : "ebee4f94-bebf-4b7a-8022-09e7884b3c3c",
-    "name" : "Delivery Details",
-    "displayOrder" : 1.0,
-    "formElements" : [ {
-      "name" : "Date of Delivery",
-      "uuid" : "b5b949e3-aab5-4b61-8f36-b32362c48855",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Date of Delivery",
-        "uuid" : "76d5d509-ca1b-45b7-863f-536d5f65d06f",
-        "dataType" : "Date",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const deliveryDate = new Date(programEncounter.getObservationValue(\"76d5d509-ca1b-45b7-863f-536d5f65d06f\"));\n  const datePart = moment(deliveryDate);\n  \n  let lastMenstrualPeriodObservation = programEncounter.findLatestObservationInEntireEnrolment('d7377770-74df-4375-b1d4-83fbdee68209', programEncounter);\n  let lastMenstrualPeriodValue = _.isEmpty(lastMenstrualPeriodObservation) ? lastMenstrualPeriodObservation : lastMenstrualPeriodObservation.getReadableValue();\n  const LMPDatePart = moment(lastMenstrualPeriodValue);\n  const today = moment();\n  \n  if(datePart > LMPDatePart && datePart < today) {\n  } else {\n    validationErrors.push('Selected Date is not accepatable');\n  }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "mandatory" : true
-    }, {
-      "name" : "Outcome of pregnancy",
-      "uuid" : "c6e2782b-f2ac-496c-a10e-43f793cfd886",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Outcome of pregnancy",
-        "uuid" : "e722dabf-4288-43dd-9ea6-4704d1d396cb",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Still Birth",
-          "uuid" : "f49a03cb-1937-4ead-b06f-f50d9c3727cc",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Live Birth",
-          "uuid" : "05be7446-820a-41d2-b454-290caddfe146",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Place of Delivery",
-      "uuid" : "50d92a16-a563-43f5-9302-c8d0fb3d87d4",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Place of Delivery",
-        "uuid" : "444d68cf-1ef9-4740-9569-1eb749801f60",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "MLDT",
-          "uuid" : "ccc2b4e4-95c2-4aab-bbc3-0564676da2f9",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Other Private",
-          "uuid" : "eaee44e4-3458-487d-8810-2e8d4fb863cd",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Other",
-          "uuid" : "e859eba9-c870-4f96-b620-dae6b23bd8ee",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 5.0,
-          "active" : true
-        }, {
-          "name" : "Government Facility",
-          "uuid" : "d1a1e01e-4826-4029-8b76-423089ea9109",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Others",
-          "uuid" : "2da93781-2f8a-448b-8a6f-d99f4a783572",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Home",
-          "uuid" : "0ebb67dd-b3cf-4adf-91e3-ebc5627cbcb6",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Please specify, the other place of delivery",
-      "uuid" : "478c9b99-7bfa-4044-8a3a-374ac72626c5",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Please specify, the other place of delivery",
-        "uuid" : "dac4df91-f5ce-43ab-afca-c83b58a3339b",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"444d68cf-1ef9-4740-9569-1eb749801f60\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Place of Delivery",
-                "conceptUuid" : "444d68cf-1ef9-4740-9569-1eb749801f60",
-                "conceptDataType" : "Coded"
+  "name": "Delivery Encounter",
+  "uuid": "006837f0-f011-49da-b1dc-917f737da2fa",
+  "formType": "ProgramEncounter",
+  "formElementGroups": [
+    {
+      "uuid": "ebee4f94-bebf-4b7a-8022-09e7884b3c3c",
+      "name": "Delivery Details",
+      "displayOrder": 1.0,
+      "formElements": [
+        {
+          "name": "Date of Delivery",
+          "uuid": "b5b949e3-aab5-4b61-8f36-b32362c48855",
+          "keyValues": [],
+          "concept": {
+            "name": "Date of Delivery",
+            "uuid": "76d5d509-ca1b-45b7-863f-536d5f65d06f",
+            "dataType": "Date",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const programEnrolment = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n\n  const deliveryDate = new Date(programEncounter.getObservationValue(\"76d5d509-ca1b-45b7-863f-536d5f65d06f\"));\n  const datePart = moment(deliveryDate);\n  \n  let lastMenstrualPeriodObservation = programEncounter.findLatestObservationInEntireEnrolment('d7377770-74df-4375-b1d4-83fbdee68209', programEncounter);\n  let lastMenstrualPeriodValue = _.isEmpty(lastMenstrualPeriodObservation) ? lastMenstrualPeriodObservation : lastMenstrualPeriodObservation.getReadableValue();\n  const LMPDatePart = moment(lastMenstrualPeriodValue);\n  const today = moment();\n  \n  if(datePart > LMPDatePart && datePart < today) {\n  } else {\n    validationErrors.push('Selected Date is not accepatable');\n  }\n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "mandatory": true
+        },
+        {
+          "name": "Outcome of pregnancy",
+          "uuid": "c6e2782b-f2ac-496c-a10e-43f793cfd886",
+          "keyValues": [],
+          "concept": {
+            "name": "Outcome of pregnancy",
+            "uuid": "e722dabf-4288-43dd-9ea6-4704d1d396cb",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Still Birth",
+                "uuid": "797c7923-1993-49d9-b759-1706aae62ae9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Other" ],
-                "answerConceptUuids" : [ "e859eba9-c870-4f96-b620-dae6b23bd8ee" ]
+              {
+                "name": "Live Birth",
+                "uuid": "e3999b21-821c-4c6e-9953-156e70b9217c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Place of Delivery",
+          "uuid": "50d92a16-a563-43f5-9302-c8d0fb3d87d4",
+          "keyValues": [],
+          "concept": {
+            "name": "Place of Delivery",
+            "uuid": "444d68cf-1ef9-4740-9569-1eb749801f60",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "MLDT",
+                "uuid": "ccc2b4e4-95c2-4aab-bbc3-0564676da2f9",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Type of delivery",
-      "uuid" : "86225646-a264-47b0-b680-ecb107315f2d",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Type of delivery",
-        "uuid" : "e6f80d44-abf7-48c3-9d12-cec9967417e5",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Preterm",
-          "uuid" : "afb8df37-b73a-430a-946c-10b104e5aa52",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 4.0,
-          "active" : true
-        }, {
-          "name" : "Assisted with forceps or cups",
-          "uuid" : "41d8039d-d6b7-493c-ab13-71c3a64a2c3c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Full Term Normal",
-          "uuid" : "74da8ce8-41b6-4722-b09b-448ecc259737",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "LSCS",
-          "uuid" : "6ce53f4c-3546-4a2f-804d-e4045f34938c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "Normal",
-          "uuid" : "e7e96197-e859-4eb0-b81d-7f2afb05ed27",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 5.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Did she deliver twins?",
-      "uuid" : "eb670436-b7d7-4001-be34-dd189f2076b3",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Did she deliver twins?",
-        "uuid" : "9f1588ac-ec9c-4e55-9e77-2f29028ccab7",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 6.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"e722dabf-4288-43dd-9ea6-4704d1d396cb\").containsAnswerConceptName(\"05be7446-820a-41d2-b454-290caddfe146\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Outcome of pregnancy",
-                "conceptUuid" : "e722dabf-4288-43dd-9ea6-4704d1d396cb",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Other Private",
+                "uuid": "eaee44e4-3458-487d-8810-2e8d4fb863cd",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Live Birth" ],
-                "answerConceptUuids" : [ "05be7446-820a-41d2-b454-290caddfe146" ]
+              {
+                "name": "Other",
+                "uuid": "05ea583c-51d2-412d-ad00-06c432ffe538",
+                "dataType": "NA",
+                "answers": [],
+                "order": 5.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    } ],
-    "display" : "Delivery Details",
-    "timed" : false
-  }, {
-    "uuid" : "0c998aa9-f39e-4fb4-9f00-d6917e844e7a",
-    "name" : "Facilitator",
-    "displayOrder" : 2.0,
-    "formElements" : [ {
-      "name" : "Conducted by whom?",
-      "uuid" : "11d5f8ee-9ba5-4261-b7ab-a48e37a98893",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Conducted by whom?",
-        "uuid" : "42cfbf47-fadf-44f1-8e98-2d406f4127a0",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "Others",
-          "uuid" : "2da93781-2f8a-448b-8a6f-d99f4a783572",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 3.0,
-          "active" : true
-        }, {
-          "name" : "TBA",
-          "uuid" : "4fb0573c-e84b-4bf0-8f12-1489387a5265",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        }, {
-          "name" : "Trained Nurse",
-          "uuid" : "25a22822-a0ac-474b-8e49-aa95457e550f",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 2.0,
-          "active" : true
-        }, {
-          "name" : "Doctor",
-          "uuid" : "f601a37e-e20b-4c63-8949-f968ff51b1e1",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 1.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Please specify, other person who conducted",
-      "uuid" : "f7f95331-1449-45f1-b4cc-900c0a86710f",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Please specify, other person who conducted",
-        "uuid" : "e6046500-ee8b-4aae-bc3c-3679f5d363ce",
-        "dataType" : "Text",
-        "answers" : [ ],
-        "active" : true
-      },
-      "displayOrder" : 2.0,
-      "type" : "SingleSelect",
-      "rule" : "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"42cfbf47-fadf-44f1-8e98-2d406f4127a0\").containsAnswerConceptName(\"2da93781-2f8a-448b-8a6f-d99f4a783572\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
-      "declarativeRule" : [ {
-        "actions" : [ {
-          "actionType" : "showFormElement"
-        }, { } ],
-        "conditions" : [ {
-          "compoundRule" : {
-            "rules" : [ {
-              "lhs" : {
-                "type" : "concept",
-                "scope" : "encounter",
-                "conceptName" : "Conducted by whom?",
-                "conceptUuid" : "42cfbf47-fadf-44f1-8e98-2d406f4127a0",
-                "conceptDataType" : "Coded"
+              {
+                "name": "Government Facility",
+                "uuid": "d1a1e01e-4826-4029-8b76-423089ea9109",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
               },
-              "rhs" : {
-                "type" : "answerConcept",
-                "answerConceptNames" : [ "Others" ],
-                "answerConceptUuids" : [ "2da93781-2f8a-448b-8a6f-d99f4a783572" ]
+              {
+                "name": "Others",
+                "uuid": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
               },
-              "operator" : "containsAnswerConceptName"
-            } ],
-            "conjunction" : "and"
-          }
-        } ]
-      } ],
-      "mandatory" : true
-    }, {
-      "name" : "Attended by CHW?",
-      "uuid" : "b0b333f3-4bdd-4006-ae6b-496cc6c4433a",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Attended by CHW?",
-        "uuid" : "8d04116f-f020-4e6e-8220-47dcc9ccbf18",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 3.0,
-      "type" : "SingleSelect",
-      "mandatory" : true
-    }, {
-      "name" : "Death of Mother",
-      "uuid" : "f8ecd97e-e530-4cb6-ba86-a4d332ec5763",
-      "keyValues" : [ ],
-      "concept" : {
-        "name" : "Death of Mother",
-        "uuid" : "7524a838-8d5b-412e-a1ed-a929354fd0e0",
-        "dataType" : "Coded",
-        "answers" : [ {
-          "name" : "No",
-          "uuid" : "81b675d6-277b-46c8-9e9d-703d940c7f69",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 1.0,
-          "active" : true
-        }, {
-          "name" : "Yes",
-          "uuid" : "09149611-0d88-4cf2-9031-118240d02f8c",
-          "dataType" : "NA",
-          "answers" : [ ],
-          "order" : 0.0,
-          "active" : true
-        } ],
-        "active" : true
-      },
-      "displayOrder" : 4.0,
-      "type" : "SingleSelect",
-      "mandatory" : false
-    } ],
-    "display" : "Facilitator",
-    "timed" : false
-  } ],
-  "decisionRule" : "",
-  "visitScheduleRule" : "",
-  "validationRule" : "",
-  "checklistsRule" : "",
-  "decisionConcepts" : [ ]
+              {
+                "name": "Home",
+                "uuid": "bb75a86c-05af-4b05-b699-860737d19e57",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Please specify, the other place of delivery",
+          "uuid": "478c9b99-7bfa-4044-8a3a-374ac72626c5",
+          "keyValues": [],
+          "concept": {
+            "name": "Please specify, the other place of delivery",
+            "uuid": "dac4df91-f5ce-43ab-afca-c83b58a3339b",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"444d68cf-1ef9-4740-9569-1eb749801f60\").containsAnswerConceptName(\"e859eba9-c870-4f96-b620-dae6b23bd8ee\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Place of Delivery",
+                          "conceptUuid": "444d68cf-1ef9-4740-9569-1eb749801f60",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Other"
+                          ],
+                          "answerConceptUuids": [
+                            "05ea583c-51d2-412d-ad00-06c432ffe538"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Type of delivery",
+          "uuid": "86225646-a264-47b0-b680-ecb107315f2d",
+          "keyValues": [],
+          "concept": {
+            "name": "Type of delivery",
+            "uuid": "69d0acf1-c32b-4694-9bc2-874b5e7a44c8",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Preterm",
+                "uuid": "285161e6-79ca-42f5-92a7-ed7086b56057",
+                "dataType": "NA",
+                "answers": [],
+                "order": 4.0,
+                "active": true
+              },
+              {
+                "name": "Assisted with forceps or cups",
+                "uuid": "41d8039d-d6b7-493c-ab13-71c3a64a2c3c",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Full Term Normal",
+                "uuid": "74da8ce8-41b6-4722-b09b-448ecc259737",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "LSCS",
+                "uuid": "70a046cd-827a-4d17-9b99-522e8539be20",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "Normal",
+                "uuid": "ba43b326-18a1-4f8d-ad04-29b0371461e0",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 5.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Did she deliver twins?",
+          "uuid": "eb670436-b7d7-4001-be34-dd189f2076b3",
+          "keyValues": [],
+          "concept": {
+            "name": "Did she deliver twins?",
+            "uuid": "9f1588ac-ec9c-4e55-9e77-2f29028ccab7",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 6.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"e722dabf-4288-43dd-9ea6-4704d1d396cb\").containsAnswerConceptName(\"05be7446-820a-41d2-b454-290caddfe146\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Outcome of pregnancy",
+                          "conceptUuid": "e722dabf-4288-43dd-9ea6-4704d1d396cb",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Live Birth"
+                          ],
+                          "answerConceptUuids": [
+                            "e3999b21-821c-4c6e-9953-156e70b9217c"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        }
+      ],
+      "display": "Delivery Details",
+      "timed": false
+    },
+    {
+      "uuid": "0c998aa9-f39e-4fb4-9f00-d6917e844e7a",
+      "name": "Facilitator",
+      "displayOrder": 2.0,
+      "formElements": [
+        {
+          "name": "Conducted by whom?",
+          "uuid": "11d5f8ee-9ba5-4261-b7ab-a48e37a98893",
+          "keyValues": [],
+          "concept": {
+            "name": "Conducted by whom?",
+            "uuid": "42cfbf47-fadf-44f1-8e98-2d406f4127a0",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "Others",
+                "uuid": "118fa43e-525f-41d6-ad3f-98a4857e2d3e",
+                "dataType": "NA",
+                "answers": [],
+                "order": 3.0,
+                "active": true
+              },
+              {
+                "name": "TBA",
+                "uuid": "4fb0573c-e84b-4bf0-8f12-1489387a5265",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              },
+              {
+                "name": "Trained Nurse",
+                "uuid": "25a22822-a0ac-474b-8e49-aa95457e550f",
+                "dataType": "NA",
+                "answers": [],
+                "order": 2.0,
+                "active": true
+              },
+              {
+                "name": "Doctor",
+                "uuid": "062071e7-85a9-4da0-9d59-c27b00e53a60",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 1.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Please specify, other person who conducted",
+          "uuid": "f7f95331-1449-45f1-b4cc-900c0a86710f",
+          "keyValues": [],
+          "concept": {
+            "name": "Please specify, other person who conducted",
+            "uuid": "e6046500-ee8b-4aae-bc3c-3679f5d363ce",
+            "dataType": "Text",
+            "answers": [],
+            "active": true
+          },
+          "displayOrder": 2.0,
+          "type": "SingleSelect",
+          "rule": "'use strict';\n({params, imports}) => {\n  const programEncounter = params.entity;\n  const moment = imports.moment;\n  const formElement = params.formElement;\n  const _ = imports.lodash;\n  let visibility = true;\n  let value = null;\n  let answersToSkip = [];\n  let validationErrors = [];\n  \n  const condition11 = new imports.rulesConfig.RuleCondition({programEncounter, formElement}).when.valueInEncounter(\"42cfbf47-fadf-44f1-8e98-2d406f4127a0\").containsAnswerConceptName(\"2da93781-2f8a-448b-8a6f-d99f4a783572\").matches();\n  \n  visibility = condition11 ;\n  \n  return new imports.rulesConfig.FormElementStatus(formElement.uuid, visibility, value, answersToSkip, validationErrors);\n};",
+          "declarativeRule": [
+            {
+              "actions": [
+                {
+                  "actionType": "showFormElement"
+                },
+                {}
+              ],
+              "conditions": [
+                {
+                  "compoundRule": {
+                    "rules": [
+                      {
+                        "lhs": {
+                          "type": "concept",
+                          "scope": "encounter",
+                          "conceptName": "Conducted by whom?",
+                          "conceptUuid": "42cfbf47-fadf-44f1-8e98-2d406f4127a0",
+                          "conceptDataType": "Coded"
+                        },
+                        "rhs": {
+                          "type": "answerConcept",
+                          "answerConceptNames": [
+                            "Others"
+                          ],
+                          "answerConceptUuids": [
+                            "118fa43e-525f-41d6-ad3f-98a4857e2d3e"
+                          ]
+                        },
+                        "operator": "containsAnswerConceptName"
+                      }
+                    ],
+                    "conjunction": "and"
+                  }
+                }
+              ]
+            }
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "Attended by CHW?",
+          "uuid": "b0b333f3-4bdd-4006-ae6b-496cc6c4433a",
+          "keyValues": [],
+          "concept": {
+            "name": "Attended by CHW?",
+            "uuid": "8d04116f-f020-4e6e-8220-47dcc9ccbf18",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 3.0,
+          "type": "SingleSelect",
+          "mandatory": true
+        },
+        {
+          "name": "Death of Mother",
+          "uuid": "f8ecd97e-e530-4cb6-ba86-a4d332ec5763",
+          "keyValues": [],
+          "concept": {
+            "name": "Death of Mother",
+            "uuid": "7524a838-8d5b-412e-a1ed-a929354fd0e0",
+            "dataType": "Coded",
+            "answers": [
+              {
+                "name": "No",
+                "uuid": "e7b50c78-3d90-484d-a224-9887887780dc",
+                "dataType": "NA",
+                "answers": [],
+                "order": 1.0,
+                "active": true
+              },
+              {
+                "name": "Yes",
+                "uuid": "04bb1773-c353-44a1-a68c-9b448e07ff70",
+                "dataType": "NA",
+                "answers": [],
+                "order": 0.0,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          "displayOrder": 4.0,
+          "type": "SingleSelect",
+          "mandatory": false
+        }
+      ],
+      "display": "Facilitator",
+      "timed": false
+    }
+  ],
+  "decisionRule": "",
+  "visitScheduleRule": "",
+  "validationRule": "",
+  "checklistsRule": "",
+  "decisionConcepts": []
 }
